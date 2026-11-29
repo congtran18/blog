@@ -704,11 +704,21 @@ tr:hover td {
   .clickable-speech {
     cursor: pointer !important;
     position: relative;
+    display: inline;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 1px 3px;
+    margin: 0 -1px;
+    border-radius: 4px;
     transition: background-color 0.15s ease, outline 0.15s ease, box-shadow 0.15s ease;
   }
   .clickable-speech:hover {
-    background-color: rgba(245, 158, 11, 0.12) !important;
+    background-color: rgba(245, 158, 11, 0.14) !important;
     border-radius: 4px;
+    text-decoration: underline;
+    text-decoration-color: rgba(245, 158, 11, 0.7);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
   }
   .speaking-active {
     background-color: #fef3c7 !important;
@@ -6100,6 +6110,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function speakElement(el, e) {
+    if (e && e.target && e.target.closest('a, button, .copy-btn')) {
+      return;
+    }
     if (e) {
       e.stopPropagation();
     }
@@ -6188,6 +6201,194 @@ document.addEventListener('DOMContentLoaded', () => {
     if (synth.paused) synth.resume();
   }
 
+  function wrapSentencesInHTML(html) {
+    if (!html || !html.trim()) return html;
+    const atomicTokens = [];
+    const work = html.replace(/<(svg|a|code)\b[^>]*>[\s\S]*?<\/\1>/gi, (m) => {
+      const idx = atomicTokens.length;
+      atomicTokens.push(m);
+      return `___ATOMIC_${idx}___`;
+    });
+
+    const tokens = [];
+    const tagRe = /<!--[\s\S]*?-->|<[^>]+>/g;
+    let last = 0, m;
+    while ((m = tagRe.exec(work)) !== null) {
+      if (m.index > last) tokens.push({ type: 'text', val: work.slice(last, m.index) });
+      tokens.push({ type: 'tag', val: m[0] });
+      last = tagRe.lastIndex;
+    }
+    if (last < work.length) tokens.push({ type: 'text', val: work.slice(last) });
+
+    const INLINE_TAGS = new Set(['strong', 'b', 'em', 'i', 'u', 'mark', 'span', 'small', 'sub', 'sup']);
+    const protectedTerms = [
+      'Node.js', 'Temporal.io', 'Vue.js', 'React.js', 'Next.js', 'NestJS', 'Nest.js',
+      'FastAPI', 'var-meta.com', 'github.io', 'e.g.', 'i.e.', 'vs.', 'etc.', 'v.v.',
+      'U.S.', 'Tp.HCM', 'TP.HCM', 'p99', 'p95', 'p50', 'S/4HANA'
+    ];
+
+    function protectDots(str) {
+      let s = str;
+      for (let i = 0; i < protectedTerms.length; i++) {
+        s = s.split(protectedTerms[i]).join(`___TERM_${i}___`);
+      }
+      s = s.replace(/\.\.\./g, '___ELLIPSIS___');
+      s = s.replace(/(\d)\.(\d)/g, '$1___DOT___$2');
+      s = s.replace(/([a-zA-Z0-9_-])\.(com|io|net|org|vn|dev|app|ai|js|ts|go|py|html|json|yaml|yml|sql|md|pdf|png|jpg|svg|csv|gz)\b/gi, '$1___DOT___$2');
+      s = s.replace(/(^|\s)(\d+)\.(?=\s|$)/g, '$1$2___LISTDOT___');
+      s = s.replace(/\b([A-Za-z])\.([A-Za-z])\./g, '$1___DOT___$2___DOT___');
+      return s;
+    }
+
+    function restoreTokens(str) {
+      let s = str;
+      for (let i = 0; i < protectedTerms.length; i++) {
+        s = s.split(`___TERM_${i}___`).join(protectedTerms[i]);
+      }
+      s = s.split('___ELLIPSIS___').join('...');
+      s = s.split('___DOT___').join('.');
+      s = s.split('___LISTDOT___').join('.');
+      for (let i = atomicTokens.length - 1; i >= 0; i--) {
+        s = s.split(`___ATOMIC_${i}___`).join(atomicTokens[i]);
+      }
+      return s;
+    }
+
+    function stripEmptyInline(s) {
+      let prev;
+      do {
+        prev = s;
+        s = s.replace(/<(strong|b|em|i|u|mark|span|small|sub|sup)(?:\s[^>]*)?>\s*<\/\1>/gi, '');
+      } while (s !== prev);
+      return s;
+    }
+
+    const out = [];
+    const openStack = [];
+    let curBuf = '';
+    let leadingWs = '';
+
+    function appendSegment(seg) {
+      if (!curBuf.replace(/<[^>]+>/g, '')) {
+        const wsM = seg.match(/^(\s+)([\s\S]*)$/);
+        if (wsM) {
+          leadingWs += wsM[1];
+          curBuf += wsM[2];
+          return;
+        }
+      }
+      curBuf += seg;
+    }
+
+    function flushChunk() {
+      if (!curBuf) { leadingWs = ''; return; }
+      const closingTags = openStack.slice().reverse().map(t => `</${t.name}>`).join('');
+      const reopenedTags = openStack.map(t => t.openTag).join('');
+      const candidate = stripEmptyInline(restoreTokens(curBuf + closingTags));
+      const plain = candidate.replace(/<[^>]+>/g, '').trim();
+      if (!/[a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF]/.test(plain)) {
+        out.push(leadingWs + candidate);
+      } else {
+        out.push(`${leadingWs}<span class="clickable-speech" role="button" tabindex="0" title="🔊 Bấm để nghe câu này (Click to speak)">${candidate}</span>`);
+      }
+      leadingWs = '';
+      curBuf = reopenedTags;
+    }
+
+    function nextNonClosingTagStartsWithBoundary(tokIdx) {
+      for (let j = tokIdx + 1; j < tokens.length; j++) {
+        const tk = tokens[j];
+        if (tk.type === 'tag') {
+          if (/^<br\b/i.test(tk.val)) return true;
+          if (/^<\/(strong|b|em|i|u|mark|span|small|sub|sup)\s*>$/i.test(tk.val)) continue;
+          return false;
+        } else {
+          if (/^\s*$/.test(tk.val)) continue;
+          return /^\s/.test(tk.val);
+        }
+      }
+      return true;
+    }
+
+    for (let i = 0; i < tokens.length; i++) {
+      const tk = tokens[i];
+      if (tk.type === 'tag') {
+        if (/^<br\b[^>]*>$/i.test(tk.val)) {
+          flushChunk();
+          out.push(tk.val);
+          continue;
+        }
+        const openM = tk.val.match(/^<([a-zA-Z0-9]+)(?:\s[^>]*)?>$/);
+        const closeM = tk.val.match(/^<\/([a-zA-Z0-9]+)\s*>$/);
+        if (openM && INLINE_TAGS.has(openM[1].toLowerCase()) && !tk.val.endsWith('/>')) {
+          openStack.push({ name: openM[1].toLowerCase(), openTag: tk.val });
+          curBuf += tk.val;
+        } else if (closeM && INLINE_TAGS.has(closeM[1].toLowerCase())) {
+          const name = closeM[1].toLowerCase();
+          for (let k = openStack.length - 1; k >= 0; k--) {
+            if (openStack[k].name === name) { openStack.splice(k, 1); break; }
+          }
+          curBuf += tk.val;
+        } else {
+          curBuf += tk.val;
+        }
+      } else {
+        const prot = protectDots(tk.val);
+        let pos = 0;
+        const sentRe = /[.!?]["”’\)\]]*(?=\s+|$)/g;
+        let sm;
+        while ((sm = sentRe.exec(prot)) !== null) {
+          if (sentRe.lastIndex === prot.length && !nextNonClosingTagStartsWithBoundary(i)) continue;
+          const seg = prot.slice(pos, sentRe.lastIndex);
+          if (!curBuf && /^\s+$/.test(seg)) {
+            out.push(seg);
+          } else {
+            appendSegment(seg);
+            while (
+              i + 1 < tokens.length &&
+              tokens[i + 1].type === 'tag' &&
+              /^<\/(strong|b|em|i|u|mark|span|small|sub|sup)\s*>$/i.test(tokens[i + 1].val)
+            ) {
+              i++;
+              const closeM = tokens[i].val.match(/^<\/([a-zA-Z0-9]+)\s*>$/);
+              const name = closeM[1].toLowerCase();
+              for (let k = openStack.length - 1; k >= 0; k--) {
+                if (openStack[k].name === name) { openStack.splice(k, 1); break; }
+              }
+              curBuf += tokens[i].val;
+            }
+            flushChunk();
+          }
+          pos = sentRe.lastIndex;
+        }
+        const tail = prot.slice(pos);
+        if (tail) {
+          if (!curBuf && /^\s+$/.test(tail)) out.push(tail);
+          else appendSegment(tail);
+        }
+      }
+    }
+    if (curBuf) flushChunk();
+    return out.join('');
+  }
+
+  function wrapLeafSpeech(leaf) {
+    if (!leaf || leaf.dataset.ttsWrapped === '1') return;
+    const rawText = (leaf.innerText || leaf.textContent || '').trim();
+    if (rawText.length < 3) return;
+    leaf.dataset.ttsWrapped = '1';
+    leaf.innerHTML = wrapSentencesInHTML(leaf.innerHTML);
+    leaf.querySelectorAll('span.clickable-speech').forEach(span => {
+      span.addEventListener('click', (e) => speakElement(span, e));
+      span.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          speakElement(span, e);
+        }
+      });
+    });
+  }
+
   function initClickToSpeak() {
     if (!('speechSynthesis' in window)) return;
 
@@ -6197,7 +6398,7 @@ document.addEventListener('DOMContentLoaded', () => {
       getBestVoice(true);
     };
 
-    // Attach to readable elements
+    // Attach to readable elements sentence-by-sentence
     const selectors = [
       'p',
       '.spoken-text',
@@ -6212,16 +6413,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const elements = document.querySelectorAll(selectors.join(', '));
     elements.forEach(el => {
-      // Avoid tiny badges, code blocks, or buttons
-      if (el.closest('pre') || el.closest('code') || el.closest('button') || el.closest('.copy-btn') || el.closest('a') || el.closest('.diagram-container') || el.closest('.toc-nav') || el.closest('.navbar')) {
+      if (el.closest('pre, code, button, .copy-btn, a, .diagram-container, .mermaid, .arch-blueprint, .toc-nav, .navbar, .top-header, .sidebar, .no-speech')) {
         return;
       }
-      const rawText = el.innerText ? el.innerText.trim() : '';
-      if (rawText.length < 5) return;
-
-      el.classList.add('clickable-speech');
-      el.setAttribute('title', '🔊 Bấm để nghe đọc (Click to speak)');
-      el.addEventListener('click', (e) => speakElement(el, e));
+      if (el.closest('.clickable-speech') || el.querySelector('.clickable-speech')) {
+        return;
+      }
+      if (el.querySelector('p, div:not(.lang-en):not(.lang-vi), ul, ol, li, blockquote, pre, table, h1, h2, h3, h4, h5, h6')) {
+        return;
+      }
+      const langBranches = Array.from(el.querySelectorAll('.lang-en, .lang-vi')).filter(n => !n.querySelector('.lang-en, .lang-vi'));
+      if (langBranches.length > 0) {
+        langBranches.forEach(wrapLeafSpeech);
+      } else {
+        wrapLeafSpeech(el);
+      }
     });
   }
 
