@@ -483,6 +483,102 @@ pre.mermaid {
   display: flex;
   justify-content: center;
 }
+
+/* CLEAN LAYERED VISUAL ARCHITECTURE MAP (ZERO-SPAGHETTI) */
+.arch-blueprint {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.arch-tier {
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1.5px solid var(--border-subtle);
+}
+.arch-tier.tier-edge { background: #eff6ff; border-color: #93c5fd; }
+.arch-tier.tier-core { background: #f8fafc; border-color: #cbd5e1; }
+.arch-tier.tier-ext  { background: #fefce8; border-color: #fde047; }
+.arch-tier.tier-ops  { background: #f1f5f9; border-color: #cbd5e1; }
+[data-theme="dark"] .arch-tier.tier-edge { background: #0c4a6e35; border-color: #0284c7; }
+[data-theme="dark"] .arch-tier.tier-core { background: #1e293b60; border-color: #334155; }
+[data-theme="dark"] .arch-tier.tier-ext  { background: #713f1230; border-color: #ca8a04; }
+[data-theme="dark"] .arch-tier.tier-ops  { background: #0f172a; border-color: #334155; }
+
+.arch-tier-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.arch-arrow-down {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-purple);
+  line-height: 1.2;
+}
+.arch-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.arch-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (max-width: 820px) {
+  .arch-grid-3, .arch-grid-2 { grid-template-columns: 1fr; }
+}
+.arch-box {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 0.625rem;
+  padding: 0.85rem 0.95rem;
+  box-shadow: var(--shadow-sm);
+}
+.arch-box.box-blue   { border-top: 4px solid #0284c7; }
+.arch-box.box-green  { border-top: 4px solid #16a34a; }
+.arch-box.box-purple { border-top: 4px solid #7c3aed; }
+.arch-box.box-amber  { border-top: 4px solid #d97706; }
+.arch-box-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+.arch-box-sub {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.arch-route-pill {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.3rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+.arch-inner-flow {
+  margin-top: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.45rem;
+  background: var(--bg-primary);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
 .copy-btn {
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
@@ -845,64 +941,159 @@ tr:hover td { background: #f8fafc; }
 
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>🗺️ FIGURE 1: ENTIRE APP STUDIO ECOSYSTEM (4 EASY BLOCKS)</span>
-            <button class="copy-btn">Copy Diagram</button>
+            <span>🗺️ FIGURE 1: CLEAN 4-TIER APP STUDIO ARCHITECTURE MAP</span>
+            <button class="copy-btn">Copy Blueprint</button>
           </div>
           <div class="diagram-body">
-            <pre class="mermaid">
-flowchart TB
-    subgraph B1["1. CỬA NGÕ & THẺ VÀO CỬA (Front Door & ID)"]
-        App["📱 Mobile Apps\n(Tarot, Speak English, AR Drawing...)"]
-        Edge["🛡️ Edge Proxy\n(Nginx Dev / Traefik Prod)"]
-        ID["🪪 Identity Service\nCấp thẻ VIP gắn khóa máy\nPhát chữ ký mẫu lên R2"]
-        App -->|"HTTPS (giữ nguyên URL)"| Edge
-        Edge -->|"/auth/*"| ID
-    end
+            <div class="arch-blueprint">
 
-    subgraph B2["2. NHÀ MÁY NỘI DUNG & QUẦY TỐC ĐỘ CAO (Static Content)"]
-        CMS["🏭 CMS (6 phần)\nAdmin soạn & AI Import bài\nĐóng gói file tĩnh lên R2"]
-        R2[("☁️ Kho file Cloudflare R2\n• Chữ ký JWKS  • Snapshots\n• Ảnh upload   • DB Backup")]
-        GW["⚡ Content Gateways (11+ app)\nNạp sẵn JSON vào RAM\nTrả bài 0 chạm Database"]
-        Edge -->|"/app/v1/* (API Key)"| GW
-        CMS -->|"Xuất gói JSON"| R2
-        R2 -->|"Load vào RAM"| GW
-    end
+              <!-- TIER 1: MOBILE -> EDGE -->
+              <div class="arch-tier tier-edge">
+                <div class="arch-tier-label">
+                  <span class="lang-vi">Tầng 1 • Khách Hàng &amp; Cửa Ngõ Bảo Vệ</span>
+                  <span class="lang-en">Tier 1 • Clients &amp; Front Door Proxy</span>
+                </div>
+                <div class="arch-grid-2">
+                  <div class="arch-box box-blue">
+                    <div class="arch-box-title">📱 Mobile Apps (10+ Apps)</div>
+                    <div class="arch-box-sub lang-vi">Tarot, AR Drawing, Speak English, Wallpaper... Gọi về 1 domain chung <code>gw-fuel.var-meta.com</code> (dùng SDK + VTMonet).</div>
+                    <div class="arch-box-sub lang-en">Tarot, AR Drawing, Speak English, Wallpaper... All hit one mobile domain <code>gw-fuel.var-meta.com</code>.</div>
+                  </div>
+                  <div class="arch-box box-blue">
+                    <div class="arch-box-title">🛡️ Edge Proxy (Nginx Dev / Traefik Prod)</div>
+                    <div class="arch-box-sub lang-vi">Gắn mã quốc gia GeoIP, chặn cửa nội bộ <code>/admin</code> <code>/internal</code> (404), và <strong>giữ nguyên URL</strong> để chữ ký máy không lỗi.</div>
+                    <div class="arch-box-sub lang-en">Adds GeoIP country header, blocks <code>/admin</code> &amp; <code>/internal</code> (404), and <strong>keeps exact URL paths</strong> for device signatures.</div>
+                  </div>
+                </div>
+              </div>
 
-    subgraph B3["3. KHU DỊCH VỤ ĐỘNG (Live Core Services)"]
-        Credit["💰 Credit Service\nVí xu + Đặt cọc Hold/Capture\nKiểm tra hóa đơn Apple/Google"]
-        Chat["🤖 Chat AI Service\nBọc OpenAI / Echo / AI Tarot\nLọc an toàn + Khóa spam Redis"]
-        Noti["🔔 Noti Service\nXếp hàng gửi Push FCM"]
-        Save["🗄️ User Data Service\nTủ đồ Cloud Save (ETag)"]
+              <div class="arch-arrow-down">
+                ⬇ &nbsp; <span class="lang-vi">Định tuyến thẳng vào 3 luồng dịch vụ độc lập (Không đan chéo nhau)</span><span class="lang-en">Cleanly routed into 3 independent service tracks</span> &nbsp; ⬇
+              </div>
 
-        Edge -->|"/app/credits/, /ai/"| Credit
-        Edge -->|"/app/chat/"| Chat
-        Edge -->|"/app/userdata/"| Save
-        Edge -->|"/app/v1/devices"| Noti
+              <!-- TIER 2: 3 INDEPENDENT TRACKS -->
+              <div class="arch-tier tier-core">
+                <div class="arch-tier-label">
+                  <span class="lang-vi">Tầng 2 • 3 Nhánh Dịch Vụ Chính</span>
+                  <span class="lang-en">Tier 2 • 3 Independent Service Tracks</span>
+                </div>
+                <div class="arch-grid-3">
+                  <!-- Track A: Auth -->
+                  <div class="arch-box box-blue">
+                    <span class="arch-route-pill">/auth/v1/*</span>
+                    <div class="arch-box-title">🪪 Identity Service</div>
+                    <div class="arch-box-sub lang-vi">
+                      • Cấp thẻ JWT khóa chặt với máy (<code>DPoP</code>)<br>
+                      • Kiểm tra app thật Apple / Google<br>
+                      • Liên kết tài khoản &amp; Xóa GDPR
+                    </div>
+                    <div class="arch-box-sub lang-en">
+                      • Issues device-bound passes (<code>DPoP</code>)<br>
+                      • Verifies Apple / Google store trust<br>
+                      • Account linking &amp; GDPR erasure hooks
+                    </div>
+                    <div class="arch-inner-flow">
+                      🔑 <span class="lang-vi">Phát khóa công khai (<code>JWKS</code>) lên R2 để nhánh 2 &amp; 3 check thẻ <strong>offline</strong>!</span>
+                      <span class="lang-en">Publishes public keys (<code>JWKS</code>) to R2 so other services verify tokens <strong>offline</strong>!</span>
+                    </div>
+                  </div>
 
-        Chat <-->|"Đặt cọc & Trừ xu nội bộ"| Credit
-        Chat -->|"Nhờ gửi Push"| Noti
-        Chat -->|"Gọi AI ngoài"| ExtAI["🧠 AI Models\n(OpenAI, Echo, Tarot AI)"]
-        Credit -->|"Đi qua Proxy riêng từng app"| Stores["🍎 Google / Apple Stores"]
-    end
+                  <!-- Track B: Static Content -->
+                  <div class="arch-box box-green">
+                    <span class="arch-route-pill">/{app}/v1/* (API Key)</span>
+                    <div class="arch-box-title">⚡ Content Gateways (11+ App)</div>
+                    <div class="arch-box-sub lang-vi">
+                      • Mỗi app 1 Pod nhỏ đọc file JSON từ RAM<br>
+                      • <strong>0 chạm Database</strong> — chịu tải cực lớn<br>
+                      • Tách biệt đường đọc &amp; đường sửa
+                    </div>
+                    <div class="arch-box-sub lang-en">
+                      • Tiny Go pod per app serving from RAM<br>
+                      • <strong>Zero DB queries</strong> — ultra-fast reads<br>
+                      • Totally isolated from editor traffic
+                    </div>
+                    <div class="arch-inner-flow">
+                      🏭 <strong>CMS v2 (6 phần)</strong> ➔ ☁️ <strong>R2 JSON</strong> ➔ ⚡ <strong>RAM Gateway</strong>
+                    </div>
+                  </div>
 
-    subgraph B4["4. KHO DỮ LIỆU & BÁO CÁO (DB, GitOps & BI)"]
-        DB[("🐘 Postgres + Redis riêng\nMỗi service 1 DB, khóa quyền theo app")]
-        GitOps["🚀 GitLab CI ➔ Vault ➔ ArgoCD\nTự build & đẩy bản mới"]
-        BI["📊 Firebase ETL ➔ ClickHouse\nXem doanh thu, Retention, A/B Test"]
-        App -.->|"Gửi log sự kiện & Ads"| BI
-        ID & Credit & Chat & Save & CMS --> DB
-    end
+                  <!-- Track C: Live Services -->
+                  <div class="arch-box box-purple">
+                    <span class="arch-route-pill">/credits/ • /chat/ • /userdata/</span>
+                    <div class="arch-box-title">🔥 Live Core Services</div>
+                    <div class="arch-box-sub lang-vi">
+                      • <strong>🤖 Chat AI:</strong> Stream SSE / JSON, lọc an toàn, chống gửi đúp<br>
+                      • <strong>💰 Credit:</strong> Đặt cọc xu <code>Hold ➔ Capture</code>, check hóa đơn Store<br>
+                      • <strong>🔔 Noti &amp; 🗄️ Save:</strong> Push FCM + Cloud Save <code>ETag</code>
+                    </div>
+                    <div class="arch-box-sub lang-en">
+                      • <strong>🤖 Chat AI:</strong> SSE / JSON, safety filter, anti-retry lock<br>
+                      • <strong>💰 Credit:</strong> Coin deposit <code>Hold ➔ Capture</code> &amp; IAP verify<br>
+                      • <strong>🔔 Noti &amp; 🗄️ Save:</strong> FCM pushes + Cloud Save <code>ETag</code>
+                    </div>
+                    <div class="arch-inner-flow">
+                      🔒 <span class="lang-vi">Gọi chéo nội bộ (<code>:8081</code>) dùng K8s Pod Token + NetworkPolicy</span>
+                      <span class="lang-en">Internal calls (<code>:8081</code>) locked by K8s Pod Tokens + NetworkPolicy</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-    classDef front fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a;
-    classDef fast fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a;
-    classDef live fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#0f172a;
-    classDef back fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#0f172a;
+              <div class="arch-arrow-down">
+                ⬇ &nbsp; <span class="lang-vi">Mỗi dịch vụ giữ kho riêng &amp; kết nối ra bên ngoài an toàn</span><span class="lang-en">Isolated per-service storage &amp; guarded external connections</span> &nbsp; ⬇
+              </div>
 
-    class B1,App,Edge,ID front;
-    class B2,CMS,R2,GW fast;
-    class B3,Credit,Chat,Noti,Save,ExtAI,Stores live;
-    class B4,DB,GitOps,BI back;
-            </pre>
+              <!-- TIER 3: STORAGE & EXTERNAL -->
+              <div class="arch-tier tier-ext">
+                <div class="arch-tier-label">
+                  <span class="lang-vi">Tầng 3 • Kho Lưu Trữ Tách Biệt &amp; Đối Tác Bên Ngoài</span>
+                  <span class="lang-en">Tier 3 • Split Storage &amp; External Partners</span>
+                </div>
+                <div class="arch-grid-3">
+                  <div class="arch-box box-amber">
+                    <div class="arch-box-title">🐘 Postgres + Redis Riêng</div>
+                    <div class="arch-box-sub lang-vi">Mỗi service 1 DB riêng (<code>owner</code> chỉ migrate, <code>runtime</code> bị khóa quyền bởi RLS). Mỗi service có Redis riêng tránh nghẽn chéo.</div>
+                    <div class="arch-box-sub lang-en">1 separate DB per service (RLS isolates every app). Separate Redis pods prevent lock or memory interference.</div>
+                  </div>
+                  <div class="arch-box box-amber">
+                    <div class="arch-box-title">☁️ Kho Cloudflare R2 (5 Việc)</div>
+                    <div class="arch-box-sub lang-vi">1. Khóa JWKS &nbsp; 2. CMS Snapshots/Media<br>3. Ảnh Chat &nbsp; 4. Ảnh AI &nbsp; 5. Backup DB 02:30</div>
+                    <div class="arch-box-sub lang-en">1. JWKS keys &nbsp; 2. CMS Snapshots/Media<br>3. Chat uploads &nbsp; 4. AI art &nbsp; 5. Nightly DB backups</div>
+                  </div>
+                  <div class="arch-box box-amber">
+                    <div class="arch-box-title">🌐 AI Ngoài &amp; Apple / Google</div>
+                    <div class="arch-box-sub lang-vi">Gọi OpenAI, Echo, Tarot AI, AR Sketch qua server key bí mật. Check Apple/Google IAP đi qua <strong>Proxy riêng từng app</strong>.</div>
+                    <div class="arch-box-sub lang-en">Calls OpenAI, Echo, Tarot AI safely from backend. Apple/Google receipt checks route via <strong>per-app proxies</strong>.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TIER 4: OPS, ADMIN & BI -->
+              <div class="arch-tier tier-ops">
+                <div class="arch-tier-label">
+                  <span class="lang-vi">Tầng 4 • Vận Hành Tự Động, Trang Admin &amp; Báo Cáo Số Liệu</span>
+                  <span class="lang-en">Tier 4 • Automated GitOps, Staff Consoles &amp; BI Analytics</span>
+                </div>
+                <div class="arch-grid-3">
+                  <div class="arch-box">
+                    <div class="arch-box-title">👨‍💻 Admin Portals (<code>fuel.var-meta.com</code>)</div>
+                    <div class="arch-box-sub lang-vi">Identity Console, Credit Console &amp; CMS Portal — đăng nhập SSO qua <strong>Keycloak</strong>.</div>
+                    <div class="arch-box-sub lang-en">Identity, Credit &amp; CMS web portals behind <strong>Keycloak SSO</strong>.</div>
+                  </div>
+                  <div class="arch-box">
+                    <div class="arch-box-title">🚀 GitLab CI ➔ Vault ➔ ArgoCD</div>
+                    <div class="arch-box-sub lang-vi">Tự build Docker image, đồng bộ mật khẩu Vault mỗi phút (Reloader), tự đẩy pod mới.</div>
+                    <div class="arch-box-sub lang-en">CI builds images, Vault syncs secrets every minute, ArgoCD auto-deploys pods.</div>
+                  </div>
+                  <div class="arch-box">
+                    <div class="arch-box-title">📊 Firebase ETL ➔ ClickHouse BI</div>
+                    <div class="arch-box-sub lang-vi">Gom sự kiện app + AppsFlyer về ClickHouse để xem Retention, A/B Test, doanh thu.</div>
+                    <div class="arch-box-sub lang-en">Pulls app events &amp; AppsFlyer attribution into ClickHouse for retention &amp; revenue dashboards.</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
         </div>
 
@@ -1082,17 +1273,18 @@ flowchart TB
           </div>
           <div class="diagram-body">
             <pre class="mermaid">
-flowchart LR
-    Editor["👩‍💻 Admin / PO\n(cms-portal via Keycloak)"] -->|"Soạn & bấm Publish"| Server["1. cms-api server"]
-    AIPipe["🤖 AI Content Pipeline\n(Import Hub)"] -->|"Đẩy ảnh/bài hàng loạt"| IngAPI["2. ingress-api"]
-    IngAPI --> IngWork["3. ingress-worker\nXử lý file nặng (scratch 4-8Gi)"]
-    Server & IngWork --> CMSDB[("🐘 CMS Postgres")]
-    CMSDB --> Worker["4. cms worker\nKý số xác thực bản phát hành"]
-    Worker --> Delivery["5. delivery"]
-    Delivery --> Pub["6. snapshot-publisher\nĐóng gói JSON tĩnh + ảnh"]
-    Pub -->|"Ghi ra kho"| R2[("☁️ Cloudflare R2\n• studio-snapshots\n• media-{app}")]
-    R2 -->|"Load vào RAM lúc khởi động"| GW["⚡ content-gateway-{app}\n(1 pod nhỏ gọn / app, chỉ 64-128MB RAM)"]
-    GW -->|"0 DB query • Bảo vệ bằng API Key"| Mobile["📱 Mobile App"]
+flowchart TB
+    subgraph WP["ĐƯỜNG GHI / SOẠN BÀI (Write Path — Tách riêng khỏi Mobile)"]
+        direction LR
+        Admin["👩‍💻 Admin / AI Import\n(cms-portal + ingress-api)"] --> CMS["🏭 CMS Core\n(server + worker + delivery + publisher)"] --> R2[("☁️ Cloudflare R2\nSnapshots JSON + Media")]
+    end
+
+    subgraph RP["ĐƯỜNG ĐỌC TỐC ĐỘ CAO (Read Path — 0 chạm Database)"]
+        direction LR
+        R2Read[("☁️ Cloudflare R2")] -->|"Nạp vào RAM"| GW["⚡ content-gateway\n(64–128MB RAM / app)"] -->|"Trả tức thì"| App["📱 Mobile App"]
+    end
+
+    WP -->|"Publish bản mới"| RP
             </pre>
           </div>
         </div>
@@ -1807,7 +1999,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const isVi = document.body.getAttribute('data-lang') === 'vi';
       let textToCopy = '';
       if (container.classList.contains('diagram-container')) {
-        textToCopy = container.querySelector('.diagram-body pre')?.innerText || '';
+        textToCopy = container.querySelector('.diagram-body pre')?.innerText || container.querySelector('.diagram-body')?.innerText || '';
       } else {
         const enText = container.querySelector('.spoken-text.lang-en')?.innerText || '';
         const viText = container.querySelector('.spoken-text.lang-vi')?.innerText || '';
