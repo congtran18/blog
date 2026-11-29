@@ -971,154 +971,121 @@ tr:hover td { background: #f8fafc; }
 
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>🗺️ FIGURE 1: CLEAN 4-TIER APP STUDIO ARCHITECTURE MAP</span>
+            <span>🗺️ FIGURE 1: COMPLETE 4-LAYER SYSTEM BLUEPRINT (PLAIN ENGLISH)</span>
             <button class="copy-btn">Copy Blueprint</button>
           </div>
           <div class="diagram-body">
             <div class="arch-blueprint">
 
-              <!-- TIER 1: MOBILE -> EDGE -->
+              <!-- TIER 1: TWO ENTRY DOORS -->
               <div class="arch-tier tier-edge">
-                <div class="arch-tier-label">
-                  <span class="lang-vi">Tầng 1 • Khách Hàng &amp; Cửa Ngõ Bảo Vệ</span>
-                  <span class="lang-en">Tier 1 • Clients &amp; Front Door Proxy</span>
-                </div>
+                <div class="arch-tier-label">Tier 1 • Clients &amp; Two Entry Doors</div>
                 <div class="arch-grid-2">
                   <div class="arch-box box-blue">
-                    <div class="arch-box-title">📱 Mobile Apps (10+ Apps)</div>
-                    <div class="arch-box-sub lang-vi">Tarot, AR Drawing, Speak English, Wallpaper... Gọi về 1 domain chung <code>gw-fuel.var-meta.com</code> (dùng SDK + VTMonet).</div>
-                    <div class="arch-box-sub lang-en">Tarot, AR Drawing, Speak English, Wallpaper... All hit one mobile domain <code>gw-fuel.var-meta.com</code>.</div>
+                    <div class="arch-box-title">📱 Mobile Door (<code>gw-fuel.var-meta.com</code>)</div>
+                    <div class="arch-box-sub">
+                      <strong>10+ Mobile Apps</strong> (Tarot, AR Drawing, Speak English, Wallpaper...) enter via <strong>Edge Proxy</strong> (<code>Nginx</code> Dev / <code>Traefik</code> Prod). Tags country GeoIP, blocks <code>/admin</code> &amp; <code>/internal</code> (404), and <strong>keeps URLs intact</strong> so phone signatures match.
+                    </div>
                   </div>
                   <div class="arch-box box-blue">
-                    <div class="arch-box-title">🛡️ Edge Proxy (Nginx Dev / Traefik Prod)</div>
-                    <div class="arch-box-sub lang-vi">Gắn mã quốc gia GeoIP, chặn cửa nội bộ <code>/admin</code> <code>/internal</code> (404), và <strong>giữ nguyên URL</strong> để chữ ký máy không lỗi.</div>
-                    <div class="arch-box-sub lang-en">Adds GeoIP country header, blocks <code>/admin</code> &amp; <code>/internal</code> (404), and <strong>keeps exact URL paths</strong> for device signatures.</div>
+                    <div class="arch-box-title">🖥️ Staff Door (<code>fuel.var-meta.com</code>)</div>
+                    <div class="arch-box-sub">
+                      <strong>Editors &amp; Support Staff</strong> sign in once via <strong>Keycloak Login</strong> to open 3 internal web portals: <strong>Identity Console</strong>, <strong>Credit Console</strong>, and <strong>CMS Portal</strong> (routed to internal backends).
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="arch-arrow-down">
-                ⬇ &nbsp; <span class="lang-vi">Định tuyến thẳng vào 3 luồng dịch vụ độc lập (Không đan chéo nhau)</span><span class="lang-en">Cleanly routed into 3 independent service tracks</span> &nbsp; ⬇
+                ⬇ &nbsp; Cleanly routed into 3 independent service tracks &nbsp; ⬇
               </div>
 
               <!-- TIER 2: 3 INDEPENDENT TRACKS -->
               <div class="arch-tier tier-core">
-                <div class="arch-tier-label">
-                  <span class="lang-vi">Tầng 2 • 3 Nhánh Dịch Vụ Chính</span>
-                  <span class="lang-en">Tier 2 • 3 Independent Service Tracks</span>
-                </div>
+                <div class="arch-tier-label">Tier 2 • 3 Independent Core Tracks</div>
                 <div class="arch-grid-3">
                   <!-- Track A: Auth -->
                   <div class="arch-box box-blue">
                     <span class="arch-route-pill">/auth/v1/*</span>
                     <div class="arch-box-title">🪪 Identity Service</div>
-                    <div class="arch-box-sub lang-vi">
-                      • Cấp thẻ JWT khóa chặt với máy (<code>DPoP</code>)<br>
-                      • Kiểm tra app thật Apple / Google<br>
-                      • Liên kết tài khoản &amp; Xóa GDPR
-                    </div>
-                    <div class="arch-box-sub lang-en">
-                      • Issues device-bound passes (<code>DPoP</code>)<br>
-                      • Verifies Apple / Google store trust<br>
-                      • Account linking &amp; GDPR erasure hooks
+                    <div class="arch-box-sub">
+                      • Issues a pass locked to one phone<br>
+                      • Verifies Apple / Google app proof<br>
+                      • Links Store login &amp; deletes user data
                     </div>
                     <div class="arch-inner-flow">
-                      🔑 <span class="lang-vi">Phát khóa công khai (<code>JWKS</code>) lên R2 để nhánh 2 &amp; 3 check thẻ <strong>offline</strong>!</span>
-                      <span class="lang-en">Publishes public keys (<code>JWKS</code>) to R2 so other services verify tokens <strong>offline</strong>!</span>
+                      🔑 Publishes <strong>Public Verify Keys</strong> to Cloud Storage so other services verify passes <strong>offline</strong>!
                     </div>
                   </div>
 
                   <!-- Track B: Static Content -->
                   <div class="arch-box box-green">
                     <span class="arch-route-pill">/{app}/v1/* (API Key)</span>
-                    <div class="arch-box-title">⚡ Content Gateways (11+ App)</div>
-                    <div class="arch-box-sub lang-vi">
-                      • Mỗi app 1 Pod nhỏ đọc file JSON từ RAM<br>
-                      • <strong>0 chạm Database</strong> — chịu tải cực lớn<br>
-                      • Tách biệt đường đọc &amp; đường sửa
-                    </div>
-                    <div class="arch-box-sub lang-en">
-                      • Tiny Go pod per app serving from RAM<br>
-                      • <strong>Zero DB queries</strong> — ultra-fast reads<br>
-                      • Totally isolated from editor traffic
+                    <div class="arch-box-title">⚡ Content Gateways (11+ Apps)</div>
+                    <div class="arch-box-sub">
+                      • Tiny Go app per mobile app (<code>64–128MB</code> RAM)<br>
+                      • Serves static files right from RAM<br>
+                      • <strong>Zero DB queries</strong> for mobile reads
                     </div>
                     <div class="arch-inner-flow">
-                      🏭 <strong>CMS v2 (6 phần)</strong> ➔ ☁️ <strong>R2 JSON</strong> ➔ ⚡ <strong>RAM Gateway</strong>
+                      🏭 <strong>CMS + AI Import</strong> ➔ ☁️ <strong>R2 JSON Files</strong> ➔ ⚡ <strong>RAM Gateway</strong>
                     </div>
                   </div>
 
                   <!-- Track C: Live Services -->
                   <div class="arch-box box-purple">
-                    <span class="arch-route-pill">/credits/ • /chat/ • /userdata/</span>
+                    <span class="arch-route-pill">/credits/ • /chat/ • /userdata/ • /devices</span>
                     <div class="arch-box-title">🔥 Live Core Services</div>
-                    <div class="arch-box-sub lang-vi">
-                      • <strong>🤖 Chat AI:</strong> Stream SSE / JSON, lọc an toàn, chống gửi đúp<br>
-                      • <strong>💰 Credit:</strong> Đặt cọc xu <code>Hold ➔ Capture</code>, check hóa đơn Store<br>
-                      • <strong>🔔 Noti &amp; 🗄️ Save:</strong> Push FCM + Cloud Save <code>ETag</code>
-                    </div>
-                    <div class="arch-box-sub lang-en">
-                      • <strong>🤖 Chat AI:</strong> SSE / JSON, safety filter, anti-retry lock<br>
-                      • <strong>💰 Credit:</strong> Coin deposit <code>Hold ➔ Capture</code> &amp; IAP verify<br>
-                      • <strong>🔔 Noti &amp; 🗄️ Save:</strong> FCM pushes + Cloud Save <code>ETag</code>
+                    <div class="arch-box-sub">
+                      • <strong>🤖 AI Chat:</strong> Live stream or JSON, safety check, anti-retry lock<br>
+                      • <strong>💰 Coin Bank:</strong> Deposit lock (<code>Hold ➔ Charge/Refund</code>), IAP check<br>
+                      • <strong>🔔 Push Alerts &amp; 🗄️ Cloud Save:</strong> FCM reminders &amp; versioned saves
                     </div>
                     <div class="arch-inner-flow">
-                      🔒 <span class="lang-vi">Gọi chéo nội bộ (<code>:8081</code>) dùng K8s Pod Token + NetworkPolicy</span>
-                      <span class="lang-en">Internal calls (<code>:8081</code>) locked by K8s Pod Tokens + NetworkPolicy</span>
+                      🔒 Private calls (<code>:8081</code>) use K8s Pod Tokens + Firewall Rules
                     </div>
                   </div>
                 </div>
               </div>
 
               <div class="arch-arrow-down">
-                ⬇ &nbsp; <span class="lang-vi">Mỗi dịch vụ giữ kho riêng &amp; kết nối ra bên ngoài an toàn</span><span class="lang-en">Isolated per-service storage &amp; guarded external connections</span> &nbsp; ⬇
+                ⬇ &nbsp; Isolated storage per service &amp; guarded outside calls &nbsp; ⬇
               </div>
 
               <!-- TIER 3: STORAGE & EXTERNAL -->
               <div class="arch-tier tier-ext">
-                <div class="arch-tier-label">
-                  <span class="lang-vi">Tầng 3 • Kho Lưu Trữ Tách Biệt &amp; Đối Tác Bên Ngoài</span>
-                  <span class="lang-en">Tier 3 • Split Storage &amp; External Partners</span>
-                </div>
+                <div class="arch-tier-label">Tier 3 • Split Storage &amp; Outside Partners</div>
                 <div class="arch-grid-3">
                   <div class="arch-box box-amber">
-                    <div class="arch-box-title">🐘 Postgres + Redis Riêng</div>
-                    <div class="arch-box-sub lang-vi">Mỗi service 1 DB riêng (<code>owner</code> chỉ migrate, <code>runtime</code> bị khóa quyền bởi RLS). Mỗi service có Redis riêng tránh nghẽn chéo.</div>
-                    <div class="arch-box-sub lang-en">1 separate DB per service (RLS isolates every app). Separate Redis pods prevent lock or memory interference.</div>
+                    <div class="arch-box-title">🐘 Split Postgres &amp; Redis</div>
+                    <div class="arch-box-sub">One separate DB per service (row locks separate apps cleanly). Separate Redis per service stops lock or memory conflicts.</div>
                   </div>
                   <div class="arch-box box-amber">
-                    <div class="arch-box-title">☁️ Kho Cloudflare R2 (5 Việc)</div>
-                    <div class="arch-box-sub lang-vi">1. Khóa JWKS &nbsp; 2. CMS Snapshots/Media<br>3. Ảnh Chat &nbsp; 4. Ảnh AI &nbsp; 5. Backup DB 02:30</div>
-                    <div class="arch-box-sub lang-en">1. JWKS keys &nbsp; 2. CMS Snapshots/Media<br>3. Chat uploads &nbsp; 4. AI art &nbsp; 5. Nightly DB backups</div>
+                    <div class="arch-box-title">☁️ Cloudflare R2 Storage (5 Jobs)</div>
+                    <div class="arch-box-sub">1. Public Verify Keys &nbsp; 2. CMS Files &amp; Media<br>3. Chat Uploads &nbsp; 4. AI Art &nbsp; 5. Nightly Backups</div>
                   </div>
                   <div class="arch-box box-amber">
-                    <div class="arch-box-title">🌐 AI Ngoài &amp; Apple / Google</div>
-                    <div class="arch-box-sub lang-vi">Gọi OpenAI, Echo, Tarot AI, AR Sketch qua server key bí mật. Check Apple/Google IAP đi qua <strong>Proxy riêng từng app</strong>.</div>
-                    <div class="arch-box-sub lang-en">Calls OpenAI, Echo, Tarot AI safely from backend. Apple/Google receipt checks route via <strong>per-app proxies</strong>.</div>
+                    <div class="arch-box-title">🌐 External AI &amp; App Stores</div>
+                    <div class="arch-box-sub">Calls <strong>OpenAI, Echo, Tarot AI, AR Sketch</strong> via secret server keys. Calls <strong>Apple / Google Stores</strong> via per-app proxies.</div>
                   </div>
                 </div>
               </div>
 
-              <!-- TIER 4: OPS, ADMIN & BI -->
+              <!-- TIER 4: OPS & ANALYTICS -->
               <div class="arch-tier tier-ops">
-                <div class="arch-tier-label">
-                  <span class="lang-vi">Tầng 4 • Vận Hành Tự Động, Trang Admin &amp; Báo Cáo Số Liệu</span>
-                  <span class="lang-en">Tier 4 • Automated GitOps, Staff Consoles &amp; BI Analytics</span>
-                </div>
+                <div class="arch-tier-label">Tier 4 • Auto Deploy, Analytics &amp; Legacy</div>
                 <div class="arch-grid-3">
                   <div class="arch-box">
-                    <div class="arch-box-title">👨‍💻 Admin Portals (<code>fuel.var-meta.com</code>)</div>
-                    <div class="arch-box-sub lang-vi">Identity Console, Credit Console &amp; CMS Portal — đăng nhập SSO qua <strong>Keycloak</strong>.</div>
-                    <div class="arch-box-sub lang-en">Identity, Credit &amp; CMS web portals behind <strong>Keycloak SSO</strong>.</div>
+                    <div class="arch-box-title">🚀 GitOps Release Flow</div>
+                    <div class="arch-box-sub"><strong>GitLab CI</strong> builds container images ➔ <strong>Vault</strong> syncs secrets every minute ➔ <strong>ArgoCD</strong> rolls out new pods cleanly.</div>
                   </div>
                   <div class="arch-box">
-                    <div class="arch-box-title">🚀 GitLab CI ➔ Vault ➔ ArgoCD</div>
-                    <div class="arch-box-sub lang-vi">Tự build Docker image, đồng bộ mật khẩu Vault mỗi phút (Reloader), tự đẩy pod mới.</div>
-                    <div class="arch-box-sub lang-en">CI builds images, Vault syncs secrets every minute, ArgoCD auto-deploys pods.</div>
+                    <div class="arch-box-title">📊 Analytics &amp; Ads (BI)</div>
+                    <div class="arch-box-sub">Mobile (<strong>VTMonet + Firebase</strong>) &amp; AppsFlyer ➔ <strong>BigQuery</strong> ➔ <strong>Go ETL</strong> ➔ <strong>ClickHouse</strong> (Retention &amp; Revenue).</div>
                   </div>
                   <div class="arch-box">
-                    <div class="arch-box-title">📊 Firebase ETL ➔ ClickHouse BI</div>
-                    <div class="arch-box-sub lang-vi">Gom sự kiện app + AppsFlyer về ClickHouse để xem Retention, A/B Test, doanh thu.</div>
-                    <div class="arch-box-sub lang-en">Pulls app events &amp; AppsFlyer attribution into ClickHouse for retention &amp; revenue dashboards.</div>
+                    <div class="arch-box-title">🧰 Legacy v1 Support</div>
+                    <div class="arch-box-sub">Older <strong>AR Drawing</strong> &amp; <strong>Theme Widget</strong> services stay separate on Dev so older app versions never break.</div>
                   </div>
                 </div>
               </div>
@@ -1443,17 +1410,17 @@ tr:hover td { background: #f8fafc; }
           <div class="diagram-body">
             <pre class="mermaid">
 flowchart TB
-    subgraph WP["ĐƯỜNG GHI / SOẠN BÀI (Write Path — Tách riêng khỏi Mobile)"]
+    subgraph WP["WRITE PATH (Editors & AI Import Only — Isolated from Users)"]
         direction LR
-        Admin["👩‍💻 Admin / AI Import\n(cms-portal + ingress-api)"] --> CMS["🏭 CMS Core\n(server + worker + delivery + publisher)"] --> R2[("☁️ Cloudflare R2\nSnapshots JSON + Media")]
+        Admin["👩‍💻 Editors & AI Import\n(Web CMS + Import API)"] --> CMS["🏭 CMS Core & Workers\n(Save DB + Sign Release)"] --> R2[("☁️ Cloudflare R2\nStatic JSON & Media")]
     end
 
-    subgraph RP["ĐƯỜNG ĐỌC TỐC ĐỘ CAO (Read Path — 0 chạm Database)"]
+    subgraph RP["READ PATH (Millions of Mobile Users — Zero DB Hits)"]
         direction LR
-        R2Read[("☁️ Cloudflare R2")] -->|"Nạp vào RAM"| GW["⚡ content-gateway\n(64–128MB RAM / app)"] -->|"Trả tức thì"| App["📱 Mobile App"]
+        R2Read[("☁️ Cloudflare R2")] -->|"Load into RAM"| GW["⚡ Content Gateway\n(64–128MB RAM per App)"] -->|"Instant Reply"| App["📱 Mobile App"]
     end
 
-    WP -->|"Publish bản mới"| RP
+    WP -->|"Publish New Version"| RP
             </pre>
           </div>
         </div>
@@ -1644,34 +1611,34 @@ flowchart TB
             <pre class="mermaid">
 sequenceDiagram
     autonumber
-    participant M as 📱 Mobile App
-    participant G as ⚡ Content Gateway
-    participant I as 🪪 Identity Service
-    participant C as 🤖 Chat Service
-    participant W as 💰 Credit Service
-    participant A as 🧠 AI Upstream
+    participant M as Mobile App
+    participant G as Content Gateway
+    participant I as Identity Service
+    participant C as AI Chat Service
+    participant W as Coin Bank (Credit)
+    participant A as AI Provider
 
-    Note over M,G: Chặng 1: Đọc dữ liệu tĩnh tức thì
-    M->>G: GET /tarot/v1/cards (API Key)
-    G-->>M: Trả thẳng từ RAM (0 chạm DB)
+    Note over M,G: Step 1 - Instant Static Read (Zero DB)
+    M->>G: GET /{app}/v1/... (Gateway API Key)
+    G-->>M: Fast JSON reply from RAM
 
-    Note over M,I: Chặng 2: Xin thẻ & gắn khóa máy
-    M->>I: POST /auth/v1/challenge ➔ POST /auth/v1/token (+ DPoP)
-    I-->>M: Trả JWT Token khóa theo máy
+    Note over M,I: Step 2 - Get Device-Locked Pass
+    M->>I: Request challenge + verify phone key
+    I-->>M: Issue signed Token locked to phone
 
-    Note over M,A: Chặng 3: Chat AI an toàn & Đặt cọc xu
-    M->>C: POST /tarot/chat/v1/messages (JWT + DPoP + Idempotency-Key)
-    C->>C: Verify JWT offline bằng JWKS + Khóa Redis + Lọc an toàn
-    opt App có tính phí xu (hold_credit: true)
-        C->>W: Internal Hold Xu (dùng K8s Service Token)
-        W-->>C: OK đã khóa xu
+    Note over M,A: Step 3 - AI Chat + Safe Coin Deposit
+    M->>C: POST /{app}/chat/v1/messages (Token + Phone Proof + Retry ID)
+    C->>C: Verify token in RAM + Lock user turn + Safety check
+    opt Paid app mode (hold_credit enabled)
+        C->>W: Hold coin deposit (internal Pod Token)
+        W-->>C: Coins locked safely
     end
-    C->>A: Gửi câu hỏi kèm API Key bí mật ở server
-    A-->>C: Trả kết quả AI (Stream SSE hoặc 1 cục JSON)
-    opt App có tính phí xu
-        C->>W: Internal Capture (nếu OK) hoặc Release (nếu lỗi)
+    C->>A: Send prompt with secret server API key
+    A-->>C: Return AI reply (Live stream or JSON)
+    opt Paid app mode
+        C->>W: Take coin if OK (or Refund if error)
     end
-    C-->>M: Lưu Postgres & trả câu trả lời cho App
+    C-->>M: Save history to DB & return reply
             </pre>
           </div>
         </div>
