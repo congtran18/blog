@@ -931,6 +931,34 @@ flowchart TB
             </div>
           </div>
         </div>
+
+        <div class="subsection-title">
+          <span>🗣️</span>
+          <span class="lang-vi">Từ điển 10 từ khóa bình dân (Tránh vấp thuật ngữ khi nói)</span>
+          <span class="lang-en">10-Term Plain-Language Cheat Sheet (Speak Naturally)</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-vi">Thuật ngữ hay nghe</span><span class="lang-en">Technical Term</span></th>
+                <th><span class="lang-vi">Cách nói dễ hiểu (Tiếng Việt)</span><span class="lang-en">Plain Everyday English</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>DPoP</code></td><td><span class="lang-vi">Chữ ký khóa theo đúng máy điện thoại (ai copy token đem sang máy khác cũng vô dụng)</span><span class="lang-en">Device-bound pass (stolen tokens fail on other phones)</span></td></tr>
+              <tr><td><code>JWKS on R2</code></td><td><span class="lang-vi">Bảng chữ ký công khai đặt trên kho R2 để các service tự kiểm tra vé tại chỗ, không phải hỏi lại Identity</span><span class="lang-en">Public verification keys cached in RAM for instant offline checks</span></td></tr>
+              <tr><td><code>Snapshot + RAM Gateway</code></td><td><span class="lang-vi">In sẵn bài viết ra file tĩnh JSON, nạp hết vào RAM để đọc 0 chạm Database</span><span class="lang-en">Pre-built JSON files loaded into RAM for zero-database reads</span></td></tr>
+              <tr><td><code>Hold / Capture / Release</code></td><td><span class="lang-vi">Đặt cọc xu trước khi hỏi AI ➔ AI xong mới trừ thật ➔ Lỗi thì hoàn cọc ngay</span><span class="lang-en">Coin deposit lock ➔ charge only on AI finish ➔ refund on error</span></td></tr>
+              <tr><td><code>Idempotency-Key</code></td><td><span class="lang-vi">Mã đơn duy nhất chống bấm gửi đúp khi mạng yếu (trả lại câu cũ trong Redis)</span><span class="lang-en">Retry safety ID (replays saved answer instead of double-charging)</span></td></tr>
+              <tr><td><code>SSE Stream</code></td><td><span class="lang-vi">Trả từng chữ ngay khi AI đang nghĩ thay vì bắt khách đợi xong hết mới hiện</span><span class="lang-en">Live word-by-word text delivery instead of waiting for the full answer</span></td></tr>
+              <tr><td><code>Postgres RLS</code></td><td><span class="lang-vi">Khóa tách dữ liệu từng app ngay trong Database (code app A không thể đọc nhầm app B)</span><span class="lang-en">Database-level row isolation so one app can never read another app's data</span></td></tr>
+              <tr><td><code>ETag / If-Match</code></td><td><span class="lang-vi">Tem phiên bản chống 2 thiết bị cùng mở app ghi đè mất tiến trình của nhau</span><span class="lang-en">Version check stopping two devices from silently overwriting saves</span></td></tr>
+              <tr><td><code>Store Forward Proxy</code></td><td><span class="lang-vi">Cổng IP riêng cho từng app khi hỏi xác thực hóa đơn Apple/Google để khỏi bị chặn chéo</span><span class="lang-en">Separate outbound proxy per app so Apple/Google rate limits stay isolated</span></td></tr>
+              <tr><td><code>GitOps + Vault Reloader</code></td><td><span class="lang-vi">Merge code xong ArgoCD tự lên bản mới; thêm key vào Vault pod tự nhận lại sau 1 phút</span><span class="lang-en">Auto deploy on merge via ArgoCD, and Vault secret updates auto-reload pods</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- CHAPTER 01: V1 VS V2 -->
@@ -1062,8 +1090,8 @@ flowchart LR
     CMSDB --> Worker["4. cms worker\nKý số xác thực bản phát hành"]
     Worker --> Delivery["5. delivery"]
     Delivery --> Pub["6. snapshot-publisher\nĐóng gói JSON tĩnh + ảnh"]
-    Pub -->|"Ghi ra kho"| R2[("☁️ Cloudflare R2\n• studio-snapshots\n• media-<app>")]
-    R2 -->|"Load vào RAM lúc khởi động"| GW["⚡ content-gateway-<app>\n(1 pod nhỏ gọn / app, chỉ 64-128MB RAM)"]
+    Pub -->|"Ghi ra kho"| R2[("☁️ Cloudflare R2\n• studio-snapshots\n• media-{app}")]
+    R2 -->|"Load vào RAM lúc khởi động"| GW["⚡ content-gateway-{app}\n(1 pod nhỏ gọn / app, chỉ 64-128MB RAM)"]
     GW -->|"0 DB query • Bảo vệ bằng API Key"| Mobile["📱 Mobile App"]
             </pre>
           </div>
@@ -1327,19 +1355,49 @@ sequenceDiagram
             </thead>
             <tbody>
               <tr>
-                <td><strong><span class="lang-vi">Cửa ngõ (Edge)</span><span class="lang-en">Edge Gateway</span></strong></td>
-                <td>Nginx ngoài trên <code>var-meta-dev</code> trỏ vào NodePort k3s. Vẫn mở song song domain cũ <code>app-studio.var-meta.com</code> &amp; mới <code>dev.gw-fuel.var-meta.com</code>.</td>
-                <td>Traefik Ingress + GeoIP trong k3s AWS. Chỉ mở <code>gw-fuel.var-meta.com</code> (Mobile) và <code>fuel.var-meta.com</code> (Admin).</td>
+                <td><strong><span class="lang-vi">Cửa ngõ (Edge)</span><span class="lang-en">Edge Proxy</span></strong></td>
+                <td>
+                  <span class="lang-vi">Nginx ngoài trên <code>var-meta-dev</code> trỏ vào NodePort k3s. Mở song song domain cũ <code>app-studio.var-meta.com</code> &amp; mới <code>dev.gw-fuel.var-meta.com</code> / <code>dev.fuel.var-meta.com</code>.</span>
+                  <span class="lang-en">External Nginx on <code>var-meta-dev</code> routing to k3s NodePorts. Keeps both legacy <code>app-studio.var-meta.com</code> and new <code>dev.gw-fuel</code> / <code>dev.fuel</code> active.</span>
+                </td>
+                <td>
+                  <span class="lang-vi">Traefik Ingress + GeoIP trên k3s AWS. Tách hẳn <code>gw-fuel.var-meta.com</code> (Mobile) và <code>fuel.var-meta.com</code> (Admin Keycloak).</span>
+                  <span class="lang-en">Traefik Ingress + GeoIP on AWS k3s. Cleanly separates <code>gw-fuel.var-meta.com</code> (Mobile) and <code>fuel.var-meta.com</code> (Staff Keycloak).</span>
+                </td>
               </tr>
               <tr>
                 <td><strong><span class="lang-vi">Các service đang chạy</span><span class="lang-en">Active Services</span></strong></td>
-                <td><span class="status-pill pill-green">Đủ 100%</span> Identity, Credit, CMS, 11 Gateways, Chat, Noti, UserData + app v1 cũ.</td>
-                <td><span class="status-pill pill-amber">Đang rollout dần</span> Đã có Identity, Credit, 2 Consoles, CMS (tạm pause), 6 Gateways (<code>tarot</code>, <code>wallpaper</code>, <code>ardoggy</code>, <code>drawmusic</code>, <code>drawcat</code>, <code>pranksound</code>). Chat/Noti/UserData chưa dựng lên Prod.</td>
+                <td>
+                  <span class="lang-vi"><span class="status-pill pill-green">Đủ 100%</span> Identity, Credit, CMS, 11 Gateways, Chat, Noti, UserData + app v1 cũ.</span>
+                  <span class="lang-en"><span class="status-pill pill-green">100% Complete</span> Identity, Credit, CMS, 11 Gateways, Chat, Noti, UserData + legacy v1 apps.</span>
+                </td>
+                <td>
+                  <span class="status-pill pill-amber"><span class="lang-vi">Đang rollout dần</span><span class="lang-en">Rolling Out</span></span>
+                  <span class="lang-vi">Đã có Identity, Credit, 2 Consoles, CMS (tạm pause), 6 Gateways (<code>tarot</code>, <code>wallpaper</code>, <code>ardoggy</code>, <code>drawmusic</code>, <code>drawcat</code>, <code>pranksound</code>). Chat/Noti/UserData chưa dựng lên Prod.</span>
+                  <span class="lang-en">Live: Identity, Credit, 2 Consoles, CMS (paused), 6 Gateways (<code>tarot</code>, <code>wallpaper</code>, <code>ardoggy</code>, <code>drawmusic</code>, <code>drawcat</code>, <code>pranksound</code>). Chat/Noti/UserData pending Prod rollout.</span>
+                </td>
               </tr>
               <tr>
-                <td><strong><span class="lang-vi">Xác thực App thật</span><span class="lang-en">App Attestation</span></strong></td>
-                <td>Chế độ <code>monitor</code> (ghi log cảnh báo, vẫn cho simulator &amp; bản dev chạy).</td>
-                <td>Kiểm tra chặt Google Play / Apple App Attest, JWKS phát qua Cloudflare R2 public.</td>
+                <td><strong><span class="lang-vi">Xác thực App thật</span><span class="lang-en">App Trust Check</span></strong></td>
+                <td>
+                  <span class="lang-vi">Chế độ <code>monitor</code> (ghi nhận nhưng vẫn cho simulator &amp; bản dev chạy).</span>
+                  <span class="lang-en"><code>monitor</code> mode (logs signals without blocking emulators/dev builds).</span>
+                </td>
+                <td>
+                  <span class="lang-vi">Kiểm tra chặt Google Play / Apple App Attest, JWKS phát qua Cloudflare R2 public.</span>
+                  <span class="lang-en">Strict Google Play / Apple App Attest checks; JWKS served via public R2 bucket.</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong><span class="lang-vi">Mở rộng tương lai (Phase 2)</span><span class="lang-en">Phase 2 Readiness</span></strong></td>
+                <td>
+                  <span class="lang-vi">Chạy trực tiếp qua Nginx Dev để debug nhanh.</span>
+                  <span class="lang-en">Direct Nginx routing for fast debugging.</span>
+                </td>
+                <td>
+                  <span class="lang-vi">Đã dựng sẵn khung <code>cloudflared</code> (Cloudflare Tunnel) và <code>Alloy</code> đẩy log/metric về Mimir/Loki, chờ bật chính thức.</span>
+                  <span class="lang-en">Manifests ready for <code>cloudflared</code> (Cloudflare Tunnel) and <code>Alloy</code> metrics/logs (Mimir/Loki), pending activation.</span>
+                </td>
               </tr>
             </tbody>
           </table>
