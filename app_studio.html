@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Studio Multi-Tenant Platform Architecture | Plain-Language Interview Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+:root {
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-tertiary: #64748b;
+  --accent-cyan: #0284c7;
+  --accent-blue: #2563eb;
+  --accent-green: #059669;
+  --accent-amber: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-red: #dc2626;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0b0f17;
+  --bg-surface: #111827;
+  --bg-surface-elevated: #1f2937;
+  --border-subtle: #1f2937;
+  --border-strong: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #9ca3af;
+  --accent-cyan: #38bdf8;
+  --accent-blue: #60a5fa;
+  --accent-green: #34d399;
+  --accent-amber: #fbbf24;
+  --accent-purple: #a78bfa;
+  --accent-red: #f87171;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+}
+
+/* STRICT DUAL-LANGUAGE SWITCHING RULES */
+body[data-lang="en"] .lang-vi { display: none !important; }
+body[data-lang="vi"] .lang-en { display: none !important; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* TOP NAVBAR */
+.top-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  backdrop-filter: blur(8px);
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+.nav-badge {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-weight: 700;
+}
+[data-theme="dark"] .nav-badge {
+  background: #6d28d930;
+  color: #c4b5fd;
+}
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nav-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.nav-btn:hover {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.nav-btn.primary-toggle {
+  background: #ede9fe;
+  color: #6d28d9;
+  border-color: #ddd6fe;
+}
+.nav-btn.primary-toggle:hover {
+  background: #ddd6fe;
+  color: #5b21b6;
+}
+[data-theme="dark"] .nav-btn.primary-toggle {
+  background: #6d28d930;
+  color: #c4b5fd;
+  border-color: #7c3aed50;
+}
+
+/* APP CONTAINER LAYOUT */
+.app-container {
+  display: flex;
+  max-width: 1600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* SIDEBAR NAVIGATION */
+.sidebar {
+  width: 310px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 57px;
+  height: calc(100vh - 57px);
+  overflow-y: auto;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+.sidebar-section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  margin-bottom: 0.75rem;
+  padding-left: 0.5rem;
+}
+.toc-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.toc-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease-in-out;
+  line-height: 1.35;
+}
+.toc-link:hover {
+  color: var(--accent-purple);
+  background: #f5f3ff;
+}
+[data-theme="dark"] .toc-link:hover {
+  background: #1e293b;
+}
+.toc-link.active {
+  color: #6d28d9;
+  background: #ede9fe;
+  font-weight: 700;
+}
+[data-theme="dark"] .toc-link.active {
+  color: #c4b5fd;
+  background: #6d28d930;
+}
+.toc-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  width: 1.5rem;
+  flex-shrink: 0;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2.5rem 3rem;
+  max-width: 1120px;
+}
+
+/* HERO SECTION */
+.hero-card {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #0284c7 100%);
+  color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-lg);
+}
+.hero-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.hero-badge {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.hero-title {
+  font-size: 2.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+.hero-subtitle {
+  font-size: 1.075rem;
+  opacity: 0.94;
+  max-width: 860px;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: 1.5rem;
+}
+.hero-stat-val {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+.hero-stat-lbl {
+  font-size: 0.8125rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+/* SECTIONS & TYPOGRAPHY */
+section {
+  margin-bottom: 3.5rem;
+  scroll-margin-top: 85px;
+}
+.section-header {
+  border-bottom: 2px solid var(--border-subtle);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--accent-purple);
+}
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+.subsection-title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 1.75rem 0 0.875rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+p {
+  margin-bottom: 1.1rem;
+  color: var(--text-secondary);
+}
+ul, ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  color: var(--text-secondary);
+}
+li { margin-bottom: 0.5rem; }
+
+/* PROBLEM-SOLUTION & INFO GRIDS */
+.problem-solution-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin: 1.25rem 0 1.75rem 0;
+}
+@media (max-width: 768px) {
+  .problem-solution-grid { grid-template-columns: 1fr; }
+}
+.ps-card {
+  padding: 1.25rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+.ps-card.problem { border-left: 4px solid var(--accent-red); }
+.ps-card.solution { border-left: 4px solid var(--accent-green); }
+.ps-card.analogy { border-left: 4px solid var(--accent-purple); }
+.ps-card.rule { border-left: 4px solid var(--accent-amber); }
+.ps-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.55rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.ps-card.problem .ps-title { color: var(--accent-red); }
+.ps-card.solution .ps-title { color: var(--accent-green); }
+.ps-card.analogy .ps-title { color: var(--accent-purple); }
+.ps-card.rule .ps-title { color: var(--accent-amber); }
+
+/* SPOKEN SCRIPT BOXES */
+.spoken-script-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.spoken-script-header {
+  background: #f0fdf4;
+  border-bottom: 1px solid #bbf7d0;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+[data-theme="dark"] .spoken-script-header {
+  background: #064e3b30;
+  border-bottom-color: #065f46;
+}
+.spoken-badge {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #166534;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+[data-theme="dark"] .spoken-badge { color: #34d399; }
+.spoken-content-block { padding: 1.25rem 1.5rem; }
+.spoken-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #1e293b;
+}
+[data-theme="dark"] .spoken-text { color: #f1f5f9; }
+
+/* MENTAL ANCHOR / MEMORY BOX */
+.mental-anchor-box {
+  background: #eff6ff;
+  border-left: 4px solid var(--accent-cyan);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  font-size: 0.9375rem;
+  color: #1e3a8a;
+  line-height: 1.6;
+}
+[data-theme="dark"] .mental-anchor-box {
+  background: #0c4a6e30;
+  color: #7dd3fc;
+}
+
+/* FLOW BREAKDOWN CARDS */
+.flow-breakdown-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  margin: 1.25rem 0;
+  box-shadow: var(--shadow-sm);
+}
+.flow-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.flow-step:last-child { border-bottom: none; }
+.flow-step-badge {
+  background: var(--accent-purple);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.375rem;
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 0.15rem;
+}
+.flow-step-content {
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.flow-step-content strong { color: var(--text-primary); }
+
+/* DIAGRAM CONTAINERS */
+.diagram-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.diagram-header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.diagram-body {
+  padding: 1.5rem;
+  overflow-x: auto;
+  background: var(--bg-surface);
+  display: flex;
+  justify-content: center;
+}
+pre.mermaid {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+  font-family: inherit;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.copy-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+.copy-btn:hover {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.86em;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.25rem;
+}
+[data-theme="dark"] code {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+/* TABLES */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  background: var(--bg-surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+th {
+  background: var(--bg-primary);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f8fafc; }
+[data-theme="dark"] tr:hover td { background: #1e293b50; }
+
+/* Q&A INTERVIEW MATRIX */
+.qa-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.qa-card:hover { border-color: var(--accent-purple); }
+.qa-header {
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--bg-surface);
+}
+.qa-q-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.qa-num-badge {
+  background: #ede9fe;
+  color: #6d28d9;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+}
+.qa-trap {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+.qa-question {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+.qa-toggle-icon {
+  font-size: 1.15rem;
+  color: var(--text-tertiary);
+  transition: transform 0.2s;
+}
+.qa-card.open .qa-toggle-icon { transform: rotate(180deg); }
+.qa-answer {
+  padding: 1.25rem;
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.qa-anchor {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #ede9fe;
+  border-left: 3px solid #7c3aed;
+  border-radius: 0 0.375rem 0.375rem 0;
+  font-size: 0.875rem;
+  color: #5b21b6;
+}
+[data-theme="dark"] .qa-anchor {
+  background: #4c1d9530;
+  color: #ddd6fe;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.pill-green { background: #dcfce7; color: #166534; }
+.pill-amber { background: #fef3c7; color: #92400e; }
+.pill-blue  { background: #e0f2fe; color: #075985; }
+[data-theme="dark"] .pill-green { background: #064e3b50; color: #6ee7b7; }
+[data-theme="dark"] .pill-amber { background: #78350f50; color: #fcd34d; }
+[data-theme="dark"] .pill-blue  { background: #0c4a6e50; color: #7dd3fc; }
+
+@media (max-width: 1024px) {
+  .sidebar { display: none; }
+  .main-content { padding: 1.25rem; }
+}
+
+/* CLICK-TO-READ (TEXT-TO-SPEECH) */
+.clickable-speech { cursor: pointer !important; transition: background-color 0.15s ease; }
+.clickable-speech:hover { background-color: rgba(245, 158, 11, 0.12) !important; border-radius: 4px; }
+.speaking-active {
+  background-color: #fef3c7 !important;
+  color: #78350f !important;
+  outline: 2px solid #f59e0b !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.45) !important;
+}
+[data-theme="dark"] .speaking-active {
+  background-color: rgba(120, 53, 15, 0.9) !important;
+  color: #fef3c7 !important;
+}
+#audio-status-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.95);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(245, 158, 11, 0.8);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#audio-status-toast.hidden {
+  opacity: 0;
+  transform: translate(-50%, 15px);
+}
+  </style>
+</head>
+<body data-lang="vi">
+
+  <!-- Top Navigation Bar -->
+  <header class="top-navbar">
+    <a href="#" class="nav-brand">
+      <span>📱 APP STUDIO ARCHITECTURE</span>
+      <span class="nav-badge">Easy-to-Speak Guide</span>
+    </a>
+    <div class="nav-actions">
+      <button class="nav-btn primary-toggle" id="lang-toggle" title="Switch language (VI / EN)">
+        <span id="lang-icon">🌐</span>
+        <span id="lang-text">English</span>
+      </button>
+      <button class="nav-btn" id="theme-toggle">🌓 Theme</button>
+      <button class="nav-btn" id="toggle-all-qa">📖 <span class="lang-en">Expand All Q&A</span><span class="lang-vi">Mở toàn bộ Q&A</span></button>
+      <a href="architecture.html" class="nav-btn">🚢 E-Payment</a>
+      <a href="s4campaign.html" class="nav-btn">📞 S4 Voice</a>
+      <a href="data_engine.html" class="nav-btn">📊 Data ETL</a>
+      <a href="index.html" class="nav-btn">🏠 <span class="lang-en">Portal</span><span class="lang-vi">Trang chủ</span></a>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-section-title">
+        <span class="lang-en">Easy Study Chapters</span>
+        <span class="lang-vi">Mục Lục Dễ Nhớ</span>
+      </div>
+      <nav class="toc-nav">
+        <a href="#sec-bigpicture" class="toc-link active">
+          <span class="toc-num">00</span>
+          <span class="lang-en">Big Picture in 60 Seconds</span>
+          <span class="lang-vi">Bức tranh toàn cảnh trong 60 giây</span>
+        </a>
+        <a href="#sec-v1v2" class="toc-link">
+          <span class="toc-num">01</span>
+          <span class="lang-en">Why We Rebuilt It (v1 vs v2)</span>
+          <span class="lang-vi">Vì sao phải tách hệ thống (v1 vs v2)</span>
+        </a>
+        <a href="#sec-door" class="toc-link">
+          <span class="toc-num">02</span>
+          <span class="lang-en">Front Door &amp; ID Card (Edge + Identity)</span>
+          <span class="lang-vi">Cổng bảo vệ &amp; Thẻ vào cửa (Edge + Identity)</span>
+        </a>
+        <a href="#sec-cms" class="toc-link">
+          <span class="toc-num">03</span>
+          <span class="lang-en">Content Factory &amp; Fast Kiosk (CMS)</span>
+          <span class="lang-vi">Nhà máy Nội dung &amp; Quầy phát tờ rơi</span>
+        </a>
+        <a href="#sec-credit" class="toc-link">
+          <span class="toc-num">04</span>
+          <span class="lang-en">Coin Wallet &amp; Safe Deposit (Credit)</span>
+          <span class="lang-vi">Két sắt Xu &amp; Đặt cọc (Credit)</span>
+        </a>
+        <a href="#sec-chat" class="toc-link">
+          <span class="toc-num">05</span>
+          <span class="lang-en">AI Chat Room &amp; Postman (Chat + Noti)</span>
+          <span class="lang-vi">Phòng Chat AI &amp; Người đưa thư</span>
+        </a>
+        <a href="#sec-save-data" class="toc-link">
+          <span class="toc-num">06</span>
+          <span class="lang-en">Cloud Locker &amp; Analytics (Save + BI)</span>
+          <span class="lang-vi">Tủ đồ Cloud &amp; Sổ đo lường (Save + BI)</span>
+        </a>
+        <a href="#sec-flows" class="toc-link">
+          <span class="toc-num">07</span>
+          <span class="lang-en">3 Real-Life Step-by-Step Flows</span>
+          <span class="lang-vi">3 Luồng đi thực tế từ đầu đến cuối</span>
+        </a>
+        <a href="#sec-infra" class="toc-link">
+          <span class="toc-num">08</span>
+          <span class="lang-en">Dev vs Prod &amp; 7 Golden Rules</span>
+          <span class="lang-vi">Dev vs Prod &amp; 7 Quy tắc nhớ nằm lòng</span>
+        </a>
+        <a href="#sec-qa" class="toc-link">
+          <span class="toc-num">09</span>
+          <span class="lang-en">Top 12 Plain-English Interview Q&amp;A</span>
+          <span class="lang-vi">12 Câu hỏi phỏng vấn dễ nhớ nhất</span>
+        </a>
+        <a href="#sec-closing" class="toc-link">
+          <span class="toc-num">10</span>
+          <span class="lang-en">60-Second Closing Summary</span>
+          <span class="lang-vi">Bài nói chốt hạ 60 giây</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- HERO CARD -->
+      <div class="hero-card" id="hero-top">
+        <div class="hero-badge-row">
+          <span class="hero-badge">Var-Meta App Studio Platform</span>
+          <span class="hero-badge">10+ Mobile Apps Shared Core</span>
+          <span class="hero-badge">Plain-Language Interview Prep</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="lang-en">App Studio Multi-App Platform: Simple Architecture Guide</span>
+          <span class="lang-vi">Kiến trúc App Studio: Giải thích dễ hiểu, dễ nhớ để đi phỏng vấn</span>
+        </h1>
+        <p class="hero-subtitle">
+          <span class="lang-en">How we run 10+ AI and content mobile apps on one shared platform. Built with Go, PostgreSQL, Redis, Cloudflare R2, and Kubernetes — explained in everyday words so you can pitch it clearly in any interview.</span>
+          <span class="lang-vi">Cách một bộ khung Backend duy nhất nuôi sống hơn 10 app mobile AI và giải trí (AR Drawing, Speak English, Tarot, Wallpaper...). Viết hoàn toàn bằng từ ngữ thông dụng, ví von đời thường để bạn đọc 1 lần là nhớ ngay và nói trôi chảy khi phỏng vấn.</span>
+        </p>
+        <div class="hero-stats-grid">
+          <div>
+            <div class="hero-stat-val">10+ Apps</div>
+            <div class="hero-stat-lbl">
+              <span class="lang-en">One shared backend core</span>
+              <span class="lang-vi">Chạy chung 1 bộ khung nền tảng</span>
+            </div>
+          </div>
+          <div>
+            <div class="hero-stat-val">0 DB Hits</div>
+            <div class="hero-stat-lbl">
+              <span class="lang-en">Static content served from RAM</span>
+              <span class="lang-vi">Đọc content tĩnh thẳng từ RAM</span>
+            </div>
+          </div>
+          <div>
+            <div class="hero-stat-val">Offline Check</div>
+            <div class="hero-stat-lbl">
+              <span class="lang-en">Verify user keys locally, zero lag</span>
+              <span class="lang-vi">Kiểm tra thẻ tại chỗ không hỏi lại</span>
+            </div>
+          </div>
+          <div>
+            <div class="hero-stat-val">Safe Coins</div>
+            <div class="hero-stat-lbl">
+              <span class="lang-en">Hold first, charge only on success</span>
+              <span class="lang-vi">Đặt cọc trước, AI xong mới trừ tiền</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 00: BIG PICTURE -->
+      <section id="sec-bigpicture">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 00</span>
+          <h2 class="section-title">
+            <span class="lang-en">The Big Picture in 60 Seconds (4 Simple Blocks)</span>
+            <span class="lang-vi">Bức tranh toàn cảnh trong 60 giây (Nhớ đúng 4 khối)</span>
+          </h2>
+        </div>
+
+        <div class="mental-anchor-box">
+          <span class="lang-vi">
+            💡 <strong>Cách hiểu đời thường nhất:</strong> Hãy tưởng tượng App Studio giống như một <strong>Trung tâm Thương mại chứa 10+ cửa hàng app</strong> (Tarot, Vẽ AR, Học tiếng Anh, Hình nền...). Thay vì mỗi app phải tự thuê bảo vệ, tự xây thu ngân, tự mở kho riêng, toàn bộ dùng chung <strong>4 bộ phận cốt lõi</strong>:<br>
+            <strong>1. Cổng Bảo Vệ &amp; Quầy Thẻ (Edge + Identity)</strong> ➔
+            <strong>2. Quầy Phát Tờ Rơi In Sẵn (CMS + Content Gateways)</strong> ➔
+            <strong>3. Khu Dịch Vụ Động (Ví Xu + Chat AI + Tủ Đồ + Nhắc Nhở)</strong> ➔
+            <strong>4. Hậu Cần &amp; Đo Lường (Kho R2, Database tách quyền, Số liệu BI)</strong>.
+          </span>
+          <span class="lang-en">
+            💡 <strong>Simple everyday mental model:</strong> Think of App Studio like a <strong>shopping mall hosting 10+ mobile apps</strong> (AI Tarot, AR Drawing, Speak English, Wallpaper...). Instead of building login, payments, and servers from scratch for every app, all apps share <strong>4 clean building blocks</strong>:<br>
+            <strong>1. Front Door &amp; ID Card (Edge + Identity)</strong> ➔
+            <strong>2. Fast Leaflet Stand (CMS + Content Gateways)</strong> ➔
+            <strong>3. Live Service Zone (Coins + AI Chat + Cloud Save + Alerts)</strong> ➔
+            <strong>4. Backstage &amp; Reports (R2 Files, Split Databases, BI Charts)</strong>.
+          </span>
+        </div>
+
+        <div class="diagram-container">
+          <div class="diagram-header">
+            <span>🗺️ FIGURE 1: ENTIRE APP STUDIO ECOSYSTEM (4 EASY BLOCKS)</span>
+            <button class="copy-btn">Copy Diagram</button>
+          </div>
+          <div class="diagram-body">
+            <pre class="mermaid">
+flowchart TB
+    subgraph B1["1. CỬA NGÕ & THẺ VÀO CỬA (Front Door & ID)"]
+        App["📱 Mobile Apps\n(Tarot, Speak English, AR Drawing...)"]
+        Edge["🛡️ Edge Proxy\n(Nginx Dev / Traefik Prod)"]
+        ID["🪪 Identity Service\nCấp thẻ VIP gắn khóa máy\nPhát chữ ký mẫu lên R2"]
+        App -->|"HTTPS (giữ nguyên URL)"| Edge
+        Edge -->|"/auth/*"| ID
+    end
+
+    subgraph B2["2. NHÀ MÁY NỘI DUNG & QUẦY TỐC ĐỘ CAO (Static Content)"]
+        CMS["🏭 CMS (6 phần)\nAdmin soạn & AI Import bài\nĐóng gói file tĩnh lên R2"]
+        R2[("☁️ Kho file Cloudflare R2\n• Chữ ký JWKS  • Snapshots\n• Ảnh upload   • DB Backup")]
+        GW["⚡ Content Gateways (11+ app)\nNạp sẵn JSON vào RAM\nTrả bài 0 chạm Database"]
+        Edge -->|"/app/v1/* (API Key)"| GW
+        CMS -->|"Xuất gói JSON"| R2
+        R2 -->|"Load vào RAM"| GW
+    end
+
+    subgraph B3["3. KHU DỊCH VỤ ĐỘNG (Live Core Services)"]
+        Credit["💰 Credit Service\nVí xu + Đặt cọc Hold/Capture\nKiểm tra hóa đơn Apple/Google"]
+        Chat["🤖 Chat AI Service\nBọc OpenAI / Echo / AI Tarot\nLọc an toàn + Khóa spam Redis"]
+        Noti["🔔 Noti Service\nXếp hàng gửi Push FCM"]
+        Save["🗄️ User Data Service\nTủ đồ Cloud Save (ETag)"]
+
+        Edge -->|"/app/credits/, /ai/"| Credit
+        Edge -->|"/app/chat/"| Chat
+        Edge -->|"/app/userdata/"| Save
+        Edge -->|"/app/v1/devices"| Noti
+
+        Chat <-->|"Đặt cọc & Trừ xu nội bộ"| Credit
+        Chat -->|"Nhờ gửi Push"| Noti
+        Chat -->|"Gọi AI ngoài"| ExtAI["🧠 AI Models\n(OpenAI, Echo, Tarot AI)"]
+        Credit -->|"Đi qua Proxy riêng từng app"| Stores["🍎 Google / Apple Stores"]
+    end
+
+    subgraph B4["4. KHO DỮ LIỆU & BÁO CÁO (DB, GitOps & BI)"]
+        DB[("🐘 Postgres + Redis riêng\nMỗi service 1 DB, khóa quyền theo app")]
+        GitOps["🚀 GitLab CI ➔ Vault ➔ ArgoCD\nTự build & đẩy bản mới"]
+        BI["📊 Firebase ETL ➔ ClickHouse\nXem doanh thu, Retention, A/B Test"]
+        App -.->|"Gửi log sự kiện & Ads"| BI
+        ID & Credit & Chat & Save & CMS --> DB
+    end
+
+    classDef front fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a;
+    classDef fast fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a;
+    classDef live fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#0f172a;
+    classDef back fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#0f172a;
+
+    class B1,App,Edge,ID front;
+    class B2,CMS,R2,GW fast;
+    class B3,Credit,Chat,Noti,Save,ExtAI,Stores live;
+    class B4,DB,GitOps,BI back;
+            </pre>
+          </div>
+        </div>
+
+        <div class="spoken-script-container">
+          <div class="spoken-script-header">
+            <span class="spoken-badge">
+              <span class="lang-vi">🎙️ Kịch bản nói trong 45 giây (Dùng phỏng vấn ngay)</span>
+              <span class="lang-en">🎙️ 45-Second Plain-English Interview Pitch</span>
+            </span>
+            <button class="copy-btn">Copy Script</button>
+          </div>
+          <div class="spoken-content-block">
+            <div class="spoken-text lang-vi">
+              "Ở Var-Meta, em tham gia xây dựng và vận hành nền tảng backend dùng chung cho hơn 10 app mobile AI và nội dung. Bọn em chia hệ thống làm 4 phần rất rõ:<br><br>
+              Thứ nhất là <strong>Cửa ngõ &amp; Xác thực (Identity)</strong>: thay vì cho user đăng nhập rườm rà hoặc nhúng key dễ lộ vào app, tụi em cấp thẻ gắn với khóa riêng trên chính điện thoại đó, và cho các service tự kiểm tra thẻ offline.<br><br>
+              Thứ hai là <strong>Hệ thống Content tốc độ cao</strong>: Admin soạn bài trong CMS rồi đóng gói thành file JSON đẩy lên Cloudflare. Các Gateway từng app chỉ việc đọc file đó vào RAM để trả về cho mobile ngay lập tức mà không hề đụng vào Database.<br><br>
+              Thứ ba là <strong>Khu dịch vụ động gồm Ví Xu (Credit), Chat AI, Thông báo và Lưu tiến trình</strong>: mọi lượt chat AI đều đặt cọc xu trước, trả lời xong mới trừ thật, có lọc nội dung an toàn và chống gửi đúp.<br><br>
+              Cuối cùng là <strong>Số liệu &amp; Vận hành tự động</strong>: mỗi service có Database và Redis riêng, dữ liệu người dùng kéo về ClickHouse để xem doanh thu, còn code merge xong thì GitLab và ArgoCD tự đưa lên server."
+            </div>
+            <div class="spoken-text lang-en">
+              "I helped build and run a shared backend platform that powers more than 10 AI and content mobile apps. We keep the design super clean with 4 simple parts:<br><br>
+              First, our <strong>Front Door and Identity service</strong> gives every phone a signed digital pass tied to its own device key. Other services verify that pass locally without calling back to Identity every time.<br><br>
+              Second, our <strong>Fast Content Gateways</strong> keep reads super quick. Editors publish content in one central CMS into static files on Cloudflare storage, and each app gateway loads those files straight into RAM, so millions of reads never hit the database.<br><br>
+              Third, our <strong>Live Service Zone</strong> handles Coins, AI Chat, Push Alerts, and Cloud Save. When a user chats with AI, we hold a coin deposit first, run safety checks, and only take the coin after the AI succeeds.<br><br>
+              Finally, each service keeps its own separate database and Redis, events flow into ClickHouse for reports, and GitOps automatically rolls out updates via GitLab and ArgoCD."
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 01: V1 VS V2 -->
+      <section id="sec-v1v2">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 01</span>
+          <h2 class="section-title">
+            <span class="lang-en">Why Rebuild? Old Setup (v1) vs New Shared Platform (v2)</span>
+            <span class="lang-vi">Tại sao phải nâng cấp? Hệ thống cũ (v1) vs Nền tảng mới (v2)</span>
+          </h2>
+        </div>
+
+        <p class="lang-vi">
+          Hiện tại trên môi trường Dev vẫn còn giữ vài service đời cũ (<strong>v1</strong> như <code>ar-drawing-api</code>, <code>theme-widget-api</code> và CMS riêng của 2 con này) để các bản app cũ chạy ổn định, trong khi toàn bộ app mới đã chuyển sang <strong>Platform v2 (tên nội bộ: Varmeta Fuel)</strong>.
+        </p>
+        <p class="lang-en">
+          On Dev, a couple of legacy v1 services (<code>ar-drawing-api</code>, <code>theme-widget-api</code>, and their standalone CMS) still run for older app builds, while every new app launches on our unified <strong>Platform v2 (Varmeta Fuel)</strong>.
+        </p>
+
+        <div class="problem-solution-grid">
+          <div class="ps-card problem">
+            <div class="ps-title">❌ <span class="lang-vi">Cách làm cũ (v1 — Mở app nào code riêng app đó)</span><span class="lang-en">Old Way (v1 — One Backend Per App)</span></div>
+            <ul class="lang-vi">
+              <li>Ra 1 app mới lại phải copy nguyên bộ code Login, CMS, Mua hàng, Database mới ➔ tốn vài tuần mới ra mắt nổi.</li>
+              <li>App đọc nội dung chọc thẳng vào Database của CMS ➔ user đông là lag hoặc nghẽn cả trang của Admin.</li>
+              <li>Tên miền lẫn lộn cả API cho mobile lẫn trang web cho nhân viên nội bộ.</li>
+            </ul>
+            <ul class="lang-en">
+              <li>Launching a new app meant cloning login, CMS, billing, and databases every time — taking weeks.</li>
+              <li>Mobile apps read content straight from the CMS database, slowing down editors during traffic spikes.</li>
+              <li>Mobile APIs and internal staff consoles lived on the same domain, making access control messy.</li>
+            </ul>
+          </div>
+          <div class="ps-card solution">
+            <div class="ps-title">✅ <span class="lang-vi">Cách làm mới (v2 — Lắp ghép như Lego)</span><span class="lang-en">New Way (v2 — Plug-and-Play Platform)</span></div>
+            <ul class="lang-vi">
+              <li>Mở app mới chỉ cần khai báo 1 file cấu hình ngắn (<code>app_id</code>, tên gói iOS/Android, file YAML chat) là chạy ngay trong ngày.</li>
+              <li>Tách hẳn đường đọc tĩnh (file JSON trong RAM) khỏi đường sửa bài (CMS Postgres).</li>
+              <li>Tách 2 domain rõ ràng: <strong>gw-fuel.var-meta.com</strong> cho Mobile App và <strong>fuel.var-meta.com</strong> cho Nhân viên/Admin.</li>
+            </ul>
+            <ul class="lang-en">
+              <li>Onboarding a new app just takes a short config entry (app key, package IDs, and YAML chat setup).</li>
+              <li>Public reads come from pre-built JSON files in RAM, totally isolated from the CMS database.</li>
+              <li>Split into two clean domains: <strong>gw-fuel</strong> for mobile traffic and <strong>fuel</strong> for staff dashboards.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 02: EDGE + IDENTITY -->
+      <section id="sec-door">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 02</span>
+          <h2 class="section-title">
+            <span class="lang-en">Front Door &amp; ID Card (Edge Proxy + Identity)</span>
+            <span class="lang-vi">Cổng bảo vệ &amp; Quầy phát thẻ (Edge + Identity Service)</span>
+          </h2>
+        </div>
+
+        <div class="problem-solution-grid">
+          <div class="ps-card analogy">
+            <div class="ps-title">🎟️ <span class="lang-vi">Hiểu đơn giản (Đời thường)</span><span class="lang-en">Plain-English Analogy</span></div>
+            <p class="lang-vi">
+              Mobile app giống khách vào khu vui chơi không cần lập tài khoản email/mật khẩu từ đầu. Quầy <strong>Identity</strong> phát cho điện thoại một <strong>Thẻ VIP</strong>. Nhưng thẻ này có khóa: muốn vào bất kỳ trò chơi nào (Chat, Ví Xu, Cloud Save), điện thoại phải <strong>ký xác nhận bằng chìa khóa riêng của máy đó</strong>. Kẻ gian có copy trộm thẻ cũng không dùng ở máy khác được!
+            </p>
+            <p class="lang-en">
+              Users don't need to register an email upfront. <strong>Identity</strong> gives each phone a digital pass, and every request must include a fresh signature signed by that phone's own private key (<strong>DPoP</strong>). Even if someone steals the pass, they cannot reuse it on another device.
+            </p>
+          </div>
+          <div class="ps-card rule">
+            <div class="ps-title">⚡ <span class="lang-vi">Chiêu thông minh khi dùng thực tế</span><span class="lang-en">Smart Design Choice</span></div>
+            <p class="lang-vi">
+              <strong>Kiểm tra thẻ tại chỗ (Offline Verify):</strong> Identity phát danh sách khóa công khai (<code>JWKS</code>) lên file tĩnh Cloudflare R2 (Prod) hoặc endpoint nội bộ (Dev). Nhờ đó Chat, Credit, User Data <strong>tự kiểm tra thẻ ngay trong RAM</strong> mà không bao giờ phải gọi hỏi lại Identity. Identity có sập 1 phút thì khách đang chat vẫn chạy mượt!
+            </p>
+            <p class="lang-en">
+              <strong>Verify locally without extra calls:</strong> Identity publishes its public keys (<code>JWKS</code>) to Cloudflare R2 on Prod. Credit, Chat, and Cloud Save cache those keys in RAM and check user tokens locally — zero network hop back to Identity.
+            </p>
+          </div>
+        </div>
+
+        <div class="flow-breakdown-card">
+          <div class="flow-step">
+            <span class="flow-step-badge">Điểm 1</span>
+            <div class="flow-step-content lang-vi"><strong>Edge Proxy (Nginx ở Dev / Traefik ở Prod):</strong> Tự động gắn header quốc gia (<code>X-GeoIP2-Country</code>), chặn sạch đường dẫn <code>/admin</code> và <code>/internal</code> trả về 404 để người ngoài không bao giờ chạm tới, và <strong>tuyệt đối không sửa đường dẫn gốc của Mobile</strong> (để chữ ký DPoP khớp từng chữ cái).</div>
+            <div class="flow-step-content lang-en"><strong>Edge Proxy (Nginx on Dev / Traefik on Prod):</strong> Adds GeoIP country headers, blocks all <code>/admin</code> and <code>/internal</code> paths (404), disables buffering for AI streaming, and <strong>never rewrites mobile URLs</strong> so DPoP URL matching never breaks.</div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-badge">Điểm 2</span>
+            <div class="flow-step-content lang-vi"><strong>Chống app giả mạo (Device Trust):</strong> Tùy môi trường Dev (chế độ <code>monitor</code> — cho qua để test máy ảo) hoặc Prod (chế độ siết chặt), Identity kiểm tra giấy chứng nhận thật từ Google Play Integrity / Android Key Attestation / Apple App Attest.</div>
+            <div class="flow-step-content lang-en"><strong>Fake-app protection:</strong> Dev runs in <code>monitor</code> mode so emulators and test builds work freely; Prod enforces Google Play Integrity and Apple App Attest checks.</div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-badge">Điểm 3</span>
+            <div class="flow-step-content lang-vi"><strong>Gắn tài khoản Store &amp; Xóa dữ liệu (Link &amp; GDPR):</strong> Khi khách bấm "Đăng nhập Google/Apple", Identity nối máy ẩn danh vào tài khoản thật rồi gọi nội bộ sang Credit, Chat, User Data để gộp xu &amp; lịch sử (nếu hợp lệ). Khi khách bấm Xóa tài khoản, Identity phát lệnh xóa sạch ở mọi service.</div>
+            <div class="flow-step-content lang-en"><strong>Account linking &amp; Deletion:</strong> When a guest signs in with Google or Apple, Identity merges their anonymous wallet, chat history, and saved progress across services via secure internal hooks.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 03: CMS + GATEWAY -->
+      <section id="sec-cms">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 03</span>
+          <h2 class="section-title">
+            <span class="lang-en">Content Factory &amp; Fast Kiosks (CMS v2 + Content Gateways)</span>
+            <span class="lang-vi">Nhà máy Nội dung &amp; Quầy phát tờ rơi (CMS v2 + Content Gateways)</span>
+          </h2>
+        </div>
+
+        <p class="lang-vi">
+          Đây là phần xử lý lượng truy cập lớn nhất studio (hình nền, 78 lá bài Tarot, bài tập vẽ, bài học tiếng Anh...). Bí quyết nằm ở việc <strong>tách xưởng sản xuất khỏi quầy giao hàng</strong>.
+        </p>
+        <p class="lang-en">
+          Static content takes the heaviest traffic across all apps. Our key idea is simple: <strong>separate the editing factory from the delivery kiosks</strong>.
+        </p>
+
+        <div class="diagram-container">
+          <div class="diagram-header">
+            <span>🏭 FIGURE 2: 6-PROCESS CMS + ZERO-DB CONTENT GATEWAYS</span>
+            <button class="copy-btn">Copy Diagram</button>
+          </div>
+          <div class="diagram-body">
+            <pre class="mermaid">
+flowchart LR
+    Editor["👩‍💻 Admin / PO\n(cms-portal via Keycloak)"] -->|"Soạn & bấm Publish"| Server["1. cms-api server"]
+    AIPipe["🤖 AI Content Pipeline\n(Import Hub)"] -->|"Đẩy ảnh/bài hàng loạt"| IngAPI["2. ingress-api"]
+    IngAPI --> IngWork["3. ingress-worker\nXử lý file nặng (scratch 4-8Gi)"]
+    Server & IngWork --> CMSDB[("🐘 CMS Postgres")]
+    CMSDB --> Worker["4. cms worker\nKý số xác thực bản phát hành"]
+    Worker --> Delivery["5. delivery"]
+    Delivery --> Pub["6. snapshot-publisher\nĐóng gói JSON tĩnh + ảnh"]
+    Pub -->|"Ghi ra kho"| R2[("☁️ Cloudflare R2\n• studio-snapshots\n• media-<app>")]
+    R2 -->|"Load vào RAM lúc khởi động"| GW["⚡ content-gateway-<app>\n(1 pod nhỏ gọn / app, chỉ 64-128MB RAM)"]
+    GW -->|"0 DB query • Bảo vệ bằng API Key"| Mobile["📱 Mobile App"]
+            </pre>
+          </div>
+        </div>
+
+        <div class="mental-anchor-box">
+          <span class="lang-vi">
+            🧠 <strong>Câu nói ăn điểm khi phỏng vấn:</strong> <em>"Thay vì để hàng triệu máy gọi thẳng vào Database của CMS, mỗi lần Admin bấm Publish, tụi em đóng gói sẵn toàn bộ nội dung thành file JSON tĩnh đẩy lên Cloudflare R2. Mỗi app có một Gateway viết bằng Go siêu nhẹ nạp file đó vào RAM, nên trả dữ liệu cực nhanh, Database có bảo trì app vẫn mở được bài bình thường, và khi nâng cấp Gateway tụi em còn test Canary trước rồi mới đẩy ra 100% user."</em>
+          </span>
+          <span class="lang-en">
+            🧠 <strong>Interview takeaway:</strong> <em>"Instead of letting millions of mobile reads hammer our CMS database, publishing bundles content into signed static JSON snapshots on Cloudflare R2. Lightweight Go gateways load those snapshots straight into RAM, giving zero-DB reads, rock-solid uptime, and safe canary rollouts per app."</em>
+          </span>
+        </div>
+      </section>
+
+      <!-- CHAPTER 04: CREDIT -->
+      <section id="sec-credit">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 04</span>
+          <h2 class="section-title">
+            <span class="lang-en">Coin Wallet, IAP &amp; Safe Deposits (Credit Service)</span>
+            <span class="lang-vi">Két sắt Xu &amp; Cơ chế Đặt cọc (Credit Service)</span>
+          </h2>
+        </div>
+
+        <div class="problem-solution-grid">
+          <div class="ps-card problem">
+            <div class="ps-title">💣 <span class="lang-vi">Bài toán khó về tiền ảo</span><span class="lang-en">Why Coins Are Tricky</span></div>
+            <ul class="lang-vi">
+              <li>Khách mua gói IAP trên Apple/Google có thể bị làm giả hóa đơn hoặc hoàn tiền (refund).</li>
+              <li>Khách bấm tạo ảnh AI / chat AI mà bị mất mạng giữa chừng — nếu trừ xu trước thì oan khách, trừ sau thì khách spam cùng lúc 5 tab để xài chùa!</li>
+              <li>Apple/Google dễ khóa IP nếu nhiều app dùng chung 1 IP server bắn xác thực liên tục.</li>
+            </ul>
+            <ul class="lang-en">
+              <li>Users can fake receipts or request store refunds after spending coins.</li>
+              <li>If AI crashes mid-request, charging upfront upsets users; charging afterward lets users drain balance with parallel taps.</li>
+              <li>Calling Apple/Google servers from one shared IP risks throttling across all apps.</li>
+            </ul>
+          </div>
+          <div class="ps-card solution">
+            <div class="ps-title">🛡️ <span class="lang-vi">Cách giải quyết cực kỳ gọn</span><span class="lang-en">Our Clean Solution</span></div>
+            <ul class="lang-vi">
+              <li><strong>Đặt cọc 2 bước (Hold ➔ Capture/Release):</strong> Trước khi gọi AI, tạm khóa đúng số xu. AI thành công mới chốt trừ thật; AI lỗi hoặc timeout tự động trả xu về ví.</li>
+              <li><strong>Tách 3 vai trò (1 binary chạy 3 kiểu):</strong> <code>api</code> (tiếp nhận request, không giữ key store), <code>worker</code> (giữ key Apple/Google &amp; gọi qua <strong>Forward Proxy riêng từng app</strong>), và <code>admin</code> (vừa phục vụ Console vừa nhận lệnh Hold/Capture nội bộ).</li>
+              <li>Đồng bộ bảng giá/quota động qua Firebase Remote Config và nhận AppsFlyer tracking.</li>
+            </ul>
+            <ul class="lang-en">
+              <li><strong>Two-step deposit (Hold ➔ Capture/Release):</strong> Lock coins before AI starts, capture only when AI finishes, or release immediately on failure.</li>
+              <li><strong>3 separated roles:</strong> <code>api</code> handles public traffic with zero store keys; <code>worker</code> holds Apple/Google keys behind per-app forward proxies; <code>admin</code> serves the staff dashboard and internal Hold/Capture calls.</li>
+              <li>Syncs dynamic quotas from Firebase Remote Config and logs AppsFlyer events.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 05: CHAT + NOTI -->
+      <section id="sec-chat">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 05</span>
+          <h2 class="section-title">
+            <span class="lang-en">AI Chat Room &amp; Push Postman (Chat + Noti)</span>
+            <span class="lang-vi">Phòng Chat AI đa năng &amp; Người đưa thư (Chat + Noti)</span>
+          </h2>
+        </div>
+
+        <p class="lang-vi">
+          <code>chat-api</code> là lớp trung gian thông minh nằm giữa Mobile App và nhiều nhà cung cấp AI khác nhau (<strong>OpenAI</strong>, <strong>Echo AI</strong> cho Speak English, <strong>AI Tarot</strong> cho Tarot Reader...). App tuyệt đối không gọi thẳng vào OpenAI hay AI bên thứ ba.
+        </p>
+        <p class="lang-en">
+          <code>chat-api</code> sits safely between mobile apps and AI backends (OpenAI, Echo AI for Speak English, AI Tarot...). Mobile apps never hold AI API keys or talk to AI providers directly.
+        </p>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-vi">Tính năng bảo vệ</span><span class="lang-en">Built-in Safeguard</span></th>
+                <th><span class="lang-vi">Giải thích dễ hiểu</span><span class="lang-en">Plain Explanation</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>2 chế độ trả lời:<br>Stream &amp; JSON</strong></td>
+                <td>
+                  <span class="lang-vi"><code>/stream</code> gõ từng chữ theo thời gian thực cho trải nghiệm mượt, còn <code>/messages</code> chờ AI nói xong trả 1 cục JSON cho màn hình đơn giản (như Tarot MVP). Dùng chung 1 bộ não xử lý ở dưới.</span>
+                  <span class="lang-en"><code>/stream</code> sends live word-by-word SSE chunks for smooth typing UX, while <code>/messages</code> returns one clean JSON response when no streaming UI is needed.</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Khóa chống gửi trùng<br>(Redis Lock + Replay)</strong></td>
+                <td>
+                  <span class="lang-vi">Mỗi user tại 1 thời điểm chỉ được chạy 1 lượt chat (tránh spam). Mỗi request kèm mã <code>Idempotency-Key</code>: nếu mạng yếu bấm gửi lại, Redis trả nguyên kết quả cũ đã lưu 15 phút mà không tốn thêm tiền AI hay xu.</span>
+                  <span class="lang-en">Limits each user to 1 active AI turn at a time in Redis. Retrying with the same <code>Idempotency-Key</code> replays the cached answer from Redis (15 min) with zero duplicate AI cost.</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Lọc nội dung an toàn<br>(Apple Guideline 1.2)</strong></td>
+                <td>
+                  <span class="lang-vi">Chạy kiểm duyệt đầu vào/đầu ra qua OpenAI Moderation + có sẵn API <code>/report</code> tin nhắn vi phạm — điều kiện bắt buộc để app AI được duyệt lên App Store.</span>
+                  <span class="lang-en">Screens prompts and AI replies via Moderation APIs and exposes a message <code>/report</code> endpoint required by App Store Guideline 1.2.</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Khóa dữ liệu từng app<br>(Postgres RLS)</strong></td>
+                <td>
+                  <span class="lang-vi">Dữ liệu chat của Tarot, Speak English... nằm cùng <code>chat_db</code> nhưng bị khóa cứng ngay trong tầng Postgres theo <code>app_id</code> + <code>user_id</code>. Code app này không thể đọc nhầm tin nhắn của app kia.</span>
+                  <span class="lang-en">PostgreSQL Row-Level Security scopes every query by <code>app_id</code> and <code>user_id</code> at the database level, preventing cross-app data leaks.</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Người đưa thư<br>(<code>noti-worker</code> ➔ <code>noti-api</code>)</strong></td>
+                <td>
+                  <span class="lang-vi">Một worker chạy ngầm quét các phiên chat bỏ dở hoặc cần nhắc học, gọi nội bộ sang <code>noti-api</code> (đã bị tường lửa chặn mọi truy cập từ ngoài) để xếp hàng Redis/Asynq gửi thông báo FCM.</span>
+                  <span class="lang-en">A background worker checks inactive learning/chat sessions and triggers <code>noti-api</code> (locked down to internal cluster traffic only) to dispatch FCM pushes via a Redis queue.</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CHAPTER 06: USER DATA + BI -->
+      <section id="sec-save-data">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 06</span>
+          <h2 class="section-title">
+            <span class="lang-en">Cloud Locker, Analytics Pipeline &amp; Storage</span>
+            <span class="lang-vi">Tủ đồ Cloud Save, Dữ liệu BI &amp; 5 vai trò của Cloudflare R2</span>
+          </h2>
+        </div>
+
+        <div class="problem-solution-grid">
+          <div class="ps-card analogy">
+            <div class="ps-title">🗄️ <span class="lang-vi">user-data-api (Tủ đồ lưu tiến trình)</span><span class="lang-en">user-data-api (Cloud Save Locker)</span></div>
+            <p class="lang-vi">
+              Dùng cho các app cần lưu tiến trình game/bài học (như <code>speak-english</code>, <code>puzzle</code>). Có tem phiên bản (<code>ETag</code>) để 2 thiết bị cùng mở không ghi đè mất đồ của nhau, và tự động dọn data khách vãng lai sau <strong>180 ngày</strong> không quay lại cho đỡ tốn ổ cứng.
+            </p>
+            <p class="lang-en">
+              Stores cloud game/learning state with version checks (<code>ETag</code> / <code>If-Match</code>) so two devices don't silently overwrite each other, plus auto-cleanup for inactive guest saves after 180 days.
+            </p>
+          </div>
+          <div class="ps-card rule">
+            <div class="ps-title">📊 <span class="lang-vi">BI / Analytics &amp; SDK Mobile</span><span class="lang-en">BI Pipeline &amp; Mobile SDKs</span></div>
+            <p class="lang-vi">
+              Phía app nhúng bộ SDK nội bộ (<strong>VTMonet</strong> quản lý quảng cáo, Identity &amp; AI Chat SDK). Log hành vi từ app lên Firebase/BigQuery sẽ được <strong><code>firebase-analytics-etl</code> &amp; <code>go-bi</code></strong> kéo về <strong>ClickHouse</strong> để đội Product soi Retention, A/B Test và doanh thu thực tế.
+            </p>
+            <p class="lang-en">
+              Apps integrate shared SDKs (like <code>VTMonet</code> for ads/monetization). User events from Firebase/BigQuery are pulled by our Go ETL pipeline into ClickHouse so PMs track retention, A/B tests, and LTV fast.
+            </p>
+          </div>
+        </div>
+
+        <div class="mental-anchor-box">
+          <span class="lang-vi">
+            ☁️ <strong>Mẹo nhớ 5 việc của Cloudflare R2 (không tốn phí băng thông tải ra!):</strong><br>
+            1. Phát chữ ký công chứng JWT công khai (<code>jwks/prod.json</code>) &nbsp;|&nbsp;
+            2. Chứa Snapshot JSON + Ảnh/Âm thanh của CMS cho Gateway &nbsp;|&nbsp;
+            3. Chứa ảnh người dùng gửi vào Chat AI &nbsp;|&nbsp;
+            4. Chứa ảnh AI vẽ ra từ Credit AI &nbsp;|&nbsp;
+            5. Chứa file Backup toàn bộ Database Postgres tự động chạy mỗi đêm lúc <strong>02:30 sáng</strong>!
+          </span>
+          <span class="lang-en">
+            ☁️ <strong>5 Things Cloudflare R2 Does (Zero Egress Fees):</strong><br>
+            1. Hosts public JWT keys (<code>jwks/prod.json</code>) &nbsp;|&nbsp;
+            2. Stores CMS snapshots &amp; app media &nbsp;|&nbsp;
+            3. Stores chat image uploads &nbsp;|&nbsp;
+            4. Stores AI-generated art &nbsp;|&nbsp;
+            5. Stores nightly Postgres backups automatically every night at <strong>02:30 AM</strong>!
+          </span>
+        </div>
+      </section>
+
+      <!-- CHAPTER 07: REAL FLOWS -->
+      <section id="sec-flows">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 07</span>
+          <h2 class="section-title">
+            <span class="lang-en">3 Real-Life Flows (Walk Through in an Interview)</span>
+            <span class="lang-vi">3 Luồng đi thực tế (Nói theo thứ tự này là ghi điểm tuyệt đối)</span>
+          </h2>
+        </div>
+
+        <div class="diagram-container">
+          <div class="diagram-header">
+            <span>⚡ FIGURE 3: OPENING AN APP &amp; SENDING A PAID AI CHAT TURN</span>
+            <button class="copy-btn">Copy Diagram</button>
+          </div>
+          <div class="diagram-body">
+            <pre class="mermaid">
+sequenceDiagram
+    autonumber
+    participant M as 📱 Mobile App
+    participant G as ⚡ Content Gateway
+    participant I as 🪪 Identity Service
+    participant C as 🤖 Chat Service
+    participant W as 💰 Credit Service
+    participant A as 🧠 AI Upstream
+
+    Note over M,G: Chặng 1: Đọc dữ liệu tĩnh tức thì
+    M->>G: GET /tarot/v1/cards (API Key)
+    G-->>M: Trả thẳng từ RAM (0 chạm DB)
+
+    Note over M,I: Chặng 2: Xin thẻ & gắn khóa máy
+    M->>I: POST /auth/v1/challenge ➔ POST /auth/v1/token (+ DPoP)
+    I-->>M: Trả JWT Token khóa theo máy
+
+    Note over M,A: Chặng 3: Chat AI an toàn & Đặt cọc xu
+    M->>C: POST /tarot/chat/v1/messages (JWT + DPoP + Idempotency-Key)
+    C->>C: Verify JWT offline bằng JWKS + Khóa Redis + Lọc an toàn
+    opt App có tính phí xu (hold_credit: true)
+        C->>W: Internal Hold Xu (dùng K8s Service Token)
+        W-->>C: OK đã khóa xu
+    end
+    C->>A: Gửi câu hỏi kèm API Key bí mật ở server
+    A-->>C: Trả kết quả AI (Stream SSE hoặc 1 cục JSON)
+    opt App có tính phí xu
+        C->>W: Internal Capture (nếu OK) hoặc Release (nếu lỗi)
+    end
+    C-->>M: Lưu Postgres & trả câu trả lời cho App
+            </pre>
+          </div>
+        </div>
+
+        <div class="flow-breakdown-card">
+          <div class="flow-step">
+            <span class="flow-step-badge">Luồng 1</span>
+            <div class="flow-step-content lang-vi"><strong>Luồng Đọc &amp; Chat (trên sơ đồ):</strong> Lấy bài từ RAM Gateway ➔ Lấy thẻ từ Identity ➔ Gọi Chat (tự check thẻ offline, đặt cọc xu nếu cần, gọi AI, chốt trừ xu &amp; lưu DB).</div>
+            <div class="flow-step-content lang-en"><strong>Read &amp; Chat Flow (above):</strong> Static reads hit RAM Gateway ➔ Device gets token from Identity ➔ Chat verifies token offline, holds coin deposit, calls AI, captures coin, and saves turn.</div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-badge">Luồng 2</span>
+            <div class="flow-step-content lang-vi"><strong>Luồng Gộp Tài Khoản &amp; Xóa Tài Khoản:</strong> Khách đổi máy hoặc đăng nhập Apple/Google ➔ Identity kiểm tra với Credit xem có làm mất gói đã mua không ➔ Nếu an toàn, Identity bắn webhook nội bộ báo Credit, Chat, UserData đồng loạt gộp dữ liệu về 1 User ID thống nhất (hoặc xóa sạch cả DB lẫn file ảnh trên R2 khi khách yêu cầu GDPR Delete).</div>
+            <div class="flow-step-content lang-en"><strong>Account Link &amp; Deletion Flow:</strong> User links Apple/Google ➔ Identity checks Credit to protect paid balances ➔ Internal hooks merge wallets, chat history, and cloud saves cleanly (or purge DB rows and R2 files on delete).</div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-badge">Luồng 3</span>
+            <div class="flow-step-content lang-vi"><strong>Luồng Đưa Code Mới Lên Server (GitOps):</strong> Dev merge code lên nhánh <code>main</code> (Dev) hoặc <code>production</code> (Prod) ➔ GitLab chạy test, build Docker image đa kiến trúc đẩy lên Harbor ➔ Tự cập nhật mã phiên bản vào repo manifest (<code>workload-dev</code> / <code>workload-app-studio-prod</code>) ➔ ArgoCD tự đồng bộ pod mới, còn Secret trong Vault thì ExternalSecret kéo mỗi 1 phút và Reloader tự khởi động lại pod.</div>
+            <div class="flow-step-content lang-en"><strong>GitOps Release Flow:</strong> Merge to <code>main</code> (Dev) or <code>production</code> (Prod) ➔ GitLab tests and builds multi-arch images ➔ Updates tag in manifest repo ➔ ArgoCD rolls out pods cleanly, while Vault secrets auto-sync every minute.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 08: DEV VS PROD + GOLDEN RULES -->
+      <section id="sec-infra">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 08</span>
+          <h2 class="section-title">
+            <span class="lang-en">Dev vs Prod Reality &amp; 7 Golden Rules</span>
+            <span class="lang-vi">Thực tế Dev vs Prod hiện tại &amp; 7 Quy tắc nhớ nằm lòng</span>
+          </h2>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-vi">Hạng mục</span><span class="lang-en">Item</span></th>
+                <th><span class="lang-vi">Môi trường Dev (Test)</span><span class="lang-en">Dev Environment</span></th>
+                <th><span class="lang-vi">Môi trường Prod (Khách thật)</span><span class="lang-en">Prod Environment</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><span class="lang-vi">Cửa ngõ (Edge)</span><span class="lang-en">Edge Gateway</span></strong></td>
+                <td>Nginx ngoài trên <code>var-meta-dev</code> trỏ vào NodePort k3s. Vẫn mở song song domain cũ <code>app-studio.var-meta.com</code> &amp; mới <code>dev.gw-fuel.var-meta.com</code>.</td>
+                <td>Traefik Ingress + GeoIP trong k3s AWS. Chỉ mở <code>gw-fuel.var-meta.com</code> (Mobile) và <code>fuel.var-meta.com</code> (Admin).</td>
+              </tr>
+              <tr>
+                <td><strong><span class="lang-vi">Các service đang chạy</span><span class="lang-en">Active Services</span></strong></td>
+                <td><span class="status-pill pill-green">Đủ 100%</span> Identity, Credit, CMS, 11 Gateways, Chat, Noti, UserData + app v1 cũ.</td>
+                <td><span class="status-pill pill-amber">Đang rollout dần</span> Đã có Identity, Credit, 2 Consoles, CMS (tạm pause), 6 Gateways (<code>tarot</code>, <code>wallpaper</code>, <code>ardoggy</code>, <code>drawmusic</code>, <code>drawcat</code>, <code>pranksound</code>). Chat/Noti/UserData chưa dựng lên Prod.</td>
+              </tr>
+              <tr>
+                <td><strong><span class="lang-vi">Xác thực App thật</span><span class="lang-en">App Attestation</span></strong></td>
+                <td>Chế độ <code>monitor</code> (ghi log cảnh báo, vẫn cho simulator &amp; bản dev chạy).</td>
+                <td>Kiểm tra chặt Google Play / Apple App Attest, JWKS phát qua Cloudflare R2 public.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="subsection-title">
+          <span>📌</span>
+          <span class="lang-vi">7 Điều sống còn hay vấp phải trong team</span>
+          <span class="lang-en">7 Golden Operational Rules (Easy Mistakes to Avoid)</span>
+        </div>
+        <ol class="lang-vi">
+          <li><strong>Tuyệt đối không viết lại đường dẫn (rewrite URL) cho Mobile API:</strong> Vì chữ ký <code>DPoP</code> kiểm tra khớp đúng từng chữ của URL client gọi (<code>https://dev.gw-fuel.var-meta.com/tarot/chat/...</code>). Strip bớt tiền tố sẽ lỗi 401 ngay.</li>
+          <li><strong>Nhớ phân biệt 2 kiểu bảo mật cho team App:</strong> Lấy dữ liệu tĩnh trên Gateway (<code>/tarot/v1/...</code>) thì dùng <strong>Gateway API Key</strong>; còn Auth, Chat, Ví Xu, Cloud Save thì dùng <strong>Token + DPoP của Identity SDK</strong> (không dùng API key).</li>
+          <li><strong>Mỗi service một Database &amp; một Redis riêng, chia 2 user DB:</strong> User <code>*_owner</code> chỉ được chạy lúc job Migrate (trước khi app lên); lúc app chạy chỉ dùng user <code>*_runtime</code> bị tước quyền vượt rào để ép khóa dữ liệu từng app (<code>RLS</code>) luôn có tác dụng.</li>
+          <li><strong>Sửa Vault phải bấm "Create new version +":</strong> Không bao giờ ghi đè xóa mất key cũ. Pod sẽ tự nhận key mới sau ~1 phút nhờ ExternalSecret + Stakater Reloader.</li>
+          <li><strong>Cẩn thận bẫy CI khác nhau giữa các repo:</strong> <code>identity-api</code> merge <code>main</code> là tự đẩy sang Dev, riêng <code>chat-api</code> job <code>update-manifest</code> đang để bấm tay (<code>manual</code>).</li>
+          <li><strong>Khởi tạo app mới phải mở đủ 3 nơi (nếu có dùng):</strong> Khai báo app ở <code>identity-api</code> (Android package + iOS bundle/team ID) ➔ Dựng Gateway &amp; bucket CMS ➔ Khai báo file YAML &amp; API key AI ở <code>chat-api</code>/<code>credit-api</code>.</li>
+          <li><strong>Tách quyền trên ArgoCD:</strong> Trước khi bấm Sync kiểm tra kỹ tên card (<code>app-studio</code> là Dev, còn chữ <code>prod</code> là Production khách thật).</li>
+        </ol>
+        <ol class="lang-en">
+          <li><strong>Never rewrite mobile API paths at the proxy:</strong> DPoP signatures bind to the exact full URL the phone called.</li>
+          <li><strong>Keep the 2 client auth methods clear:</strong> Content Gateways use an API key; Identity, Credit, Chat, and User Data use JWT + DPoP tokens.</li>
+          <li><strong>Isolate databases and Redis per service:</strong> Split migration DB users (<code>*_owner</code>) from restricted runtime users (<code>*_runtime</code>) so app-level Row-Level Security cannot be bypassed.</li>
+          <li><strong>Always append a new Vault secret version:</strong> Keep existing keys intact; External Secrets + Reloader roll pods automatically within a minute.</li>
+          <li><strong>Watch manual vs auto CI deploy jobs:</strong> <code>identity-api</code> auto-updates Dev manifests on merge, whereas <code>chat-api</code> waits for a manual Play click.</li>
+          <li><strong>Onboarding a new app touches each config catalog:</strong> Register Android/iOS IDs in <code>identity-api</code>, add CMS bucket + Gateway chart, and add mode YAML in <code>chat-api</code> if using AI chat.</li>
+          <li><strong>Check ArgoCD target carefully:</strong> <code>app-studio</code> is Dev; anything labeled <code>prod</code> touches live users.</li>
+        </ol>
+      </section>
+
+      <!-- CHAPTER 09: INTERVIEW Q&A -->
+      <section id="sec-qa">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 09</span>
+          <h2 class="section-title">
+            <span class="lang-en">Top 12 Common Interview Q&amp;As (Short &amp; Easy Answers)</span>
+            <span class="lang-vi">Top 12 Câu Hỏi Phỏng Vấn &amp; Cách Trả Lời Bình Dân Dễ Nhớ</span>
+          </h2>
+        </div>
+
+        <p class="lang-vi">Bấm vào từng câu để xem gợi ý trả lời ngắn gọn bằng ngôn ngữ đời thường (và bấm trực tiếp vào đoạn chữ để nghe máy đọc luyện phát âm).</p>
+        <p class="lang-en">Click any question card to see a short, plain-English answer you can speak naturally in interviews (click any paragraph to hear it read aloud).</p>
+
+        <!-- Q1 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q01</span>
+              <div>
+                <div class="qa-trap">Architecture Overview</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Làm sao cùng 1 team nhỏ mà vận hành được 10+ app mobile mà không bị rối?</span>
+                  <span class="lang-en">How did your small backend team support 10+ mobile apps without duplicating work?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Bọn em không code backend riêng cho từng app nữa mà gom các phần giống nhau (xác thực máy, ví xu, chat AI, lưu cloud, CMS) thành một nền tảng dùng chung. Khi thêm app mới như Tarot hay Speak English, chỉ cần khai báo cấu hình YAML và tạo 1 con Gateway nhỏ đọc nội dung tĩnh là chạy trong ngày.</p>
+            <p class="lang-en">Instead of cloning backends per app, we built one shared core for auth, coins, AI chat, CMS, and cloud save. Adding a new app mostly just means adding a short YAML config and spinning up one tiny content gateway pod.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "One shared core, config-driven per app."</div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q02</span>
+              <div>
+                <div class="qa-trap">Performance &amp; Scale</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Tại sao không để app gọi thẳng vào Database của CMS cho nhanh gọn?</span>
+                  <span class="lang-en">Why not let mobile apps query the CMS database directly instead of building Content Gateways?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Vì lượng người mở app xem hình nền hay lá bài gấp hàng nghìn lần lượng Admin bấm sửa bài. Nếu cho mobile chọc thẳng vào Database thì lúc cao điểm Database sẽ nghẽn và làm sập cả trang Admin. Tụi em cho CMS đóng gói sẵn bài thành file JSON trên Cloudflare R2, rồi mỗi app có 1 Gateway nạp file đó lên RAM để trả về ngay với 0 lượt chạm Database.</p>
+            <p class="lang-en">Mobile read traffic is thousands of times higher than editor writes. Reading straight from the CMS database would overload it during peaks. Instead, our CMS exports static JSON snapshots to Cloudflare R2, and tiny Go gateways serve them straight from RAM with zero database queries.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Separate writes from reads — publish to R2, serve from RAM."</div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q03</span>
+              <div>
+                <div class="qa-trap">Security without Login</div>
+                <div class="qa-question">
+                  <span class="lang-vi">App mobile không bắt người dùng tạo tài khoản thì bảo mật API thế nào?</span>
+                  <span class="lang-en">How do you secure APIs when users don't create an email/password account upfront?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Tụi em dùng thẻ JWT gắn với khóa riêng tạo ngay trên điện thoại (DPoP), kèm kiểm tra độ tin cậy thiết bị của Apple và Google. Kẻ xấu có nhái lại hoặc copy token đem sang máy khác hay sửa đường dẫn gọi API đều bị chặn ngay vì không có chìa khóa gốc của máy đó.</p>
+            <p class="lang-en">Each device generates a private key and gets a token tied to that exact key (DPoP), backed by Google Play Integrity and Apple App Attest. Even if someone copies the token out of network logs, they cannot replay it from another device.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Device-bound token (DPoP) + Store Attestation."</div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q04</span>
+              <div>
+                <div class="qa-trap">Microservice Bottleneck</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Mỗi lần user chat hay dùng xu có phải gọi hỏi lại service Identity để check token không?</span>
+                  <span class="lang-en">Do Chat and Credit services have to call Identity on every single user request to verify tokens?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Không ạ, nếu gọi thế Identity sẽ thành nút thắt cổ chai. Identity chỉ phát hành bộ khóa công khai (JWKS) ra file tĩnh trên Cloudflare R2 (hoặc endpoint nội bộ), còn Chat, Credit và Cloud Save tự tải về cache trong RAM để kiểm tra chữ ký token ngay tại chỗ.</p>
+            <p class="lang-en">No — that would make Identity a single bottleneck. Identity publishes its public verification keys (JWKS) to Cloudflare R2, and downstream services cache them in RAM so every token check happens offline in microseconds.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Offline JWT check via cached JWKS on R2."</div>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q05</span>
+              <div>
+                <div class="qa-trap">Payments &amp; Consistency</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Làm sao đảm bảo user không bị mất tiền oan khi AI bị lỗi hoặc chậm giữa chừng?</span>
+                  <span class="lang-en">How do you avoid charging users unfairly when an AI response fails or times out?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Tụi em làm giống tiền đặt cọc khách sạn: bước 1 tạm giữ xu (Hold) bên Credit để chắc chắn user đủ tiền và không spam song song; bước 2 gọi AI; bước 3 AI trả lời ngon lành mới trừ thật (Capture), còn AI chết hay timeout thì nhả cọc trả lại ví (Release). Thêm worker chạy ngầm đối soát nếu lỡ sập mạng lúc chốt đơn.</p>
+            <p class="lang-en">We use a two-step deposit flow: first we put a hold on the user's coins in Credit, then we call the AI. If the AI finishes, we capture the coins; if it crashes or times out, we release the hold right back, with a background worker reconciling any stuck holds.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Hold before AI ➔ Capture on success, Release on failure."</div>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q06</span>
+              <div>
+                <div class="qa-trap">Reliability &amp; Retries</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Nếu mạng yếu khiến app gửi trùng 2-3 request chat giống nhau cùng lúc thì sao?</span>
+                  <span class="lang-en">What happens if bad mobile network causes the app to retry the exact same chat request twice?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Tụi em bắt buộc app gửi kèm một mã duy nhất cho mỗi lượt bấm (<code>Idempotency-Key</code>) và khóa trên Redis để 1 user chỉ chạy 1 luồng chat tại một thời điểm. Nếu bấm gửi lại đúng mã cũ trong 15 phút, Redis trả luôn câu trả lời đã lưu mà không gọi lại AI hay trừ tiền lần 2.</p>
+            <p class="lang-en">Every chat turn requires a unique <code>Idempotency-Key</code> header plus a per-user stream lock in Redis. Retrying with the same key returns the cached response from Redis without calling AI or charging again.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Per-user Redis lock + 15-min Idempotency replay."</div>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q07</span>
+              <div>
+                <div class="qa-trap">Real-World Extension</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Kể 1 ca thực tế bạn tích hợp app mới (như Tarot) vào nền tảng chung mà không ảnh hưởng app khác?</span>
+                  <span class="lang-en">Give an example of onboarding a new AI app (like Tarot) without breaking existing apps?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Ví dụ app Tarot: App có 2 phần — 78 lá bài tĩnh đi qua Gateway không tốn xu AI, còn phần hỏi đáp đi qua <code>chat-api</code> miễn phí (<code>hold_credit: false</code>). Team AI Tarot chỉ trả API riêng (khác chuẩn OpenAI của Speak English) và có app muốn nhận 1 cục JSON không stream. Em viết 1 adapter riêng kích hoạt đúng cho cấu hình <code>tarot_info_chat</code>, thêm tùy chọn trả thẳng JSON hoặc stream, và đặt timeout riêng 60 giây trong file YAML của Tarot. Toàn bộ app đang chạy như Speak English không bị sửa 1 dòng logic nào.</p>
+            <p class="lang-en">For AI Tarot, static card data stays on Content Gateway, while chat routes through <code>chat-api</code> as free turns (<code>hold_credit: false</code>). Because its AI backend used a custom format and mobile wanted both one-shot JSON and streaming options, I isolated a dedicated adapter and 60s timeout purely inside Tarot's YAML config — zero impact on other live apps.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Config-driven adapter + zero side-effects on existing tenants."</div>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q08</span>
+              <div>
+                <div class="qa-trap">Data Isolation</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Nhiều app dùng chung 1 cụm Database, làm sao chắc chắn code app A không đọc nhầm data app B?</span>
+                  <span class="lang-en">With multiple apps sharing a database, how do you prevent one app from leaking another app's data?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Ngoài kiểm tra trên code Go, tụi em khóa ngay trong PostgreSQL bằng luật phân quyền theo dòng (Row-Level Security). Đặc biệt tài khoản DB dùng lúc app chạy bị tước quyền Admin/Bypass, còn tài khoản có quyền sửa bảng chỉ dùng riêng trong job chạy migrate lúc deploy.</p>
+            <p class="lang-en">Every shared database enforces PostgreSQL Row-Level Security by <code>app_id</code> and <code>user_id</code>. Even better, the runtime pod uses a restricted DB role that cannot bypass those rules, while schema changes run in a separate migration job.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Postgres RLS + separate migrate vs restricted runtime roles."</div>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q09</span>
+              <div>
+                <div class="qa-trap">Internal Security</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Các service gọi ngầm cho nhau (như Chat gọi Credit trừ xu) bảo mật bằng gì?</span>
+                  <span class="lang-en">How do internal services authenticate when calling each other (like Chat calling Credit)?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Tụi em tách hẳn cổng nội bộ (<code>:8081</code>) không mở ra Internet, chặn bằng NetworkPolicy chỉ cho phép đúng Pod được chỉ định gọi vào, và dùng Token tạm do chính Kubernetes cấp tự động cho mỗi Pod (Projected ServiceAccount Token) theo đúng mục đích sử dụng.</p>
+            <p class="lang-en">Internal APIs listen on a private port (<code>:8081</code>) blocked from public ingress, restricted by Kubernetes NetworkPolicies, and require short-lived Pod tokens issued automatically by Kubernetes for that exact service audience.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Private port + NetworkPolicy + K8s Pod Tokens."</div>
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q10</span>
+              <div>
+                <div class="qa-trap">Store Proxy / Anti-Ban</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Tại sao khi verify hóa đơn Apple/Google lại cần Forward Proxy riêng cho từng app?</span>
+                  <span class="lang-en">Why route Apple and Google receipt verification calls through per-app forward proxies?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Vì Apple và Google soi IP gọi API rất kỹ: nếu 10 app cùng bắn từ 1 IP server chính thì dễ bị giới hạn tần suất hoặc liên lụy chéo tài khoản store nếu 1 app gặp sự cố. Dùng proxy riêng giúp mỗi app có bộ mặt IP độc lập.</p>
+            <p class="lang-en">Sending traffic for 10 apps from one cluster IP risks rate limits and ties store accounts together. Per-app forward proxies keep each app's store traffic isolated cleanly.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Isolate store reputation and rate limits per app."</div>
+          </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q11</span>
+              <div>
+                <div class="qa-trap">Cloud Save Conflicts</div>
+                <div class="qa-question">
+                  <span class="lang-vi">User chơi game/học trên 2 máy cùng lúc thì Cloud Save xử lý thế nào để khỏi ghi đè mất dữ liệu?</span>
+                  <span class="lang-en">How does Cloud Save stop two devices from overwriting each other's progress?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Tụi em dùng kiểm tra phiên bản nhẹ bằng HTTP <code>ETag</code> và <code>If-Match</code>: khi máy B muốn lưu đè phải báo đúng mã phiên bản nó vừa đọc; nếu máy A đã lưu bản mới hơn trước đó thì server báo xung đột ngay để app gộp lại chứ không im lặng ghi đè.</p>
+            <p class="lang-en">We use optimistic locking with HTTP <code>ETag</code> and <code>If-Match</code> headers. If another device updated the save first, the write is rejected cleanly instead of silently losing progress.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "HTTP ETag optimistic check prevents silent overwrites."</div>
+          </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="qa-card">
+          <div class="qa-header">
+            <div class="qa-q-row">
+              <span class="qa-num-badge">Q12</span>
+              <div>
+                <div class="qa-trap">Secrets &amp; Deployments</div>
+                <div class="qa-question">
+                  <span class="lang-vi">Khi cần thêm 1 API key AI mới hay deploy bản mới thì quy trình chạy tự động ra sao?</span>
+                  <span class="lang-en">How do you manage secrets and zero-hassle deployments across services?</span>
+                </div>
+              </div>
+            </div>
+            <span class="qa-toggle-icon">▼</span>
+          </div>
+          <div class="qa-answer" style="display:none;">
+            <p class="lang-vi">Code không bao giờ chứa secret. Mật khẩu và API key cất trong HashiCorp Vault; External Secrets kéo xuống Kubernetes Secret mỗi phút và Reloader tự khởi động lại Pod khi có thay đổi. Còn code merge xong GitLab build Docker image rồi cập nhật tag sang repo GitOps để ArgoCD tự đồng bộ lên cluster.</p>
+            <p class="lang-en">Secrets never live in Git. We store them in Vault, External Secrets syncs them every minute, and Stakater Reloader rolls pods on updates. For code, GitLab builds container images and updates manifest tags for ArgoCD to sync automatically.</p>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Vault ➔ ExternalSecret ➔ Reloader; GitLab ➔ GitOps Repo ➔ ArgoCD."</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 10: CLOSING -->
+      <section id="sec-closing">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 10</span>
+          <h2 class="section-title">
+            <span class="lang-en">60-Second Closing Summary</span>
+            <span class="lang-vi">Tóm tắt chốt hạ 60 giây (Nhớ đúng 3 từ khóa)</span>
+          </h2>
+        </div>
+
+        <div class="spoken-script-container">
+          <div class="spoken-script-header">
+            <span class="spoken-badge">
+              <span class="lang-vi">🎙️ Câu chốt ấn tượng với Nhà tuyển dụng</span>
+              <span class="lang-en">🎙️ Closing Statement for Interviewers</span>
+            </span>
+            <button class="copy-btn">Copy Script</button>
+          </div>
+          <div class="spoken-content-block">
+            <div class="spoken-text lang-vi">
+              "Tóm lại, điểm hay nhất của kiến trúc App Studio nằm ở 3 chữ: <strong>Dùng chung nhưng Tách ly</strong>.<br><br>
+              1. <strong>Tốc độ cực nhanh nhờ tách Read Path:</strong> Đưa nội dung tĩnh ra Cloudflare R2 và RAM Gateway giúp app tải mượt với 0 truy vấn Database.<br><br>
+              2. <strong>An toàn tiền và dữ liệu:</strong> Dùng khóa thiết bị (DPoP), kiểm tra thẻ offline bằng JWKS, đặt cọc xu 2 bước (Hold/Capture) và khóa dữ liệu từng app ngay ở tầng Postgres (RLS).<br><br>
+              3. <strong>Mở app mới cực lẹ:</strong> Thay vì dựng lại hệ thống cho từng app, tụi em chỉ cần thêm config là có ngay Auth, Thanh toán, Chat AI, Cloud Save và đo lường số liệu về ClickHouse."
+            </div>
+            <div class="spoken-text lang-en">
+              "To wrap up, our App Studio platform stands on three practical pillars: <strong>Speed, Safety, and Reusability</strong>.<br><br>
+              1. <strong>Speed:</strong> Editors publish static snapshots to R2, and tiny Go gateways serve mobile reads straight from RAM with zero database hits.<br><br>
+              2. <strong>Safety:</strong> Device-bound DPoP passes verified offline via JWKS, two-step coin deposits protect user balances during AI failures, and database-level isolation keeps apps separate.<br><br>
+              3. <strong>Reusability:</strong> Launching a new mobile app takes hours of configuration instead of weeks of rebuilding auth, billing, AI chat, and analytics."
+            </div>
+          </div>
+        </div>
+
+        <div class="mental-anchor-box">
+          <span class="lang-vi">
+            🧠 <strong>Công thức nhớ bằng 1 dòng:</strong><br>
+            <strong>Đọc tĩnh từ RAM (Gateway) + Vé khóa máy check offline (Identity/JWKS) + Đặt cọc AI an toàn (Credit/Chat) + GitOps tự chạy (Vault/ArgoCD).</strong>
+          </span>
+          <span class="lang-en">
+            🧠 <strong>One-Line Memory Formula:</strong><br>
+            <strong>Static reads from RAM (Gateways) + Offline device passes (Identity/JWKS) + Coin deposits for AI (Credit/Chat) + Automated GitOps (Vault/ArgoCD).</strong>
+          </span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Initialize Mermaid
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'neutral',
+      themeVariables: {
+        fontFamily: 'Inter, sans-serif',
+        primaryColor: '#ede9fe',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#7c3aed',
+        lineColor: '#64748b',
+        secondaryColor: '#f1f5f9',
+        tertiaryColor: '#ffffff'
+      }
+    });
+  }
+
+  // 2. DUAL-LANGUAGE TOGGLE (default Vietnamese for quick study, switchable to EN)
+  const langToggleBtn = document.getElementById('lang-toggle');
+  const langText = document.getElementById('lang-text');
+
+  function setLanguage(lang) {
+    document.body.setAttribute('data-lang', lang);
+    localStorage.setItem('doc-lang', lang);
+    if (lang === 'vi') {
+      langText.innerText = 'English';
+      document.documentElement.setAttribute('lang', 'vi');
+    } else {
+      langText.innerText = 'Tiếng Việt';
+      document.documentElement.setAttribute('lang', 'en');
+    }
+  }
+
+  const savedLang = localStorage.getItem('doc-lang') || 'vi';
+  setLanguage(savedLang);
+
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+      const current = document.body.getAttribute('data-lang') || 'vi';
+      setLanguage(current === 'en' ? 'vi' : 'en');
+    });
+  }
+
+  // 3. Copy Diagram / Script
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const container = btn.closest('.diagram-container') || btn.closest('.spoken-script-container');
+      const isVi = document.body.getAttribute('data-lang') === 'vi';
+      let textToCopy = '';
+      if (container.classList.contains('diagram-container')) {
+        textToCopy = container.querySelector('.diagram-body pre')?.innerText || '';
+      } else {
+        const enText = container.querySelector('.spoken-text.lang-en')?.innerText || '';
+        const viText = container.querySelector('.spoken-text.lang-vi')?.innerText || '';
+        textToCopy = isVi ? viText : enText;
+      }
+      navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = 'Copied!';
+        btn.style.color = '#059669';
+        setTimeout(() => { btn.innerText = orig; btn.style.color = ''; }, 2000);
+      });
+    });
+  });
+
+  // 4. Theme Toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = document.body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+  }
+
+  // 5. Q&A Accordion
+  document.querySelectorAll('.qa-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const card = header.closest('.qa-card');
+      const ans = card.querySelector('.qa-answer');
+      const isOpen = card.classList.contains('open');
+      card.classList.toggle('open', !isOpen);
+      ans.style.display = isOpen ? 'none' : 'block';
+    });
+  });
+
+  // 6. Expand / Collapse All Q&A
+  const toggleAllBtn = document.getElementById('toggle-all-qa');
+  let allExpanded = false;
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('.qa-card').forEach(card => {
+        card.classList.toggle('open', allExpanded);
+        card.querySelector('.qa-answer').style.display = allExpanded ? 'block' : 'none';
+      });
+      const isVi = document.body.getAttribute('data-lang') === 'vi';
+      toggleAllBtn.innerHTML = allExpanded
+        ? (isVi ? '📕 <span>Thu gọn Q&A</span>' : '📕 <span>Collapse All Q&A</span>')
+        : (isVi ? '📖 <span>Mở toàn bộ Q&A</span>' : '📖 <span>Expand All Q&A</span>');
+    });
+  }
+
+  // 7. ScrollSpy Active Links
+  const sections = document.querySelectorAll('section, .hero-card');
+  const tocLinks = document.querySelectorAll('.toc-nav .toc-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.pageYOffset >= s.offsetTop - 130) current = s.getAttribute('id');
+    });
+    tocLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // 8. Click-to-Read TTS
+  const synth = window.speechSynthesis;
+  let activeSpeakingEl = null;
+  let activeUtterance = null;
+  let hasPrimedSpeech = false;
+
+  function isVietnamese(text) {
+    return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđĐ]/.test(text);
+  }
+  function scoreVoice(v, forVi) {
+    if (!v || !v.lang) return -1;
+    const lang = v.lang.replace('_', '-').toLowerCase();
+    const name = v.name || '';
+    if (forVi) {
+      if (!lang.startsWith('vi')) return -1;
+      let s = 10;
+      if (name.includes('Natural') || name.includes('Online')) s += 50;
+      if (name.includes('Google') || name.includes('Linh') || name.includes('An') || name.includes('Mai')) s += 30;
+      return s;
+    } else {
+      if (!lang.startsWith('en')) return -1;
+      let s = lang === 'en-us' ? 30 : 10;
+      if (name.includes('Natural') || name.includes('Online')) s += 100;
+      else if (name.includes('Google US English')) s += 95;
+      else if (name.includes('Premium') || name.includes('Enhanced') || name.includes('Siri')) s += 85;
+      else if (name.includes('Samantha') || name.includes('Jenny') || name.includes('Guy')) s += 70;
+      return s;
+    }
+  }
+  function getBestVoice(forVi) {
+    if (!synth) return null;
+    const voices = (synth.getVoices() || []).filter(v => scoreVoice(v, forVi) > 0).sort((a, b) => scoreVoice(b, forVi) - scoreVoice(a, forVi));
+    return voices[0] || null;
+  }
+  function showAudioToast(html, duration = 2600) {
+    let toast = document.getElementById('audio-status-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'audio-status-toast';
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = html;
+    toast.classList.remove('hidden');
+    clearTimeout(window._audioToastTimeout);
+    window._audioToastTimeout = setTimeout(() => toast.classList.add('hidden'), duration);
+  }
+  function stopSpeech() {
+    if (synth) { try { if (synth.speaking || synth.pending) synth.cancel(); } catch (e) {} }
+    if (activeSpeakingEl) { activeSpeakingEl.classList.remove('speaking-active'); activeSpeakingEl = null; }
+    activeUtterance = null;
+  }
+  function speakElement(el, e) {
+    if (e) e.stopPropagation();
+    if (!synth) return;
+    if (synth && !hasPrimedSpeech) {
+      hasPrimedSpeech = true;
+      try { synth.speak(new SpeechSynthesisUtterance('')); } catch (err) {}
+    }
+    if (activeSpeakingEl === el) { stopSpeech(); return; }
+    stopSpeech();
+    const currentLang = document.body.getAttribute('data-lang') || 'vi';
+    const child = el.querySelector(currentLang === 'vi' ? '.lang-vi' : '.lang-en');
+    const textToRead = (child ? child.innerText : el.innerText || '').replace(/^[\s"“”'•\-–—💡🧠🎙️📌☁️]+/gu, '').trim();
+    if (!textToRead) return;
+    el.classList.add('speaking-active');
+    activeSpeakingEl = el;
+    const forVi = isVietnamese(textToRead);
+    const utt = new SpeechSynthesisUtterance(textToRead);
+    utt.lang = forVi ? 'vi-VN' : 'en-US';
+    utt.rate = 0.95;
+    const best = getBestVoice(forVi);
+    if (best) { utt.voice = best; utt.lang = best.lang || utt.lang; }
+    activeUtterance = utt;
+    window._activeUtterance = utt;
+    utt.onstart = () => showAudioToast(forVi ? "🔊 Đang đọc... (Bấm lại để dừng)" : "🔊 Reading aloud... (Tap to stop)");
+    utt.onend = utt.onerror = () => {
+      if (activeSpeakingEl === el) { el.classList.remove('speaking-active'); activeSpeakingEl = null; }
+      activeUtterance = null;
+      window._activeUtterance = null;
+    };
+    synth.speak(utt);
+  }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => { getBestVoice(false); getBestVoice(true); };
+    document.querySelectorAll('p, .spoken-text, .mental-anchor-box, .qa-answer p, table tbody td, ul > li, ol > li').forEach(el => {
+      if (el.closest('pre') || el.closest('code') || el.closest('button') || el.closest('a') || el.closest('.diagram-container')) return;
+      if ((el.innerText || '').trim().length < 5) return;
+      el.classList.add('clickable-speech');
+      el.setAttribute('title', '🔊 Bấm để nghe đọc');
+      el.addEventListener('click', e => speakElement(el, e));
+    });
+  }
+});
+  </script>
+</body>
+</html>
