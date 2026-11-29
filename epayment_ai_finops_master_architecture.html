@@ -874,7 +874,7 @@ tr:hover td {
           <span class="lang-vi">Kiến trúc Nền tảng E-Payment & AI FinOps Toàn cầu (ONE)</span>
         </h1>
         <p class="hero-subtitle">
-          <span class="lang-en">Staff/Principal Architect blueprint: Direct domestic bank rails (VietQR, PromptPay, BOC), 4.2ms sub-millisecond Go webhook broker, 258ms multimodal AI tax extraction, and distributed Temporal sagas clearing SAP S/4HANA to release container cargo in under 60 seconds.</span>
+          <span class="lang-en">Plain-English System Blueprint: Direct bank connections (VietQR, PromptPay, HSBC), a fast 4.2ms Go payment receiver, 258ms AI tax receipt reading, and reliable step-by-step workflows that mark bills paid in SAP and release port containers in under 60 seconds.</span>
           <span class="lang-vi">Bản thiết kế kiến trúc chuẩn Staff/Principal: Kết nối ngân hàng nội địa trực tiếp (VietQR, PromptPay, BOC), Go Webhook Broker xử lý 4.2ms, AI FinOps trích xuất thuế 258ms, và Temporal Saga gạch nợ SAP S/4HANA để nhả lệnh e-D/O lấy container dưới 60 giây.</span>
         </p>
         <div class="hero-stats-grid">
@@ -920,19 +920,37 @@ tr:hover td {
         </div>
 
         <!-- CORE PROJECT IDENTITY & ELEVATOR PITCH -->
-        <div class="mental-anchor-box" style="margin-bottom: 2rem;">
+        <div class="mental-anchor-box" style="margin-bottom: 1.25rem;">
           <span class="lang-en">
-            🎯 <strong>Core Project Mission & Identity:</strong> This platform is <strong>NOT</strong> an internal back-office debt collection or billing system. It is the <strong>Maritime E-Payment & Instant Cargo Release Platform</strong>. 
-            Its mission is to bridge bank payments directly with physical seaport gates, shrinking the container release lifecycle from 3 days of manual paperwork down to <strong>under 60 seconds end-to-end</strong>.
+            🎯 <strong>System Overview &amp; Purpose (Simple English):</strong> Before this system, shipping customers paid big freight bills ($10k–$500k) by manual bank wire and emailed PDF tax papers. Accountants checked everything by hand for <strong>2 to 3 days</strong> while trucks waited outside port gates paying heavy daily fines. Our goal was to connect customers straight to local banks (saving <strong>$25M/year</strong> in middleman card fees) and turn that 3-day paper wait into an automatic flow under <strong>60 seconds</strong>.
           </span>
           <span class="lang-vi">
-            🎯 <strong>Bản chất thực tế & Sứ mệnh của dự án:</strong> Đây <strong>KHÔNG PHẢI</strong> là một phần mềm kế toán thu nợ nội bộ đơn thuần. Đây là <strong>Cổng thanh toán điện tử & Tự động giải phóng hàng container tại cảng biển</strong> (Maritime E-Payment & Instant Cargo Release Platform). 
-            Sứ mệnh cốt lõi của hệ thống là nối liền luồng tiền ngân hàng với barie cổng cảng, rút ngắn thời gian nhả container từ 3 ngày làm giấy tờ thủ công xuống còn <strong>dưới 60 giây hoàn toàn tự động</strong>.
+            🎯 <strong>Bản chất thực tế &amp; Mục đích của dự án:</strong> Trước đây, khách hàng tàu biển trả hóa đơn lớn ($10k–$500k) bằng chuyển khoản tay và gửi ảnh biên lai thuế qua email, khiến kế toán phải đối chiếu tay mất <strong>2–3 ngày</strong> trong khi xe tải kẹt ngoài cảng chịu tiền phạt. Hệ thống E-Payment ra đời để nối thẳng vào ngân hàng (tiết kiệm <strong>$25 triệu USD/năm</strong> phí trung gian) và rút ngắn toàn bộ quy trình từ lúc trả tiền tới khi barie cảng mở xuống còn <strong>dưới 60 giây</strong>.
           </span>
         </div>
 
+        <!-- HOW IT WORKS IN 4 SIMPLE STEPS -->
+        <div class="highlight-box" style="border-left: 4px solid var(--accent-blue); background: var(--bg-surface-elevated); margin-bottom: 1.5rem; padding: 1.15rem 1.4rem; border-radius: 8px; box-shadow: var(--shadow-sm);">
+          <div style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent-blue);">
+            <span class="lang-en">🔄 How It Works End-to-End in 4 Simple Steps (Easy Interview Story)</span>
+            <span class="lang-vi">🔄 Cách Hệ Thống Hoạt Động Trong 4 Bước Đơn Giản (Dễ Kể Khi Phỏng Vấn)</span>
+          </div>
+          <div class="lang-en" style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
+            <strong>1. Pay Straight to Bank:</strong> Customer picks shipping bills on our web portal. Apache APISIX checks security in RAM (0.02ms) and generates a QR code linked directly to HSBC, VietQR, or PromptPay — cutting out expensive middlemen.<br>
+            <strong>2. Catch Bank Alert &amp; Lock:</strong> As soon as money arrives, our fast Go service checks the bank's digital stamp (4.2ms) and locks the order in Redis so duplicate bank messages can never charge or clear twice.<br>
+            <strong>3. AI Reads Tax &amp; Step Tracker Guards Flow:</strong> In Asia, customers upload tax receipts for local tax deductions. Gemini AI reads those photos in 258ms and verifies the math (98.4% auto), while Temporal safely tracks every step so nothing is lost if downstream tools restart.<br>
+            <strong>4. Mark Paid &amp; Open Port Gate:</strong> The system marks invoices paid inside SAP (main accounting) and sends a digital QR gate pass to the port system and truck driver's phone — releasing the container in <strong>under 60 seconds</strong>.
+          </div>
+          <div class="lang-vi" style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
+            <strong>1. Trả thẳng qua QR ngân hàng:</strong> Khách chọn đơn trên Web Portal. Cổng APISIX soát vé ngay trong RAM (0.02ms) rồi tạo mã QR nối thẳng vào HSBC, VietQR hoặc PromptPay (không tốn phí trung gian như Stripe).<br>
+            <strong>2. Bắt tin báo tiền &amp; Khóa chống trùng:</strong> Tiền vừa vào tài khoản, Go đọc chữ ký ngân hàng trong 4.2ms và khóa đơn hàng trên Redis để dù mạng gửi đúp tin nhắn cũng không bao giờ xử lý 2 lần.<br>
+            <strong>3. AI đọc giấy thuế &amp; Bộ nhớ theo dõi bước:</strong> Khách ở châu Á thường giữ lại 1–2% tiền thuế và up ảnh biên lai. AI Gemini Flash đọc tờ giấy đó trong 258ms và kiểm tra phép tính (đúng 98.4%). Temporal nhớ từng bước để không mất đơn nếu hệ thống sau bảo trì.<br>
+            <strong>4. Gạch nợ SAP &amp; Mở barie cảng:</strong> Hệ thống tự đánh dấu "Đã thanh toán" trên kế toán SAP và bắn vé QR điện tử sang cổng cảng lẫn điện thoại tài xế — container lăn bánh ra khỏi cảng trong <strong>dưới 60 giây</strong>.
+          </div>
+        </div>
+
         <p class="lang-en">
-          When asked in a System Design or Staff Architect interview to <em>"sketch the global system architecture on a whiteboard in 2 minutes"</em>, mentally partition the entire platform into <strong>4 decoupled physical layers</strong>. Each layer owns a single responsibility, scales independently, and prevents downstream failures from cascading upstream:
+          When asked in an interview to <em>"sketch the system architecture on a whiteboard in 2 minutes"</em>, simply break the platform into <strong>4 clean, independent blocks</strong>. Each block handles one clear job, scales on its own, and keeps any downstream slowdown from breaking the front door:
         </p>
         <p class="lang-vi">
           Khi người phỏng vấn yêu cầu: <em>"Em hãy vẽ kiến trúc tổng thể của hệ thống lên bảng trắng (whiteboard) và trình bày trong vòng 2 phút?"</em>. Hãy chia toàn bộ hệ thống thành <strong>4 khối vật lý độc lập</strong>. Khối sau chết không bao giờ được làm sập khối trước:

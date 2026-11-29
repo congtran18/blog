@@ -5063,40 +5063,206 @@
           <span class="text-3xl">🚢</span>
           <div>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
-              Flagship Project • Global FinTech Deep-Dive
+              Flagship Project • Plain-English Overview &amp; Global FinTech
             </span>
             <h2 class="text-lg sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white mt-1">
-              Chuyên đề 19: Kiến Trúc E-Payment & AI FinOps Hàng Hải Toàn Cầu (ONE)
+              Chuyên đề 19: Tổng Quan &amp; Kiến Trúc E-Payment Hàng Hải Toàn Cầu (ONE)
             </h2>
           </div>
         </div>
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
-          Tổng hợp toàn bộ các <strong>Key Points cốt lõi</strong> từ dự án thực tế tại hãng tàu <strong>Ocean Network Express (ONE)</strong>. Được biên soạn bằng <strong>từ vựng tiếng Anh thông dụng, câu ngắn, dễ đọc, dễ nhớ và tự nhiên khi nói</strong>, giúp bạn tự tin làm chủ từ bức tranh kinh doanh (tiết kiệm $25M) đến chiều sâu kỹ thuật (khóa Redis MSETNX, AI đọc thuế dưới 300ms, chống nghẽn vé WiredTiger).
+          Phần đầu giải thích rõ ràng <strong>hệ thống này là gì, mục đích sinh ra để giải quyết nỗi đau nào, và cách nó chạy từ A đến Z</strong> tại hãng tàu <strong>Ocean Network Express (ONE)</strong>. Toàn bộ kịch bản được viết bằng <strong>từ tiếng Anh thông dụng, câu ngắn, dễ đọc, dễ nhớ, không thuật ngữ phức tạp</strong> để bạn mở miệng nói trôi chảy ngay khi vào phỏng vấn.
         </p>
-        <div class="flex flex-wrap gap-2 pt-1 text-xs">
-          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-emerald-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">💰 $25,000,000+ Tiết Kiệm/Năm</span>
-          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-sky-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700">⚡ 98.4% Auto-Clearing</span>
-          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-amber-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700">⏱️ &lt; 60s Nhả Cảng e-D/O</span>
-          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-purple-700 dark:text-purple-300 border border-slate-200 dark:border-slate-700">🛡️ 0.00% Double Spending</span>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-emerald-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">💰 $25,000,000+ Tiết Kiệm/Năm</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-sky-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700">🤖 98.4% AI Đọc Thuế Tự Động</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-amber-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700">⏱️ &lt; 60s Mở Cổng Cảng</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-purple-700 dark:text-purple-300 border border-slate-200 dark:border-slate-700">🛡️ 0% Trả Trùng Hóa Đơn</span>
+          </div>
+          <a href="architecture.html" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-sm transition flex items-center gap-1.5 shrink-0">
+            <span>🗺️ Mở Trang Sơ Đồ Chi Tiết (9 Sơ Đồ + 20 Q&amp;A + Nghe Đọc) ➔</span>
+          </a>
         </div>
       </div>
 
-      <!-- DOMAIN PRIMER: CẨM NANG NGHIỆP VỤ HÀNG HẢI & DÒNG TIỀN DOANH NGHIỆP -->
+      <!-- SYSTEM PURPOSE & 4-STEP HOW-IT-WORKS MAP (PLAIN & VISUAL) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-md bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-xs font-bold uppercase font-mono">
+              Hiểu bản chất trong 30 giây
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">
+              Mục Đích Hệ Thống &amp; Luồng Chạy 4 Bước Đơn Giản (Không Thuật Ngữ Rối Rắm)
+            </h3>
+          </div>
+        </div>
+
+        <!-- Before vs After Purpose Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/25 border border-rose-200 dark:border-rose-800/70 space-y-2">
+            <div class="font-extrabold text-rose-800 dark:text-rose-300 flex items-center gap-1.5">
+              <span>🐢</span> Trước Khi Có Hệ Thống (Nỗi Đau Cũ)
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              • <strong>Đơn hàng khổng lồ:</strong> Mỗi hóa đơn tàu biển trị giá từ <strong>$10,000 đến $500,000</strong>. Nếu dùng cổng thẻ trung gian (như Stripe) mất tới ~2.9% phí — cực kỳ đắt đỏ.<br>
+              • <strong>Chờ kiểm tra tay 2–3 ngày:</strong> Khách chuyển khoản xong phải gửi email ảnh biên lai thuế. Kế toán ngồi soi mắt và gõ tay vào phần mềm kế toán SAP.<br>
+              • <strong>Xe kẹt ngoài cảng:</strong> Trong lúc chờ duyệt giấy tờ, container nằm chết tại bãi cảng, xe tải chờ bên ngoài và khách bị phạt tiền lưu bãi hàng nghìn USD mỗi ngày.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/70 space-y-2">
+            <div class="font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+              <span>⚡</span> Mục Đích Hệ Thống Mới (Giải Pháp Tự Động &lt; 60 Giây)
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
+              • <strong>1. Nối thẳng ngân hàng — Tiết kiệm $25M/năm:</strong> Bỏ qua bên trung gian đắt đỏ, tạo mã QR nối thẳng vào HSBC, VietQR, PromptPay để tiền về tài khoản ngay trong ngày.<br>
+              • <strong>2. Tự động hoàn toàn trong chưa đầy 60 giây:</strong> Từ lúc khách bấm nút <strong>[Pay Now]</strong> tới lúc AI đọc xong tờ thuế, gạch nợ trên SAP và gửi vé QR cho tài xế chạy xe ra khỏi cảng chỉ mất <strong>dưới 1 phút</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Simple How-It-Works Steps -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 space-y-1.5">
+            <div class="font-extrabold text-sky-900 dark:text-sky-300">Bước 1: Chọn Đơn &amp; Quét QR</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Khách chọn hóa đơn tàu trên Web Portal. Cổng <strong>APISIX</strong> kiểm tra quyền cực nhanh (0.02ms) và tạo mã QR nối thẳng vào ngân hàng (không qua Stripe).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-1.5">
+            <div class="font-extrabold text-emerald-900 dark:text-emerald-300">Bước 2: Bắt Tin Báo &amp; Khóa Đơn</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Khách quét QR trả tiền xong, ngân hàng báo về. Service <strong>Go</strong> kiểm tra dấu xác thực ngân hàng trong 4.2ms và khóa đơn trên <strong>Redis</strong> để không bao giờ xử lý đúp.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 space-y-1.5">
+            <div class="font-extrabold text-amber-900 dark:text-amber-300">Bước 3: AI Đọc Thuế &amp; Theo Dõi</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed"><strong>AI Gemini Flash</strong> đọc ảnh giấy nộp thuế khách tải lên trong 258ms và kiểm tra tính toán (đúng 98.4%). <strong>Temporal</strong> nhớ từng bước chạy để không mất đơn nếu hệ thống sau bảo trì.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 space-y-1.5">
+            <div class="font-extrabold text-violet-900 dark:text-violet-300">Bước 4: Gạch Nợ &amp; Mở Barie Cảng</div>
+            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">Hệ thống tự đánh dấu "Đã trả tiền" trên kế toán <strong>SAP</strong>, rồi bắn ngay mã QR (vé thông hành cổng cảng) tới điện thoại tài xế để xe kéo container ra trong dưới 60 giây.</p>
+          </div>
+        </div>
+
+        <!-- Plain-Language Cheat Sheet -->
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-2">
+          <div class="font-extrabold text-slate-800 dark:text-slate-100">🗣️ 6 Cụm Từ Tiếng Anh Thông Dụng Đọc Là Nhớ Ngay (Tránh Dùng Từ Hàn Lâm Khi Phỏng Vấn):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-slate-700 dark:text-slate-300">
+            <div>• <strong>Direct bank connection:</strong> Nối thẳng ngân hàng (thay cho <em>payment aggregators</em>)</div>
+            <div>• <strong>Bank payment alert:</strong> Tin nhắn ngân hàng báo tiền về (thay cho <em>webhook payload</em>)</div>
+            <div>• <strong>Safety lock in memory:</strong> Khóa an toàn trên RAM chống trùng (thay cho <em>mutex lock</em>)</div>
+            <div>• <strong>Tax receipt paper:</strong> Tờ biên lai thuế (thay cho <em>withholding tax certificate</em>)</div>
+            <div>• <strong>Step tracker:</strong> Bộ nhớ theo dõi từng bước (thay cho <em>distributed saga</em>)</div>
+            <div>• <strong>Digital gate pass:</strong> Vé QR mở cổng cảng (thay cho <em>e-D/O release token</em>)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EPAY0: Plain-English System Overview, Purpose & Step-by-Step Flow (Spoken Script) -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border-2 border-sky-500/40 dark:border-sky-500/30 shadow-sm space-y-5 transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 dark:border-slate-800 gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200 border border-sky-300 dark:border-sky-700">19.0 • OVERVIEW, PURPOSE &amp; HOW IT WORKS</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Tiếng Anh bình dân dễ nhớ nhất • Bấm từng câu để nghe</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+              Tổng Quan Hệ Thống: Nó Làm Gì, Mục Đích Gì &amp; Chạy Từng Bước Như Thế Nào?
+            </h3>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-speak-epay0" onclick="speakActiveSection('epay0')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm cursor-pointer">
+              <span>🔊 Nghe đọc</span>
+            </button>
+            <button onclick="copyActiveSection('epay0')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+              📋 Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl inline-flex items-center gap-1 border border-slate-200 dark:border-slate-700">
+          <button onclick="toggleSectionVersion('epay0', 'quick')" id="epay0-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+            ⚡ Tóm Tắt Dễ Nhớ (45s)
+          </button>
+          <button onclick="toggleSectionVersion('epay0', 'full')" id="epay0-btn-full" class="version-pill active px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+            📖 Giải Thích Đầy Đủ 4 Bước (90s)
+          </button>
+        </div>
+
+        <!-- Full Version (Plain, everyday English) -->
+        <div id="epay0-content-full" class="p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/80 dark:border-sky-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
+          <p class="leading-relaxed">
+            Let me explain in simple terms what our E-Payment system does, why we built it, and how a payment travels from a customer's screen to the seaport gate.
+          </p>
+          <p class="leading-relaxed">
+            First, what is the problem and our goal? Ocean Network Express moves millions of shipping containers across 14 countries. Our customers pay huge shipping bills from 10,000 to 500,000 dollars per order.
+          </p>
+          <p class="leading-relaxed">
+            In the old process, customers sent manual bank wires and emailed PDF tax receipts. Accountants spent two to three days checking papers by hand. Meanwhile, cargo containers stayed locked at the port, and customers paid heavy daily waiting fines.
+          </p>
+          <p class="leading-relaxed">
+            So our purpose was clear: let customers pay online safely, cut out expensive middleman card fees, and release containers at the port in under 60 seconds.
+          </p>
+          <p class="leading-relaxed">
+            Now, here is how the system works from start to finish in four simple steps:
+          </p>
+          <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
+            Step 1 is paying straight to the bank. The customer logs into our web portal, picks their shipping bills, and clicks Pay. Instead of using expensive middlemen like Stripe that charge almost 3 percent, our gateway creates a QR code linked straight to local banks like HSBC, VietQR, or PromptPay. Money lands directly in our bank account on the same day, saving over 25 million dollars every year.
+          </p>
+          <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
+            Step 2 is catching the bank alert safely. As soon as money arrives, the bank sends an instant message to our fast Go service. In just four milliseconds, Go checks the bank's security stamp to make sure it is real, and places a safety lock in Redis so we never process the same payment twice.
+          </p>
+          <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
+            Step 3 is AI reading tax papers and tracking every step. In many Asian countries, customers hold back one or two percent for local tax and upload a photo or PDF of their tax receipt. Our AI using Gemini Flash reads that receipt in a quarter of a second and checks if the math matches the bill, handling over 98 percent of orders automatically. A reliable step tracker called Temporal guides the flow, so even if downstream systems go offline for maintenance, nothing gets lost.
+          </p>
+          <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
+            Step 4 is updating accounting and opening the port gate. Once the math checks out, our system marks the bill as paid inside SAP, our main accounting software, and sends a digital QR gate pass straight to the seaport system and the truck driver's phone. The port gate lifts, and the container rolls out in under 60 seconds.
+          </p>
+        </div>
+
+        <!-- Quick Version (Plain, everyday English) -->
+        <div id="epay0-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2.5 font-medium">
+          <p class="leading-relaxed">
+            • <strong>What &amp; Why (Purpose):</strong> For Ocean Network Express across 14 countries, I helped build an online shipping payment platform for big bills of 10,000 to 500,000 dollars. Our goal was to replace a slow 3-day manual paper check with an automatic under-60-second flow, while cutting high card fees.
+          </p>
+          <p class="leading-relaxed">
+            • <strong>Step 1 (Pay Bank Straight):</strong> Customers scan a QR code linked directly to banks like HSBC or VietQR, saving over 25 million dollars a year in middleman fees.
+          </p>
+          <p class="leading-relaxed">
+            • <strong>Step 2 (Catch &amp; Lock Fast):</strong> When money lands, our fast Go service verifies the bank alert in four milliseconds and puts a safety lock in Redis so the order is never paid twice.
+          </p>
+          <p class="leading-relaxed">
+            • <strong>Step 3 (AI Reads Tax &amp; Tracks Steps):</strong> Gemini AI reads uploaded tax photos in 258 milliseconds and checks the math, while Temporal safely tracks every step.
+          </p>
+          <p class="leading-relaxed">
+            • <strong>Step 4 (Mark Paid &amp; Open Port Gate):</strong> The system marks the bill as paid in SAP and sends a digital QR pass to the truck driver so the container leaves the port in under 60 seconds.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
+          <div class="font-bold text-sky-700 dark:text-sky-400 flex items-center gap-1.5">
+            <span>💡</span> Mẹo Nhớ Bài 19.0 (Chỉ Cần Nhớ 4 Động Từ Đời Thường):
+          </div>
+          <p>
+            <strong>1. Pay straight to bank</strong> (Trả thẳng ngân hàng, né phí trung gian) ➔ <strong>2. Catch &amp; lock</strong> (Bắt tin báo + Khóa chống đúp) ➔ <strong>3. Read tax &amp; track steps</strong> (AI đọc giấy thuế + Temporal nhớ bước) ➔ <strong>4. Mark paid &amp; open port gate</strong> (Gạch nợ SAP + Mở barie cảng). Cứ bám đúng 4 ý này là giải thích mượt với mọi nhà tuyển dụng!
+          </p>
+        </div>
+      </div>
+
+      <!-- DOMAIN PRIMER: CẨM NANG NGHIỆP VỤ HÀNG HẢI (DÀNH CHO ĐỌC THÊM CHI TIẾT NGHIỆP VỤ) -->
       <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 border border-indigo-700/60 shadow-lg space-y-6">
         <div class="flex items-center justify-between border-b border-indigo-800/80 pb-4">
           <div class="flex items-center gap-3">
             <span class="text-2xl sm:text-3xl">🧭</span>
             <div>
               <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-indigo-500/30 text-indigo-300 border border-indigo-400/30">
-                Core Business Domain Foundation
+                Shipping Business Terms (Chi tiết nghiệp vụ hãng tàu)
               </span>
               <h3 class="text-base sm:text-xl font-black text-white mt-0.5">
-                Cẩm Nang Nghiệp Vụ: Vận Tải Biển Quốc Tế & Dòng Tiền FinTech Doanh Nghiệp
+                Cẩm Nang Nghiệp Vụ: Vận Tải Biển Quốc Tế &amp; Thuế Địa Phương
               </h3>
             </div>
           </div>
           <span class="hidden sm:inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-cyan-300">
-            Hiểu bản chất kinh doanh để phỏng vấn tự tin
+            Hiểu sâu ngữ cảnh cảng biển để trả lời câu hỏi vặn
           </span>
         </div>
 
@@ -5180,11 +5346,11 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 dark:border-slate-800 gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">19.1 • EXECUTIVE PITCH</span>
-              <span class="text-xs text-slate-500 dark:text-slate-400">Thời lượng: 60 - 90 giây</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">19.1 • EXECUTIVE PITCH (60s ELEVATOR)</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Thời lượng: 60 giây chốt nhanh thành quả</span>
             </div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
-              Bản Pitch Mở Màn Dự Án & Quy Mô Doanh Nghiệp (Executive Opening Pitch & Enterprise Scale)
+              Bản Tóm Tắt Thành Tích Nhanh (60s Pitch Nhấn Mạnh Giá Trị Kinh Doanh)
             </h3>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -5197,47 +5363,47 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button onclick="toggleSectionVersion('epay1', 'full')" id="epay1-btn-full" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white active transition cursor-pointer">
-            Bản Trả Lời Đầy Đủ (Chuẩn Senior / Staff)
+        <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl inline-flex items-center gap-1 border border-slate-200 dark:border-slate-700">
+          <button onclick="toggleSectionVersion('epay1', 'quick')" id="epay1-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+            ⚡ Bản Tóm Tắt Nhanh
           </button>
-          <button onclick="toggleSectionVersion('epay1', 'quick')" id="epay1-btn-quick" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition cursor-pointer">
-            Bản Tóm Tắt Nhanh (Bullet Points)
+          <button onclick="toggleSectionVersion('epay1', 'full')" id="epay1-btn-full" class="version-pill active px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+            📖 Bản Nói Đầy Đủ (60s)
           </button>
         </div>
 
         <!-- Full Version -->
         <div id="epay1-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
           <p class="leading-relaxed">
-            "The system I’m most proud of leading is the Global E-Payment and AI FinOps platform for Ocean Network Express (ONE).
+            "The system I’m most proud of leading is the Global E-Payment platform for Ocean Network Express, or ONE.
           </p>
           <p class="leading-relaxed">
-            In container shipping, orders aren't small shopping carts—our freight forwarders pay $50,000 to $100,000 per invoice for entire shiploads of cargo. In our legacy flow, payments were made via offline bank wires and verified by accounting clerks over 2 to 3 days, causing massive port demurrage penalties while trucks sat stranded outside port gates.
+            In ocean shipping, customers are not buying small items—they pay 50,000 to 100,000 dollars per bill for whole shiploads of containers. Before our system, companies paid by offline bank transfers and accountants checked papers by hand for two to three days, causing heavy waiting fines while trucks got stuck outside port gates.
           </p>
           <p class="leading-relaxed">
-            I helped re-architect this into a real-time, event-driven clearing platform:
+            I helped rebuild this into a real-time, automated payment platform with three key wins:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            First, we bypassed third-party payment aggregators to integrate <strong>Direct Bank Rails with HSBC Omni</strong>, cutting merchant fees by over <strong>$25 million USD annually</strong> with T+0 treasury liquidity.
+            First, we skipped expensive middleman card companies and connected straight to local banks like HSBC Omni, cutting transaction fees by over <strong>25 million dollars every year</strong> with cash landing on the same day.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Second, we built a <strong>Go broker handling bank webhooks in 4.2 milliseconds</strong> and an <strong>AI FinOps pipeline using Gemini Flash to verify withholding tax certificates in 258 milliseconds</strong>.
+            Second, we built a fast <strong>Go service that catches bank payment alerts in 4.2 milliseconds</strong> and a smart <strong>AI reader powered by Gemini Flash that checks local tax receipts in 258 milliseconds</strong>.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            And third, we used <strong>Temporal distributed sagas</strong> to clear receivables into SAP S/4HANA and trigger port container release in <strong>under 60 seconds</strong>.
+            And third, we used <strong>Temporal step trackers</strong> to mark bills as paid inside SAP and send digital QR passes so containers leave the port in <strong>under 60 seconds</strong>.
           </p>
           <p class="leading-relaxed">
-            It eliminated manual paper bottlenecks across 14 countries with zero financial leaks."
+            It removed manual paper delays across 14 countries with zero duplicate payments."
           </p>
         </div>
 
         <!-- Quick Version -->
         <div id="epay1-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
-          <p class="leading-relaxed">• <strong>Scale:</strong> Clearing billions of dollars in freight revenue across 14 countries for 1.8M+ containers.</p>
-          <p class="leading-relaxed">• <strong>Ticket Size:</strong> High-value B2B invoices from $10,000 to $500,000 USD per payment.</p>
-          <p class="leading-relaxed">• <strong>ROI Impact:</strong> Saved $25M+ every year by using Direct Bank Rails instead of aggregators.</p>
-          <p class="leading-relaxed">• <strong>Speed:</strong> Reached 98.4% auto-clearing and cut container release time from 48 hours to under 60 seconds.</p>
-          <p class="leading-relaxed">• <strong>Safety:</strong> Guaranteed 0.00% double spending and passed all financial audits with 100% compliance.</p>
+          <p class="leading-relaxed">• <strong>Scale:</strong> Handling billions of dollars in shipping bills across 14 countries for 1.8 million containers.</p>
+          <p class="leading-relaxed">• <strong>Order Size:</strong> Large business bills from 10,000 to 500,000 dollars per payment.</p>
+          <p class="leading-relaxed">• <strong>Money Saved:</strong> Saved over 25 million dollars every year by linking straight to banks instead of card middlemen.</p>
+          <p class="leading-relaxed">• <strong>Speed:</strong> Reached 98.4 percent automatic checking and cut container release time from 48 hours to under 60 seconds.</p>
+          <p class="leading-relaxed">• <strong>Safety:</strong> Guaranteed zero duplicate payments and passed every financial check cleanly.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -5245,7 +5411,7 @@
             <span>💡</span> Điểm Mấu Chốt Khi Pitch Mở Đầu:
           </div>
           <p>
-            Nhấn mạnh ngay vào <strong>quy mô B2B (invoice từ $10k - $500k)</strong> và <strong>tác động kinh tế cụ thể ($25 triệu USD tiết kiệm/năm)</strong>. Bạn chứng minh được ngay mình có tư duy làm chủ hệ thống tài chính lớn chứ không chỉ code tính năng nhỏ.
+            Nhấn mạnh ngay vào <strong>quy mô đơn hàng B2B ($10k - $500k)</strong> và <strong>tác động kinh tế cụ thể ($25 triệu USD tiết kiệm/năm)</strong>. Cách diễn đạt tự nhiên như đang kể chuyện thực tế giúp nhà tuyển dụng thấy ngay tầm ảnh hưởng kỹ thuật gắn liền với giá trị kinh doanh.
           </p>
         </div>
       </div>
@@ -6245,6 +6411,8 @@
       extra18: 'full',
       extra19: 'full',
       extra20: 'full',
+      epay0: 'full',
+      epay1: 'full',
       appstudio: 'quick'
     };
 
