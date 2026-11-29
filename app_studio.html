@@ -814,6 +814,11 @@ tr:hover td { background: #f8fafc; }
           <span class="lang-en">Why We Rebuilt It (v1 vs v2)</span>
           <span class="lang-vi">Vì sao phải tách hệ thống (v1 vs v2)</span>
         </a>
+        <a href="#sec-services" class="toc-link">
+          <span class="toc-num">01B</span>
+          <span class="lang-en">Every Service &amp; How They Talk</span>
+          <span class="lang-vi">Toàn bộ Service &amp; Gọi chéo làm gì</span>
+        </a>
         <a href="#sec-door" class="toc-link">
           <span class="toc-num">02</span>
           <span class="lang-en">Front Door &amp; ID Card (Edge + Identity)</span>
@@ -917,9 +922,34 @@ tr:hover td { background: #f8fafc; }
         <div class="section-header">
           <span class="section-tag">CHAPTER 00</span>
           <h2 class="section-title">
-            <span class="lang-en">The Big Picture in 60 Seconds (4 Simple Blocks)</span>
-            <span class="lang-vi">Bức tranh toàn cảnh trong 60 giây (Nhớ đúng 4 khối)</span>
+            <span class="lang-en">System Goals &amp; The Big Picture in 60 Seconds</span>
+            <span class="lang-vi">Mục tiêu hệ thống &amp; Bức tranh 4 khối trong 60 giây</span>
           </h2>
+        </div>
+
+        <div class="problem-solution-grid">
+          <div class="ps-card solution">
+            <div class="ps-title">🎯 <span class="lang-vi">Mục tiêu #1 &amp; #2: Ra app nhanh + Đọc siêu tốc</span><span class="lang-en">Goals #1 &amp; #2: Fast App Launch + Zero-Lag Reads</span></div>
+            <ul class="lang-vi">
+              <li><strong>Ra app mới chỉ trong vài giờ:</strong> Không phải code lại Đăng nhập, Ví tiền, Chat AI hay CMS cho từng app — chỉ cần thêm cấu hình là dùng ngay.</li>
+              <li><strong>Chịu tải cực lớn:</strong> Nội dung tĩnh (ảnh, bài học, lá bài) xuất sẵn ra file rồi nạp vào RAM, 0 chạm Database khi user mở app.</li>
+            </ul>
+            <ul class="lang-en">
+              <li><strong>Launch apps in hours, not weeks:</strong> Reuse shared Auth, Coins, AI Chat, and CMS instead of rebuilding backends per app.</li>
+              <li><strong>Handle huge read traffic:</strong> Static content is pre-built into files and served straight from RAM with zero database queries.</li>
+            </ul>
+          </div>
+          <div class="ps-card analogy">
+            <div class="ps-title">🎯 <span class="lang-vi">Mục tiêu #3 &amp; #4: An toàn tiền/data + Đo lường chuẩn</span><span class="lang-en">Goals #3 &amp; #4: Safe Coins/Data + Clear Metrics</span></div>
+            <ul class="lang-vi">
+              <li><strong>Không thất thoát xu &amp; không lộ data chéo:</strong> Đặt cọc xu trước khi gọi AI, kiểm tra hóa đơn Store chặt chẽ, khóa tách dữ liệu từng app ngay trong Database.</li>
+              <li><strong>Hiểu hành vi &amp; doanh thu thực:</strong> Tự động gom log người dùng, quảng cáo và giao dịch về ClickHouse để xem Retention &amp; A/B Test.</li>
+            </ul>
+            <ul class="lang-en">
+              <li><strong>Protect money and privacy:</strong> Lock a coin deposit before calling AI, verify Apple/Google receipts cleanly, and isolate each app's rows in Postgres.</li>
+              <li><strong>Measure real growth:</strong> Collect app events and purchases into ClickHouse so Product teams track retention and A/B tests easily.</li>
+            </ul>
+          </div>
         </div>
 
         <div class="mental-anchor-box">
@@ -1199,7 +1229,146 @@ tr:hover td { background: #f8fafc; }
         </div>
       </section>
 
-      <!-- CHAPTER 02: EDGE + IDENTITY -->
+      <!-- CHAPTER 01B: COMPLETE SERVICE DIRECTORY & S2S INTERACTION MAP -->
+      <section id="sec-services">
+        <div class="section-header">
+          <span class="section-tag">CHAPTER 01B</span>
+          <h2 class="section-title">
+            <span class="lang-en">Complete Service Directory &amp; Why Services Call Each Other</span>
+            <span class="lang-vi">Toàn bộ các Service &amp; Service này gọi sang Service khác để làm gì?</span>
+          </h2>
+        </div>
+
+        <div class="subsection-title">
+          <span>📋</span>
+          <span class="lang-vi">1. Danh sách toàn bộ Service trong hệ thống &amp; Công dụng thực tế</span>
+          <span class="lang-en">1. Every Service in the Ecosystem &amp; What It Actually Does</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-vi">Tên Service</span><span class="lang-en">Service</span></th>
+                <th><span class="lang-vi">Ví von dễ nhớ</span><span class="lang-en">Simple Nickname</span></th>
+                <th><span class="lang-vi">Công dụng chính</span><span class="lang-en">Main Job</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Edge Proxy</strong><br><code>Nginx (Dev) / Traefik (Prod)</code></td>
+                <td>🛡️ <span class="lang-vi">Bảo vệ cổng chính</span><span class="lang-en">Front Gate Guard</span></td>
+                <td><span class="lang-vi">Nhận toàn bộ request từ ngoài vào, gắn mã quốc gia, chặn các đường dẫn nội bộ (<code>/admin</code>, <code>/internal</code>) trả 404, giữ nguyên URL cho mobile.</span><span class="lang-en">Terminates HTTPS, tags GeoIP country, blocks internal/admin URLs (404), and forwards mobile paths untouched.</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>identity-api</code></strong></td>
+                <td>🪪 <span class="lang-vi">Quầy phát thẻ VIP</span><span class="lang-en">ID Card Desk</span></td>
+                <td><span class="lang-vi">Cấp thẻ truy cập gắn với khóa riêng từng điện thoại, kiểm tra app thật từ Apple/Google, gắn đăng nhập Apple/Google, cấp mã hỗ trợ CSKH.</span><span class="lang-en">Issues device-bound passes, checks Google Play / Apple App Attest, handles Google/Apple sign-in linking, and creates support codes.</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>credit-api</code></strong><br><code>(api / worker / admin)</code></td>
+                <td>💰 <span class="lang-vi">Két sắt Xu &amp; Thu ngân</span><span class="lang-en">Coin Bank &amp; Cashier</span></td>
+                <td><span class="lang-vi">Quản lý ví xu, giữ đặt cọc xu khi chạy AI, kiểm tra hóa đơn mua gói IAP từ Apple/Google (đi qua Proxy riêng từng app), nhận webhook AppsFlyer &amp; chạy AI vẽ ảnh (AR Sketch).</span><span class="lang-en">Manages user coin balances, locks coin deposits for AI, checks Apple/Google receipts via per-app proxies, receives AppsFlyer events, and runs AR Sketch jobs.</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>cms-api</code> + <code>cms-portal</code></strong><br><code>(6 phần chạy song song)</code></td>
+                <td>🏭 <span class="lang-vi">Nhà máy soạn bài</span><span class="lang-en">Content Factory</span></td>
+                <td><span class="lang-vi">Web cho PO/Content soạn bài + cổng Import hàng loạt từ AI pipeline (<code>ingress-api</code>/<code>worker</code>), ký xác thực rồi xuất ra file tĩnh JSON + ảnh lên R2.</span><span class="lang-en">Admin web CMS + bulk AI import pipeline that validates, signs, and exports static JSON packs + media to Cloudflare R2.</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>content-gateway-*</code></strong><br><code>(11+ pod theo từng app)</code></td>
+                <td>⚡ <span class="lang-vi">Quầy phát tờ rơi (RAM)</span><span class="lang-en">RAM Leaflet Kiosks</span></td>
+                <td><span class="lang-vi">Mỗi app có 1 pod Go nhỏ gọn (<code>64–128MB</code>) nạp sẵn file từ R2 lên RAM, trả hàng triệu lượt tải hình nền, lá Tarot, bài học với <strong>0 lượt đụng Database</strong>.</span><span class="lang-en">Tiny per-app Go service loading R2 JSON snapshots into RAM to serve millions of reads with zero database load.</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>chat-api</code></strong><br><code>(api + noti-worker)</code></td>
+                <td>🤖 <span class="lang-vi">Phòng Chat AI đa năng</span><span class="lang-en">AI Chat Router</span></td>
+                <td><span class="lang-vi">Bọc ngoài OpenAI, Echo AI, AI Tarot... hỗ trợ gõ từng chữ (stream) hoặc trả 1 cục JSON, lọc từ ngữ độc hại, khóa chống gửi đúp trên Redis và lưu lịch sử chat riêng từng app.</span><span class="lang-en">Wraps OpenAI/Echo/Tarot AI with both streaming &amp; JSON modes, safety checks, Redis anti-duplicate locks, and isolated chat history.</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>noti-api</code></strong></td>
+                <td>🔔 <span class="lang-vi">Người đưa thư Push</span><span class="lang-en">Push Postman</span></td>
+                <td><span class="lang-vi">Lưu token thông báo của điện thoại và chạy hàng đợi gửi tin nhắn nhắc quay lại app qua Google FCM. Chỉ người trong nhà (Chat) gọi được.</span><span class="lang-en">Stores device push tokens and dispatches FCM reminders via an internal queue reachable only by Chat pods.</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>user-data-api</code></strong></td>
+                <td>🗄️ <span class="lang-vi">Tủ đồ lưu tiến trình</span><span class="lang-en">Cloud Save Locker</span></td>
+                <td><span class="lang-vi">Lưu tiến trình chơi game/học tập lên mây cho app (<code>speak-english</code>, <code>puzzle</code>), có kiểm tra phiên bản tránh ghi đè và tự dọn data cũ sau 180 ngày.</span><span class="lang-en">Saves cloud app progress with version checks to prevent overwrites, and auto-expires inactive guest saves after 180 days.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Admin Consoles (3 Web)</strong><br><code>identity / credit / cms</code></td>
+                <td>🖥️ <span class="lang-vi">Bàn điều khiển nội bộ</span><span class="lang-en">Staff Dashboards</span></td>
+                <td><span class="lang-vi">Web cho CSKH, PO và Dev tra mã hỗ trợ user, reset user test, kiểm tra ví/giao dịch và nhập nội dung — đăng nhập 1 lần qua Keycloak.</span><span class="lang-en">Internal portals for support, PMs, and devs to look up users, inspect coins, and manage content behind Keycloak SSO.</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>firebase-analytics-etl</code><br>+ <code>go-bi</code> + <code>VTMonet</code></strong></td>
+                <td>📊 <span class="lang-vi">Bộ phận đo lường &amp; Ads</span><span class="lang-en">Analytics &amp; Ads Stack</span></td>
+                <td><span class="lang-vi">App dùng <code>VTMonet</code> để chạy quảng cáo &amp; đo sự kiện, sau đó pipeline Go kéo log từ Firebase/BigQuery về ClickHouse để làm báo cáo Retention, LTV, A/B test.</span><span class="lang-en">Shared SDK manages ads and event tracking; our Go ETL syncs BigQuery events into ClickHouse for fast retention &amp; revenue BI.</span></td>
+              </tr>
+              <tr>
+                <td><strong>Legacy v1 + Hạ tầng</strong><br><code>ar-drawing / theme-widget</code></td>
+                <td>🧰 <span class="lang-vi">Đồ cũ giữ tương thích &amp; Nền</span><span class="lang-en">Legacy v1 &amp; Infra Base</span></td>
+                <td><span class="lang-vi">Giữ <code>ar-drawing-api</code> và <code>theme-widget-api</code> (v1) chạy bình thường cho bản build cũ; toàn bộ nền v2 dùng Postgres tách DB, Redis riêng, Vault, R2 và ArgoCD.</span><span class="lang-en">Legacy v1 services stay running for older builds while v2 services sit on isolated Postgres DBs, per-service Redis, R2, Vault, and ArgoCD.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="subsection-title">
+          <span>🔄</span>
+          <span class="lang-vi">2. Service này gọi sang Service khác để làm gì? (Toàn bộ đường nối chéo)</span>
+          <span class="lang-en">2. Who Calls Whom &amp; Why (Every Service-to-Service Link)</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th><span class="lang-vi">Luồng gọi chéo</span><span class="lang-en">Call Path</span></th>
+                <th><span class="lang-vi">Gọi để làm gì? (Giải thích đơn giản)</span><span class="lang-en">Why Does It Call?</span></th>
+                <th><span class="lang-vi">Cách bảo vệ</span><span class="lang-en">How It Is Protected</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>Chat</code> ➔ <code>Credit</code></strong></td>
+                <td><span class="lang-vi">Tạm giữ tiền đặt cọc trước khi hỏi AI (<code>Hold</code>), AI trả lời xong mới chốt trừ thật (<code>Capture</code>), nếu AI lỗi/timeout thì hoàn lại ví (<code>Release</code>).</span><span class="lang-en">Holds coin deposit before calling AI, captures on success, or releases right back if AI fails.</span></td>
+                <td><span class="lang-vi">Cổng nội bộ <code>:8081</code> + Token Pod Kubernetes (<code>credit-internal</code>)</span><span class="lang-en">Private port <code>:8081</code> + K8s Pod Token</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>Chat Worker</code> ➔ <code>Noti</code></strong></td>
+                <td><span class="lang-vi">Khi thấy người dùng ngưng học/chat lâu hoặc có sự kiện nhắc bài, Worker chạy ngầm nhờ Noti đẩy thông báo FCM về máy khách.</span><span class="lang-en">When inactive users need a reminder, Chat's background worker tells Noti to queue a push notification.</span></td>
+                <td><span class="lang-vi">Cổng nội bộ <code>:8081</code> + Token push riêng + Tường lửa NetworkPolicy</span><span class="lang-en">Private <code>:8081</code> + NetworkPolicy (Chat pods only)</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>Identity</code> ➔ <code>Credit</code></strong></td>
+                <td><span class="lang-vi">1) Hỏi kiểm tra trước khi khách đổi sang tài khoản Google/Apple mới để tránh mất xu đã mua.<br>2) Báo khi nhân viên bấm "Reset user" trên Dev hoặc khi hoàn tất liên kết tài khoản.</span><span class="lang-en">1) Checks if linking a store account would strand paid coins.<br>2) Notifies Credit when staff reset a test user or link accounts.</span></td>
+                <td><span class="lang-vi">Cổng nội bộ <code>:8081</code> + Token Pod Kubernetes</span><span class="lang-en">Private port <code>:8081</code> + K8s Pod Token</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>Identity</code> ➔ <code>Chat</code> &amp; <code>User Data</code></strong></td>
+                <td><span class="lang-vi">Khi user liên kết tài khoản hoặc bấm Xóa tài khoản, Identity phát lệnh đồng loạt sang Chat &amp; User Data để gộp lịch sử chat/tiến trình game hoặc xóa sạch dữ liệu (kèm ảnh trên R2).</span><span class="lang-en">Broadcasts account-merge or GDPR-delete hooks so Chat and Cloud Save merge history or erase rows and R2 files.</span></td>
+                <td><span class="lang-vi">Cổng nội bộ <code>:8081</code> + Tường lửa chỉ mở cho Identity</span><span class="lang-en">Private <code>:8081</code> + NetworkPolicy allowlist</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>Credit Worker</code> ➔ <code>Identity</code></strong></td>
+                <td><span class="lang-vi">Khi xác thực giao dịch Apple/Google chạy nền, Worker hỏi Identity xem máy này có lịch sử đáng ngờ không và tìm đúng chủ sở hữu giao dịch.</span><span class="lang-en">During background billing jobs, Credit asks Identity for device trust marks and linked store owners.</span></td>
+                <td><span class="lang-vi">Cổng nội bộ <code>:8081</code> + Token Pod (<code>identity-internal</code>)</span><span class="lang-en">Private <code>:8081</code> + K8s Pod Token</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>Credit / Chat / Save</code> ➔ <code>Identity JWKS</code></strong></td>
+                <td><span class="lang-vi">Không gọi mỗi request! Chỉ tải danh sách khóa công khai 1 lần rồi giữ trong RAM (từ R2 ở Prod / endpoint nội bộ ở Dev) để tự kiểm tra vé người dùng tại chỗ.</span><span class="lang-en">Zero per-request call! Downstream services cache Identity's public keys once from R2/cluster to verify tokens locally.</span></td>
+                <td><span class="lang-vi">Khóa công khai chỉ đọc + Verify chữ ký ES256</span><span class="lang-en">Read-only public keys + ES256 signature check</span></td>
+              </tr>
+              <tr>
+                <td><strong><code>CMS</code> ➔ <code>R2</code> ➔ <code>Gateway</code></strong></td>
+                <td><span class="lang-vi">CMS không gọi API sang Gateway mà đẩy file JSON đã đóng gói lên kho R2; các Gateway tự đọc file đó về RAM. Tách hoàn toàn để CMS bảo trì app vẫn đọc bình thường.</span><span class="lang-en">CMS publishes signed JSON files to R2; Gateways pull them into RAM independently with zero runtime coupling.</span></td>
+                <td><span class="lang-vi">CMS giữ quyền ghi R2; Gateway chỉ có quyền đọc</span><span class="lang-en">Write-only R2 token in CMS; read-only in Gateway</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
       <section id="sec-door">
         <div class="section-header">
           <span class="section-tag">CHAPTER 02</span>
