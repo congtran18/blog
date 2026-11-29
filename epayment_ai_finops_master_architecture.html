@@ -936,54 +936,86 @@ tr:hover td {
           </div>
           <div class="diagram-body">
             <pre class="mermaid">
-flowchart TB
-    subgraph S1["BLOCK 1: EDGE & IDENTITY GATEWAY (0.02ms JWKS)"]
-        Forwarder["🚢 Freight Forwarder Portal\n(React Micro-Frontend Shell)"]
-        APISIX["⚡ Apache APISIX Cloud-Native Gateway\n(GCP GKE • etcd Dynamic Watchers • In-Memory JWKS)"]
-        Forwarder -->|"1. HTTPS / OIDC PKCE"| APISIX
+flowchart TD
+    %% EXTERNAL TRAFFIC & CLIENT ENTRY
+    subgraph S0["🌐 INCOMING TRAFFIC & CLIENT ENTRY"]
+        direction LR
+        Forwarder["🚢 Freight Forwarder Portal
+(React Micro-Frontend Shell • OIDC PKCE)"]
+        BankRails["🏦 Domestic Partner Bank Rails
+(VietQR • HSBC • PromptPay • BOC NetBank)"]
     end
 
-    subgraph S2["BLOCK 2: FAST-PATH INGESTION & DISTRIBUTED MUTEX (4.2ms)"]
-        GoBroker["🚀 High-Throughput Go Broker\n(ep-webhook-broker • Native crypto/rsa)"]
-        RedisCluster[("🛡️ Redis Cluster (Upstash/GCP)\nDistributed Mutex MSETNX • 30s TTL")]
-        BankRails["🏦 Direct Domestic Bank Rails\n(VietQR • PromptPay • BOC NetBank)"]
-        
-        BankRails -->|"2. Instant Webhook (POST)"| APISIX
-        APISIX -->|"3. Stream Webhook"| GoBroker
-        GoBroker <-->|"4. Atomic Lock MSETNX"| RedisCluster
+    %% BLOCK 1
+    subgraph S1["⚡ BLOCK 1: EDGE & IDENTITY GATEWAY (0.02ms JWKS)"]
+        APISIX["⚡ Apache APISIX Cloud-Native Gateway
+• In-Memory Auth & JWKS Token Verification (0.02ms)
+• Dynamic Traffic Route & Rate Limiting (etcd dynamic watchers)"]
     end
 
-    subgraph S3["BLOCK 3: AI FINOPS & DISTRIBUTED SAGA ENGINE"]
-        Temporal["⏳ Temporal.io Workflow Orchestrator\n(14-Country Distributed Saga Engine)"]
-        AIPipeline["🤖 Multimodal AI FinOps Pipeline\n(C++ OpenCV 18ms • Vertex AI Flash 258ms • Redis Vector 1.2ms)"]
-        MongoAtlas[("🍃 MongoDB Atlas Replica Set\n(maxPoolSize=15 • Watertight Bulkheads)")]
-        
-        GoBroker -->|"5. Trigger Workflow Signal"| Temporal
-        Temporal <-->|"6. Extract WHT & Local Taxes"| AIPipeline
-        Temporal <-->|"7. Ledger Audit Chaining"| MongoAtlas
+    %% BLOCK 2
+    subgraph S2["🚀 BLOCK 2: FAST PAYMENT RECEIVER & MUTEX LOCK (4.2ms)"]
+        GoReceiver["🚀 High-Speed Go Payment Receiver
+(ep-webhook-broker • Native crypto/rsa 4.2ms)"]
+        RedisCluster[("🛡️ Redis Cluster Mutex Lock (Upstash/GCP)
+• Atomic MSETNX Anti-Double Spend • 30s TTL")]
+        GoReceiver <-->|"Atomic Mutex Lock"| RedisCluster
     end
 
-    subgraph S4["BLOCK 4: CORE ENTERPRISE ERP & MARITIME PORT TERMINAL"]
-        SAP["🏛️ SAP S/4HANA Core ERP\n(FI-AR Invoices • BRIM FICA • OData/RFC)"]
-        TOS["⚓ Port Terminal Operating System (TOS)\n(Cat Lai / Laem Chabang / Tanjung Pelepas)"]
-        TruckDriver["🚛 Truck Fleet & Cargo Gate-Out\n(Instant e-D/O Release < 60s)"]
-        
-        Temporal -->|"8. Post AR Clearing"| SAP
-        SAP -->|"9. 200 OK Clearing Validated"| Temporal
-        Temporal -->|"10. Issue Instant e-D/O"| TOS
-        TOS -->|"11. Gate-Out Container Barcode"| TruckDriver
+    %% BLOCK 3
+    subgraph S3["⏳ BLOCK 3: AI FINOPS & DISTRIBUTED SAGA ENGINE (258ms)"]
+        Temporal["⏳ Temporal.io Workflow Orchestrator
+(14-Country Distributed Saga Engine)"]
+        AIPipeline["🤖 Multimodal AI FinOps Tax Engine
+(C++ OpenCV 18ms • Gemini Flash 258ms • Redis Vector 1.2ms)"]
+        MongoAtlas[("🍃 MongoDB Atlas Session Store
+(maxPoolSize=15 • 15m Audit Trail Bulkheads)")]
+        Temporal <-->|"Extract WHT & Local Taxes"| AIPipeline
+        Temporal <-->|"Ledger Audit Chaining"| MongoAtlas
     end
 
-    classDef edge fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a;
-    classDef broker fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a;
-    classDef saga fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#0f172a;
-    classDef core fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#0f172a;
-    
-    class S1,Forwarder,APISIX edge;
-    class S2,GoBroker,RedisCluster,BankRails broker;
-    class S3,Temporal,AIPipeline,MongoAtlas saga;
-    class S4,SAP,TOS,TruckDriver core;
-            </pre>
+    %% BLOCK 4
+    subgraph S4["🏛️ BLOCK 4: CORE ENTERPRISE ERP & MARITIME PORT TERMINAL (< 60s)"]
+        SAP["🏛️ SAP S/4HANA Core ERP
+(FI-AR Invoices • BRIM FICA • General Ledger Clearing)"]
+        TOS["⚓ Port Terminal Operating System (TOS)
+(Cat Lai / Hai Phong / Laem Chabang Barrier Gate)"]
+        SAP -->|"Debt Cleared (200 OK)"| TOS
+    end
+
+    %% PHYSICAL RELEASE OUTPUT
+    TruckDriver["🚛 Container Truck Fleet Gate-Out
+Physical Cargo & Container Released in < 60s! (Instant e-D/O QR)"]
+
+    %% UNIDIRECTIONAL CONNECTIONS (TOP-TO-BOTTOM, NO CROSSING)
+    Forwarder -->|"1. HTTPS / OIDC PKCE"| APISIX
+    BankRails -->|"2. Instant Webhook (POST)"| APISIX
+    APISIX -->|"3. Stream Verified Webhook"| GoReceiver
+    GoReceiver -->|"4. Dispatch Saga Signal"| Temporal
+    Temporal -->|"5. Post AR Debt Clearing"| SAP
+    TOS -->|"6. Lift Gate Barrier"| TruckDriver
+
+    %% INVISIBLE RANK CONSTRAINTS (Forces 100% straight vertical alignment)
+    APISIX ~~~ GoReceiver
+    RedisCluster ~~~ Temporal
+    AIPipeline ~~~ SAP
+    MongoAtlas ~~~ SAP
+
+    %% STYLING
+    classDef s0 fill:#f8fafc,stroke:#64748b,stroke-width:1.5px,color:#0f172a;
+    classDef s1 fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a;
+    classDef s2 fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#0f172a;
+    classDef s3 fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#0f172a;
+    classDef s4 fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#0f172a;
+    classDef out fill:#ecfdf5,stroke:#059669,stroke-width:2.5px,color:#065f46;
+
+    class S0,Forwarder,BankRails s0;
+    class S1,APISIX s1;
+    class S2,GoReceiver,RedisCluster s2;
+    class S3,Temporal,AIPipeline,MongoAtlas s3;
+    class S4,SAP,TOS s4;
+    class TruckDriver out;
+          </pre>
           </div>
         </div>
 
