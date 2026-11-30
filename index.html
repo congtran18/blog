@@ -464,6 +464,90 @@
     <!-- TAB 2: DỰ ÁN TÂM ĐẮC NHẤT (PROUDEST PROJECT) -->
     <!-- ============================================================== -->
     <section id="tab-proudest" class="tab-pane hidden space-y-6">
+
+      <!-- MODE SWITCHER FOR PROJECT TAB 2 (CARDS VS SEAMLESS PITCH) -->
+      <div class="bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 p-1 rounded-2xl shadow-md">
+        <div class="bg-white dark:bg-slate-900 rounded-[14px] p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🎤</span>
+            <div>
+              <div class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                Chế Độ Trình Bày 3 Dự Án Tâm Đắc (ONE E-Payment • 4SCAMPAIGN • Data Engine)
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                Chọn chế độ liền mạch nếu muốn kể trọn câu chuyện 3 dự án liên tiếp hoặc luyện từng câu dễ nhớ
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700 shrink-0">
+            <button onclick="switchProjectViewMode('proudest', 'cards')" id="proudest-mode-btn-cards" class="version-pill active px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
+              📑 Xem Từng Dự Án Riêng
+            </button>
+            <button onclick="switchProjectViewMode('proudest', 'seamless')" id="proudest-mode-btn-seamless" class="version-pill px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
+              🎤 Thuyết Trình Liền Mạch 3 Dự Án
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEAMLESS 3-PROJECT WALKTHROUGH VIEW -->
+      <div id="proudest-presentation-view" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border-2 border-indigo-500/40 dark:border-indigo-400/30 shadow-md space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-700">
+                🎤 Seamless Portfolio Story • 3 Flagship Projects Connected A–Z
+              </span>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1.5">
+                Bài Nói Liền Mạch Kết Nối Cả 3 Dự Án (Giọng Kể Senior PO 10 Năm, Dễ Hiểu)
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="btn-speak-proudest-seamless" onclick="toggleSeamlessPlay('proudest')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm cursor-pointer">
+                <span>🔊 Nghe đọc trọn 3 dự án</span>
+              </button>
+              <button onclick="copySeamlessText('proudest')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+                📋 Copy trọn bài
+              </button>
+              <button onclick="toggleProjectCues('proudest')" class="px-3.5 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-bold border border-indigo-200 dark:border-indigo-800 transition cursor-pointer">
+                🇻🇳 Ẩn/Hiện ghi chú Việt
+              </button>
+            </div>
+          </div>
+
+          <div id="proudest-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
+            <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2">
+              <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1️⃣ Dự án 1: Global E-Payment Platform (ONE — Tiết kiệm $25M &amp; Mở cảng &lt; 60s)</div>
+              <p class="seamless-para leading-relaxed">
+                "Across my career, three projects truly define how I turn messy business bottlenecks into fast, reliable products. First is the Global E-Payment Platform at Ocean Network Express across 14 countries. Shipping customers pay 10,000 to 500,000 dollars per bill, yet used to wait two to three days for manual bank and tax paper checks while trucks idled outside port gates. We skipped costly 3-percent card middlemen and linked straight to local banks like HSBC and VietQR—saving 25 million dollars every year. Then we built a fast Go service checking bank alerts in 4.2 milliseconds with Redis safety locks, paired with Gemini AI reading tax photos in 258 milliseconds, and Temporal tracking every step into SAP so containers roll out of the port in under 60 seconds.
+              </p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-950/60 border border-purple-200/70 dark:border-purple-900/40 space-y-2">
+              <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 no-speech">2️⃣ Dự án 2: 4SCAMPAIGN (Nhật Bản — 100,000 cuộc gọi tự động &amp; IVR thời gian thực)</div>
+              <p class="seamless-para leading-relaxed">
+                Second is 4SCAMPAIGN, an automated outbound phone and voice-menu platform built for major companies in Japan. Clients needed to reach up to 100,000 people quickly for payment reminders and surveys, and respond live when listeners pressed phone keys. Dumping all calls at once would overload phone carriers, so we paced outgoing calls smoothly with RabbitMQ queues and Redis speed limits, accepted carrier call updates in under 10 milliseconds, linked our Node call service to Python analytics via gRPC cutting delay by 30 percent, moved millions of old logs with zero downtime, and archived 50,000 call recordings to cheaper cloud storage cutting bills by 35 percent.
+              </p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2">
+              <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3️⃣ Dự án 3: Data Engine (50+ apps, BigQuery ➔ ClickHouse giảm 40x dung lượng &amp; &lt; 70ms)</div>
+              <p class="seamless-para leading-relaxed">
+                And third is our Firebase to ClickHouse Data Engine powering analytics for about 50 mobile apps with over 4 million events every day. Previously, dumping raw JSON into Postgres made dashboards wait over 20 seconds and exploded storage costs. So I led a redesign that unpacked raw blobs into clean ClickHouse columns, buffered 50,000 rows safely in Go memory so network hiccups never timed out writes, swapped daily tables cleanly in 15 milliseconds with zero locks, and auto-healed late historical data. Storage shrank nearly 40 times—down to 76 bytes per row—and dashboards dropped from 20-second timeouts to under 70 milliseconds. Together, those three platforms prove I focus on real business savings, rock-solid speed, and clean end-to-end ownership."
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-between items-center border-t border-slate-100 dark:border-slate-800 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">💡 Nói liền mạch 3 dự án trong ~2.5 phút hoặc quay lại xem chi tiết từng dự án.</span>
+            <button onclick="switchProjectViewMode('proudest', 'cards')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold transition cursor-pointer">
+              📑 Quay lại từng dự án riêng
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARDS VIEW WRAPPER (TAB 2 PROUDEST) -->
+      <div id="proudest-cards-view" class="space-y-6">
+
       
       <!-- Key Metrics -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -783,6 +867,8 @@
         </details>
 
       </div>
+
+      </div><!-- END proudest-cards-view -->
 
     </section>
 
@@ -5102,10 +5188,10 @@
             </div>
           </div>
           <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700 shrink-0">
-            <button onclick="switchEpayViewMode('cards')" id="epay-mode-btn-cards" class="version-pill active px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
+            <button onclick="switchProjectViewMode('epay', 'cards')" id="epay-mode-btn-cards" class="version-pill active px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
               📑 Từng Phần Chi Tiết (19.0 – 19.10)
             </button>
-            <button onclick="switchEpayViewMode('seamless')" id="epay-mode-btn-seamless" class="version-pill px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
+            <button onclick="switchProjectViewMode('epay', 'seamless')" id="epay-mode-btn-seamless" class="version-pill px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
               🎤 Thuyết Trình Liền Mạch A-Z (Full)
             </button>
           </div>
@@ -5217,7 +5303,7 @@
 
           <div class="pt-2 flex justify-between items-center border-t border-slate-100 dark:border-slate-800 text-xs">
             <span class="text-slate-500 dark:text-slate-400">💡 Đang ở chế độ thuyết trình liền mạch — mọi phần đã ghép trọn thành 1 bài nói thống nhất.</span>
-            <button onclick="switchEpayViewMode('cards')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold transition cursor-pointer">
+            <button onclick="switchProjectViewMode('epay', 'cards')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold transition cursor-pointer">
               📑 Quay lại từng phần chi tiết
             </button>
           </div>
@@ -6285,6 +6371,105 @@
         </div>
       </div>
 
+
+      <!-- MODE SWITCHER: CARDS VS SEAMLESS FULL A-Z PRESENTATION (TAB 20) -->
+      <div class="bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-600 p-1 rounded-2xl shadow-md">
+        <div class="bg-white dark:bg-slate-900 rounded-[14px] p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🎤</span>
+            <div>
+              <div class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                Chọn Chế Độ Ôn &amp; Trình Bày Dự Án App Studio
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                Chuyển sang chế độ liền mạch để thuyết trình trọn vẹn A–Z toàn bộ kiến trúc 10+ app mobile trong 3 phút
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700 shrink-0">
+            <button onclick="switchProjectViewMode('appstudio', 'cards')" id="appstudio-mode-btn-cards" class="version-pill active px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
+              📑 Khối &amp; Tóm Tắt Nhanh
+            </button>
+            <button onclick="switchProjectViewMode('appstudio', 'seamless')" id="appstudio-mode-btn-seamless" class="version-pill px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
+              🎤 Thuyết Trình Liền Mạch A-Z (Full)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEAMLESS APP STUDIO PRESENTATION VIEW -->
+      <div id="appstudio-presentation-view" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border-2 border-indigo-500/40 dark:border-indigo-400/30 shadow-md space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-700">
+                🎤 Seamless Full-Project Keynote • App Studio Platform A–Z
+              </span>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1.5">
+                Bài Thuyết Trình Liền Mạch Dự Án App Studio (Giọng Kể Senior PO 10 Năm Kinh Nghiệm)
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Phủ trọn 100% dịch vụ &amp; chức năng trong hệ sinh thái 10+ app mobile bằng tiếng Anh thông dụng dễ nhớ • Bấm <strong>Nghe đọc trọn bài</strong> hoặc bấm từng câu bất kỳ.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="btn-speak-appstudio-seamless" onclick="toggleSeamlessPlay('appstudio')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm cursor-pointer">
+                <span>🔊 Nghe đọc trọn bài A-Z</span>
+              </button>
+              <button onclick="copySeamlessText('appstudio')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+                📋 Copy trọn bài
+              </button>
+              <button onclick="toggleProjectCues('appstudio')" class="px-3.5 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-bold border border-indigo-200 dark:border-indigo-800 transition cursor-pointer">
+                🇻🇳 Ẩn/Hiện ghi chú Việt
+              </button>
+            </div>
+          </div>
+
+          <div id="appstudio-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
+            <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2">
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1️⃣ Mở màn &amp; Bài toán 10+ Mobile Apps (Từ v1 chậm chạp ➔ v2 lắp ghép như Lego)</div>
+              <p class="seamless-para leading-relaxed">
+                "Imagine trying to launch ten completely different mobile apps—AI Tarot, AR Drawing, English Speaking coaches, and Wallpapers—all with one lean backend team. In our old setup, every single new app meant copying backend code, setting up a fresh database, and rebuilding login, coins, and notifications from scratch. Every bug had to be fixed ten times. So we stepped back and built one shared, plug-and-play platform—so launching app number eleven takes just configuration, not months of duplicated work.
+              </p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">2️⃣ Tách 2 cửa Mobile/Admin &amp; Vé khóa từng điện thoại (DPoP + Offline JWKS)</div>
+              <p class="seamless-para leading-relaxed">
+                Here is how the whole platform runs from front door to cloud backup. First, at our Front Door, we strictly separate public mobile traffic from internal staff dashboards onto different domains—and we never rewrite mobile URLs, because every device proves its identity by signing the exact URL path with its own private phone key, called DPoP. Our Identity service also checks real Apple and Google app safety proofs, then gives the phone a short access pass. And here is the neat trick: other services never slow down calling Identity back on every tap. They simply check those passes offline using public keys published on Cloudflare R2.
+              </p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2">
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3️⃣ Nhà máy nội dung CMS &amp; Đọc thẳng từ RAM (0 chạm Database)</div>
+              <p class="seamless-para leading-relaxed">
+                Second, look at how we keep content reads lightning fast even when millions of users open an app at once. Editors write lessons, drawings, or tarot cards in one central CMS. Once approved, it packs everything into a signed snapshot file on Cloudflare R2. Then lightweight Go reading kiosks—one per app—load that snapshot straight into memory. When phones ask for content, the kiosk answers instantly straight from RAM with zero database queries!
+              </p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/40 dark:bg-slate-950/60 border border-violet-200/70 dark:border-violet-900/40 space-y-2">
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">4️⃣ Đặt cọc xu AI (Hold/Capture/Release), Chat AI an toàn, Noti &amp; Lưu tiến trình</div>
+              <p class="seamless-para leading-relaxed">
+                Third, our live service layer handles AI chat, coin wallets, notifications, and cloud saves cleanly. Before a user talks to AI, we snap a quick Redis spam lock and idempotency key so a flaky Wi-Fi tap never charges twice. Then our Coin service puts a temporary hold on coins first, runs safety checks to block unsafe prompts under Apple store rules, streams the AI answer live, and only takes the coins once the reply succeeds—or unlocks the coins right back immediately if the AI fails. When users buy coins on Apple or Google stores, dedicated verification proxies confirm every receipt before adding balance. Meanwhile, our Notification service sends push alerts with smart rate limits, and our User Data service saves drawings and progress safely using version checks.
+              </p>
+            </div>
+            <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 dark:bg-slate-950/60 border border-amber-200/70 dark:border-amber-900/40 space-y-2">
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">5️⃣ Cô lập Database theo từng app, Backup 02:30 sáng, ClickHouse BI &amp; GitOps</div>
+              <p class="seamless-para leading-relaxed">
+                Finally, every service owns its own isolated Postgres database and Redis, and inside shared tables Postgres automatically locks rows by App ID so one app can never peek at another app's data. Internal calls use short-lived cluster passes behind tight network walls. Cloudflare R2 handles five clean jobs—content snapshots, user images, public verification keys, app configs, and nightly 2:30 AM backups. Product metrics flow smoothly into ClickHouse for clear retention dashboards, and every code push rolls out safely through GitLab CI, secret vaults, and ArgoCD. In short, one clean platform powers ten-plus apps fast, safely, and at low cost."
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-between items-center border-t border-slate-100 dark:border-slate-800 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">💡 Đang ở chế độ thuyết trình liền mạch App Studio A–Z.</span>
+            <button onclick="switchProjectViewMode('appstudio', 'cards')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold transition cursor-pointer">
+              📑 Quay lại từng khối chi tiết
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARDS VIEW WRAPPER (APP STUDIO) -->
+      <div id="appstudio-cards-view" class="space-y-6">
+
       <!-- 4-Block Plain Analogy Grid -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -6381,6 +6566,8 @@
           </div>
         </div>
       </div>
+
+      </div><!-- END appstudio-cards-view -->
 
     </section>
 
@@ -6861,11 +7048,12 @@
       activeUtterance = null;
       window._activeUtterance = null;
 
-      if (typeof isSeamlessPlaying !== 'undefined' && isSeamlessPlaying) {
-        isSeamlessPlaying = false;
+      if (typeof activeSeamlessKey !== 'undefined' && activeSeamlessKey) {
+        const prevKey = activeSeamlessKey;
+        activeSeamlessKey = null;
         seamlessQueueIdx = 0;
         document.querySelectorAll('.seamless-para.speaking-active').forEach(x => x.classList.remove('speaking-active'));
-        updateSeamlessBtnUI(false);
+        updateProjectSeamlessBtnUI(prevKey, false);
       }
       if (activeSpeakingSentenceEl) {
         activeSpeakingSentenceEl.classList.remove('speaking-active');
@@ -7983,17 +8171,17 @@
 
 
     // =========================================================================
-    // 🎤 SEAMLESS E-PAYMENT FULL A-Z PRESENTATION MODE & PARAGRAPH SEQUENCER
+    // 🎤 UNIFIED SEAMLESS PRESENTATION MODE (CHỈ DÀNH CHO CÁC TAB DỰ ÁN)
     // =========================================================================
-    let isSeamlessPlaying = false;
+    let activeSeamlessKey = null;
     let seamlessParagraphQueue = [];
     let seamlessQueueIdx = 0;
 
-    function switchEpayViewMode(mode) {
-      const cardsView = document.getElementById('epay-cards-view');
-      const presView = document.getElementById('epay-presentation-view');
-      const btnCards = document.getElementById('epay-mode-btn-cards');
-      const btnSeamless = document.getElementById('epay-mode-btn-seamless');
+    function switchProjectViewMode(key, mode) {
+      const cardsView = document.getElementById(`${key}-cards-view`);
+      const presView = document.getElementById(`${key}-presentation-view`);
+      const btnCards = document.getElementById(`${key}-mode-btn-cards`);
+      const btnSeamless = document.getElementById(`${key}-mode-btn-seamless`);
       if (!cardsView || !presView) return;
 
       stopSpeech();
@@ -8010,39 +8198,44 @@
       }
     }
 
-    function toggleSeamlessViCues() {
-      document.querySelectorAll('.epay-vi-cue').forEach(el => el.classList.toggle('hidden'));
+    // Backwards-compatible alias for Tab 19
+    function switchEpayViewMode(mode) { switchProjectViewMode('epay', mode); }
+
+    function toggleProjectCues(key) {
+      document.querySelectorAll(`.${key}-vi-cue`).forEach(el => el.classList.toggle('hidden'));
+    }
+    function toggleSeamlessViCues() { toggleProjectCues('epay'); }
+
+    function getProjectSeamlessParas(key) {
+      const box = document.getElementById(`${key}-seamless-script`);
+      return box ? Array.from(box.querySelectorAll('p.seamless-para')) : [];
     }
 
-    function getSeamlessParagraphs() {
-      const box = document.getElementById('epay-seamless-script');
-      if (!box) return [];
-      return Array.from(box.querySelectorAll('p.seamless-para'));
-    }
-
-    function copySeamlessEpay() {
-      const paras = getSeamlessParagraphs();
+    function copySeamlessText(key) {
+      const paras = getProjectSeamlessParas(key);
       const text = paras.map(p => (p.innerText || p.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n\n');
       if (!text) return;
       navigator.clipboard.writeText(text).then(() => {
         showAudioToast("📋 Đã copy trọn bài thuyết trình liền mạch A-Z!", 2500);
       });
     }
+    function copySeamlessEpay() { copySeamlessText('epay'); }
 
-    function updateSeamlessBtnUI(active) {
-      const btn = document.getElementById('btn-speak-epay-seamless');
+    function updateProjectSeamlessBtnUI(key, active) {
+      const btn = document.getElementById(`btn-speak-${key}-seamless`);
       if (!btn) return;
       if (active) {
+        if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.innerHTML;
         btn.innerHTML = '<span>⏹️ Dừng đọc trọn bài</span>';
         btn.classList.add('btn-speaking-active');
       } else {
-        btn.innerHTML = '<span>🔊 Nghe đọc trọn bài A-Z</span>';
+        btn.innerHTML = btn.dataset.origLabel || '<span>🔊 Nghe đọc trọn bài A-Z</span>';
         btn.classList.remove('btn-speaking-active');
       }
     }
 
     function playNextSeamlessPara() {
-      if (!isSeamlessPlaying || seamlessQueueIdx >= seamlessParagraphQueue.length) {
+      if (!activeSeamlessKey || seamlessQueueIdx >= seamlessParagraphQueue.length) {
         stopSpeech();
         return;
       }
@@ -8072,7 +8265,7 @@
       activeUtterance = utt;
       window._activeUtterance = utt;
       utt.onend = () => {
-        if (!isSeamlessPlaying) return;
+        if (!activeSeamlessKey) return;
         pEl.classList.remove('speaking-active');
         seamlessQueueIdx++;
         playNextSeamlessPara();
@@ -8085,23 +8278,26 @@
       if (s.paused) s.resume();
     }
 
-    function toggleSeamlessEpay() {
-      if (isSeamlessPlaying) {
+    function toggleSeamlessPlay(key) {
+      if (activeSeamlessKey === key) {
         stopSpeech();
         return;
       }
       unlockMobileAudio();
       stopSpeech();
-      const paras = getSeamlessParagraphs();
+      const paras = getProjectSeamlessParas(key);
       if (!paras.length) return;
       seamlessParagraphQueue = paras;
       seamlessQueueIdx = 0;
-      isSeamlessPlaying = true;
+      activeSeamlessKey = key;
       isSpeaking = true;
-      updateSeamlessBtnUI(true);
+      updateProjectSeamlessBtnUI(key, true);
       showAudioToast("🔊 Đang thuyết trình liền mạch từ đầu tới cuối... <span class='text-[10px] text-amber-300'>(Bấm lại để dừng)</span>", 3000);
       playNextSeamlessPara();
     }
+    function toggleSeamlessEpay() { toggleSeamlessPlay('epay'); }
+
+
 
     window.addEventListener('DOMContentLoaded', () => {
       initClickableSentences();

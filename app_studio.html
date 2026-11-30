@@ -815,6 +815,7 @@ tr:hover td { background: #f8fafc; }
         <span id="lang-text">English</span>
       </button>
       <button class="nav-btn" id="theme-toggle">🌓 Theme</button>
+            <button class="nav-btn" id="seamless-pitch-toggle" style="border-color: #4f46e5; color: #4f46e5; font-weight: 700;" title="Switch to uninterrupted A-Z interview pitch">🎤 <span class="lang-en">Full A-Z Pitch</span><span class="lang-vi">Thuyết Trình Liền Mạch</span></button>
       <button class="nav-btn" id="toggle-all-qa">📖 <span class="lang-en">Expand All Q&A</span><span class="lang-vi">Mở toàn bộ Q&A</span></button>
       <a href="architecture.html" class="nav-btn">🚢 E-Payment</a>
       <a href="s4campaign.html" class="nav-btn">📞 S4 Voice</a>
@@ -942,7 +943,74 @@ tr:hover td { background: #f8fafc; }
             </div>
           </div>
         </div>
+        <div class="no-speech" style="margin-top: 1.5rem; padding-top: 1.15rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+          <div style="font-size: 0.9rem; color: var(--text-secondary);">
+            <span class="lang-en">🎤 <strong>Preparing for an interview?</strong> Switch to uninterrupted A–Z storytelling mode (plain everyday English, zero tough jargon).</span>
+            <span class="lang-vi">🎤 <strong>Đang luyện trả lời phỏng vấn?</strong> Bấm để chuyển sang bài thuyết trình liền mạch từ A–Z toàn bộ kiến trúc 10+ app (tiếng Anh bình dân dễ nhớ).</span>
+          </div>
+          <button type="button" onclick="togglePageSeamlessMode(true)" style="cursor: pointer; background: linear-gradient(135deg, #4f46e5, #0284c7); color: #ffffff; border: none; padding: 0.65rem 1.15rem; border-radius: 0.6rem; font-weight: 700; font-size: 0.875rem; box-shadow: var(--shadow-sm);">
+            🎤 <span class="lang-en">Enter Seamless A–Z Pitch Mode</span><span class="lang-vi">Mở Chế Độ Thuyết Trình Liền Mạch A–Z</span>
+          </button>
+        </div>
       </div>
+
+
+      <!-- SEAMLESS FULL A-Z PRESENTATION VIEW (APP STUDIO) -->
+      <div id="page-presentation-view" style="display: none; background: var(--bg-surface); border: 2px solid #4f46e5; border-radius: 1rem; padding: 2rem; box-shadow: var(--shadow-md); margin-bottom: 2.5rem;">
+        <div class="no-speech" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle);">
+          <div>
+            <span style="display: inline-block; background: rgba(79, 70, 229, 0.12); color: #4f46e5; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;">
+              <span class="lang-en">Seamless Interview Pitch • App Studio A–Z</span>
+              <span class="lang-vi">Thuyết Trình Liền Mạch • App Studio A–Z</span>
+            </span>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem;">
+              <span class="lang-en">Complete App Studio Story (Plain Everyday English)</span>
+              <span class="lang-vi">Bài Kể Chuyện Liền Mạch Hệ Sinh Thái 10+ App Mobile</span>
+            </h2>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button type="button" id="btn-page-seamless-speak" onclick="togglePageSeamlessSpeech()" style="cursor: pointer; background: #059669; color: #ffffff; border: none; padding: 0.6rem 1rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem;">
+              🔊 <span class="lang-en">Listen Full A–Z Pitch</span><span class="lang-vi">Nghe đọc trọn bài A–Z</span>
+            </button>
+            <button type="button" onclick="copyPageSeamless()" style="cursor: pointer; background: var(--bg-surface-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); padding: 0.6rem 0.9rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem;">
+              📋 <span class="lang-en">Copy Script</span><span class="lang-vi">Copy trọn bài</span>
+            </button>
+            <button type="button" onclick="togglePageSeamlessMode(false)" style="cursor: pointer; background: var(--bg-surface-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); padding: 0.6rem 0.9rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem;">
+              📑 <span class="lang-en">Back to Chapters</span><span class="lang-vi">Quay lại Các Chương</span>
+            </button>
+          </div>
+        </div>
+        <div id="page-seamless-body" style="display: flex; flex-direction: column; gap: 1.15rem; font-size: 1.02rem; line-height: 1.75; color: var(--text-primary);">
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #4f46e5;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.4rem;">1. Hook &amp; The 10+ Apps Challenge (v1 vs v2)</div>
+            <p class="page-seamless-para lang-en">"Imagine launching ten completely different mobile apps—AI Tarot, AR Drawing, English Speaking coaches, and Wallpapers—all with one small backend team. Under our old setup, every new app meant copying backend code, building a new database, and fixing every bug ten times. So we stepped back and built one shared plug-and-play platform—making app number eleven launch smoothly with simple configuration.</p>
+            <p class="page-seamless-para lang-vi">"Hãy tưởng tượng một team backend tinh gọn phải vận hành cùng lúc hơn 10 app hoàn toàn khác nhau: AI Tarot, AR Drawing, Speak English, Hình nền... Ngày trước cứ mở 1 app mới là phải copy code, dựng database mới, sửa 1 lỗi mất tới 10 lần. Vì vậy chúng tôi xây dựng chung một nền tảng lắp ghép dạng Lego để mở app thứ 11 chỉ cần cấu hình chứ không phải code lại từ đầu.</p>
+          </div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0284c7;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">2. Door Split, DPoP Phone Locks &amp; Offline Keys</div>
+            <p class="page-seamless-para lang-en">First, at our Front Door, we split public mobile traffic from internal staff tools onto separate domains—and never rewrite mobile URLs so device-bound DPoP signatures locked to each phone's private key always match. Identity verifies real Apple and Google app safety proofs, issues short access passes, and every other service checks them offline using public keys on Cloudflare R2.</p>
+            <p class="page-seamless-para lang-vi">Thứ nhất tại Cửa Trước, hệ thống tách riêng tên miền cho Mobile (gw-fuel) và Admin (fuel), đặc biệt không bao giờ viết lại đường dẫn URL mobile để chữ ký khóa chặt theo chiếc điện thoại (DPoP) luôn khớp. Phòng Identity kiểm tra chứng nhận app thật từ Apple/Google rồi phát vé ngắn hạn, còn mọi phòng ban khác chỉ việc tự soi vé offline bằng file khóa công khai trên R2.</p>
+          </div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #059669;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.4rem;">3. Content Factory &amp; Straight-from-RAM Reading</div>
+            <p class="page-seamless-para lang-en">Second, our Content Factory keeps reads lightning fast. Editors build lessons and drawings inside one central CMS, then pack them into signed static files on Cloudflare R2. Lightweight per-app Go gateways load those files straight into memory—serving millions of mobile reads directly from RAM with zero database queries.</p>
+            <p class="page-seamless-para lang-vi">Thứ hai ở Nhà máy Nội dung, Admin soạn bài xong sẽ đóng gói thành file JSON tĩnh đẩy lên Cloudflare R2. Mỗi app có một quầy phát gọn nhẹ bằng Go nạp sẵn file đó lên RAM để trả lời hàng triệu lượt mở app ngay tức thì mà không bao giờ chạm tới Database.</p>
+          </div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #7c3aed;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.4rem;">4. Coin Hold/Capture, Safe AI Chat, Push Alerts &amp; Cloud Save</div>
+            <p class="page-seamless-para lang-en">Third, live services power coins, AI chat, alerts, and user saves. Before calling AI, we snap a Redis spam lock and idempotency key, place a temporary coin deposit hold, check safety filters under Apple rules, stream the AI reply, and take coins only on success—or refund right away on error. Store purchases verify through isolated per-app proxies, while notifications manage push delivery and User Data protects drawings with version checks.</p>
+            <p class="page-seamless-para lang-vi">Thứ ba là khu dịch vụ động gồm Ví xu, Chat AI, Thông báo và Lưu tiến trình. Trước khi gọi AI, hệ thống khóa spam trên Redis và đặt cọc xu trước (Hold), lọc nội dung an toàn theo luật Apple 1.2, trả lời xong mới trừ xu (Capture) hoặc lỗi thì trả lại ngay (Release). Hóa đơn mua xu Store được xác thực qua proxy riêng từng app, kèm hệ thống gửi thông báo và lưu đám mây an toàn.</p>
+          </div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #d97706;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.4rem;">5. Postgres Row Isolation, R2 Backups, ClickHouse BI &amp; GitOps</div>
+            <p class="page-seamless-para lang-en">Finally, every service owns its own Postgres and Redis, with Row-Level Security locking every app inside its own lane. Cloudflare R2 handles snapshots, images, public keys, configs, and nightly 2:30 AM backups. Analytics flow into ClickHouse for clear retention boards, while GitLab CI, Vault, and ArgoCD automate safe zero-downtime releases across all ten-plus apps."</p>
+            <p class="page-seamless-para lang-vi">Cuối cùng, mỗi dịch vụ sở hữu Postgres và Redis riêng kèm khóa theo từng dòng theo App ID (RLS) nên dữ liệu app nào nằm gọn app đó. Cloudflare R2 gánh đủ 5 vai trò kể cả backup 02:30 sáng. Số liệu chảy vào ClickHouse để làm báo cáo tăng trưởng và toàn bộ code được đẩy tự động qua GitLab CI, Vault và ArgoCD."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NORMAL CHAPTERS WRAPPER -->
+      <div id="page-chapters-wrapper">
 
       <!-- CHAPTER 00: BIG PICTURE -->
       <section id="sec-bigpicture">
@@ -2107,6 +2175,7 @@ sequenceDiagram
         </div>
       </section>
 
+      </div><!-- END page-chapters-wrapper -->
     </main>
   </div>
 
@@ -2279,6 +2348,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function stopSpeech() {
     if (synth) { try { if (synth.speaking || synth.pending) synth.cancel(); } catch (e) {} }
+    if (typeof isPageSeamlessPlaying !== 'undefined' && isPageSeamlessPlaying) { isPageSeamlessPlaying = false; pageSeamlessIdx = 0; document.querySelectorAll('.page-seamless-para.speaking-active').forEach(x => x.classList.remove('speaking-active')); updatePageSeamlessBtn(false); }
     if (activeSpeakingEl) { activeSpeakingEl.classList.remove('speaking-active'); activeSpeakingEl = null; }
     activeUtterance = null;
   }
@@ -2503,6 +2573,90 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+
+  let isPageSeamlessPlaying = false;
+  let pageSeamlessQueue = [];
+  let pageSeamlessIdx = 0;
+
+  window.togglePageSeamlessMode = function(enable) {
+    const pres = document.getElementById('page-presentation-view');
+    const wrap = document.getElementById('page-chapters-wrapper');
+    const navBtn = document.getElementById('seamless-pitch-toggle');
+    if (!pres || !wrap) return;
+    stopSpeech();
+    const isNowOn = (typeof enable === 'boolean') ? enable : (pres.style.display === 'none');
+    if (isNowOn) {
+      pres.style.display = 'block';
+      wrap.style.display = 'none';
+      if (navBtn) { navBtn.style.background = '#4f46e5'; navBtn.style.color = '#ffffff'; }
+      pres.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      pres.style.display = 'none';
+      wrap.style.display = 'block';
+      if (navBtn) { navBtn.style.background = ''; navBtn.style.color = '#4f46e5'; }
+    }
+  };
+
+  function updatePageSeamlessBtn(active) {
+    const btn = document.getElementById('btn-page-seamless-speak');
+    if (!btn) return;
+    const isViMode = (document.body.getAttribute('data-lang') || 'vi') === 'vi';
+    if (active) {
+      btn.innerHTML = isViMode ? '⏹️ Dừng đọc trọn bài' : '⏹️ Stop Full Pitch';
+      btn.style.background = '#d97706';
+    } else {
+      btn.innerHTML = '🔊 <span class="lang-en">Listen Full A–Z Pitch</span><span class="lang-vi">Nghe đọc trọn bài A–Z</span>';
+      btn.style.background = '#059669';
+    }
+  }
+
+  function getActivePageParas() {
+    const lang = (document.body.getAttribute('data-lang') || 'vi') === 'vi' ? 'lang-vi' : 'lang-en';
+    const body = document.getElementById('page-seamless-body');
+    return body ? Array.from(body.querySelectorAll(`p.page-seamless-para.${lang}`)) : [];
+  }
+
+  window.copyPageSeamless = function() {
+    const text = getActivePageParas().map(p => (p.innerText || p.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n\n');
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => showAudioToast("📋 Đã copy trọn bài thuyết trình App Studio A–Z!", 2500));
+  };
+
+  function playNextPagePara() {
+    if (!isPageSeamlessPlaying || pageSeamlessIdx >= pageSeamlessQueue.length) { stopSpeech(); return; }
+    const pEl = pageSeamlessQueue[pageSeamlessIdx];
+    document.querySelectorAll('.page-seamless-para.speaking-active').forEach(x => x.classList.remove('speaking-active'));
+    pEl.classList.add('speaking-active');
+    pEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const text = (pEl.innerText || pEl.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!synth || !text) { pageSeamlessIdx++; playNextPagePara(); return; }
+    const forVi = isVietnamese(text);
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = forVi ? 'vi-VN' : 'en-US';
+    utt.rate = selectedSpeechRate;
+    const v = getBestVoice(forVi);
+    if (v) { utt.voice = v; utt.lang = v.lang || utt.lang; }
+    activeUtterance = utt; window._activeUtterance = utt;
+    utt.onend = () => { if (!isPageSeamlessPlaying) return; pEl.classList.remove('speaking-active'); pageSeamlessIdx++; playNextPagePara(); };
+    utt.onerror = () => { pEl.classList.remove('speaking-active'); stopSpeech(); };
+    synth.speak(utt);
+    if (synth.paused) synth.resume();
+  }
+
+  window.togglePageSeamlessSpeech = function() {
+    if (isPageSeamlessPlaying) { stopSpeech(); return; }
+    stopSpeech();
+    const paras = getActivePageParas();
+    if (!paras.length) return;
+    pageSeamlessQueue = paras; pageSeamlessIdx = 0; isPageSeamlessPlaying = true;
+    updatePageSeamlessBtn(true);
+    showAudioToast("🔊 Đang đọc liền mạch trọn bài App Studio A–Z...", 2800);
+    playNextPagePara();
+  };
+
+  const navToggleBtn = document.getElementById('seamless-pitch-toggle');
+  if (navToggleBtn) navToggleBtn.addEventListener('click', () => window.togglePageSeamlessMode());
 
   if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = () => { getBestVoice(false); getBestVoice(true); };

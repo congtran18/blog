@@ -1067,6 +1067,9 @@ tr:hover td {
       <a href="s4campaign.html" class="btn" style="border: 1px solid #cbd5e1; font-weight: 600;" title="Xem Kiến trúc S4 Campaign (Telephony &amp; IVR)">
         <span>📞</span> S4 Campaign Arch
       </a>
+            <button class="btn" id="seamless-pitch-toggle" style="border: 1.5px solid #059669; color: #059669; font-weight: 700;" title="Switch to uninterrupted full-project pitch">
+        <span>🎤</span> Full A–Z Pitch Mode
+      </button>
       <button id="toggle-interview-mode" class="btn btn-purple" title="Highlight all spoken scripts &amp; interview Q&amp;As">
         <span>🎙️</span> Interview Rehearsal Mode
       </button>
@@ -1116,6 +1119,58 @@ tr:hover td {
     <main class="main-content">
 
       <!-- Hero Header Card -->
+      
+      <!-- SEAMLESS FULL A-Z PRESENTATION VIEW (HIDDEN BY DEFAULT) -->
+      <div id="page-presentation-view" style="display: none; background: #ffffff; border: 2px solid #059669; border-radius: 1rem; padding: 2rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); margin-bottom: 2rem;">
+        <div class="no-speech" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.15rem; margin-bottom: 1.35rem; border-bottom: 1px solid #e2e8f0;">
+          <div>
+            <span style="display: inline-block; background: rgba(124, 58, 237, 0.1); color: #059669; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">
+              🎤 Seamless Pitch Mode • Data Engine A–Z
+            </span>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 0.45rem;">Complete Data Engine Story (Plain Everyday English)</h2>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button type="button" id="btn-page-seamless-speak" onclick="togglePageSeamlessSpeech()" class="btn" style="background: #059669; color: #ffffff; border-color: #059669;">
+              🔊 Listen Full A–Z Pitch
+            </button>
+            <button type="button" onclick="copyPageSeamless()" class="btn">
+              📋 Copy Script
+            </button>
+            <button type="button" onclick="document.querySelectorAll('.page-vi-cue').forEach(e=>e.style.display=(e.style.display==='none'?'block':'none'))" class="btn">
+              🇻🇳 Toggle VI Cues
+            </button>
+            <button type="button" onclick="togglePageSeamlessMode(false)" class="btn">
+              📑 Back to Diagrams
+            </button>
+          </div>
+        </div>
+        <div id="page-seamless-body" style="display: flex; flex-direction: column; gap: 1rem; font-size: 1.02rem; line-height: 1.75; color: #0f172a;">
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #7c3aed;">
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.35rem;">1. Hook, Pain Point & Why We Built the Data Engine — Bài toán 50+ app (4.3 triệu sự kiện/ngày) & Nỗi đau phình JSON trong Postgres</div>
+            <p class="page-seamless-para" style="margin: 0;">"Picture fifty busy mobile apps generating over four million user events every single day—and product managers waiting twenty seconds for every chart, watching dashboards time out while storage bills keep rising. That was our reality when raw JSON blobs were stuffed straight into Postgres: repeating long JSON key names millions of times bloated storage to over 3,000 bytes per row. Our goal was clear: turn sluggish 20-second timeouts into instant sub-100 millisecond charts and shrink storage costs dramatically.</p>
+          </div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7;">
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. Clean Extraction & Free Deduplication in BigQuery — Bước 1: Lọc trùng ngay tại BigQuery (không tốn chi phí unnest)</div>
+            <p class="page-seamless-para" style="margin: 0;">The flow runs smoothly in four clear stages. First, in BigQuery, instead of paying heavy compute costs to unpack nested fields everywhere, we run a light window check over five core event fields right at extraction time—cleaning out duplicate streaming events cleanly before they ever leave Google Cloud.</p>
+          </div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #059669;">
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.35rem;">3. Fast Go Buffer Separating Network Download & Disk Write (No Timeout Code 209) — Bước 2: Go đệm 50k dòng trên RAM, tách riêng Tải mạng & Ghi đĩa (hết lỗi Code 209)</div>
+            <p class="page-seamless-para" style="margin: 0;">Second, our fast Go worker pulls data in 50,000-row batches and holds them inside reusable memory buffers (`buf = buf[:0]`) so Go garbage collection doesn't stutter. Crucially, we separate network downloading from ClickHouse writing: we finish downloading the full batch locally first, then flush it to ClickHouse in milliseconds—completely eliminating slow network-wait timeouts.</p>
+          </div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d97706;">
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.35rem;">4. ClickHouse Column Unpacking (-39.6x Storage) & 15ms Lock-Free Partition Swaps — Bước 3: Xé nhỏ JSON giảm 40x dung lượng & Tráo đổi Partition 15ms không khóa bảng</div>
+            <p class="page-seamless-para" style="margin: 0;">Third, inside ClickHouse, we unpacked messy JSON blobs into clean, typed columns and smart maps—shrinking row size nearly 40 times from 3,024 bytes down to just 76 bytes. Every daily batch loads into a staging table first, passes strict row-count quality checks, and then swaps into the live table in 15 milliseconds with zero table locks. Even better, Postgres tracks sync status under a golden 'Swap First, Mark Later' rule—so crashes never break data consistency.</p>
+          </div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #dc2626;">
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #dc2626; text-transform: uppercase; margin-bottom: 0.35rem;">5. Self-Healing Late Data, Pre-Computed Charts (<70ms) & Clean Math — Bước 4: Tự vá dữ liệu trễ (Backfill), Bảng tổng hợp <70ms & Chuẩn hóa phiên qua nửa đêm</div>
+            <p class="page-seamless-para" style="margin: 0;">Finally, a quick metadata poll spots whenever Google Analytics updates older historical days and heals them automatically, while pre-built daily summary tables shrink dashboard scans by 125x—bringing query times from 20-second failures down to 45–71 milliseconds, handling midnight-crossing sessions accurately, and cutting server costs sharply."</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- NORMAL CHAPTERS CONTAINER -->
+      <div id="page-chapters-wrapper">
+
       <section id="hero-summary" class="section-card" style="background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 50%, #f0fdf4 100%); border-left: 6px solid #059669;">
         <div class="badge-row" style="margin-bottom: 0.75rem;">
           <span class="badge badge-emerald" style="font-size: 0.8rem; padding: 0.25rem 0.65rem;">ENTERPRISE DATA ENGINE &amp; WAREHOUSE ARCHITECTURE</span>
@@ -1162,6 +1217,15 @@ tr:hover td {
             <div class="metric-val" style="color: #059669;">100% Match</div>
             <div class="metric-sub">Exact row-count verification and automated backfill healing</div>
           </div>
+        </div>
+
+        <div class="no-speech" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+          <div style="font-size: 0.9rem; color: #475569;">
+            🎤 <strong>Luyện trả lời liền mạch dự án này?</strong> Chuyển sang bản kể chuyện trọn vẹn A–Z dùng tiếng Anh thông dụng dễ nhớ.
+          </div>
+          <button type="button" onclick="togglePageSeamlessMode(true)" class="btn" style="background: #059669; color: #ffffff; border-color: #059669; font-weight: 700;">
+            🎤 Enter Seamless A–Z Pitch Mode
+          </button>
         </div>
       </section>
 
@@ -3086,6 +3150,7 @@ SETTINGS index_granularity = 8192;
           <a href="s4campaign.html" style="color: var(--accent-blue); text-decoration: none; font-weight: 600;">📞 S4 Campaign Architecture</a>
         </div>
       </footer>
+      </div><!-- END page-chapters-wrapper -->
     </main>
   </div>
 
@@ -3391,6 +3456,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (synth.paused) synth.resume();
       } catch (e) {}
     }
+    if (typeof isPageSeamlessPlaying !== 'undefined' && isPageSeamlessPlaying) { isPageSeamlessPlaying = false; pageSeamlessIdx = 0; document.querySelectorAll('.page-seamless-para.speaking-active').forEach(x => x.classList.remove('speaking-active')); updatePageSeamlessBtn(false); }
     if (activeSpeakingEl) {
       activeSpeakingEl.classList.remove('speaking-active');
       activeSpeakingEl = null;
@@ -3717,6 +3783,87 @@ document.addEventListener('DOMContentLoaded', () => {
       wrapLeafSpeech(el);
     });
   }
+
+
+  let isPageSeamlessPlaying = false;
+  let pageSeamlessQueue = [];
+  let pageSeamlessIdx = 0;
+
+  window.togglePageSeamlessMode = function(enable) {
+    const pres = document.getElementById('page-presentation-view');
+    const wrap = document.getElementById('page-chapters-wrapper');
+    const navBtn = document.getElementById('seamless-pitch-toggle');
+    if (!pres || !wrap) return;
+    stopSpeech();
+    const isNowOn = (typeof enable === 'boolean') ? enable : (pres.style.display === 'none');
+    if (isNowOn) {
+      pres.style.display = 'block';
+      wrap.style.display = 'none';
+      if (navBtn) { navBtn.style.background = '#059669'; navBtn.style.color = '#ffffff'; }
+      pres.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      pres.style.display = 'none';
+      wrap.style.display = 'block';
+      if (navBtn) { navBtn.style.background = ''; navBtn.style.color = '#059669'; }
+    }
+  };
+
+  function updatePageSeamlessBtn(active) {
+    const btn = document.getElementById('btn-page-seamless-speak');
+    if (!btn) return;
+    if (active) {
+      btn.innerHTML = '⏹️ Stop Full Pitch';
+      btn.style.background = '#d97706';
+      btn.style.borderColor = '#d97706';
+    } else {
+      btn.innerHTML = '🔊 Listen Full A–Z Pitch';
+      btn.style.background = '#059669';
+      btn.style.borderColor = '#059669';
+    }
+  }
+
+  window.copyPageSeamless = function() {
+    const body = document.getElementById('page-seamless-body');
+    const text = body ? Array.from(body.querySelectorAll('p.page-seamless-para')).map(p => (p.innerText || p.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n\n') : '';
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => showAudioToast("📋 Copied full Data Engine A–Z pitch!", 2500));
+  };
+
+  function playNextPagePara() {
+    if (!isPageSeamlessPlaying || pageSeamlessIdx >= pageSeamlessQueue.length) { stopSpeech(); return; }
+    const pEl = pageSeamlessQueue[pageSeamlessIdx];
+    document.querySelectorAll('.page-seamless-para.speaking-active').forEach(x => x.classList.remove('speaking-active'));
+    pEl.classList.add('speaking-active');
+    pEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const text = cleanReadableText(pEl.innerText || pEl.textContent || '');
+    if (!synth || !text) { pageSeamlessIdx++; playNextPagePara(); return; }
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'en-US';
+    utt.rate = selectedSpeechRate;
+    const v = getBestVoice(false);
+    if (v) { utt.voice = v; utt.lang = v.lang || 'en-US'; }
+    activeUtterance = utt; window._activeUtterance = utt;
+    utt.onend = () => { if (!isPageSeamlessPlaying) return; pEl.classList.remove('speaking-active'); pageSeamlessIdx++; playNextPagePara(); };
+    utt.onerror = () => { pEl.classList.remove('speaking-active'); stopSpeech(); };
+    synth.speak(utt);
+    if (synth.paused) synth.resume();
+  }
+
+  window.togglePageSeamlessSpeech = function() {
+    if (isPageSeamlessPlaying) { stopSpeech(); return; }
+    unlockMobileAudio();
+    stopSpeech();
+    const body = document.getElementById('page-seamless-body');
+    const paras = body ? Array.from(body.querySelectorAll('p.page-seamless-para')) : [];
+    if (!paras.length) return;
+    pageSeamlessQueue = paras; pageSeamlessIdx = 0; isPageSeamlessPlaying = true;
+    updatePageSeamlessBtn(true);
+    showAudioToast("🔊 Reading full A–Z pitch seamlessly... <span style='font-size:11px; color:#fde68a;'>(Tap again to stop)</span>", 3000);
+    playNextPagePara();
+  };
+
+  const seamlessNav = document.getElementById('seamless-pitch-toggle');
+  if (seamlessNav) seamlessNav.addEventListener('click', () => window.togglePageSeamlessMode());
 
   initClickToSpeak();
 
