@@ -515,23 +515,23 @@
             </div>
           </div>
 
-          <div id="proudest-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
+                    <div id="proudest-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2">
-              <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1️⃣ Dự án 1: Global E-Payment Platform (ONE — Tiết kiệm $25M &amp; Mở cảng &lt; 60s)</div>
+              <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1. Dự án 1: Cổng thanh toán &amp; giải phóng hàng cảng (ONE)</div>
               <p class="seamless-para leading-relaxed">
-                "Across my career, three projects truly define how I turn messy business bottlenecks into fast, reliable products. First is the Global E-Payment Platform at Ocean Network Express across 14 countries. Shipping customers pay 10,000 to 500,000 dollars per bill, yet used to wait two to three days for manual bank and tax paper checks while trucks idled outside port gates. We skipped costly 3-percent card middlemen and linked straight to local banks like HSBC and VietQR—saving 25 million dollars every year. Then we built a fast Go service checking bank alerts in 4.2 milliseconds with Redis safety locks, paired with Gemini AI reading tax photos in 258 milliseconds, and Temporal tracking every step into SAP so containers roll out of the port in under 60 seconds.
+                "Over the past few years, three production systems really shaped how I approach engineering and product work. The first one is the global payment platform I helped build for Ocean Network Express across 14 countries. Because our customers are shipping companies paying large business invoices for full cargo shipments, the old manual workflow of bank wires, emailed tax PDFs, and hand checking used to hold containers at the port for two or three days. We connected directly to local banks like HSBC and VietQR instead of paying heavy card-gateway percentages, saving millions of dollars a year. We built a fast Go service to verify bank alerts and lock orders in Redis in a few milliseconds, used Gemini AI to read local tax slips automatically for almost all orders, and used Temporal to guide updates into SAP so containers roll out of the port in under a minute.
               </p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-950/60 border border-purple-200/70 dark:border-purple-900/40 space-y-2">
-              <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 no-speech">2️⃣ Dự án 2: 4SCAMPAIGN (Nhật Bản — 100,000 cuộc gọi tự động &amp; IVR thời gian thực)</div>
+              <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 no-speech">2. Dự án 2: Tổng đài gọi tự động &amp; IVR Nhật Bản (4SCAMPAIGN)</div>
               <p class="seamless-para leading-relaxed">
-                Second is 4SCAMPAIGN, an automated outbound phone and voice-menu platform built for major companies in Japan. Clients needed to reach up to 100,000 people quickly for payment reminders and surveys, and respond live when listeners pressed phone keys. Dumping all calls at once would overload phone carriers, so we paced outgoing calls smoothly with RabbitMQ queues and Redis speed limits, accepted carrier call updates in under 10 milliseconds, linked our Node call service to Python analytics via gRPC cutting delay by 30 percent, moved millions of old logs with zero downtime, and archived 50,000 call recordings to cheaper cloud storage cutting bills by 35 percent.
+                The second project is 4SCAMPAIGN, an automated outbound calling and voice-menu platform for enterprise clients in Japan. Clients needed to reach up to a hundred thousand people in tight windows and respond live when listeners pressed phone keys. Pushing everything out at once would overload carriers, so we paced calls smoothly with RabbitMQ queues and shared Redis rate limits, processed incoming call events in under ten milliseconds, split our Node call engine from Python reporting via gRPC to cut internal delay by around 30 percent, moved millions of historical logs over to MongoDB with zero downtime, and archived older audio recordings to lower-cost cloud storage.
               </p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2">
-              <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3️⃣ Dự án 3: Data Engine (50+ apps, BigQuery ➔ ClickHouse giảm 40x dung lượng &amp; &lt; 70ms)</div>
+              <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3. Dự án 3: Hệ thống dữ liệu Firebase sang ClickHouse (50+ apps)</div>
               <p class="seamless-para leading-relaxed">
-                And third is our Firebase to ClickHouse Data Engine powering analytics for about 50 mobile apps with over 4 million events every day. Previously, dumping raw JSON into Postgres made dashboards wait over 20 seconds and exploded storage costs. So I led a redesign that unpacked raw blobs into clean ClickHouse columns, buffered 50,000 rows safely in Go memory so network hiccups never timed out writes, swapped daily tables cleanly in 15 milliseconds with zero locks, and auto-healed late historical data. Storage shrank nearly 40 times—down to 76 bytes per row—and dashboards dropped from 20-second timeouts to under 70 milliseconds. Together, those three platforms prove I focus on real business savings, rock-solid speed, and clean end-to-end ownership."
+                And the third is our analytics pipeline syncing millions of daily Firebase events across around fifty mobile apps into ClickHouse. Previously, storing raw JSON in Postgres bloated storage and made dashboards time out after twenty seconds. We rebuilt the pipeline in Go to unpack raw blobs into clean ClickHouse columns, buffer batches safely in memory so network hiccups wouldn't stall database writes, swap daily partitions cleanly without locking live reads, and auto-heal late historical updates. That cut storage roughly forty times and brought dashboard queries down under a hundred milliseconds. Together, those three projects reflect how I like to work: focus on real bottlenecks, keep the architecture simple, and deliver reliable outcomes."
               </p>
             </div>
           </div>
@@ -5207,7 +5207,7 @@
                 🎤 Seamless Full-Project Keynote • ~3–4 Phút Trọn Vẹn A–Z
               </span>
               <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1.5">
-                Bài Thuyết Trình Liền Mạch Toàn Bộ Dự Án (Giọng Kể Senior PO 10 Năm Kinh Nghiệm)
+                Bài Thuyết Trình Liền Mạch Toàn Bộ Dự Án (Trình Bày Liền Mạch Tự Nhiên Như Ứng Viên Senior)
               </h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Bao phủ trọn vẹn 100% chức năng &amp; mọi phần trong dự án bằng tiếng Anh thông dụng dễ nhớ • Bấm <strong>Nghe đọc trọn bài</strong> hoặc bấm vào từng câu bất kỳ để nghe.
@@ -5226,77 +5226,47 @@
             </div>
           </div>
 
-          <div id="epay-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
-            <!-- Act 1 -->
+                    <div id="epay-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2">
-              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">
-                1️⃣ Mở màn cuốn hút, quy mô &amp; Nỗi đau cũ (Hook &amp; Purpose)
-              </div>
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1. Bối cảnh thực tế &amp; Mục tiêu xây dựng hệ thống</div>
               <p class="seamless-para leading-relaxed">
-                "Imagine a 30-ton container full of goods sitting stuck behind a busy seaport gate, with a truck driver waiting outside and the engine running. Why can't it leave? Not because the ship is late, and not because the buyer hasn't paid—it is stuck because of <strong>paperwork</strong>.
-              </p>
-              <p class="seamless-para leading-relaxed">
-                At Ocean Network Express, one of the world's largest container shipping lines operating across 14 countries, our customers aren't buying small shopping items. They pay huge business shipping bills anywhere from 10,000 to 500,000 dollars per order. Under the old process, customers sent a manual bank wire, downloaded a PDF tax paper, and emailed it to our office. Then accountants spent two to three full days checking bank lines by hand and typing numbers into our accounting software—while cargo sat locked at the port racking up heavy daily waiting fines. So we rebuilt the whole system with one clear goal: let customers pay safely online in a few clicks, cut out costly card middlemen, and release containers at the port in <strong>under 60 seconds</strong>.
+                "One of the most rewarding systems I worked on is the online payment platform at Ocean Network Express, a global container shipping company operating across 14 countries. Because our customers are shipping and logistics companies paying very large business invoices for full cargo shipments, our payment flow couldn't work like a normal retail checkout. Before we rebuilt it, customers had to send manual bank wires offline, download PDF tax receipts, and email them to our finance team. Accountants then spent two to three days checking bank lines and entering data into our accounting software by hand, while containers sat locked at the seaport racking up extra storage fees. So we set a clear goal: let customers pay safely online in a couple of clicks, cut down heavy transaction fees, and release containers at the port in under a minute.
               </p>
             </div>
-
-            <!-- Act 2 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
-              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">
-                2️⃣ Web Portal, Gộp nhiều hóa đơn &amp; Cửa bảo vệ APISIX (0.02ms)
-              </div>
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">2. Cổng Portal khách hàng, gộp hóa đơn &amp; cửa bảo vệ APISIX</div>
               <p class="seamless-para leading-relaxed">
-                Everything starts cleanly on our <strong>Web Portal</strong>. A shipping customer logs in, enters their shipment number, and sees all unpaid ocean freight and port bills on one simple screen. They can even pick several bills together and pay the whole batch in one smooth step. Right behind that screen sits our Front Door security gateway, powered by <strong>Apache APISIX</strong>. Instead of running back to check a slow central login server on every tap, APISIX verifies the customer's pass right in fast memory in <strong>0.02 milliseconds</strong>, and updates traffic routes on the fly without ever dropping active users during busy port hours.
+                From the customer's perspective, everything starts on our web portal. A user logs in, looks up their shipment number, sees all open shipping and port fee bills on one screen, and can bundle multiple invoices to pay together in one step. Behind that screen, we placed Apache APISIX as our front gateway so user passes are verified right in memory in a fraction of a millisecond, without bouncing back to a central login server on every tap, and allowing us to adjust traffic routes safely without dropping active users.
               </p>
             </div>
-
-            <!-- Act 3 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2">
-              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">
-                3️⃣ Bỏ trung gian đắt đỏ, Nối thẳng ngân hàng &amp; QR động (Tiết kiệm $25M/năm)
-              </div>
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3. Nối thẳng ngân hàng nội địa &amp; QR động để giảm chi phí lớn</div>
               <p class="seamless-para leading-relaxed">
-                Once the customer clicks Pay, we made our biggest money-saving product call. Most teams just plug in Stripe and lose nearly three percent in card fees. Think about three percent on a 500,000-dollar bill—that burns 15,000 dollars in one single click! So we skipped expensive card middlemen and connected directly to local partner banks like <strong>HSBC Omni, VietQR in Vietnam, and PromptPay in Thailand</strong>. Our system creates a custom dynamic QR code locked to the exact amount and order reference, handles multiple currencies with safe exchange-rate windows, and uses unique virtual bank accounts so incoming money matches the right bills automatically. Cash lands directly in our company bank account the very same day—cutting fees by 70 percent and saving over <strong>25 million dollars every single year</strong>.
+                When it came to collecting funds, using standard card processors would take a hefty percentage cut out of every large business invoice. Instead, we integrated directly with partner banks such as HSBC Omni, VietQR in Vietnam, and PromptPay in Thailand. Our system generates a dynamic QR code tied to the exact amount and order reference, handles local currencies safely, and matches payments through dedicated virtual accounts so money arrives in our bank account the same day—saving the company millions of dollars each year.
               </p>
             </div>
-
-            <!-- Act 4 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 dark:bg-slate-950/60 border border-amber-200/70 dark:border-amber-900/40 space-y-2">
-              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">
-                4️⃣ Bắt tin báo tiền Go (4.2ms), 5 Lớp khóa chống trùng &amp; Kiểm tra dự phòng 2 tầng
-              </div>
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">4. Tiếp nhận tin báo tiền bằng Go, chống trả trùng &amp; kiểm tra dự phòng</div>
               <p class="seamless-para leading-relaxed">
-                The second the customer confirms payment on their banking app, the bank sends an instant alert back to us. After bank maintenance windows, thousands of these alerts flood in per second, and slow servers quickly crash from repeat retries. So we built a fast receiving service in <strong>Go</strong> that checks the bank's security stamp across CPU cores and answers 'Got it!' in just <strong>4.2 milliseconds</strong>. To make sure we never charge or clear the same invoice twice, we added a five-layer safety shield: disabling the button on screen right after click, snapping a single <strong>Redis safety lock</strong> across all selected bills together with a 30-second timeout, signing payment links so amounts cannot be changed, blocking duplicates in the database, and ignoring repeat bank alerts. And what if a bank fails to send the alert at all? We built a smart two-step backup net: an automatic checker asks the bank about still-waiting orders in real time, and a nightly 11:30 PM job cross-checks the official end-of-day bank statement file so zero money is ever missed.
+                Right after a customer confirms payment on their banking app, the bank sends an alert back to our servers. During busy clearing hours or right after bank maintenance, huge bursts of alerts hit all at once, and if our backend responds slowly, banks keep retrying and make the spike worse. So we wrote a lean Go service whose job is simply to verify the bank's signature, lock the order, and respond OK in around four milliseconds. To guarantee no bill is ever paid or cleared twice, we layered protections from the screen down: locking the pay button on click, grabbing one shared lock in Redis across all bundled bills with a short timeout, signing payment links against tampering, enforcing unique database keys, and ignoring duplicate alerts. And in case a bank fails to send an alert, we run an automatic background check for pending orders plus an end-of-night reconciliation against the daily bank statement.
               </p>
             </div>
-
-            <!-- Act 5 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/40 dark:bg-slate-950/60 border border-violet-200/70 dark:border-violet-900/40 space-y-2">
-              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">
-                5️⃣ AI Gemini Flash đọc giấy thuế địa phương (258ms, 98.4% tự động)
-              </div>
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">5. Đọc hóa đơn thuế bằng AI dưới 300ms (giảm công kiểm tra tay)</div>
               <p class="seamless-para leading-relaxed">
-                Next comes a huge everyday headache across Asia. In countries like Thailand, China, and Indonesia, customers hold back one or two percent for local taxes and upload a phone photo or scanned PDF of their tax receipt. Before, rooms of accountants inspected those messy papers line by line. We replaced that delay with a smart <strong>AI receipt reader</strong>. First, an image cleaner straightens tilted scans and sharpens faded stamps in 18 milliseconds. Next, <strong>Gemini Flash</strong> reads the whole receipt in just <strong>258 milliseconds</strong>—and by keeping country tax rules cached right in AI memory, we slashed AI costs by roughly 80 percent. Smart text matching links company names and tax IDs in one millisecond and checks that the math matches the bill. Today, <strong>98.4 percent</strong> of tax checks pass automatically without human touch, while we randomly send 5 percent to finance auditors so we never trust AI blindly.
+                A huge part of our manual delay in Asia actually came from local tax rules. In countries like Thailand, China, and Indonesia, buyers hold back a small percentage for local tax and upload a photo or scan of their tax slip as proof. Instead of having finance staff read thousands of blurry scans by hand, we added a practical AI pipeline: we straighten crooked phone images cleanly first, then send them to Gemini Flash—keeping country tax templates cached in memory to cut AI costs heavily and respond in about a quarter of a second. Smart matching links vendor names and tax IDs cleanly and checks the arithmetic against the invoice. That handles nearly 99 percent of orders automatically, while still routing a small random sample to human reviewers for audit safety.
               </p>
             </div>
-
-            <!-- Act 6 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-cyan-50/40 dark:bg-slate-950/60 border border-cyan-200/70 dark:border-cyan-900/40 space-y-2">
-              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300 no-speech">
-                6️⃣ Bộ theo dõi bước Temporal, Gạch nợ SAP (2 bảng MongoDB) &amp; Mở cổng cảng (&lt; 60s)
-              </div>
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300 no-speech">6. Điều phối bước qua Temporal, hạch toán SAP &amp; mở cổng cảng</div>
               <p class="seamless-para leading-relaxed">
-                Once money and tax numbers match, a reliable step tracker called <strong>Temporal</strong> guides the rest of the journey across all 14 countries. Think of Temporal like a checkpoint save in a game: even if SAP goes offline for four-hour weekend maintenance, Temporal pauses safely with zero wasted server load and wakes up right where it left off when SAP returns. We also kept our data boundaries super clean: <strong>SAP</strong> remains our single official book of truth for money, while <strong>MongoDB</strong> works simply as a fast clearing buffer using just two clean tables—payment sessions and audit logs. The instant SAP marks those bills as paid, our system fires a digital QR gate pass straight to the seaport system and the truck driver's phone. The port barrier lifts, the crane loads the container onto the truck, and the driver rolls out—in <strong>under 60 seconds total</strong>.
+                Once the payment and tax numbers match, Temporal coordinates the remaining steps across all 14 countries reliably. If SAP happens to be offline for weekend maintenance, Temporal pauses without wasting server load and resumes right where it stopped once SAP comes back. We kept data ownership very clean too: SAP stays our single official source of truth for finance, while MongoDB keeps just two lightweight collections for active payment sessions and audit logs. As soon as SAP marks the invoices cleared, we issue a digital QR gate pass straight to the seaport system and the truck driver's phone, allowing the container to roll out in under a minute.
               </p>
             </div>
-
-            <!-- Act 7 -->
             <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/30 dark:bg-slate-950/60 border border-rose-200/70 dark:border-rose-900/40 space-y-2">
-              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 no-speech">
-                7️⃣ Giải quyết nghẽn CPU DB 94% ➔ 32%, Cô lập sự cố &amp; Chốt hạ giá trị PO
-              </div>
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 no-speech">7. Xử lý sự cố nghẽn CPU DB ngoài thực tế &amp; độ ổn định</div>
               <p class="seamless-para leading-relaxed font-medium">
-                Finally, we made sure the platform stays fast and unbreakable in real life. During a peak end-of-month crunch, heavy Excel export reports pushed MongoDB CPU to 94 percent and slowed live payments down to four seconds. Instead of buying pricier servers, we capped connection pool sizes per pod so threads stopped fighting over database tickets, and sent heavy reports to read-only backup copies—dropping CPU cleanly to <strong>32 percent</strong> and response times down to <strong>6 milliseconds</strong> at zero extra cost. We also isolate heavy traffic behind safety walls, lock every secret key inside secure vaults, and ship updates seamlessly through Kubernetes with <strong>99.99 percent uptime</strong>. To sum it up: this platform turns a three-day manual paper bottleneck into a seamless 60-second automatic flow while saving 25 million dollars every single year."
+                On the operations side, one tough lesson we solved happened when heavy month-end Excel exports pushed MongoDB CPU past 90 percent and slowed live checkouts down to several seconds. Rather than upgrading to larger servers, we saw background reports were exhausting database read slots, so we capped per-pod connection pools and routed heavy exports to read-only backup copies. That brought CPU straight back down to healthy levels and returned query speeds to a few milliseconds at zero extra hardware cost. Alongside isolated failure boundaries, clean secret management, and rolling Kubernetes deployments, the platform runs steadily and takes a lot of daily friction off both our operations team and our customers."
               </p>
             </div>
           </div>
@@ -5415,66 +5385,57 @@
         </div>
 
                 <!-- Full Version (Charismatic Senior PO Storytelling, Simple English) -->
-        <div id="epay0-content-full" class="p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/80 dark:border-sky-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
+                <div id="epay0-content-full" class="p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/80 dark:border-sky-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
           <p class="leading-relaxed">
-            "Imagine a 30-ton container full of goods sitting stuck at a busy seaport gate. A truck driver is waiting outside with the engine running. Why can't that container leave? Not because the ship is late. Not because the customer hasn't paid. It is stuck because of <strong>paperwork</strong>.
+            "At Ocean Network Express, I helped build our global online payment platform across 14 countries. Because our customers are shipping and logistics companies paying very large business invoices for full cargo shipments, our payment flow couldn't work like a simple retail checkout.
           </p>
           <p class="leading-relaxed">
-            Let me share what our E-Payment platform at Ocean Network Express actually does, why we built it, and how it turns a painful three-day wait into a smooth, 60-second experience.
+            Before we rebuilt it, customers sent manual bank wires offline, saved PDF tax receipts, and emailed them to our finance team. Accountants then had to match bank lines and enter data into our accounting software by hand, taking two to three days—while cargo stayed held at the port racking up extra storage fees.
           </p>
           <p class="leading-relaxed">
-            First, look at the real problem we faced. Across 14 countries, businesses pay us huge shipping bills—anywhere from 10,000 to 500,000 dollars for a single shipment. In the old days, paying that bill felt like stepping back twenty years. Customers sent a manual bank transfer, downloaded a PDF tax receipt, and emailed it to our office. Then our finance team had to sit there matching bank lines and typing numbers into our accounting software by hand. That took <strong>two to three full days</strong>. And every single day those containers sat locked at the port, our customers bled thousands of dollars in daily waiting fines.
-          </p>
-          <p class="leading-relaxed">
-            So we set one bold goal: <strong>Let customers pay safely online in a few clicks, cut out costly card middlemen, and lift the port gate in under 60 seconds.</strong>
-          </p>
-          <p class="leading-relaxed">
-            Here is how the whole journey works in four clear, simple steps:
+            So our goal was simple: let customers pay safely online in a couple of clicks, cut down heavy transaction fees, and release containers at the port in under a minute. Here is how the flow works across four main parts:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            <strong>First, pay straight to the bank—with zero middlemen.</strong> A customer logs into our web portal, picks their shipping bills, and clicks Pay. Most teams would just plug in Stripe and lose nearly three percent in card fees. Think about three percent on a 500,000-dollar bill—that burns 15,000 dollars in one click! So we chose a smarter path. Our gateway creates a clean QR code linked straight to local banks like HSBC, VietQR, or PromptPay. Money lands directly in our bank account the very same day, saving the company over <strong>25 million dollars every single year</strong>.
+            First, customers log into our web portal, look up their shipment number, bundle the bills they want to pay, and pay through direct bank links like HSBC, VietQR, and PromptPay. Skipping standard card middlemen saved the company millions of dollars a year and got cash into our bank account the same day. Behind the portal, Apache APISIX checks login passes right in memory in a fraction of a millisecond so traffic stays smooth.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            <strong>Second, catch the bank alert and lock the door.</strong> The second money arrives, the bank sends an instant alert to our fast Go service. In just four milliseconds—faster than the blink of an eye—our system checks the bank's security stamp to prove it is real, and snaps a safety lock in Redis. Why does that lock matter? Because when networks hiccup, banks sometimes send the same alert twice. That lock guarantees we never process the same bill twice, and never lose track of a dollar.
+            Second, when money arrives, the bank sends a payment alert to our servers. We built a lean Go service that checks the bank's security stamp, snaps a shared lock in Redis across all bundled invoices so nothing can ever be paid twice, and responds OK in around four milliseconds—backed by background checks and a nightly bank-statement match in case an alert ever drops.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            <strong>Third, let AI read the tax paper in a heartbeat.</strong> Across Asia, customers hold back one or two percent for local taxes and upload a messy photo or scanned PDF of their tax receipt. Before, rooms of accountants checked those papers line by line. Now, Gemini AI reads that photo in 258 milliseconds, checks the math against the bill, and handles over <strong>98 percent of orders automatically</strong>. Meanwhile, a reliable step tracker called Temporal guards the whole flow—so even if downstream systems go offline for maintenance, nothing breaks and nothing gets lost.
+            Third, because buyers across Asia hold back a small percentage for local taxes and upload receipt photos, we added an AI reader using Gemini Flash. After a quick image cleanup, Gemini reads those messy scans in about a quarter of a second and checks the math against the bill, clearing nearly 99 percent automatically while keeping a small random audit sample for human review. Temporal coordinates the whole flow safely so even weekend SAP maintenance pauses never lose an order.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            <strong>Fourth, update the books and lift the port gate.</strong> The moment everything matches, our system marks the bill as paid inside SAP, our main accounting software, and shoots a digital QR gate pass straight to the seaport and the truck driver's phone. The steel barrier lifts, the crane loads the container, and the truck rolls out—in <strong>under 60 seconds total</strong>.
-          </p>
-          <p class="leading-relaxed font-semibold text-sky-700 dark:text-sky-300">
-            That is the real power of this platform: it connects one click on a laptop straight to a physical gate at the seaport, saving 25 million dollars a year while turning a three-day headache into a 60-second win."
+            Fourth, once SAP marks the bills paid—staying our single official accounting record—we immediately send a digital QR gate pass to the seaport system and the truck driver's phone, releasing the container in under a minute."
           </p>
         </div>
 
-                <!-- Quick Version (Charismatic Senior PO 45s Hook, Simple English) -->
-        <div id="epay0-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2.5 font-medium">
+        <!-- Quick Version (Charismatic Senior PO 45s Hook, Simple English) -->
+                <div id="epay0-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2.5 font-medium">
           <p class="leading-relaxed">
-            • <strong>The Hook &amp; Purpose:</strong> "Picture a 30-ton container stuck at a seaport gate for three days—not because of a storm, just waiting for someone to match a PDF bank slip by hand. At Ocean Network Express across 14 countries, customers pay huge bills of 10,000 to 500,000 dollars. Our goal was simple: turn that painful 3-day paper wait into an automatic 60-second flow, while cutting costly card fees."
+            • <strong>Problem &amp; Goal:</strong> At Ocean Network Express across 14 countries, shipping customers used to pay big business bills by offline bank transfer and email tax PDFs, taking 2–3 days of manual work while containers sat at the port. We rebuilt it to clear online in under a minute while avoiding heavy card fees.
           </p>
           <p class="leading-relaxed">
-            • <strong>1. Pay Straight to Bank:</strong> "Instead of losing three percent to card middlemen, customers scan a QR code linked straight to local banks like HSBC or VietQR—saving over 25 million dollars every year."
+            • <strong>1. Direct Bank Links:</strong> Customers scan a QR linked directly to HSBC, VietQR, or PromptPay behind Apache APISIX, saving millions in fees every year.
           </p>
           <p class="leading-relaxed">
-            • <strong>2. Catch &amp; Lock Fast:</strong> "The moment money lands, our fast Go service verifies the bank alert in four milliseconds and snaps a safety lock in Redis so we never process a payment twice."
+            • <strong>2. Fast Alert Handling &amp; Lock:</strong> Our Go service verifies bank alerts in ~4 milliseconds and locks bundled bills in Redis so no order is ever cleared twice.
           </p>
           <p class="leading-relaxed">
-            • <strong>3. AI Reads Tax &amp; Tracks Steps:</strong> "Gemini AI reads uploaded tax photos in a quarter of a second and checks the math automatically for 98 percent of orders, while Temporal safely guards every step."
+            • <strong>3. AI Tax Check &amp; Safe Steps:</strong> Gemini AI reads uploaded tax photos in ~258 milliseconds for nearly 99% of orders, while Temporal tracks every step safely.
           </p>
           <p class="leading-relaxed">
-            • <strong>4. Lift the Port Gate:</strong> "We mark the bill as paid inside SAP and text a digital QR pass straight to the truck driver's phone—so the container rolls out in under 60 seconds."
+            • <strong>4. SAP &amp; Port Release:</strong> We mark bills paid in SAP and send a digital QR pass to the truck driver's phone so the container leaves in under a minute.
           </p>
         </div>
 
-                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
           <div class="font-bold text-sky-700 dark:text-sky-400 flex items-center gap-1.5">
-            <span>🎭</span> Bí Quyết Hùng Biện Chuẩn Senior PO 10 Năm Kinh Nghiệm:
+            <span>🎭</span> Mẹo Nói Tự Nhiên & Mạch Lạc Khi Phỏng Vấn:
           </div>
           <p>
-            <strong>1. Mở đầu bằng hình ảnh (Story Hook):</strong> Câu <em>"Imagine a 30-ton container..."</em> giúp người nghe hình dung ngay chiếc xe tải đang nổ máy chờ ngoài cảng trước khi bạn nói bất kỳ dòng code nào.<br>
-            <strong>2. Nhịp ngắt có trọng lượng:</strong> Dừng nhẹ 0.5 giây trước các từ chốt <em>"paperwork"</em>, <em>"15,000 dollars in one click!"</em>, và <em>"under 60 seconds total"</em>.<br>
-            <strong>3. Công thức 4 bước mượt như kể chuyện:</strong> <strong>Pay straight to bank</strong> ➔ <strong>Catch &amp; lock</strong> ➔ <strong>AI checks tax</strong> ➔ <strong>Lift the port gate</strong>. Không một từ chuyên ngành nặng nề!
+            <strong>1. Đi thẳng vào bối cảnh thực tế bằng giọng kể tự nhiên:</strong> Nêu rõ đặc thù hóa đơn vận tải B2B lớn nên quy trình thủ công cũ gây kẹt hàng ở cảng và tốn phí.<br>
+            <strong>2. Ngắt nghỉ tự nhiên giữa các ý:</strong> Nhấn nhẹ vào giá trị thực (giảm 2–3 ngày chờ xuống dưới 1 phút, tiết kiệm chi phí lớn) thay vì đọc đều đều như kịch bản học thuộc.<br>
+            <strong>3. Bám 4 bước mạch lạc:</strong> <strong>Pay direct to bank</strong> ➔ <strong>Fast alert &amp; lock</strong> ➔ <strong>AI checks tax</strong> ➔ <strong>SAP &amp; port release</strong>.
           </p>
         </div>
       </div>
@@ -5605,34 +5566,33 @@
         </div>
 
         <!-- Full Version -->
-                <div id="epay1-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
+                        <div id="epay1-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
           <p class="leading-relaxed">
-            "If you ask what product I am proudest of shaping, it is the Global E-Payment Platform at Ocean Network Express—one of the world's largest container shipping lines.
-          </p>
-          <p class="leading-relaxed">
-            Here was the business reality: when companies ship cargo with us, a single bill easily hits 50,000 to 100,000 dollars. Under our old process, customers sent bank transfers offline and waited two to three long days for finance teams to check tax receipts by hand. Meanwhile, cargo sat locked behind port gates and customers paid heavy daily waiting fines.
+            "One project I'm really proud of helping shape is the Global E-Payment Platform at Ocean Network Express across 14 countries.
           </p>
           <p class="leading-relaxed">
-            So we re-imagined the entire journey around three bold decisions:
+            Because our customers are shipping companies paying large business invoices for full cargo shipments, the old manual workflow of bank wires and hand-checked tax receipts took two to three days and left containers stuck outside port gates.
+          </p>
+          <p class="leading-relaxed">
+            We solved that with three practical decisions:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>First, go straight to the banks.</strong> We skipped costly card middlemen like Stripe and connected straight to local banks through HSBC Omni—putting cash in our account on the very same day and saving over <strong>25 million dollars every single year</strong>.
+            First, we skipped expensive card processors and linked straight to local partner banks like HSBC Omni, getting cash into our account the same day and saving millions of dollars a year.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>Second, automate every speed bump.</strong> We built a fast Go service that verifies incoming bank alerts in <strong>4.2 milliseconds</strong> with a Redis safety lock, paired with a Gemini AI reader that checks messy local tax photos in <strong>258 milliseconds</strong> across 98.4 percent of orders.
+            Second, we built a fast Go service to verify bank alerts and lock Redis in around four milliseconds, alongside a Gemini AI reader that checks messy tax receipts in roughly a quarter of a second.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>Third, connect a click straight to the steel port gate.</strong> Using Temporal step trackers, we mark bills paid inside our main SAP accounting book and send a digital QR gate pass straight to the truck driver—releasing containers across 14 countries in <strong>under 60 seconds</strong> with zero duplicate charges."
+            And third, we used Temporal to track updates cleanly into SAP and send digital QR gate passes to the port—shrinking container release from a couple of days down to under a minute."
           </p>
         </div>
 
         <!-- Quick Version -->
-                <div id="epay1-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
-          <p class="leading-relaxed">• <strong>Big Stakes:</strong> Moving billions in shipping bills across 14 countries for 1.8 million containers.</p>
-          <p class="leading-relaxed">• <strong>Order Size:</strong> High-value business bills from 10,000 to 500,000 dollars per payment.</p>
-          <p class="leading-relaxed">• <strong>$25M+ Saved Every Year:</strong> Connected straight to local banks instead of paying costly card middlemen.</p>
-          <p class="leading-relaxed">• <strong>3 Days Down to &lt; 60 Seconds:</strong> 98.4 percent auto-checked by AI, releasing cargo before trucks wait at the gate.</p>
-          <p class="leading-relaxed">• <strong>Rock-Solid Trust:</strong> Zero duplicate payments and clean audits across every single country.</p>
+                        <div id="epay1-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
+          <p class="leading-relaxed">• <strong>Scale:</strong> Handling large business shipping bills across 14 countries and 1.8M+ containers annually.</p>
+          <p class="leading-relaxed">• <strong>Fee Savings:</strong> Direct local bank integrations saved millions a year compared to standard card processors.</p>
+          <p class="leading-relaxed">• <strong>Speed:</strong> ~4ms bank alert verification, ~258ms AI tax reading (nearly 99% automatic), and under-60s container release.</p>
+          <p class="leading-relaxed">• <strong>Reliability:</strong> Layered Redis locks, backup bank checks, and Temporal workflows ensured zero duplicate charges.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -6406,7 +6366,7 @@
                 🎤 Seamless Full-Project Keynote • App Studio Platform A–Z
               </span>
               <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1.5">
-                Bài Thuyết Trình Liền Mạch Dự Án App Studio (Giọng Kể Senior PO 10 Năm Kinh Nghiệm)
+                Bài Thuyết Trình Liền Mạch Dự Án App Studio (Trình Bày Liền Mạch Tự Nhiên Như Ứng Viên Senior)
               </h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Phủ trọn 100% dịch vụ &amp; chức năng trong hệ sinh thái 10+ app mobile bằng tiếng Anh thông dụng dễ nhớ • Bấm <strong>Nghe đọc trọn bài</strong> hoặc bấm từng câu bất kỳ.
@@ -6425,35 +6385,35 @@
             </div>
           </div>
 
-          <div id="appstudio-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
+                    <div id="appstudio-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2">
-              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1️⃣ Mở màn &amp; Bài toán 10+ Mobile Apps (Từ v1 chậm chạp ➔ v2 lắp ghép như Lego)</div>
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1. Bối cảnh 10+ app mobile &amp; lý do gom về nền tảng chung</div>
               <p class="seamless-para leading-relaxed">
-                "Imagine trying to launch ten completely different mobile apps—AI Tarot, AR Drawing, English Speaking coaches, and Wallpapers—all with one lean backend team. In our old setup, every single new app meant copying backend code, setting up a fresh database, and rebuilding login, coins, and notifications from scratch. Every bug had to be fixed ten times. So we stepped back and built one shared, plug-and-play platform—so launching app number eleven takes just configuration, not months of duplicated work.
+                "At Var-Meta, our team had to build and run more than ten mobile apps—including AI Tarot, AR Drawing, English speaking practice, and wallpaper apps—with a fairly lean backend team. Early on, launching a new app meant copying backend repositories, setting up separate databases, and maintaining login, coins, and alerts independently everywhere. Fixing one bug often meant touching ten different projects. So we consolidated everything into a single plug-and-play platform, meaning new apps only need configuration rather than months of duplicated engineering.
               </p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
-              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">2️⃣ Tách 2 cửa Mobile/Admin &amp; Vé khóa từng điện thoại (DPoP + Offline JWKS)</div>
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">2. Tách cửa Mobile/Admin, khóa theo thiết bị &amp; kiểm tra vé offline</div>
               <p class="seamless-para leading-relaxed">
-                Here is how the whole platform runs from front door to cloud backup. First, at our Front Door, we strictly separate public mobile traffic from internal staff dashboards onto different domains—and we never rewrite mobile URLs, because every device proves its identity by signing the exact URL path with its own private phone key, called DPoP. Our Identity service also checks real Apple and Google app safety proofs, then gives the phone a short access pass. And here is the neat trick: other services never slow down calling Identity back on every tap. They simply check those passes offline using public keys published on Cloudflare R2.
+                Walking through how it works: at the gateway, we separate public mobile routes from internal staff consoles onto distinct domains, and we never rewrite mobile URL paths because each phone signs the exact request path using its own private device key so stolen tokens can't be replayed elsewhere. Our Identity service checks real Apple and Google app safety signals and hands out short-lived access passes, and every downstream service checks those passes locally offline using shared public keys stored on Cloudflare R2 instead of hitting Identity on every single request.
               </p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2">
-              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3️⃣ Nhà máy nội dung CMS &amp; Đọc thẳng từ RAM (0 chạm Database)</div>
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3. Tách riêng CMS soạn bài &amp; quầy đọc nội dung thẳng từ RAM</div>
               <p class="seamless-para leading-relaxed">
-                Second, look at how we keep content reads lightning fast even when millions of users open an app at once. Editors write lessons, drawings, or tarot cards in one central CMS. Once approved, it packs everything into a signed snapshot file on Cloudflare R2. Then lightweight Go reading kiosks—one per app—load that snapshot straight into memory. When phones ask for content, the kiosk answers instantly straight from RAM with zero database queries!
+                For static app content—like drawing templates, English lessons, or tarot cards—we separated content editing from mobile reads completely. Editors manage content inside one central CMS and publish signed snapshots to Cloudflare R2. Lightweight Go reading services, one per app, load those files straight into memory at startup so mobile reads are answered directly out of RAM without touching any database.
               </p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/40 dark:bg-slate-950/60 border border-violet-200/70 dark:border-violet-900/40 space-y-2">
-              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">4️⃣ Đặt cọc xu AI (Hold/Capture/Release), Chat AI an toàn, Noti &amp; Lưu tiến trình</div>
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">4. Giao dịch xu an toàn, Chat AI, thông báo &amp; lưu dữ liệu người dùng</div>
               <p class="seamless-para leading-relaxed">
-                Third, our live service layer handles AI chat, coin wallets, notifications, and cloud saves cleanly. Before a user talks to AI, we snap a quick Redis spam lock and idempotency key so a flaky Wi-Fi tap never charges twice. Then our Coin service puts a temporary hold on coins first, runs safety checks to block unsafe prompts under Apple store rules, streams the AI answer live, and only takes the coins once the reply succeeds—or unlocks the coins right back immediately if the AI fails. When users buy coins on Apple or Google stores, dedicated verification proxies confirm every receipt before adding balance. Meanwhile, our Notification service sends push alerts with smart rate limits, and our User Data service saves drawings and progress safely using version checks.
+                For live features like AI chat and coins, reliability and fairness are key. Before calling an AI model, we place a quick Redis lock and idempotency check so a user tapping twice on a flaky connection won't get double-charged. Our coin service places a temporary hold on the coins first, checks safety rules to filter inappropriate prompts, streams the AI reply cleanly, and only confirms the deduction once the response finishes—or releases the hold right back if something fails. Store purchases pass through per-app receipt verifiers before crediting balances, while shared notification and user-data services handle push alerts and version-checked cloud saves.
               </p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 dark:bg-slate-950/60 border border-amber-200/70 dark:border-amber-900/40 space-y-2">
-              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">5️⃣ Cô lập Database theo từng app, Backup 02:30 sáng, ClickHouse BI &amp; GitOps</div>
+              <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">5. Cô lập dữ liệu Postgres, Backup R2, ClickHouse BI &amp; triển khai GitOps</div>
               <p class="seamless-para leading-relaxed">
-                Finally, every service owns its own isolated Postgres database and Redis, and inside shared tables Postgres automatically locks rows by App ID so one app can never peek at another app's data. Internal calls use short-lived cluster passes behind tight network walls. Cloudflare R2 handles five clean jobs—content snapshots, user images, public verification keys, app configs, and nightly 2:30 AM backups. Product metrics flow smoothly into ClickHouse for clear retention dashboards, and every code push rolls out safely through GitLab CI, secret vaults, and ArgoCD. In short, one clean platform powers ten-plus apps fast, safely, and at low cost."
+                Under the hood, each service owns its own Postgres and Redis instances, with row-level rules keeping every app's records cleanly isolated inside shared tables. Cloudflare R2 handles snapshots, media uploads, public keys, configs, and automated nightly backups. Product events flow into ClickHouse for retention and revenue dashboards, and code deployments run through automated GitLab checks, secret vaults, and ArgoCD rollouts—letting a small team run a whole family of apps smoothly."
               </p>
             </div>
           </div>
