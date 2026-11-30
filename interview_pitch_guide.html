@@ -5086,6 +5086,147 @@
         </div>
       </div>
 
+
+      <!-- MODE SWITCHER: TOPIC CARDS VS SEAMLESS FULL A-Z PRESENTATION -->
+      <div class="bg-gradient-to-r from-indigo-600 via-sky-600 to-emerald-600 p-1 rounded-2xl shadow-md">
+        <div class="bg-white dark:bg-slate-900 rounded-[14px] p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-xl">🎤</span>
+            <div>
+              <div class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                Chọn Chế Độ Ôn &amp; Trình Bày Dự Án E-Payment
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                Chuyển sang chế độ liền mạch để trả lời trọn vẹn từ đầu tới cuối khi nhà tuyển dụng hỏi tổng quan dự án
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700 shrink-0">
+            <button onclick="switchEpayViewMode('cards')" id="epay-mode-btn-cards" class="version-pill active px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
+              📑 Từng Phần Chi Tiết (19.0 – 19.10)
+            </button>
+            <button onclick="switchEpayViewMode('seamless')" id="epay-mode-btn-seamless" class="version-pill px-3.5 py-2 rounded-lg text-xs font-extrabold transition cursor-pointer">
+              🎤 Thuyết Trình Liền Mạch A-Z (Full)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEAMLESS END-TO-END PRESENTATION VIEW (HIDDEN BY DEFAULT) -->
+      <div id="epay-presentation-view" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border-2 border-indigo-500/40 dark:border-indigo-400/30 shadow-md space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-700">
+                🎤 Seamless Full-Project Keynote • ~3–4 Phút Trọn Vẹn A–Z
+              </span>
+              <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1.5">
+                Bài Thuyết Trình Liền Mạch Toàn Bộ Dự Án (Giọng Kể Senior PO 10 Năm Kinh Nghiệm)
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Bao phủ trọn vẹn 100% chức năng &amp; mọi phần trong dự án bằng tiếng Anh thông dụng dễ nhớ • Bấm <strong>Nghe đọc trọn bài</strong> hoặc bấm vào từng câu bất kỳ để nghe.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="btn-speak-epay-seamless" onclick="toggleSeamlessEpay()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 transition shadow-sm cursor-pointer">
+                <span>🔊 Nghe đọc trọn bài A-Z</span>
+              </button>
+              <button onclick="copySeamlessEpay()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+                📋 Copy trọn bài
+              </button>
+              <button onclick="toggleSeamlessViCues()" id="btn-toggle-vi-cues" class="px-3.5 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 text-xs font-bold border border-indigo-200 dark:border-indigo-800 transition cursor-pointer">
+                🇻🇳 Ẩn/Hiện ghi chú Việt
+              </button>
+            </div>
+          </div>
+
+          <div id="epay-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
+            <!-- Act 1 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2">
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">
+                1️⃣ Mở màn cuốn hút, quy mô &amp; Nỗi đau cũ (Hook &amp; Purpose)
+              </div>
+              <p class="seamless-para leading-relaxed">
+                "Imagine a 30-ton container full of goods sitting stuck behind a busy seaport gate, with a truck driver waiting outside and the engine running. Why can't it leave? Not because the ship is late, and not because the buyer hasn't paid—it is stuck because of <strong>paperwork</strong>.
+              </p>
+              <p class="seamless-para leading-relaxed">
+                At Ocean Network Express, one of the world's largest container shipping lines operating across 14 countries, our customers aren't buying small shopping items. They pay huge business shipping bills anywhere from 10,000 to 500,000 dollars per order. Under the old process, customers sent a manual bank wire, downloaded a PDF tax paper, and emailed it to our office. Then accountants spent two to three full days checking bank lines by hand and typing numbers into our accounting software—while cargo sat locked at the port racking up heavy daily waiting fines. So we rebuilt the whole system with one clear goal: let customers pay safely online in a few clicks, cut out costly card middlemen, and release containers at the port in <strong>under 60 seconds</strong>.
+              </p>
+            </div>
+
+            <!-- Act 2 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">
+                2️⃣ Web Portal, Gộp nhiều hóa đơn &amp; Cửa bảo vệ APISIX (0.02ms)
+              </div>
+              <p class="seamless-para leading-relaxed">
+                Everything starts cleanly on our <strong>Web Portal</strong>. A shipping customer logs in, enters their shipment number, and sees all unpaid ocean freight and port bills on one simple screen. They can even pick several bills together and pay the whole batch in one smooth step. Right behind that screen sits our Front Door security gateway, powered by <strong>Apache APISIX</strong>. Instead of running back to check a slow central login server on every tap, APISIX verifies the customer's pass right in fast memory in <strong>0.02 milliseconds</strong>, and updates traffic routes on the fly without ever dropping active users during busy port hours.
+              </p>
+            </div>
+
+            <!-- Act 3 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2">
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">
+                3️⃣ Bỏ trung gian đắt đỏ, Nối thẳng ngân hàng &amp; QR động (Tiết kiệm $25M/năm)
+              </div>
+              <p class="seamless-para leading-relaxed">
+                Once the customer clicks Pay, we made our biggest money-saving product call. Most teams just plug in Stripe and lose nearly three percent in card fees. Think about three percent on a 500,000-dollar bill—that burns 15,000 dollars in one single click! So we skipped expensive card middlemen and connected directly to local partner banks like <strong>HSBC Omni, VietQR in Vietnam, and PromptPay in Thailand</strong>. Our system creates a custom dynamic QR code locked to the exact amount and order reference, handles multiple currencies with safe exchange-rate windows, and uses unique virtual bank accounts so incoming money matches the right bills automatically. Cash lands directly in our company bank account the very same day—cutting fees by 70 percent and saving over <strong>25 million dollars every single year</strong>.
+              </p>
+            </div>
+
+            <!-- Act 4 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 dark:bg-slate-950/60 border border-amber-200/70 dark:border-amber-900/40 space-y-2">
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">
+                4️⃣ Bắt tin báo tiền Go (4.2ms), 5 Lớp khóa chống trùng &amp; Kiểm tra dự phòng 2 tầng
+              </div>
+              <p class="seamless-para leading-relaxed">
+                The second the customer confirms payment on their banking app, the bank sends an instant alert back to us. After bank maintenance windows, thousands of these alerts flood in per second, and slow servers quickly crash from repeat retries. So we built a fast receiving service in <strong>Go</strong> that checks the bank's security stamp across CPU cores and answers 'Got it!' in just <strong>4.2 milliseconds</strong>. To make sure we never charge or clear the same invoice twice, we added a five-layer safety shield: disabling the button on screen right after click, snapping a single <strong>Redis safety lock</strong> across all selected bills together with a 30-second timeout, signing payment links so amounts cannot be changed, blocking duplicates in the database, and ignoring repeat bank alerts. And what if a bank fails to send the alert at all? We built a smart two-step backup net: an automatic checker asks the bank about still-waiting orders in real time, and a nightly 11:30 PM job cross-checks the official end-of-day bank statement file so zero money is ever missed.
+              </p>
+            </div>
+
+            <!-- Act 5 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/40 dark:bg-slate-950/60 border border-violet-200/70 dark:border-violet-900/40 space-y-2">
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">
+                5️⃣ AI Gemini Flash đọc giấy thuế địa phương (258ms, 98.4% tự động)
+              </div>
+              <p class="seamless-para leading-relaxed">
+                Next comes a huge everyday headache across Asia. In countries like Thailand, China, and Indonesia, customers hold back one or two percent for local taxes and upload a phone photo or scanned PDF of their tax receipt. Before, rooms of accountants inspected those messy papers line by line. We replaced that delay with a smart <strong>AI receipt reader</strong>. First, an image cleaner straightens tilted scans and sharpens faded stamps in 18 milliseconds. Next, <strong>Gemini Flash</strong> reads the whole receipt in just <strong>258 milliseconds</strong>—and by keeping country tax rules cached right in AI memory, we slashed AI costs by roughly 80 percent. Smart text matching links company names and tax IDs in one millisecond and checks that the math matches the bill. Today, <strong>98.4 percent</strong> of tax checks pass automatically without human touch, while we randomly send 5 percent to finance auditors so we never trust AI blindly.
+              </p>
+            </div>
+
+            <!-- Act 6 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-cyan-50/40 dark:bg-slate-950/60 border border-cyan-200/70 dark:border-cyan-900/40 space-y-2">
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300 no-speech">
+                6️⃣ Bộ theo dõi bước Temporal, Gạch nợ SAP (2 bảng MongoDB) &amp; Mở cổng cảng (&lt; 60s)
+              </div>
+              <p class="seamless-para leading-relaxed">
+                Once money and tax numbers match, a reliable step tracker called <strong>Temporal</strong> guides the rest of the journey across all 14 countries. Think of Temporal like a checkpoint save in a game: even if SAP goes offline for four-hour weekend maintenance, Temporal pauses safely with zero wasted server load and wakes up right where it left off when SAP returns. We also kept our data boundaries super clean: <strong>SAP</strong> remains our single official book of truth for money, while <strong>MongoDB</strong> works simply as a fast clearing buffer using just two clean tables—payment sessions and audit logs. The instant SAP marks those bills as paid, our system fires a digital QR gate pass straight to the seaport system and the truck driver's phone. The port barrier lifts, the crane loads the container onto the truck, and the driver rolls out—in <strong>under 60 seconds total</strong>.
+              </p>
+            </div>
+
+            <!-- Act 7 -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/30 dark:bg-slate-950/60 border border-rose-200/70 dark:border-rose-900/40 space-y-2">
+              <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 no-speech">
+                7️⃣ Giải quyết nghẽn CPU DB 94% ➔ 32%, Cô lập sự cố &amp; Chốt hạ giá trị PO
+              </div>
+              <p class="seamless-para leading-relaxed font-medium">
+                Finally, we made sure the platform stays fast and unbreakable in real life. During a peak end-of-month crunch, heavy Excel export reports pushed MongoDB CPU to 94 percent and slowed live payments down to four seconds. Instead of buying pricier servers, we capped connection pool sizes per pod so threads stopped fighting over database tickets, and sent heavy reports to read-only backup copies—dropping CPU cleanly to <strong>32 percent</strong> and response times down to <strong>6 milliseconds</strong> at zero extra cost. We also isolate heavy traffic behind safety walls, lock every secret key inside secure vaults, and ship updates seamlessly through Kubernetes with <strong>99.99 percent uptime</strong>. To sum it up: this platform turns a three-day manual paper bottleneck into a seamless 60-second automatic flow while saving 25 million dollars every single year."
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-between items-center border-t border-slate-100 dark:border-slate-800 text-xs">
+            <span class="text-slate-500 dark:text-slate-400">💡 Đang ở chế độ thuyết trình liền mạch — mọi phần đã ghép trọn thành 1 bài nói thống nhất.</span>
+            <button onclick="switchEpayViewMode('cards')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold transition cursor-pointer">
+              📑 Quay lại từng phần chi tiết
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARDS VIEW WRAPPER (NORMAL DETAIL MODE) -->
+      <div id="epay-cards-view" class="space-y-6">
+
       <!-- SYSTEM PURPOSE & 4-STEP HOW-IT-WORKS MAP (PLAIN & VISUAL) -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
@@ -6108,6 +6249,8 @@
         </div>
       </div>
 
+      </div><!-- END epay-cards-view -->
+
     </section>
 
     <!-- TAB 20: KIẾN TRÚC APP STUDIO (MULTI-APP AI & CONTENT PLATFORM) -->
@@ -6718,6 +6861,12 @@
       activeUtterance = null;
       window._activeUtterance = null;
 
+      if (typeof isSeamlessPlaying !== 'undefined' && isSeamlessPlaying) {
+        isSeamlessPlaying = false;
+        seamlessQueueIdx = 0;
+        document.querySelectorAll('.seamless-para.speaking-active').forEach(x => x.classList.remove('speaking-active'));
+        updateSeamlessBtnUI(false);
+      }
       if (activeSpeakingSentenceEl) {
         activeSpeakingSentenceEl.classList.remove('speaking-active');
         activeSpeakingSentenceEl = null;
@@ -7830,6 +7979,128 @@
         textEl.innerText = "Cài đặt AI Key (Free)";
         btnEl.className = "px-3 py-2 rounded-xl bg-violet-50 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 hover:bg-violet-100 border border-violet-200 dark:border-violet-800 transition flex items-center gap-1.5 text-xs font-bold shadow-2xs cursor-pointer";
       }
+    }
+
+
+    // =========================================================================
+    // 🎤 SEAMLESS E-PAYMENT FULL A-Z PRESENTATION MODE & PARAGRAPH SEQUENCER
+    // =========================================================================
+    let isSeamlessPlaying = false;
+    let seamlessParagraphQueue = [];
+    let seamlessQueueIdx = 0;
+
+    function switchEpayViewMode(mode) {
+      const cardsView = document.getElementById('epay-cards-view');
+      const presView = document.getElementById('epay-presentation-view');
+      const btnCards = document.getElementById('epay-mode-btn-cards');
+      const btnSeamless = document.getElementById('epay-mode-btn-seamless');
+      if (!cardsView || !presView) return;
+
+      stopSpeech();
+      if (mode === 'seamless') {
+        cardsView.classList.add('hidden');
+        presView.classList.remove('hidden');
+        if (btnSeamless) btnSeamless.classList.add('active');
+        if (btnCards) btnCards.classList.remove('active');
+      } else {
+        presView.classList.add('hidden');
+        cardsView.classList.remove('hidden');
+        if (btnCards) btnCards.classList.add('active');
+        if (btnSeamless) btnSeamless.classList.remove('active');
+      }
+    }
+
+    function toggleSeamlessViCues() {
+      document.querySelectorAll('.epay-vi-cue').forEach(el => el.classList.toggle('hidden'));
+    }
+
+    function getSeamlessParagraphs() {
+      const box = document.getElementById('epay-seamless-script');
+      if (!box) return [];
+      return Array.from(box.querySelectorAll('p.seamless-para'));
+    }
+
+    function copySeamlessEpay() {
+      const paras = getSeamlessParagraphs();
+      const text = paras.map(p => (p.innerText || p.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n\n');
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        showAudioToast("📋 Đã copy trọn bài thuyết trình liền mạch A-Z!", 2500);
+      });
+    }
+
+    function updateSeamlessBtnUI(active) {
+      const btn = document.getElementById('btn-speak-epay-seamless');
+      if (!btn) return;
+      if (active) {
+        btn.innerHTML = '<span>⏹️ Dừng đọc trọn bài</span>';
+        btn.classList.add('btn-speaking-active');
+      } else {
+        btn.innerHTML = '<span>🔊 Nghe đọc trọn bài A-Z</span>';
+        btn.classList.remove('btn-speaking-active');
+      }
+    }
+
+    function playNextSeamlessPara() {
+      if (!isSeamlessPlaying || seamlessQueueIdx >= seamlessParagraphQueue.length) {
+        stopSpeech();
+        return;
+      }
+      const pEl = seamlessParagraphQueue[seamlessQueueIdx];
+      document.querySelectorAll('.seamless-para.speaking-active').forEach(x => x.classList.remove('speaking-active'));
+      pEl.classList.add('speaking-active');
+      pEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      const cleanText = (pEl.innerText || pEl.textContent || '').replace(/\s+/g, ' ').trim();
+      const s = getSynth();
+      if (!s || !cleanText) {
+        seamlessQueueIdx++;
+        playNextSeamlessPara();
+        return;
+      }
+
+      const utt = new SpeechSynthesisUtterance(cleanText);
+      utt.lang = 'en-US';
+      utt.rate = selectedSpeechRate || 0.93;
+      utt.pitch = 1.0;
+      const bestVoice = getBestEnglishVoice();
+      if (bestVoice) {
+        utt.voice = bestVoice;
+        utt.lang = bestVoice.lang || 'en-US';
+      }
+
+      activeUtterance = utt;
+      window._activeUtterance = utt;
+      utt.onend = () => {
+        if (!isSeamlessPlaying) return;
+        pEl.classList.remove('speaking-active');
+        seamlessQueueIdx++;
+        playNextSeamlessPara();
+      };
+      utt.onerror = () => {
+        pEl.classList.remove('speaking-active');
+        stopSpeech();
+      };
+      s.speak(utt);
+      if (s.paused) s.resume();
+    }
+
+    function toggleSeamlessEpay() {
+      if (isSeamlessPlaying) {
+        stopSpeech();
+        return;
+      }
+      unlockMobileAudio();
+      stopSpeech();
+      const paras = getSeamlessParagraphs();
+      if (!paras.length) return;
+      seamlessParagraphQueue = paras;
+      seamlessQueueIdx = 0;
+      isSeamlessPlaying = true;
+      isSpeaking = true;
+      updateSeamlessBtnUI(true);
+      showAudioToast("🔊 Đang thuyết trình liền mạch từ đầu tới cuối... <span class='text-[10px] text-amber-300'>(Bấm lại để dừng)</span>", 3000);
+      playNextSeamlessPara();
     }
 
     window.addEventListener('DOMContentLoaded', () => {

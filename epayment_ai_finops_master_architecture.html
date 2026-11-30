@@ -778,6 +778,7 @@ tr:hover td {
         <span id="lang-text">Tiếng Việt</span>
       </button>
       <button class="nav-btn" id="theme-toggle">🌓 Theme</button>
+            <button class="nav-btn" id="seamless-pitch-toggle" style="border-color: #0284c7; color: #0284c7; font-weight: 700;" title="Switch to uninterrupted A-Z interview pitch">🎤 <span class="lang-en">Full A-Z Pitch</span><span class="lang-vi">Thuyết Trình Liền Mạch</span></button>
       <button class="nav-btn" id="toggle-all-qa">📖 <span class="lang-en">Expand All Q&A</span><span class="lang-vi">Mở toàn bộ Q&A</span></button>
       <a href="index.html" class="nav-btn">🏠 <span class="lang-en">Portal</span><span class="lang-vi">Trang chủ</span></a>
     </div>
@@ -907,7 +908,93 @@ tr:hover td {
             </div>
           </div>
         </div>
+        <div class="no-speech" style="margin-top: 1.5rem; padding-top: 1.15rem; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+          <div style="font-size: 0.9rem; color: var(--text-secondary);">
+            <span class="lang-en">🎤 <strong>Preparing for an interview?</strong> Switch to uninterrupted A–Z storytelling mode (plain everyday English, zero tough jargon).</span>
+            <span class="lang-vi">🎤 <strong>Đang luyện trả lời phỏng vấn?</strong> Bấm để chuyển sang bài thuyết trình liền mạch từ A–Z (tiếng Anh bình dân dễ nhớ, giọng kể Senior PO).</span>
+          </div>
+          <button type="button" id="hero-seamless-btn" onclick="toggleArchSeamlessMode(true)" style="cursor: pointer; background: linear-gradient(135deg, #0284c7, #4f46e5); color: #ffffff; border: none; padding: 0.65rem 1.15rem; border-radius: 0.6rem; font-weight: 700; font-size: 0.875rem; box-shadow: var(--shadow-sm);">
+            🎤 <span class="lang-en">Enter Seamless A–Z Pitch Mode</span><span class="lang-vi">Mở Chế Độ Thuyết Trình Liền Mạch A–Z</span>
+          </button>
+        </div>
       </div>
+
+
+      <!-- SEAMLESS FULL A-Z PRESENTATION VIEW (HIDDEN BY DEFAULT) -->
+      <div id="arch-presentation-view" style="display: none; background: var(--bg-surface); border: 2px solid #0284c7; border-radius: 1rem; padding: 2rem; box-shadow: var(--shadow-md); margin-bottom: 2.5rem;">
+        <div class="no-speech" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle);">
+          <div>
+            <span style="display: inline-block; background: rgba(2, 132, 199, 0.12); color: #0284c7; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;">
+              <span class="lang-en">Seamless Interview Pitch • 3–4 Min Full Walkthrough</span>
+              <span class="lang-vi">Thuyết Trình Liền Mạch • Trọn Vẹn Dự Án A–Z (3–4 Phút)</span>
+            </span>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem;">
+              <span class="lang-en">Complete End-to-End E-Payment Story (Plain Everyday English)</span>
+              <span class="lang-vi">Kịch Bản Kể Chuyện Liền Mạch Toàn Bộ Dự Án (Chuẩn Senior PO 10 Năm)</span>
+            </h2>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <button type="button" id="btn-arch-seamless-speak" onclick="toggleArchSeamlessSpeech()" style="cursor: pointer; background: #059669; color: #ffffff; border: none; padding: 0.6rem 1rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem;">
+              🔊 <span class="lang-en">Listen Full A–Z Pitch</span><span class="lang-vi">Nghe đọc trọn bài A–Z</span>
+            </button>
+            <button type="button" onclick="copyArchSeamless()" style="cursor: pointer; background: var(--bg-surface-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); padding: 0.6rem 0.9rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem;">
+              📋 <span class="lang-en">Copy Script</span><span class="lang-vi">Copy trọn bài</span>
+            </button>
+            <button type="button" onclick="toggleArchSeamlessMode(false)" style="cursor: pointer; background: var(--bg-surface-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); padding: 0.6rem 0.9rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem;">
+              📑 <span class="lang-en">Back to Diagrams</span><span class="lang-vi">Quay lại Sơ đồ &amp; Chương</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="arch-seamless-body" style="display: flex; flex-direction: column; gap: 1.15rem; font-size: 1.02rem; line-height: 1.75; color: var(--text-primary);">
+
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0284c7;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">1. Hook, Scale &amp; Why We Built It</div>
+            <p class="arch-seamless-para lang-en">"Imagine a 30-ton container full of goods sitting stuck behind a busy seaport gate, with a truck driver waiting outside and the engine running. Why can't it leave? Not because the ship is late, and not because the buyer hasn't paid—it is stuck because of <strong>paperwork</strong>. At Ocean Network Express across 14 countries, customers pay huge shipping bills from 10,000 to 500,000 dollars per order. Before, they sent manual bank transfers and emailed PDF tax papers, then accountants spent two to three days checking everything by hand while daily port fines piled up. So we rebuilt the whole flow with one bold goal: let customers pay online in a few clicks, cut out costly card middlemen, and lift the port gate in <strong>under 60 seconds</strong>.</p>
+            <p class="arch-seamless-para lang-vi">"Hãy tưởng tượng một container hàng 30 tấn nằm kẹt ngoài cổng cảng, bác tài đã nổ máy chờ sẵn. Vì sao hàng không ra được? Không phải do tàu trễ, cũng không phải khách chưa trả tiền — mà kẹt vì <strong>giấy tờ thủ công</strong>. Tại hãng tàu ONE ở 14 quốc gia, mỗi hóa đơn cước từ 10,000 đến 500,000 USD. Ngày xưa khách chuyển khoản tay rồi gửi email file PDF, kế toán phải dò từng dòng mất 2 đến 3 ngày trong khi tiền phạt lưu bãi cứ tăng từng giờ. Vì vậy chúng tôi xây dựng lại toàn bộ quy trình với một mục tiêu duy nhất: cho phép khách trả online chỉ trong vài cú bấm, bỏ qua các bên trung gian thu phí đắt đỏ và mở barie cổng cảng trong <strong>chưa đầy 60 giây</strong>.</p>
+          </div>
+
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #4f46e5;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.4rem;">2. Web Portal, Invoice Batching &amp; Fast Front Door (0.02ms)</div>
+            <p class="arch-seamless-para lang-en">Everything starts cleanly on our Web Portal. A shipping customer logs in, enters their shipment number, and sees all unpaid ocean freight and port bills on one simple screen. They can even pick several bills together and pay the whole batch at once. Right behind that screen sits our Front Door security gateway, powered by Apache APISIX. Instead of making a slow trip back to a central login server on every tap, APISIX checks the user's digital pass right in fast memory in <strong>0.02 milliseconds</strong>, and updates traffic routes smoothly without ever dropping active users.</p>
+            <p class="arch-seamless-para lang-vi">Mọi thứ bắt đầu gọn gàng trên Web Portal. Khách hàng đăng nhập, nhập mã lô hàng để xem toàn bộ cước biển và phụ phí cảng chưa thanh toán trên cùng một màn hình, thậm chí có thể chọn gộp nhiều hóa đơn trả cùng một lúc. Đứng ngay sau cánh cửa này là Apache APISIX — người bảo vệ kiểm tra thẻ xác thực của khách trực tiếp trong RAM chỉ mất <strong>0.02 mili-giây</strong>, giúp định tuyến siêu nhanh mà không bao giờ làm rớt kết nối của khách đang dùng.</p>
+          </div>
+
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #059669;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.4rem;">3. Direct Local Banks &amp; Dynamic QR ($25M Saved/Year)</div>
+            <p class="arch-seamless-para lang-en">Once the customer clicks Pay, we made our biggest money-saving product decision. Paying 3 percent to card middlemen like Stripe burns 15,000 dollars on a single 500,000-dollar bill! So we skipped costly middlemen and linked directly to local banks like HSBC Omni, VietQR in Vietnam, and PromptPay in Thailand. Our system builds a dynamic QR code locked to the exact amount and order reference, supports multiple currencies safely, and matches incoming funds via unique virtual bank accounts. Cash arrives in our account the very same day—saving over <strong>25 million dollars every year</strong>.</p>
+            <p class="arch-seamless-para lang-vi">Khi khách bấm thanh toán là lúc quyết định chiến lược mang lại nhiều tiền nhất phát huy tác dụng. Nếu qua cổng thẻ trung gian mất ~3%, một đơn 500,000 USD sẽ đốt mất 15,000 USD tiền phí! Do đó chúng tôi nối thẳng vào ngân hàng địa phương như HSBC Omni, VietQR và PromptPay. Hệ thống sinh mã QR động khớp chính xác từng xu, hỗ trợ đa tiền tệ kèm tài khoản ảo tự đối soát. Tiền về ngay trong ngày và giúp công ty tiết kiệm hơn <strong>25 triệu USD mỗi năm</strong>.</p>
+          </div>
+
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #d97706;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.4rem;">4. Fast Go Receiver (4.2ms), 5 Safety Shields &amp; 2-Step Backup Polling</div>
+            <p class="arch-seamless-para lang-en">The moment the customer scans that QR code, the bank sends an instant payment alert back to us. During peak bank bursts—up to 25,000 alerts per second—slow servers crash from repeat retries. Our fast Go service verifies the bank's stamp across CPU cores and replies 'Got it!' in <strong>4.2 milliseconds</strong>. To make double payments impossible, we use five safety layers: disabling the screen button on click, snapping one Redis safety lock across all bundled bills with a 30-second timeout, signing URLs so amounts can never be changed, blocking duplicates in the database, and filtering repeat alerts. Plus, if a bank ever forgets to send an alert, a two-step backup net checks waiting orders in real time and cross-checks the official 11:30 PM nightly bank statement so zero dollars slip through.</p>
+            <p class="arch-seamless-para lang-vi">Ngay giây khách quét mã xong, ngân hàng bắn tin báo có tiền về. Vào giờ cao điểm có thể tới 25,000 tin/giây; service Go của chúng tôi xác thực chữ ký ngân hàng đa luồng và trả lời xong chỉ trong <strong>4.2 mili-giây</strong>. Để chống trừ tiền hay gạch nợ 2 lần, hệ thống có 5 lớp khóa: khóa nút bấm trên màn hình, khóa nguyên tử Redis cho cả cụm nhiều hóa đơn cùng lúc, ký số URL chống sửa số tiền, chặn trùng dưới database và lọc tin báo lặp. Thậm chí nếu ngân hàng quên gửi webhook, bộ kiểm tra dự phòng 2 tầng sẽ chủ động hỏi lại ngân hàng và đối soát sao kê cuối ngày lúc 23:30 để không bao giờ sót một xu.</p>
+          </div>
+
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #7c3aed;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.4rem;">5. Smart AI Tax Receipt Reader (258ms &amp; 98.4% Auto)</div>
+            <p class="arch-seamless-para lang-en">In Asia—like Thailand, China, and Indonesia—business buyers keep 1 or 2 percent for local tax and upload a photo or PDF tax receipt. Previously, rooms of accountants checked those papers by eye. We built a smart AI reader: first an image tool straightens crooked scans in 18 milliseconds, then Gemini Flash reads the receipt in <strong>258 milliseconds</strong>—with country tax rules kept cached in memory to cut AI costs by 80 percent—and smart search matches company names and tax IDs in 1.2 milliseconds. Today <strong>98.4 percent</strong> clear automatically, while a random 5 percent still go to human auditors so we never trust AI blindly.</p>
+            <p class="arch-seamless-para lang-vi">Tại châu Á như Thái Lan, Trung Quốc, Indonesia, khách được giữ lại 1–2% tiền thuế và up ảnh hoặc PDF biên lai nộp thuế. Thay vì hàng phòng kế toán phải ngồi đọc bằng mắt, hệ thống xử lý ảnh làm thẳng trang chụp méo trong 18ms, rồi AI Gemini Flash đọc trọn hóa đơn trong <strong>258ms</strong> — nhờ lưu sẵn luật thuế trên RAM nên tiết kiệm 80% chi phí AI — sau đó đối chiếu mã số thuế chuẩn xác. Hiện <strong>98.4%</strong> đơn tự động thông qua hoàn toàn, đồng thời lấy ngẫu nhiên 5% cho kế toán kiểm tra lại để đảm bảo kiểm toán minh bạch.</p>
+          </div>
+
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0891b2;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.4rem;">6. Temporal Step Tracker, SAP Accounting &amp; Port Gate Release (&lt; 60s)</div>
+            <p class="arch-seamless-para lang-en">Next, a reliable step tracker called Temporal guides the rest of the flow across 14 countries. Even if SAP goes offline for four-hour weekend maintenance, Temporal pauses with zero server load and resumes right where it left off. We keep data cleanly separated: SAP stays our single official book for money, while MongoDB acts only as a fast clearing buffer with just two simple tables—sessions and audit logs. As soon as SAP marks the bills paid, our system fires a digital QR gate pass straight to the seaport and the truck driver's phone—the barrier lifts, and the container leaves in <strong>under 60 seconds total</strong>.</p>
+            <p class="arch-seamless-para lang-vi">Tiếp theo, bộ theo dõi bước Temporal điều phối toàn bộ quy trình trên 14 quốc gia. Ngay cả khi SAP bảo trì cuối tuần 4 tiếng, Temporal tự ngủ đông 0% tốn tài nguyên và thức dậy chạy tiếp đúng dòng cũ. Ranh giới dữ liệu cũng cực gọn: SAP luôn giữ vai trò sổ cái chân lý duy nhất, còn MongoDB chỉ giữ 2 bảng nhẹ là phiên giao dịch và nhật ký kiểm toán. Vừa gạch nợ xong trên SAP, hệ thống gửi ngay vé QR điện tử tới cổng cảng và điện thoại tài xế — barie nhấc lên và container rời cảng trong <strong>chưa đầy 60 giây</strong>.</p>
+          </div>
+
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #dc2626;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #dc2626; text-transform: uppercase; margin-bottom: 0.4rem;">7. Keeping Production Fast &amp; Unbreakable (94% ➔ 32% CPU, 99.99% Uptime)</div>
+            <p class="arch-seamless-para lang-en">Finally, we kept the system fast and safe in real production. When end-of-month Excel export reports pushed database CPU to 94 percent and slowed live checkouts to four seconds, we capped connection pools per service so background exports stopped fighting live payments, and moved reports to read-only backup copies—dropping CPU to <strong>32 percent</strong> and queries from four seconds down to <strong>6 milliseconds</strong> with zero extra hardware spend. Add safety walls between services, secret vaults for all keys, and zero-downtime Kubernetes rollouts with 99.99 percent uptime, and we turned a three-day paper delay into a 60-second automatic win saving 25 million dollars every single year."</p>
+            <p class="arch-seamless-para lang-vi">Cuối cùng là bài toán vận hành bền vững ngoài thực tế. Khi báo cáo Excel cuối tháng từng đẩy CPU database lên 94% làm thanh toán chậm tới 4 giây, chúng tôi giới hạn lại pool kết nối để luồng báo cáo không tranh vé với luồng thanh toán và đẩy báo cáo sang bản sao chỉ đọc — đưa CPU giảm ngay về <strong>32%</strong>, tốc độ truy vấn vọt từ 4 giây xuống <strong>6 mili-giây</strong> mà không tốn thêm một đồng nâng cấp máy chủ. Cộng với tường chắn cô lập sự cố, bảo mật khóa trong vault và triển khai Kubernetes không gián đoạn đạt 99.99% uptime, nền tảng biến quy trình 3 ngày chờ giấy tờ thành luồng tự động dưới 60 giây và tiết kiệm 25 triệu USD mỗi năm."</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- NORMAL CHAPTERS CONTAINER -->
+      <div id="arch-chapters-wrapper">
 
       <!-- CHAPTER 00: WHITEBOARD MODEL & E2E SYSTEM FLOW -->
       <section id="sec-whiteboard">
@@ -5874,6 +5961,7 @@ flowchart TD
           </span>
         </div>
       </section>
+      </div><!-- END arch-chapters-wrapper -->
     </main>
   </div>
 
@@ -6106,6 +6194,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (synth.speaking || synth.pending) synth.cancel();
         if (synth.paused) synth.resume();
       } catch (e) {}
+    }
+    if (typeof isArchSeamlessPlaying !== 'undefined' && isArchSeamlessPlaying) {
+      isArchSeamlessPlaying = false;
+      archSeamlessIdx = 0;
+      document.querySelectorAll('.arch-seamless-para.speaking-active').forEach(x => x.classList.remove('speaking-active'));
+      updateArchSeamlessBtn(false);
     }
     if (activeSpeakingEl) {
       activeSpeakingEl.classList.remove('speaking-active');
@@ -6432,6 +6526,118 @@ document.addEventListener('DOMContentLoaded', () => {
 
       wrapLeafSpeech(el);
     });
+  }
+
+
+  // =========================================================================
+  // 🎤 ARCH SEAMLESS FULL A-Z PITCH MODE & PARAGRAPH SEQUENCER
+  // =========================================================================
+  let isArchSeamlessPlaying = false;
+  let archSeamlessQueue = [];
+  let archSeamlessIdx = 0;
+
+  window.toggleArchSeamlessMode = function(enable) {
+    const pres = document.getElementById('arch-presentation-view');
+    const wrap = document.getElementById('arch-chapters-wrapper');
+    const navBtn = document.getElementById('seamless-pitch-toggle');
+    if (!pres || !wrap) return;
+    stopSpeech();
+    const isNowOn = (typeof enable === 'boolean') ? enable : (pres.style.display === 'none');
+    if (isNowOn) {
+      pres.style.display = 'block';
+      wrap.style.display = 'none';
+      if (navBtn) { navBtn.style.background = '#0284c7'; navBtn.style.color = '#ffffff'; }
+      pres.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      pres.style.display = 'none';
+      wrap.style.display = 'block';
+      if (navBtn) { navBtn.style.background = ''; navBtn.style.color = '#0284c7'; }
+    }
+  };
+
+  function updateArchSeamlessBtn(active) {
+    const btn = document.getElementById('btn-arch-seamless-speak');
+    if (!btn) return;
+    const isViMode = (document.body.getAttribute('data-lang') || 'en') === 'vi';
+    if (active) {
+      btn.innerHTML = isViMode ? '⏹️ Dừng đọc trọn bài' : '⏹️ Stop Full Pitch';
+      btn.style.background = '#d97706';
+    } else {
+      btn.innerHTML = '🔊 <span class="lang-en">Listen Full A–Z Pitch</span><span class="lang-vi">Nghe đọc trọn bài A–Z</span>';
+      btn.style.background = '#059669';
+    }
+  }
+
+  function getActiveArchSeamlessParas() {
+    const lang = (document.body.getAttribute('data-lang') || 'en') === 'vi' ? 'lang-vi' : 'lang-en';
+    const body = document.getElementById('arch-seamless-body');
+    if (!body) return [];
+    return Array.from(body.querySelectorAll(`p.arch-seamless-para.${lang}`));
+  }
+
+  window.copyArchSeamless = function() {
+    const paras = getActiveArchSeamlessParas();
+    const text = paras.map(p => (p.innerText || p.textContent || '').replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n\n');
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      showAudioToast("📋 Đã copy trọn bài thuyết trình liền mạch A–Z!", 2500);
+    });
+  };
+
+  function playNextArchSeamlessPara() {
+    if (!isArchSeamlessPlaying || archSeamlessIdx >= archSeamlessQueue.length) {
+      stopSpeech();
+      return;
+    }
+    const pEl = archSeamlessQueue[archSeamlessIdx];
+    document.querySelectorAll('.arch-seamless-para.speaking-active').forEach(x => x.classList.remove('speaking-active'));
+    pEl.classList.add('speaking-active');
+    pEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    const textToRead = cleanReadableText(pEl.innerText || pEl.textContent || '');
+    if (!synth || !textToRead) {
+      archSeamlessIdx++;
+      playNextArchSeamlessPara();
+      return;
+    }
+    const forVi = isVietnamese(textToRead);
+    const utt = new SpeechSynthesisUtterance(textToRead);
+    utt.lang = forVi ? 'vi-VN' : 'en-US';
+    utt.rate = selectedSpeechRate;
+    utt.pitch = 1.0;
+    const bestVoice = getBestVoice(forVi);
+    if (bestVoice) { utt.voice = bestVoice; utt.lang = bestVoice.lang || (forVi ? 'vi-VN' : 'en-US'); }
+
+    activeUtterance = utt;
+    window._activeUtterance = utt;
+    utt.onend = () => {
+      if (!isArchSeamlessPlaying) return;
+      pEl.classList.remove('speaking-active');
+      archSeamlessIdx++;
+      playNextArchSeamlessPara();
+    };
+    utt.onerror = () => { pEl.classList.remove('speaking-active'); stopSpeech(); };
+    synth.speak(utt);
+    if (synth.paused) synth.resume();
+  }
+
+  window.toggleArchSeamlessSpeech = function() {
+    if (isArchSeamlessPlaying) { stopSpeech(); return; }
+    unlockMobileAudio();
+    stopSpeech();
+    const paras = getActiveArchSeamlessParas();
+    if (!paras.length) return;
+    archSeamlessQueue = paras;
+    archSeamlessIdx = 0;
+    isArchSeamlessPlaying = true;
+    updateArchSeamlessBtn(true);
+    showAudioToast("🔊 Đang thuyết trình liền mạch từ A–Z... <span style='font-size:11px; color:#fde68a;'>(Bấm lại để dừng)</span>", 3000);
+    playNextArchSeamlessPara();
+  };
+
+  const navToggleBtn = document.getElementById('seamless-pitch-toggle');
+  if (navToggleBtn) {
+    navToggleBtn.addEventListener('click', () => window.toggleArchSeamlessMode());
   }
 
   initClickToSpeak();
