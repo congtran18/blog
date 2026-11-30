@@ -6815,6 +6815,7 @@
 
     function playSingleSentence(el, e) {
       if (e) {
+        if (e.target && e.target.closest && e.target.closest('a, button, summary')) return;
         if (e.stopPropagation) e.stopPropagation();
       }
 
@@ -7108,20 +7109,21 @@
           c.innerHTML = wrapSentencesInHTML(c.innerHTML);
         });
 
-        // Also make survival sentences in Tab 14 clickable
-        const tabSurvival = document.getElementById('tab-survival');
-        if (tabSurvival) {
-          const quotes = tabSurvival.querySelectorAll('p.text-sm.font-semibold');
-          quotes.forEach(q => {
-            if (!q.classList.contains('pitch-sentence')) {
-              q.classList.add('pitch-sentence', 'cursor-pointer');
-              q.setAttribute('role', 'button');
-              q.setAttribute('tabindex', '0');
-              q.setAttribute('title', '🔊 Bấm để nghe câu này (Click to speak)');
-              q.onclick = (e) => playSingleSentence(q, e);
-            }
-          });
-        }
+        // Wrap ALL other readable prose leaves across every tab & card in <main>
+        const mainRoot = document.querySelector('main') || document.body;
+        const SKIP_CLOSEST = 'pre, code, button, a, summary, svg, script, style, select, option, textarea, input, [onclick], [id^="practice-box-"], [id$="-content-quick"], [id$="-content-full"], .diagram-container, .mermaid, .no-speech, .version-pill, .nav-btn';
+        const BLOCK_DESCENDANT = 'p, div, ul, ol, li, table, thead, tbody, tr, td, th, blockquote, pre, h1, h2, h3, h4, h5, h6, section, article, details, summary';
+
+        mainRoot.querySelectorAll('p, div, li, td, th, blockquote, h2, h3').forEach(el => {
+          if (el.closest(SKIP_CLOSEST)) return;
+          if (el.closest('.pitch-sentence') || el.querySelector('.pitch-sentence')) return;
+          if (el.querySelector(BLOCK_DESCENDANT)) return;
+
+          const rawText = (el.innerText || el.textContent || '').trim();
+          if (!/[a-zA-Z\u00C0-\u024F\u1E00-\u1EFF]{2}/.test(rawText) || rawText.length < 5) return;
+
+          el.innerHTML = wrapSentencesInHTML(el.innerHTML);
+        });
       } catch (err) {
         console.error("initClickableSentences error:", err);
       }

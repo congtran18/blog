@@ -6407,35 +6407,20 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Attach to readable elements sentence-by-sentence
-    const selectors = [
-      'p',
-      '.spoken-text',
-      '.mental-anchor-box',
-      '.highlight-box p',
-      '.qa-answer p',
-      'table tbody td',
-      '.card p',
-      'ul > li',
-      'ol > li'
-    ];
+    const root = document.querySelector('main, .main-content') || document.body;
+    const SKIP_CLOSEST = 'pre, code, button, .copy-btn, a, svg, script, style, select, input, textarea, summary, .diagram-container, .mermaid, .arch-blueprint, .toc-nav, .navbar, .top-header, .sidebar, .no-speech, .qa-header, .qa-q-row, .qa-toggle-btn, .hero-badge-row, .badge-row, .hero-stats-grid, .spoken-script-header, .spoken-header, .diagram-header, .step-num, .flow-badge';
+    const BLOCK_DESCENDANT = 'p, div, ul, ol, li, table, thead, tbody, tr, td, th, blockquote, pre, h1, h2, h3, h4, h5, h6, .lang-en, .lang-vi, section, article, aside, nav, details, summary';
 
-    const elements = document.querySelectorAll(selectors.join(', '));
+    const elements = root.querySelectorAll('p, div, li, td, th, blockquote, h1, h2, h3, h4, h5, h6, .lang-en, .lang-vi');
     elements.forEach(el => {
-      if (el.closest('pre, code, button, .copy-btn, a, .diagram-container, .mermaid, .arch-blueprint, .toc-nav, .navbar, .top-header, .sidebar, .no-speech')) {
-        return;
-      }
-      if (el.closest('.clickable-speech') || el.querySelector('.clickable-speech')) {
-        return;
-      }
-      if (el.querySelector('p, div:not(.lang-en):not(.lang-vi), ul, ol, li, blockquote, pre, table, h1, h2, h3, h4, h5, h6')) {
-        return;
-      }
-      const langBranches = Array.from(el.querySelectorAll('.lang-en, .lang-vi')).filter(n => !n.querySelector('.lang-en, .lang-vi'));
-      if (langBranches.length > 0) {
-        langBranches.forEach(wrapLeafSpeech);
-      } else {
-        wrapLeafSpeech(el);
-      }
+      if (el.closest(SKIP_CLOSEST)) return;
+      if (el.dataset.ttsWrapped === '1' || el.closest('.clickable-speech') || el.querySelector('.clickable-speech')) return;
+      if (el.querySelector(BLOCK_DESCENDANT)) return;
+
+      const rawText = (el.innerText || el.textContent || '').trim();
+      if (!/[a-zA-Z\u00C0-\u024F\u1E00-\u1EFF]{2}/.test(rawText) || rawText.length < 4) return;
+
+      wrapLeafSpeech(el);
     });
   }
 
