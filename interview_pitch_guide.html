@@ -569,7 +569,7 @@
         <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xs">
           <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">Tự động hóa bóc thuế AI</div>
           <div class="text-xl font-bold text-purple-600 dark:text-purple-400 mt-0.5">98.4% Match</div>
-          <div class="text-[11px] text-slate-400">Gemini Flash + Redis HNSW</div>
+          <div class="text-[11px] text-slate-400">Gemini Flash + Redis Search</div>
         </div>
       </div>
 
@@ -590,7 +590,7 @@
             <span class="text-2xl">🚢</span>
             <div>
               <div class="text-xs font-bold text-sky-900 dark:text-sky-200">Bản Thiết Kế Kiến Trúc Master (Staff System Design Blueprint)</div>
-              <div class="text-[11px] text-sky-700 dark:text-sky-400">Xem đầy đủ sơ đồ 4 khối, APISIX 0.02ms, Go broker 4.2ms, AI FinOps &amp; Top 20 Q&amp;A Flashcards</div>
+              <div class="text-[11px] text-sky-700 dark:text-sky-400">Xem đầy đủ sơ đồ 4 khối, APISIX 0.02ms, Go receiver 4.2ms, AI FinOps &amp; Top 20 Q&amp;A Flashcards</div>
             </div>
           </div>
           <a href="architecture.html" class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-xs transition flex items-center gap-1 shrink-0">
@@ -617,47 +617,44 @@
           </div>
         </div>
 
-        <!-- QUICK VERSION (ENRICHED & COMPLETE) -->
+                <!-- QUICK VERSION (ENRICHED & COMPLETE) -->
         <div id="proudest-content-quick" class="hidden bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
-<p class="leading-relaxed">
-            "My proudest project is the <span class="keyword">Global E-Payment and AI FinOps Platform</span> for ONE shipping line. It processes millions of dollars in freight bookings across 14 countries.
+          <p class="leading-relaxed">
+            "The project I worked most closely on is the Global E-Payment Platform for Ocean Network Express, handling shipping payments across 14 countries.
           </p>
           <p class="leading-relaxed">
-            I built a high-speed Golang broker for bank webhooks like HSBC and PromptPay. It verifies RSA signatures and Redis idempotency in under 5 milliseconds, saving over 25 million dollars in transaction fees annually.
+            Instead of paying heavy card-processor fees on large business invoices, we connected directly to local partner banks like HSBC and PromptPay, saving millions of dollars a year.
           </p>
           <p class="leading-relaxed">
-            Using <span class="keyword">Temporal.io Saga workflows</span>, I cut container release times from 48 hours down to under 60 seconds. This eliminated double payments into our core SAP ERP.
-          </p>
-          <p class="leading-relaxed">
-            I also built an AI invoice pipeline with Gemini Flash and Redis Vector Search. It reached a 98.4% auto-clearing rate with 99.99% overall platform uptime."
+            I built a fast Go service to verify bank alerts and set safety locks in Redis in around four milliseconds, used Gemini AI to read uploaded tax receipts automatically, and wired Temporal into SAP so containers clear the port in under a minute with zero duplicate payments."
           </p>
         </div>
 
-        <!-- FULL VERSION -->
+                <!-- FULL VERSION -->
         <div id="proudest-content-full" class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 space-y-5">
-<p class="leading-relaxed">
-            "So, the flagship system I led was the <span class="keyword">Global E-Payment and AI FinOps Platform</span> for <span class="keyword">Ocean Network Express (ONE)</span>.
+          <p class="leading-relaxed">
+            "The project I'm proudest of helping build is the online payment platform for Ocean Network Express, a global container shipping company operating across 14 countries.
           </p>
           <p class="leading-relaxed">
-            To understand the real-world stakes: ONE ships over 1.8 million containers globally. When a freight forwarder clears a shipment, a single B2B invoice easily runs between <span class="keyword">$50,000 and $100,000 USD</span>. Under the legacy system, forwarders had to make offline wire transfers, email deposit slips, and wait <span class="keyword">24 to 48 hours</span> for accounting clerks to verify and clear the hold in SAP. Meanwhile, containers sat at port gates accumulating heavy demurrage penalties at midnight.
+            Because our customers are shipping and logistics companies paying very large business invoices rather than small consumer carts, the old manual workflow of bank wires, emailed tax PDFs, and hand checks easily took two or three days. While waiting on paperwork, containers stayed held at the port and racked up storage fees.
           </p>
           <p class="leading-relaxed">
-            We solved this by building an end-to-end clearing engine with four key architectural decisions:
+            To fix that, we rebuilt the payment flow around four main parts:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>1. Direct Bank Rails vs. Aggregators:</strong> We bypassed payment aggregators like Stripe. At our $50k ticket size, Stripe's 2.9% fee would bleed tens of millions in margin. By integrating Direct Bank Rails with HSBC Omni at ~0.8% Interchange++, we saved the company over <span class="keyword">$25 million USD annually</span> and achieved T+0 treasury liquidity.
+            <strong>1. Direct Partner Bank Links:</strong> Standard card processors take a percentage fee that gets very expensive on large business bills. Instead, we integrated directly with local partner banks like HSBC Omni, VietQR, and PromptPay, bringing cash in the same day and saving the company millions of dollars each year.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>2. Sub-5ms Go Webhook Broker:</strong> After bank weekend maintenance, webhook deliveries arrived in massive bursts. Node.js event loops were choking on RSA-256 signature verifications. So I built a compiled Go webhook broker that validates signatures and locks Redis idempotency in parallel across CPU cores—responding to banks in <span class="keyword">4.2 milliseconds flat</span> with zero duplicate payments.
+            <strong>2. Fast Go Alert Receiver:</strong> Right after bank maintenance windows, thousands of payment alerts arrive at once. Because Node.js was getting bogged down verifying bank signatures, I built a lightweight Go service that checks signatures in parallel and locks Redis in around four milliseconds, stopping retry storms and duplicate charges.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>3. Multimodal AI FinOps Pipeline:</strong> Thai and regional customs require strict withholding tax certificates. We built a multimodal AI pipeline using OpenCV and Gemini Flash with Vertex RAM context caching, extracting structured tax data in <span class="keyword">258 milliseconds</span> and matching SAP codes via Redis vector search with <span class="keyword">98.4% accuracy</span>.
+            <strong>3. Automated AI Tax Reading:</strong> Buyers across Asia hold back a small percentage for local taxes and upload scanned tax slips. We used OpenCV image cleanup plus Gemini Flash with cached country tax rules to read receipts in around a quarter of a second—automating almost 99 percent of orders while keeping human spot-checks for audit safety.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>4. Resolving WiredTiger Concurrency Bottlenecks:</strong> When our MongoDB cluster experienced a peak CPU crisis spiking to 94%, I diagnosed thread context switching on WiredTiger's 128 read tickets caused by oversized connection pools. Bounding the pools to 15 sockets per pod and routing dashboards to secondary replicas cooled CPU to <span class="keyword">32%</span> and cut query latency from 4.2 seconds to <span class="keyword">6 milliseconds</span>.
+            <strong>4. Fixing Database Contention Under Load:</strong> During month-end closing, MongoDB CPU spiked past 90 percent because background Excel exports were using up database read slots. Capping per-pod connection pools to 15 and moving reports onto secondary replicas cooled CPU back to healthy levels and brought query speed down to a few milliseconds without upgrading hardware.
           </p>
           <p class="leading-relaxed font-semibold text-indigo-600 dark:text-indigo-400">
-            In the end, we brought container release times down from 48 hours to under 60 seconds across 14 countries. I can walk through the Go broker's concurrency model, or how we handled distributed sagas with SAP—which part would you like to hear first?"
+            Altogether, we cut container release from two or three days down to under a minute across 14 countries."
           </p>
         </div>
 
@@ -725,7 +722,7 @@
             <span class="text-2xl p-2 rounded-lg bg-purple-500/20 text-purple-600 dark:text-purple-300 shrink-0">📞</span>
             <div>
               <div class="text-xs font-bold text-purple-900 dark:text-purple-200">Bản Thiết Kế Kiến Trúc Master (S4 Campaign - 100k CCU Voice &amp; IVR)</div>
-              <div class="text-[11px] text-purple-700 dark:text-purple-400">Xem đầy đủ sơ đồ 4 khối, Ingestion &lt;10ms, Token Bucket CPS, RabbitMQ DLX 3-tier &amp; Top 20 Q&amp;A Flashcards</div>
+              <div class="text-[11px] text-purple-700 dark:text-purple-400">Xem đầy đủ sơ đồ 4 khối, Nhận Webhook &lt;10ms, Token Bucket CPS, RabbitMQ DLX 3-tier &amp; Top 20 Q&amp;A Flashcards</div>
             </div>
           </div>
           <a href="s4campaign.html" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shadow-xs transition flex items-center gap-1 shrink-0">
@@ -733,47 +730,41 @@
           </a>
         </div>
 
-        <!-- QUICK VERSION -->
+                <!-- QUICK VERSION -->
         <div id="proudest2-content-quick" class="hidden bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
-<p class="leading-relaxed">
-            "Another project I’m very proud of is <span class="keyword">4SCAMPAIGN</span>, an automated outbound voice campaign platform built for enterprise clients in Japan.
+          <p class="leading-relaxed">
+            "Another project I worked on is 4SCAMPAIGN, an automated outbound calling and voice-menu platform for business clients in Japan.
           </p>
           <p class="leading-relaxed">
-            I designed an asynchronous queuing pipeline using RabbitMQ and BullMQ. It smoothly throttled and executed 100,000 automated phone calls without choking telephony servers.
+            We used RabbitMQ queues and shared Redis rate limits to smoothly run up to a hundred thousand automated calls without overloading phone carriers.
           </p>
           <p class="leading-relaxed">
-            I also built a real-time analytics service in Python FastAPI. Connecting it to Node.js over gRPC cut inter-service latency by 30%.
-          </p>
-          <p class="leading-relaxed">
-            Additionally, I set up AWS S3 lifecycle rules to archive over 50,000 call recordings, cutting cloud storage costs by 35%."
+            We also kept live calling in Node.js separate from Python reporting over gRPC, cutting internal delay by around 30 percent, and moved older call recordings onto cheaper archive storage to trim monthly cloud bills by roughly a third."
           </p>
         </div>
 
-        <!-- FULL VERSION -->
+                <!-- FULL VERSION -->
         <div id="proudest2-content-full" class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 space-y-5">
-<p class="leading-relaxed">
-            "A second project I'm really proud of is <span class="keyword">4SCAMPAIGN</span>, an automated outbound telephony and IVR platform built for enterprise clients in <span class="keyword">Japan</span>.
+          <p class="leading-relaxed">
+            "A second project I'm really proud of is 4SCAMPAIGN, an automated outbound calling and voice-menu platform built for business clients in Japan.
           </p>
           <p class="leading-relaxed">
-            The core challenge was that Japanese corporate clients needed to trigger massive outbound phone campaigns—such as urgent payment reminders, post-purchase surveys, and appointment confirmations—reaching over <span class="keyword">100,000 recipients</span> within tight time windows. When people answered, the system had to play interactive voice menus and dynamically branch call logic based on DTMF keypad inputs in real time.
-          </p>
-          <p class="leading-relaxed">
-            The hardest part was telephony concurrency: if you dump 100,000 calls at once, carrier trunks get throttled, Twilio returns 429 errors, and carrier bills skyrocket.
+            Corporate clients needed to reach up to a hundred thousand customers within short windows for payment reminders, appointment confirmations, and surveys—and respond live when people pressed numbers on their keypad. The main risk with dialing at that scale is that pushing too many calls at once gets blocked by carriers and drives up costs.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-amber-400">
-            <strong>1. Asynchronous Queueing with Token Bucket Throttling:</strong> I designed a tiered queueing pipeline using RabbitMQ and BullMQ with a Token Bucket rate-limiter, dispatching calls at an exact sustainable pace while handling webhook callbacks (ringing, answered, busy, voicemail) through an idempotent state machine.
+            <strong>1. Paced Queues &amp; Safe Call Tracking:</strong> We built a paced dialing queue using RabbitMQ, BullMQ, and a shared Redis speed limit so calls go out smoothly within carrier caps, while tracking every callback—ringing, answered, busy, or keypad press—safely without duplicate state bugs.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-amber-400">
-            <strong>2. Polyglot Microservices via gRPC:</strong> To give enterprise managers live visibility without slowing down active call dispatching, I decoupled the architecture: Node.js handles telephony I/O, while Python FastAPI calculates live campaign metrics. Connecting the two services over gRPC with Protobuf instead of REST cut inter-service communication latency by <span class="keyword">30%</span>.
+            <strong>2. Splitting Calling &amp; Live Reporting via gRPC:</strong> So live dashboards wouldn't slow down active calls, Node.js handles the real-time phone flow while Python FastAPI computes campaign metrics, talking over gRPC instead of plain JSON requests to cut service delay by about 30 percent.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-amber-400">
-            <strong>3. Zero-Downtime Data Migration:</strong> We migrated several million historical call logs from MySQL into MongoDB for faster reporting. I wrote an asynchronous ETL pipeline with schema validation that ran concurrently with live production campaigns, completing the migration with zero downtime and zero data loss.
+            <strong>3. Zero-Downtime History Migration:</strong> As old call logs in MySQL grew slow, I wrote a background sync pipeline with validation to move millions of historical records into MongoDB alongside live campaigns without stopping traffic.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-amber-400">
-            <strong>4. Cloud Storage Optimization:</strong> Audio recordings were accumulating rapidly. I configured S3 lifecycle transitions to automatically push audio older than 30 days into Glacier, cutting our monthly storage costs by <span class="keyword">35%</span>.
+            <strong>4. Audio Archival Cost Savings:</strong> Call audio adds up fast, so we set automated S3 rules to move recordings older than 30 days into cold archive storage, cutting monthly storage bills by around 35 percent.
           </p>
           <p class="leading-relaxed font-semibold text-amber-600 dark:text-amber-400">
-            We ended up delivering 99.95% call completion rates with zero dropped webhooks. I'd be happy to dive deeper into the RabbitMQ backpressure mechanism or the gRPC service boundaries—which part would you like to explore?"
+            Overall, the platform maintained nearly 100 percent call completion with clean carrier compliance across Japan."
           </p>
         </div>
 
@@ -827,28 +818,25 @@
           </div>
         </div>
 
-        <!-- SPOKEN SCRIPT (AUTHENTIC HUMAN ENGINEER) -->
+                <!-- SPOKEN SCRIPT (AUTHENTIC HUMAN ENGINEER) -->
         <div class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 space-y-4">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-              <span>🗣️</span> Kịch Bản Nói Trực Diện Phỏng Vấn (Spoken Answer)
+              <span>🗣️</span> Kịch Bản Nói Tự Nhiên (Spoken Answer)
             </span>
           </div>
 
           <p class="leading-relaxed text-slate-700 dark:text-slate-300 text-sm">
-            "So, this project actually started from a painful bottleneck we had. We were managing analytics for about 50 mobile apps, handling tens of millions of events daily. The original setup just dumped raw JSON blobs straight into Postgres.
+            "This project started from a practical slowdown we had while managing analytics across roughly fifty mobile apps tracking several million events every day. Originally, all raw Firebase events were dumped as JSON blobs straight into Postgres.
           </p>
           <p class="leading-relaxed text-slate-700 dark:text-slate-300 text-sm">
-            Obviously, that didn't scale. Our dashboards were taking 20-plus seconds to load, and our storage bills were crazy high &mdash; mostly just storing repeated JSON keys over and over.
+            Because every row repeated the same text field names, storage grew fast and dashboards routinely timed out after twenty seconds.
           </p>
           <p class="leading-relaxed text-slate-700 dark:text-slate-300 text-sm">
-            So I redesigned the pipeline: we migrated to <span class="keyword">ClickHouse</span>, shredded those JSON blobs into typed columns and maps, and built a custom <span class="keyword">Go ingestion worker</span> to pull data from BigQuery in 50k-row batches.
-          </p>
-          <p class="leading-relaxed text-slate-700 dark:text-slate-300 text-sm">
-            It ended up cutting our storage by almost <span class="keyword">40x</span> (from 3,024 down to 76 bytes per row), and brought query times down to <span class="keyword">under 70 milliseconds</span>.
+            So we moved analytics into ClickHouse, unpacked those JSON blobs into typed columns and lightweight maps, and built a Go sync worker that buffers fifty-thousand-row batches in memory before writing locally—avoiding network timeouts completely.
           </p>
           <p class="leading-relaxed text-slate-700 dark:text-slate-300 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
-            I can dive deeper into how the Go worker handles network timeouts, or how we designed the ClickHouse tables &mdash; which part would you like to hear first?"
+            That shrank storage nearly forty times down to a few dozen bytes per row and brought dashboard queries under seventy milliseconds."
           </p>
         </div>
 
@@ -1180,7 +1168,7 @@
             "Our initial AI invoice extraction prototype took 8 seconds per document and was too expensive for thousands of daily invoices.
           </p>
           <p class="leading-relaxed">
-            I optimized the pipeline by adding OpenCV image deskewing. Enabling Gemini Flash Context Caching cut token costs by 40%, and Redis Vector Search delivered 1-millisecond SAP code matching.
+            I optimized the pipeline by adding OpenCV image deskewing. Enabling Gemini Flash Lưu Sẵn Luật Thuế Trên RAM (Caching) cut token costs by 40%, and Redis Vector Search delivered 1-millisecond SAP code matching.
           </p>
           <p class="leading-relaxed">
             This reduced latency from 8 seconds down to under 300 milliseconds and achieved a 98.4% automated reconciliation rate in production."
@@ -1214,7 +1202,7 @@
             <strong>1. Computer Vision Preprocessing:</strong> I added an OpenCV filter to auto-crop, deskew, and enhance document contrast before sending images to the model.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-emerald-400">
-            <strong>2. Gemini 2.0 Flash with Context Caching.</strong> I cached our system prompts and tax table schemas. This cut token costs by <span class="keyword">40%</span>.
+            <strong>2. Gemini 2.0 Flash with Lưu Sẵn Luật Thuế Trên RAM (Caching).</strong> I cached our system prompts and tax table schemas. This cut token costs by <span class="keyword">40%</span>.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-emerald-400">
             <strong>3. Hybrid Redis Vector Search.</strong> I converted verified tax charge catalogs into Redis vector embeddings. We perform 1-millisecond vector lookups to match local charges to SAP codes deterministically.
@@ -2425,7 +2413,7 @@
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-rose-700 dark:text-rose-400 uppercase text-xs tracking-wide">1. Three-Layer Protection Against Dropped Webhooks</h3>
             <p>In enterprise fintech, networks fail all the time, so we never trust webhooks alone. I built a <span class="keyword">three-tier recovery architecture</span>:</p>
-            <p><strong>Tier 1 (Fast-Path Webhook).</strong> In 99% of cases, our Go broker receives HSBC webhooks in 4 milliseconds. It triggers the Temporal workflow immediately.</p>
+            <p><strong>Tier 1 (Fast-Path Webhook).</strong> In 99% of cases, our Go receiver receives HSBC webhooks in 4 milliseconds. It triggers the Temporal workflow immediately.</p>
             <p><strong>Tier 2 (Active Inquiry Fallback).</strong> When a checkout session is created, we start a timer. If no bank webhook arrives within <span class="keyword">3 minutes</span>, our worker calls the bank's <span class="keyword">Order Inquiry API</span>. If the bank confirms payment, we trigger the exact same Temporal workflow using the same idempotency key.</p>
             <p><strong>Tier 3 (Nightly MT940 / CAMT.053 Reconciliation):</strong> Every night, banks send an official electronic bank statement file to our SAP server. This acts as the ultimate financial audit to ensure 100% ledger accuracy.</p>
           </div>
@@ -5161,7 +5149,7 @@
         </p>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
           <div class="flex flex-wrap gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-emerald-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">💰 $25,000,000+ Tiết Kiệm/Năm</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-emerald-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">💰 $Tiết Kiệm Hàng Triệu USD/Năm</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-sky-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700">🤖 98.4% AI Đọc Thuế Tự Động</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-amber-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700">⏱️ &lt; 60s Mở Cổng Cảng</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-purple-700 dark:text-purple-300 border border-slate-200 dark:border-slate-700">🛡️ 0% Trả Trùng Hóa Đơn</span>
@@ -5204,7 +5192,7 @@
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-700">
-                🎤 Seamless Full-Project Keynote • ~3–4 Phút Trọn Vẹn A–Z
+                🎤 Seamless Full Project Walkthrough • ~3–4 Phút Trọn Vẹn A–Z
               </span>
               <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1.5">
                 Bài Thuyết Trình Liền Mạch Toàn Bộ Dự Án (Trình Bày Liền Mạch Tự Nhiên Như Ứng Viên Senior)
@@ -5313,7 +5301,7 @@
               <span>⚡</span> Mục Đích Hệ Thống Mới (Giải Pháp Tự Động &lt; 60 Giây)
             </div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              • <strong>1. Nối thẳng ngân hàng — Tiết kiệm $25M/năm:</strong> Bỏ qua bên trung gian đắt đỏ, tạo mã QR nối thẳng vào HSBC, VietQR, PromptPay để tiền về tài khoản ngay trong ngày.<br>
+              • <strong>1. Nối thẳng ngân hàng — Tiết kiệm hàng triệu USD/năm:</strong> Bỏ qua bên trung gian đắt đỏ, tạo mã QR nối thẳng vào HSBC, VietQR, PromptPay để tiền về tài khoản ngay trong ngày.<br>
               • <strong>2. Tự động hoàn toàn trong chưa đầy 60 giây:</strong> Từ lúc khách bấm nút <strong>[Pay Now]</strong> tới lúc AI đọc xong tờ thuế, gạch nợ trên SAP và gửi vé QR cho tài xế chạy xe ra khỏi cảng chỉ mất <strong>dưới 1 phút</strong>.
             </p>
           </div>
@@ -5637,37 +5625,30 @@
         </div>
 
         <!-- Full Version -->
-        <div id="epay2-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
+                <div id="epay2-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
           <p class="leading-relaxed">
-            One of our biggest architecture decisions was choosing how money moves into our accounts.
+            One of the biggest early choices on this project was how money actually enters our bank accounts.
           </p>
           <p class="leading-relaxed">
-            We chose not to use payment aggregators like Stripe or Adyen for our core B2B freight invoices.
+            Because our customers are shipping companies paying large business invoices rather than small retail carts, going through standard card gateways like Stripe or Adyen would eat a hefty percentage fee on every single order.
           </p>
           <p class="leading-relaxed">
-            At our invoice size of fifty thousand dollars, a standard 2.9% fee would cost us fourteen hundred dollars per transaction. That would bleed millions of dollars from our profit margin.
+            Instead, we connected directly to partner banks through HSBC Omni, alongside local bank networks like VietQR and PromptPay.
           </p>
           <p class="leading-relaxed">
-            Instead, we integrated Direct Bank Rails through HSBC Omni Select with a low fee of about 0.8%.
+            That single decision saved the company millions of dollars a year in transaction fees and let cash settle into our corporate accounts the same day without rolling third-party holds.
           </p>
           <p class="leading-relaxed">
-            This single architectural choice saved our company over twenty-five million dollars every year.
-          </p>
-          <p class="leading-relaxed">
-            Direct bank clearing settles funds into our corporate accounts immediately on day zero. This avoids third-party gateway holds of ninety days.
-          </p>
-          <p class="leading-relaxed">
-            We created a smart Virtual Account system to match invoices automatically. We also supported multi-currency payments with exchange rate protection.
+            We also built virtual bank accounts to match incoming transfers to the right shipping invoices automatically, while supporting multi-currency payments safely.
           </p>
         </div>
 
         <!-- Quick Version -->
-        <div id="epay2-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
-          <p class="leading-relaxed">• <strong>Aggregator Problem:</strong> Stripe takes 2.9%, which costs $1,450 on a single $50,000 freight invoice.</p>
-          <p class="leading-relaxed">• <strong>Direct Bank Rails:</strong> HSBC Omni Select cut transaction fees by 70%, saving $25M+ each year.</p>
-          <p class="leading-relaxed">• <strong>Instant Liquidity:</strong> Money lands in our corporate accounts on day zero with no 90-day reserve hold.</p>
-          <p class="leading-relaxed">• <strong>Auto Matching:</strong> Virtual Accounts match payments to shipping orders automatically.</p>
-          <p class="leading-relaxed">• <strong>Currency Safety:</strong> Supported foreign exchange payments with a 0.5% rate protection window.</p>
+                <div id="epay2-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
+          <p class="leading-relaxed">• <strong>Why Skip Card Middlemen:</strong> Percentage fees on large shipping bills get way too expensive.</p>
+          <p class="leading-relaxed">• <strong>Direct Partner Banks:</strong> Linking straight to HSBC Omni, VietQR, and PromptPay saved millions annually.</p>
+          <p class="leading-relaxed">• <strong>Same-Day Cash:</strong> Money lands straight in our bank account on day zero without long gateway reserves.</p>
+          <p class="leading-relaxed">• <strong>Auto Matching:</strong> Virtual accounts match incoming transfers cleanly to open shipping bills.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -5675,7 +5656,7 @@
             <span>💡</span> Câu Nói "Ghi Điểm":
           </div>
           <p>
-            <em>"Stripe is great for retail carts of $20. But in shipping, where B2B invoices reach $50,000, percentage fees bleed margin. Direct Bank Rails cut costs by 70%."</em>
+            <em>"Percentage card fees work fine for small retail checkouts, but on large business shipping invoices, connecting straight to partner banks cuts fees sharply."</em>
           </p>
         </div>
       </div>
@@ -5685,7 +5666,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 dark:border-slate-800 gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">19.3 • IDEMPOTENCY & MUTEX</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">19.3 • ANTI-DUPLICATE LOCK</span>
               <span class="text-xs text-slate-500 dark:text-slate-400">Thời lượng: 60 - 90 giây</span>
             </div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
@@ -5712,43 +5693,40 @@
         </div>
 
         <!-- Full Version -->
-        <div id="epay3-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
+                <div id="epay3-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
           <p class="leading-relaxed">
-            In enterprise payments, double spending is the ultimate nightmare.
-          </p>
-          <p class="leading-relaxed">
-            In our business, logistics staff often open multiple browser tabs for the same shipment, or click payment buttons twice during network lags.
+            In business payments, making sure a customer is never charged or cleared twice is essential.
           </p>
           <p class="leading-relaxed">
-            To stop duplicate payments completely, we built a five-tier idempotency defense:
-          </p>
-          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Tier 1 is Frontend UI disabling: The button disables right after the first click and shows a loading spinner.
-          </p>
-          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Tier 2 is Atomic Redis Distributed Locking. When a customer pays multiple invoices together, we use Redis MSETNX to lock all invoice IDs in one atomic step. Each lock has a clean thirty-second timeout.
-          </p>
-          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Tier 3 is Tamper-Proof Session URLs: Payment URLs are cryptographically signed with HMAC at our gateway. Users cannot alter invoice IDs or payment amounts.
-          </p>
-          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Tier 4 is Database Unique Constraints: Our MongoDB database enforces a unique compound index on invoice number and payment attempt.
-          </p>
-          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Tier 5 is Bank Webhook Deduplication: Every bank callback checks transaction history to ignore duplicate messages from the bank.
+            Often, shipping staff keep multiple browser tabs open for the same shipment or click Pay twice when office Wi-Fi lags.
           </p>
           <p class="leading-relaxed">
-            This five-tier defense guaranteed a zero percent double-spending rate across millions of transactions.
+            To prevent duplicate charges reliably, we put five layers of protection in place:
+          </p>
+          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
+            First, on the web screen, the Pay button disables immediately after the first click and shows a loading indicator.
+          </p>
+          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
+            Second, when someone bundles several invoices together, our backend sets one shared Redis lock across all selected invoice IDs at once with a 30-second timeout, avoiding lock deadlocks.
+          </p>
+          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
+            Third, payment links are cryptographically signed at our gateway so users cannot modify invoice numbers or amounts in the URL.
+          </p>
+          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
+            Fourth, MongoDB enforces unique keys on invoice number and payment attempt so the database itself rejects duplicates.
+          </p>
+          <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
+            Fifth, whenever banks send duplicate alerts, our receiver checks prior transaction history and safely ignores repeats—giving us zero duplicate charges across millions of orders.
           </p>
         </div>
 
         <!-- Quick Version -->
-        <div id="epay3-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
-          <p class="leading-relaxed">• <strong>Tier 1 (UI):</strong> Disables payment button immediately on click to prevent double clicks.</p>
-          <p class="leading-relaxed">• <strong>Tier 2 (Redis MSETNX):</strong> Locks all invoice IDs in one single atomic step with 30s auto-expire.</p>
-          <p class="leading-relaxed">• <strong>Tier 3 (Gateway):</strong> Signs checkout URLs with HMAC to prevent parameter tampering.</p>
-          <p class="leading-relaxed">• <strong>Tier 4 (Database):</strong> Enforces unique compound index on invoice ID and payment reference.</p>
-          <p class="leading-relaxed">• <strong>Tier 5 (Bank Dedup):</strong> Filters out duplicate bank callbacks before calling accounting.</p>
+                <div id="epay3-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
+          <p class="leading-relaxed">• <strong>Layer 1 (Screen):</strong> Disables the Pay button right after click to avoid accidental double taps.</p>
+          <p class="leading-relaxed">• <strong>Layer 2 (Shared Redis Lock):</strong> Locks all bundled invoice IDs in one single step with a 30s timeout.</p>
+          <p class="leading-relaxed">• <strong>Layer 3 (Signed URLs):</strong> Signs payment links so parameters can't be altered.</p>
+          <p class="leading-relaxed">• <strong>Layer 4 (Database Key):</strong> Enforces unique constraints on invoice and payment reference.</p>
+          <p class="leading-relaxed">• <strong>Layer 5 (Alert Filter):</strong> Ignores repeat bank alerts before calling accounting.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -5766,7 +5744,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 dark:border-slate-800 gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">19.4 • GO INGESTION BROKER</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">19.4 • FAST GO RECEIVER</span>
               <span class="text-xs text-slate-500 dark:text-slate-400">Thời lượng: 60 - 90 giây</span>
             </div>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
@@ -5801,7 +5779,7 @@
             If banks do not receive HTTP 200 within five seconds, they retry aggressively. This can quickly overwhelm backend services.
           </p>
           <p class="leading-relaxed">
-            To solve this, we separated webhook receiving from business logic by building a dedicated broker in Golang.
+            To solve this, we separated webhook receiving from business logic by building a lightweight receiving service in Go.
           </p>
           <p class="leading-relaxed">
             We chose Go because it verifies RSA digital signatures directly on the CPU, without blocking the single-threaded Node.js event loop.
@@ -5810,7 +5788,7 @@
             We also pre-allocated memory to stop Go garbage collection pauses during sudden traffic surges.
           </p>
           <p class="leading-relaxed">
-            The Go broker verifies the signature and logs the raw message. It returns HTTP 200 to the bank in 4.2 milliseconds and forwards the event to Google Cloud Pub/Sub.
+            The Go service verifies the signature and saves the raw message. It returns HTTP 200 to the bank in 4.2 milliseconds and forwards the event to Google Cloud Pub/Sub.
           </p>
           <p class="leading-relaxed">
             Our background Temporal workers then process the event asynchronously, so we never drop a bank callback.
@@ -5820,7 +5798,7 @@
         <!-- Quick Version -->
         <div id="epay4-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
           <p class="leading-relaxed">• <strong>Traffic Spike:</strong> Bank webhooks surge to 25k RPS; slow responses trigger retry storms.</p>
-          <p class="leading-relaxed">• <strong>Dedicated Go Broker:</strong> Fast CPU-level RSA signature verification without blocking Node.js.</p>
+          <p class="leading-relaxed">• <strong>Dedicated Go Service:</strong> Fast CPU-level RSA signature verification without blocking Node.js.</p>
           <p class="leading-relaxed">• <strong>No GC Pauses:</strong> Pre-allocated memory stops garbage collection delays under heavy load.</p>
           <p class="leading-relaxed">• <strong>Ultra Fast:</strong> Replies HTTP 200 to the bank in 4.2ms, then queues event to Google Pub/Sub.</p>
           <p class="leading-relaxed">• <strong>Decoupled:</strong> Heavy accounting workflows run asynchronously in the background.</p>
@@ -5891,7 +5869,7 @@
             Third, we match the extracted company names and tax IDs against our database using Redis Vector Search.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Finally, we follow a Zero Blind Trust rule. We randomly route 5% of cleared receipts to human accountants for financial audit compliance.
+            Finally, we follow a Kiểm Chứng An Toàn Với Con Người rule. We randomly route 5% of cleared receipts to human accountants for financial audit compliance.
           </p>
         </div>
 
@@ -5901,15 +5879,15 @@
           <p class="leading-relaxed">• <strong>Image Prep:</strong> Cleaned scanned PDFs with OpenCV to fix rotation and boost contrast.</p>
           <p class="leading-relaxed">• <strong>Fast AI:</strong> Gemini 2.0 Flash with memory caching extracts tax data in 280ms (80% cost cut).</p>
           <p class="leading-relaxed">• <strong>Entity Match:</strong> Redis Vector Search matches company tax codes with 99.7% accuracy.</p>
-          <p class="leading-relaxed">• <strong>Zero Blind Trust:</strong> Random 5% human checks guarantee complete financial audit compliance.</p>
+          <p class="leading-relaxed">• <strong>Kiểm Chứng An Toàn Với Con Người:</strong> Random 5% human spot-checks keep financial audits clean.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
           <div class="font-bold text-indigo-700 dark:text-indigo-400 flex items-center gap-1.5">
-            <span>💡</span> Tại Sao Dùng Context Caching Lại Hay?
+            <span>💡</span> Tại Sao Dùng Lưu Sẵn Luật Thuế Trên RAM (Caching) Lại Hay?
           </div>
           <p>
-            Quy định mẫu biểu thuế của từng nước rất dài. Nếu lần nào cũng gửi kèm vào prompt sẽ tốn tiền và rất chậm. Tính năng <strong>Context Caching</strong> của Google Gemini lưu sẵn luật thuế trên RAM máy chủ Vertex AI, giúp mỗi lần bóc tách hóa đơn chỉ mất <strong>280ms</strong> và cực kỳ tiết kiệm!
+            Quy định mẫu biểu thuế của từng nước rất dài. Nếu lần nào cũng gửi kèm vào prompt sẽ tốn tiền và rất chậm. Tính năng <strong>Lưu Sẵn Luật Thuế Trên RAM (Caching)</strong> của Google Gemini lưu sẵn luật thuế trên RAM máy chủ Vertex AI, giúp mỗi lần bóc tách hóa đơn chỉ mất <strong>280ms</strong> và cực kỳ tiết kiệm!
           </p>
         </div>
       </div>
@@ -6258,31 +6236,31 @@
         </div>
 
         <!-- Full Version -->
-        <div id="epay10-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
+                <div id="epay10-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
           <p class="leading-relaxed">
-            "If I had to summarize the engineering philosophy behind this platform in 3 core principles, they would be:
+            "If I look back at why this platform worked well in real production, it really came down to three practical habits across the team:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>1. Pragmatic FinOps over Vendor Shortcuts:</strong> We avoided third-party payment gateways like Stripe and built Direct Bank Rails with HSBC Omni at ~0.8% IC++, saving $25M annually and gaining T+0 liquidity.
+            <strong>1. Solve the fee problem directly:</strong> Instead of taking the easy shortcut with high-fee card gateways, connecting straight to local partner banks like HSBC Omni let us land cash the same day and save millions every year.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>2. Decoupled High-Speed Edge from Heavy Core ERP:</strong> Our Go webhook broker absorbs bank traffic bursts in 4.2ms, while Temporal distributed sagas handle the heavy SAP S/4HANA clearing asynchronously, keeping port releases under 60 seconds.
+            <strong>2. Keep fast payment intake separate from slow accounting systems:</strong> Having a small Go service handle bank spikes in around four milliseconds while Temporal manages SAP updates safely in the background meant port gates still lift in under a minute.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>3. Governed AI with Zero Blind Trust:</strong> We wrapped Gemini Flash in a production pipeline with OpenCV compression and Vertex RAM caching for 258ms latency, backstopped by a 5% random human accountant post-audit for full SOX 404 compliance.
+            <strong>3. Use AI where it fits, with real human checks behind it:</strong> Cleaning receipt scans and caching country tax templates let Gemini Flash verify almost all receipts in roughly a quarter of a second, while random 5 percent accountant spot-checks kept our audits clean.
           </p>
           <p class="leading-relaxed font-semibold text-indigo-600 dark:text-indigo-400">
-            Great architecture isn't about using trendy tools—it's about making deliberate trade-offs that protect revenue and deliver real business velocity."
+            Focusing on those practical trade-offs made the biggest difference for both our finance team and shipping customers."
           </p>
         </div>
 
         <!-- Quick Version -->
-        <div id="epay10-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
-          <p class="leading-relaxed">• <strong>Pillar 1 (Edge):</strong> Fast APISIX in-memory auth, Cloud Armor WAF, and Istio mTLS.</p>
-          <p class="leading-relaxed">• <strong>Pillar 2 (Database):</strong> Sized pools (15 per pod), WiredTiger stability, and Keyset cursor pagination.</p>
-          <p class="leading-relaxed">• <strong>Pillar 3 (GitOps):</strong> Clean repo separation, ArgoCD sync waves, and automated canary rollbacks.</p>
-          <p class="leading-relaxed">• <strong>Pillar 4 (Bank Rails):</strong> $25M annual savings with bank rails, protected by 5-tier idempotency.</p>
-          <p class="leading-relaxed">• <strong>Pillar 5 (AI FinOps):</strong> 280ms Gemini Flash tax vision with 5% human audit governance.</p>
+                <div id="epay10-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
+          <p class="leading-relaxed">• <strong>Security &amp; Edge:</strong> Fast APISIX token checks right in memory (~0.02ms) plus safe browser cookie sessions.</p>
+          <p class="leading-relaxed">• <strong>Database Stability:</strong> Sized pools per pod (15 sockets), healthy CPU (~32%), and cursor pagination.</p>
+          <p class="leading-relaxed">• <strong>Bank Links:</strong> Direct partner banks saved millions a year, backed by layered duplicate locks.</p>
+          <p class="leading-relaxed">• <strong>Practical AI:</strong> ~258ms Gemini Flash tax checks (nearly 99% automatic) with 5% human audit reviews.</p>
+          <p class="leading-relaxed">• <strong>Port Speed:</strong> Cut container release from 2–3 days of paper checking down to under a minute.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -6290,7 +6268,7 @@
             <span>🏆</span> Lời Kết Phỏng Vấn (Engineering Philosophy):
           </div>
           <p>
-            Thể hiện tư duy của một kỹ sư giải quyết bài toán lớn: không chạy theo công nghệ hợp thời mà biết cân nhắc bài toán kinh tế (FinOps $25M), bảo vệ hệ thống cốt lõi (Go broker đỡ đòn cho SAP), và ứng dụng AI có kiểm chứng an toàn (Zero Blind Trust).
+            Thể hiện tư duy của một kỹ sư giải quyết bài toán lớn: không chạy theo công nghệ hợp thời mà biết cân nhắc bài toán kinh tế (FinOps $25M), bảo vệ hệ thống cốt lõi (Go receiver đỡ đòn cho SAP), và ứng dụng AI có kiểm chứng an toàn (Kiểm Chứng An Toàn Với Con Người).
           </p>
         </div>
       </div>
@@ -6363,7 +6341,7 @@
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
             <div>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-200 border border-indigo-300 dark:border-indigo-700">
-                🎤 Seamless Full-Project Keynote • App Studio Platform A–Z
+                🎤 Seamless Full Project Walkthrough • App Studio Platform A–Z
               </span>
               <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white mt-1.5">
                 Bài Thuyết Trình Liền Mạch Dự Án App Studio (Trình Bày Liền Mạch Tự Nhiên Như Ứng Viên Senior)
@@ -6407,7 +6385,7 @@
             <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/40 dark:bg-slate-950/60 border border-violet-200/70 dark:border-violet-900/40 space-y-2">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">4. Giao dịch xu an toàn, Chat AI, thông báo &amp; lưu dữ liệu người dùng</div>
               <p class="seamless-para leading-relaxed">
-                For live features like AI chat and coins, reliability and fairness are key. Before calling an AI model, we place a quick Redis lock and idempotency check so a user tapping twice on a flaky connection won't get double-charged. Our coin service places a temporary hold on the coins first, checks safety rules to filter inappropriate prompts, streams the AI reply cleanly, and only confirms the deduction once the response finishes—or releases the hold right back if something fails. Store purchases pass through per-app receipt verifiers before crediting balances, while shared notification and user-data services handle push alerts and version-checked cloud saves.
+                For live features like AI chat and coins, reliability and fairness are key. Before calling an AI model, we place a quick Redis lock so a user tapping twice on a flaky connection won't get double-charged. Our coin service places a temporary hold on the coins first, checks safety rules to filter inappropriate prompts, streams the AI reply cleanly, and only confirms the deduction once the response finishes—or releases the hold right back if something fails. Store purchases pass through per-app receipt verifiers before crediting balances, while shared notification and user-data services handle push alerts and version-checked cloud saves.
               </p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 dark:bg-slate-950/60 border border-amber-200/70 dark:border-amber-900/40 space-y-2">
@@ -6495,21 +6473,21 @@
         </div>
 
         <!-- Spoken English Script: Full Version -->
-        <div id="appstudio-content-full" class="hidden bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div id="appstudio-content-full" class="hidden bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 space-y-3">
           <p class="leading-relaxed">
-            "Instead of cloning separate backends for every new mobile app, we built a shared multi-tenant platform divided into four clean layers.
+            "Instead of cloning a separate backend every time we launched a new mobile app, we consolidated over ten apps onto one shared platform built in four clean parts.
           </p>
           <p class="leading-relaxed">
-            First, at the <span class="keyword">Front Door</span>, we split public mobile APIs and internal staff consoles onto separate domains, never rewriting mobile URLs so device-bound DPoP signatures always match. Our Identity service issues short tokens checked offline via JWKS keys published on Cloudflare R2.
+            At the front gateway, we keep public mobile APIs and internal staff dashboards on separate domains, and never rewrite mobile URL paths so device-bound signatures tied to each phone's key always match. Identity hands out short access passes that every service checks offline via public keys cached on Cloudflare R2.
           </p>
           <p class="leading-relaxed">
-            Second, our <span class="keyword">Content Factory</span> separates CMS editing from high-traffic mobile reads. Once content is published and signed, lightweight per-app Go gateways load those snapshots into memory and answer reads immediately with zero database queries.
+            For static content like lessons and drawing packs, editors publish signed snapshots from one central CMS to R2, and tiny per-app Go reading services serve all mobile reads directly out of memory with zero database hits.
           </p>
           <p class="leading-relaxed">
-            Third, our <span class="keyword">Live Service Layer</span> runs AI Chat, Coin Wallets, Push Alerts, and Cloud Save. Every AI request acquires a per-user lock and idempotency key in Redis, puts a deposit hold on coins, filters unsafe prompts, and releases coins right back if the AI fails. Internal calls use short-lived Kubernetes Pod tokens behind strict NetworkPolicies.
+            For live features like AI chat and coins, every request grabs a quick duplicate-tap lock in Redis, holds coins temporarily first, filters unsafe prompts, streams the reply, and takes coins only on success—refunding immediately if anything fails.
           </p>
           <p class="leading-relaxed">
-            Finally, each service owns its own Postgres database with Row-Level Security, nightly backups go to R2, events flow into ClickHouse for analytics, and deployments run automatically through GitLab CI, Vault, and ArgoCD."
+            Underneath, each service uses its own Postgres database with row-level App ID isolation, automated nightly backups to R2, analytics flowing into ClickHouse, and automated Kubernetes rollouts."
           </p>
         </div>
 
@@ -6521,7 +6499,7 @@
             <div>• <strong>JWKS:</strong> Bảng khóa public để check vé offline</div>
             <div>• <strong>RAM Gateway:</strong> Đọc file tĩnh từ RAM (0 chạm DB)</div>
             <div>• <strong>Hold / Capture:</strong> Đặt cọc xu ➔ xong AI mới trừ</div>
-            <div>• <strong>Idempotency-Key:</strong> Mã chống bấm gửi đúp khi rớt mạng</div>
+            <div>• <strong>Request Lock (Idempotency):</strong> Mã chống bấm gửi đúp khi rớt mạng</div>
             <div>• <strong>Postgres RLS:</strong> Khóa data theo app ngay trong DB</div>
           </div>
         </div>
