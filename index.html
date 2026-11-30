@@ -5187,62 +5187,67 @@
           </button>
         </div>
 
-        <!-- Full Version (Plain, everyday English) -->
+                <!-- Full Version (Charismatic Senior PO Storytelling, Simple English) -->
         <div id="epay0-content-full" class="p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/80 dark:border-sky-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
           <p class="leading-relaxed">
-            Let me explain in simple terms what our E-Payment system does, why we built it, and how a payment travels from a customer's screen to the seaport gate.
+            "Imagine a 30-ton container full of goods sitting stuck at a busy seaport gate. A truck driver is waiting outside with the engine running. Why can't that container leave? Not because the ship is late. Not because the customer hasn't paid. It is stuck because of <strong>paperwork</strong>.
           </p>
           <p class="leading-relaxed">
-            First, what is the problem and our goal? Ocean Network Express moves millions of shipping containers across 14 countries. Our customers pay huge shipping bills from 10,000 to 500,000 dollars per order.
+            Let me share what our E-Payment platform at Ocean Network Express actually does, why we built it, and how it turns a painful three-day wait into a smooth, 60-second experience.
           </p>
           <p class="leading-relaxed">
-            In the old process, customers sent manual bank wires and emailed PDF tax receipts. Accountants spent two to three days checking papers by hand. Meanwhile, cargo containers stayed locked at the port, and customers paid heavy daily waiting fines.
+            First, look at the real problem we faced. Across 14 countries, businesses pay us huge shipping bills—anywhere from 10,000 to 500,000 dollars for a single shipment. In the old days, paying that bill felt like stepping back twenty years. Customers sent a manual bank transfer, downloaded a PDF tax receipt, and emailed it to our office. Then our finance team had to sit there matching bank lines and typing numbers into our accounting software by hand. That took <strong>two to three full days</strong>. And every single day those containers sat locked at the port, our customers bled thousands of dollars in daily waiting fines.
           </p>
           <p class="leading-relaxed">
-            So our purpose was clear: let customers pay online safely, cut out expensive middleman card fees, and release containers at the port in under 60 seconds.
+            So we set one bold goal: <strong>Let customers pay safely online in a few clicks, cut out costly card middlemen, and lift the port gate in under 60 seconds.</strong>
           </p>
           <p class="leading-relaxed">
-            Now, here is how the system works from start to finish in four simple steps:
+            Here is how the whole journey works in four clear, simple steps:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            Step 1 is paying straight to the bank. The customer logs into our web portal, picks their shipping bills, and clicks Pay. Instead of using expensive middlemen like Stripe that charge almost 3 percent, our gateway creates a QR code linked straight to local banks like HSBC, VietQR, or PromptPay. Money lands directly in our bank account on the same day, saving over 25 million dollars every year.
+            <strong>First, pay straight to the bank—with zero middlemen.</strong> A customer logs into our web portal, picks their shipping bills, and clicks Pay. Most teams would just plug in Stripe and lose nearly three percent in card fees. Think about three percent on a 500,000-dollar bill—that burns 15,000 dollars in one click! So we chose a smarter path. Our gateway creates a clean QR code linked straight to local banks like HSBC, VietQR, or PromptPay. Money lands directly in our bank account the very same day, saving the company over <strong>25 million dollars every single year</strong>.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            Step 2 is catching the bank alert safely. As soon as money arrives, the bank sends an instant message to our fast Go service. In just four milliseconds, Go checks the bank's security stamp to make sure it is real, and places a safety lock in Redis so we never process the same payment twice.
+            <strong>Second, catch the bank alert and lock the door.</strong> The second money arrives, the bank sends an instant alert to our fast Go service. In just four milliseconds—faster than the blink of an eye—our system checks the bank's security stamp to prove it is real, and snaps a safety lock in Redis. Why does that lock matter? Because when networks hiccup, banks sometimes send the same alert twice. That lock guarantees we never process the same bill twice, and never lose track of a dollar.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            Step 3 is AI reading tax papers and tracking every step. In many Asian countries, customers hold back one or two percent for local tax and upload a photo or PDF of their tax receipt. Our AI using Gemini Flash reads that receipt in a quarter of a second and checks if the math matches the bill, handling over 98 percent of orders automatically. A reliable step tracker called Temporal guides the flow, so even if downstream systems go offline for maintenance, nothing gets lost.
+            <strong>Third, let AI read the tax paper in a heartbeat.</strong> Across Asia, customers hold back one or two percent for local taxes and upload a messy photo or scanned PDF of their tax receipt. Before, rooms of accountants checked those papers line by line. Now, Gemini AI reads that photo in 258 milliseconds, checks the math against the bill, and handles over <strong>98 percent of orders automatically</strong>. Meanwhile, a reliable step tracker called Temporal guards the whole flow—so even if downstream systems go offline for maintenance, nothing breaks and nothing gets lost.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            Step 4 is updating accounting and opening the port gate. Once the math checks out, our system marks the bill as paid inside SAP, our main accounting software, and sends a digital QR gate pass straight to the seaport system and the truck driver's phone. The port gate lifts, and the container rolls out in under 60 seconds.
+            <strong>Fourth, update the books and lift the port gate.</strong> The moment everything matches, our system marks the bill as paid inside SAP, our main accounting software, and shoots a digital QR gate pass straight to the seaport and the truck driver's phone. The steel barrier lifts, the crane loads the container, and the truck rolls out—in <strong>under 60 seconds total</strong>.
+          </p>
+          <p class="leading-relaxed font-semibold text-sky-700 dark:text-sky-300">
+            That is the real power of this platform: it connects one click on a laptop straight to a physical gate at the seaport, saving 25 million dollars a year while turning a three-day headache into a 60-second win."
           </p>
         </div>
 
-        <!-- Quick Version (Plain, everyday English) -->
+                <!-- Quick Version (Charismatic Senior PO 45s Hook, Simple English) -->
         <div id="epay0-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2.5 font-medium">
           <p class="leading-relaxed">
-            • <strong>What &amp; Why (Purpose):</strong> For Ocean Network Express across 14 countries, I helped build an online shipping payment platform for big bills of 10,000 to 500,000 dollars. Our goal was to replace a slow 3-day manual paper check with an automatic under-60-second flow, while cutting high card fees.
+            • <strong>The Hook &amp; Purpose:</strong> "Picture a 30-ton container stuck at a seaport gate for three days—not because of a storm, just waiting for someone to match a PDF bank slip by hand. At Ocean Network Express across 14 countries, customers pay huge bills of 10,000 to 500,000 dollars. Our goal was simple: turn that painful 3-day paper wait into an automatic 60-second flow, while cutting costly card fees."
           </p>
           <p class="leading-relaxed">
-            • <strong>Step 1 (Pay Bank Straight):</strong> Customers scan a QR code linked directly to banks like HSBC or VietQR, saving over 25 million dollars a year in middleman fees.
+            • <strong>1. Pay Straight to Bank:</strong> "Instead of losing three percent to card middlemen, customers scan a QR code linked straight to local banks like HSBC or VietQR—saving over 25 million dollars every year."
           </p>
           <p class="leading-relaxed">
-            • <strong>Step 2 (Catch &amp; Lock Fast):</strong> When money lands, our fast Go service verifies the bank alert in four milliseconds and puts a safety lock in Redis so the order is never paid twice.
+            • <strong>2. Catch &amp; Lock Fast:</strong> "The moment money lands, our fast Go service verifies the bank alert in four milliseconds and snaps a safety lock in Redis so we never process a payment twice."
           </p>
           <p class="leading-relaxed">
-            • <strong>Step 3 (AI Reads Tax &amp; Tracks Steps):</strong> Gemini AI reads uploaded tax photos in 258 milliseconds and checks the math, while Temporal safely tracks every step.
+            • <strong>3. AI Reads Tax &amp; Tracks Steps:</strong> "Gemini AI reads uploaded tax photos in a quarter of a second and checks the math automatically for 98 percent of orders, while Temporal safely guards every step."
           </p>
           <p class="leading-relaxed">
-            • <strong>Step 4 (Mark Paid &amp; Open Port Gate):</strong> The system marks the bill as paid in SAP and sends a digital QR pass to the truck driver so the container leaves the port in under 60 seconds.
+            • <strong>4. Lift the Port Gate:</strong> "We mark the bill as paid inside SAP and text a digital QR pass straight to the truck driver's phone—so the container rolls out in under 60 seconds."
           </p>
         </div>
 
-        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
           <div class="font-bold text-sky-700 dark:text-sky-400 flex items-center gap-1.5">
-            <span>💡</span> Mẹo Nhớ Bài 19.0 (Chỉ Cần Nhớ 4 Động Từ Đời Thường):
+            <span>🎭</span> Bí Quyết Hùng Biện Chuẩn Senior PO 10 Năm Kinh Nghiệm:
           </div>
           <p>
-            <strong>1. Pay straight to bank</strong> (Trả thẳng ngân hàng, né phí trung gian) ➔ <strong>2. Catch &amp; lock</strong> (Bắt tin báo + Khóa chống đúp) ➔ <strong>3. Read tax &amp; track steps</strong> (AI đọc giấy thuế + Temporal nhớ bước) ➔ <strong>4. Mark paid &amp; open port gate</strong> (Gạch nợ SAP + Mở barie cảng). Cứ bám đúng 4 ý này là giải thích mượt với mọi nhà tuyển dụng!
+            <strong>1. Mở đầu bằng hình ảnh (Story Hook):</strong> Câu <em>"Imagine a 30-ton container..."</em> giúp người nghe hình dung ngay chiếc xe tải đang nổ máy chờ ngoài cảng trước khi bạn nói bất kỳ dòng code nào.<br>
+            <strong>2. Nhịp ngắt có trọng lượng:</strong> Dừng nhẹ 0.5 giây trước các từ chốt <em>"paperwork"</em>, <em>"15,000 dollars in one click!"</em>, và <em>"under 60 seconds total"</em>.<br>
+            <strong>3. Công thức 4 bước mượt như kể chuyện:</strong> <strong>Pay straight to bank</strong> ➔ <strong>Catch &amp; lock</strong> ➔ <strong>AI checks tax</strong> ➔ <strong>Lift the port gate</strong>. Không một từ chuyên ngành nặng nề!
           </p>
         </div>
       </div>
@@ -5373,37 +5378,34 @@
         </div>
 
         <!-- Full Version -->
-        <div id="epay1-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
+                <div id="epay1-content-full" class="p-5 rounded-2xl bg-indigo-50/40 dark:bg-slate-950/60 border border-indigo-100/80 dark:border-indigo-900/40 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-3 font-medium">
           <p class="leading-relaxed">
-            "The system I’m most proud of leading is the Global E-Payment platform for Ocean Network Express, or ONE.
+            "If you ask what product I am proudest of shaping, it is the Global E-Payment Platform at Ocean Network Express—one of the world's largest container shipping lines.
           </p>
           <p class="leading-relaxed">
-            In ocean shipping, customers are not buying small items—they pay 50,000 to 100,000 dollars per bill for whole shiploads of containers. Before our system, companies paid by offline bank transfers and accountants checked papers by hand for two to three days, causing heavy waiting fines while trucks got stuck outside port gates.
+            Here was the business reality: when companies ship cargo with us, a single bill easily hits 50,000 to 100,000 dollars. Under our old process, customers sent bank transfers offline and waited two to three long days for finance teams to check tax receipts by hand. Meanwhile, cargo sat locked behind port gates and customers paid heavy daily waiting fines.
           </p>
           <p class="leading-relaxed">
-            I helped rebuild this into a real-time, automated payment platform with three key wins:
+            So we re-imagined the entire journey around three bold decisions:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            First, we skipped expensive middleman card companies and connected straight to local banks like HSBC Omni, cutting transaction fees by over <strong>25 million dollars every year</strong> with cash landing on the same day.
+            <strong>First, go straight to the banks.</strong> We skipped costly card middlemen like Stripe and connected straight to local banks through HSBC Omni—putting cash in our account on the very same day and saving over <strong>25 million dollars every single year</strong>.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Second, we built a fast <strong>Go service that catches bank payment alerts in 4.2 milliseconds</strong> and a smart <strong>AI reader powered by Gemini Flash that checks local tax receipts in 258 milliseconds</strong>.
+            <strong>Second, automate every speed bump.</strong> We built a fast Go service that verifies incoming bank alerts in <strong>4.2 milliseconds</strong> with a Redis safety lock, paired with a Gemini AI reader that checks messy local tax photos in <strong>258 milliseconds</strong> across 98.4 percent of orders.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            And third, we used <strong>Temporal step trackers</strong> to mark bills as paid inside SAP and send digital QR passes so containers leave the port in <strong>under 60 seconds</strong>.
-          </p>
-          <p class="leading-relaxed">
-            It removed manual paper delays across 14 countries with zero duplicate payments."
+            <strong>Third, connect a click straight to the steel port gate.</strong> Using Temporal step trackers, we mark bills paid inside our main SAP accounting book and send a digital QR gate pass straight to the truck driver—releasing containers across 14 countries in <strong>under 60 seconds</strong> with zero duplicate charges."
           </p>
         </div>
 
         <!-- Quick Version -->
-        <div id="epay1-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
-          <p class="leading-relaxed">• <strong>Scale:</strong> Handling billions of dollars in shipping bills across 14 countries for 1.8 million containers.</p>
-          <p class="leading-relaxed">• <strong>Order Size:</strong> Large business bills from 10,000 to 500,000 dollars per payment.</p>
-          <p class="leading-relaxed">• <strong>Money Saved:</strong> Saved over 25 million dollars every year by linking straight to banks instead of card middlemen.</p>
-          <p class="leading-relaxed">• <strong>Speed:</strong> Reached 98.4 percent automatic checking and cut container release time from 48 hours to under 60 seconds.</p>
-          <p class="leading-relaxed">• <strong>Safety:</strong> Guaranteed zero duplicate payments and passed every financial check cleanly.</p>
+                <div id="epay1-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
+          <p class="leading-relaxed">• <strong>Big Stakes:</strong> Moving billions in shipping bills across 14 countries for 1.8 million containers.</p>
+          <p class="leading-relaxed">• <strong>Order Size:</strong> High-value business bills from 10,000 to 500,000 dollars per payment.</p>
+          <p class="leading-relaxed">• <strong>$25M+ Saved Every Year:</strong> Connected straight to local banks instead of paying costly card middlemen.</p>
+          <p class="leading-relaxed">• <strong>3 Days Down to &lt; 60 Seconds:</strong> 98.4 percent auto-checked by AI, releasing cargo before trucks wait at the gate.</p>
+          <p class="leading-relaxed">• <strong>Rock-Solid Trust:</strong> Zero duplicate payments and clean audits across every single country.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">

@@ -923,38 +923,38 @@ tr:hover td {
         <!-- CORE PROJECT IDENTITY & ELEVATOR PITCH -->
         <div class="mental-anchor-box" style="margin-bottom: 1.25rem;">
           <span class="lang-en">
-            🎯 <strong>System Overview &amp; Purpose (Simple English):</strong> Before this system, shipping customers paid big freight bills ($10k–$500k) by manual bank wire and emailed PDF tax papers. Accountants checked everything by hand for <strong>2 to 3 days</strong> while trucks waited outside port gates paying heavy daily fines. Our goal was to connect customers straight to local banks (saving <strong>$25M/year</strong> in middleman card fees) and turn that 3-day paper wait into an automatic flow under <strong>60 seconds</strong>.
+            🎯 <strong>The Business Story (Why We Built This):</strong> Picture a 30-ton shipping container stuck behind a seaport gate—not because of bad weather, but because someone is waiting two to three days to match a PDF bank slip by hand while daily waiting fines pile up. Across 14 countries, our shipping bills hit <strong>$10,000 to $500,000</strong> each. Our mission was clear: skip costly card middlemen (saving <strong>$25M/year</strong>), check tax papers in a blink, and lift the port gate in <strong>under 60 seconds</strong>.
           </span>
           <span class="lang-vi">
-            🎯 <strong>Bản chất thực tế &amp; Mục đích của dự án:</strong> Trước đây, khách hàng tàu biển trả hóa đơn lớn ($10k–$500k) bằng chuyển khoản tay và gửi ảnh biên lai thuế qua email, khiến kế toán phải đối chiếu tay mất <strong>2–3 ngày</strong> trong khi xe tải kẹt ngoài cảng chịu tiền phạt. Hệ thống E-Payment ra đời để nối thẳng vào ngân hàng (tiết kiệm <strong>$25 triệu USD/năm</strong> phí trung gian) và rút ngắn toàn bộ quy trình từ lúc trả tiền tới khi barie cảng mở xuống còn <strong>dưới 60 giây</strong>.
+            🎯 <strong>Câu chuyện kinh doanh (Vì sao dự án ra đời):</strong> Hãy tưởng tượng một container hàng 30 tấn nằm kẹt ngoài cổng cảng 2–3 ngày liền — không phải do bão biển, mà chỉ vì chờ kế toán soi từng file PDF biên lai ngân hàng bằng mắt trong khi tiền phạt lưu bãi tăng theo từng giờ. Với hóa đơn tàu biển từ <strong>$10,000 đến $500,000</strong> ở 14 nước, sứ mệnh của hệ thống là bỏ qua bên trung gian đắt đỏ (tiết kiệm <strong>$25M/năm</strong>), để AI đọc thuế tức thì và mở barie cảng trong <strong>chưa đầy 60 giây</strong>.
           </span>
         </div>
 
         <!-- HOW IT WORKS IN 4 SIMPLE STEPS -->
         <div class="highlight-box" style="border-left: 4px solid var(--accent-blue); background: var(--bg-surface-elevated); margin-bottom: 1.5rem; padding: 1.15rem 1.4rem; border-radius: 8px; box-shadow: var(--shadow-sm);">
           <div style="font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--accent-blue);">
-            <span class="lang-en">🔄 How It Works End-to-End in 4 Simple Steps (Easy Interview Story)</span>
-            <span class="lang-vi">🔄 Cách Hệ Thống Hoạt Động Trong 4 Bước Đơn Giản (Dễ Kể Khi Phỏng Vấn)</span>
+            <span class="lang-en">🔄 How the Magic Works in 4 Simple Steps (Persuasive PO Story)</span>
+            <span class="lang-vi">🔄 Cách Hệ Thống Vận Hành Trong 4 Bước Dễ Nhớ (Giọng Kể Senior PO)</span>
           </div>
           <div class="lang-en" style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
-            <strong>1. Pay Straight to Bank:</strong> Customer picks shipping bills on our web portal. Apache APISIX checks security in RAM (0.02ms) and generates a QR code linked directly to HSBC, VietQR, or PromptPay — cutting out expensive middlemen.<br>
-            <strong>2. Catch Bank Alert &amp; Lock:</strong> As soon as money arrives, our fast Go service checks the bank's digital stamp (4.2ms) and locks the order in Redis so duplicate bank messages can never charge or clear twice.<br>
-            <strong>3. AI Reads Tax &amp; Step Tracker Guards Flow:</strong> In Asia, customers upload tax receipts for local tax deductions. Gemini AI reads those photos in 258ms and verifies the math (98.4% auto), while Temporal safely tracks every step so nothing is lost if downstream tools restart.<br>
-            <strong>4. Mark Paid &amp; Open Port Gate:</strong> The system marks invoices paid inside SAP (main accounting) and sends a digital QR gate pass to the port system and truck driver's phone — releasing the container in <strong>under 60 seconds</strong>.
+            <strong>1. Pay Straight to the Bank (Save $25M/yr):</strong> A customer clicks Pay on our web portal. Instead of losing 3% to card middlemen like Stripe, Apache APISIX checks security in 0.02ms and shows a QR code linked straight to HSBC, VietQR, or PromptPay—landing cash the very same day.<br>
+            <strong>2. Catch the Bank Alert &amp; Lock the Door (4.2ms):</strong> The second money arrives, our fast Go service verifies the bank's security stamp and snaps a Redis safety lock—so even if a bank alert fires twice, we never process a payment twice.<br>
+            <strong>3. Let AI Read Tax Papers &amp; Guard Every Step (258ms):</strong> Customers in Asia upload messy tax receipt photos. Gemini AI reads them in a quarter of a second and checks the math (handling 98.4% automatically), while Temporal safely tracks every step so nothing gets lost if a tool restarts.<br>
+            <strong>4. Update the Books &amp; Lift the Port Gate (&lt; 60s):</strong> Once everything matches, we mark the bill paid inside SAP (our main accounting book) and text a digital QR gate pass straight to the truck driver's phone—releasing the container in <strong>under 60 seconds total</strong>.
           </div>
           <div class="lang-vi" style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
-            <strong>1. Trả thẳng qua QR ngân hàng:</strong> Khách chọn đơn trên Web Portal. Cổng APISIX soát vé ngay trong RAM (0.02ms) rồi tạo mã QR nối thẳng vào HSBC, VietQR hoặc PromptPay (không tốn phí trung gian như Stripe).<br>
-            <strong>2. Bắt tin báo tiền &amp; Khóa chống trùng:</strong> Tiền vừa vào tài khoản, Go đọc chữ ký ngân hàng trong 4.2ms và khóa đơn hàng trên Redis để dù mạng gửi đúp tin nhắn cũng không bao giờ xử lý 2 lần.<br>
-            <strong>3. AI đọc giấy thuế &amp; Bộ nhớ theo dõi bước:</strong> Khách ở châu Á thường giữ lại 1–2% tiền thuế và up ảnh biên lai. AI Gemini Flash đọc tờ giấy đó trong 258ms và kiểm tra phép tính (đúng 98.4%). Temporal nhớ từng bước để không mất đơn nếu hệ thống sau bảo trì.<br>
-            <strong>4. Gạch nợ SAP &amp; Mở barie cảng:</strong> Hệ thống tự đánh dấu "Đã thanh toán" trên kế toán SAP và bắn vé QR điện tử sang cổng cảng lẫn điện thoại tài xế — container lăn bánh ra khỏi cảng trong <strong>dưới 60 giây</strong>.
+            <strong>1. Trả thẳng tới ngân hàng (Tiết kiệm $25M/năm):</strong> Khách bấm Pay trên Web Portal. Thay vì mất 3% cho trung gian thẻ như Stripe, cổng APISIX kiểm tra quyền trong 0.02ms và tạo mã QR nối thẳng HSBC, VietQR hay PromptPay — tiền về ngay trong ngày.<br>
+            <strong>2. Bắt tin báo &amp; Khóa cửa an toàn (4.2ms):</strong> Tiền vừa vào tài khoản, service Go xác thực chữ ký ngân hàng trong tích tắc và đóng ngay khóa an toàn trên Redis để dù mạng gửi đúp cũng tuyệt đối không xử lý trùng.<br>
+            <strong>3. AI đọc giấy thuế &amp; Theo dõi từng bước (258ms):</strong> Khách châu Á thường up ảnh biên lai thuế khá lộn xộn. AI Gemini đọc xong trong 258ms và tự kiểm tra phép tính (đúng 98.4%), còn Temporal giữ nhịp từng bước để không bao giờ mất đơn.<br>
+            <strong>4. Gạch nợ SAP &amp; Nhấc barie cổng cảng (&lt; 60s):</strong> Số liệu khớp xong, hệ thống đánh dấu "Đã thanh toán" trên sổ cái SAP và bắn vé QR thẳng tới điện thoại tài xế — container lăn bánh khỏi cảng trong <strong>chưa đầy 60 giây</strong>.
           </div>
         </div>
 
         <p class="lang-en">
-          When asked in an interview to <em>"sketch the system architecture on a whiteboard in 2 minutes"</em>, simply break the platform into <strong>4 clean, independent blocks</strong>. Each block handles one clear job, scales on its own, and keeps any downstream slowdown from breaking the front door:
+          When an interviewer hands you a marker and says, <em>"Walk me through the whole platform on a whiteboard in 2 minutes,"</em> don't drown them in boxes. Paint the flow as <strong>4 clean, independent building blocks</strong>—where money moves smoothly downward and a hiccup at the port never breaks the front door:
         </p>
         <p class="lang-vi">
-          Khi người phỏng vấn yêu cầu: <em>"Em hãy vẽ kiến trúc tổng thể của hệ thống lên bảng trắng (whiteboard) và trình bày trong vòng 2 phút?"</em>. Hãy chia toàn bộ hệ thống thành <strong>4 khối vật lý độc lập</strong>. Khối sau chết không bao giờ được làm sập khối trước:
+          Khi người phỏng vấn đưa bạn cây bút và hỏi: <em>"Hãy vẽ toàn cảnh hệ thống lên bảng trắng và thuyết trình trong 2 phút?"</em>. Đừng vẽ rối rắm — hãy chia thành đúng <strong>4 khối độc lập đi thẳng một chiều</strong>, khối sau có sự cố cũng không bao giờ làm sập cửa trước:
         </p>
 
         <!-- FIGURE 1: 4-BLOCK SYSTEM TOPOLOGY -->
@@ -1059,18 +1059,18 @@ Physical Cargo & Container Released in < 60s! (Instant e-D/O QR)"]
           </div>
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
-              "We split the platform into 4 clean layers:<br><br>
-              First, the <strong>Edge Gateway</strong> with Apache APISIX. It validates security tokens in memory in <strong>0.02ms</strong> and updates routing on the fly without dropping connections.<br><br>
-              Second, the <strong>Fast Payment Receiver</strong> built in Go (replaces confusing "ingestion" jargon with simple receiver). It catches bank webhooks in <strong>4.2ms</strong>, verifies cryptographic signatures across multi-core goroutines, and locks Redis to prevent double payment.<br><br>
-              Third, the <strong>Workflow & AI Brain</strong> using Temporal. It coordinates clearing flows across 14 countries and runs Gemini Flash to read messy tax documents in <strong>258ms</strong>.<br><br>
-              Finally, the <strong>Core ERP & Port Layer</strong>. It posts clearing records directly into SAP S/4HANA and dispatches digital release orders to port gates in <strong>under 60 seconds</strong>."
+              "Think of our platform as four clean building blocks that turn a bank click into a lifted port gate in under 60 seconds:<br><br>
+              <strong>Block 1 is our Front Door</strong>, powered by Apache APISIX. It checks who the customer is right in memory in <strong>0.02 milliseconds</strong> and routes requests cleanly without ever dropping live users.<br><br>
+              <strong>Block 2 is our Fast Payment Receiver</strong> built in Go. The second a bank like HSBC or VietQR pings us that cash has landed, Go checks the bank's stamp in <strong>4.2 milliseconds</strong> and snaps a Redis safety lock so no order is ever paid twice.<br><br>
+              <strong>Block 3 is our Smart AI &amp; Step Tracker</strong>. Gemini AI reads messy tax photos in <strong>258 milliseconds</strong>—automating 98.4 percent of manual checks—while Temporal safely guides every step across 14 countries.<br><br>
+              <strong>Finally, Block 4 connects straight to business reality:</strong> we mark the bill paid inside SAP and text a digital QR gate pass to the truck driver's phone, releasing the container in <strong>under 60 seconds total</strong>."
             </div>
             <div class="spoken-text lang-vi">
-              "Hệ thống gồm 4 khối rất rõ ràng:<br><br>
-              Khối 1 là <strong>Edge Gateway</strong> dùng Apache APISIX: xác thực token trong bộ nhớ chỉ mất <strong>0.02ms</strong> và tự động cập nhật đường đi mà không bao giờ làm rớt kết nối của khách.<br><br>
-              Khối 2 là <strong>Bộ phận đón tin nhắn ngân hàng (Fast Payment Receiver)</strong> viết bằng Go: đón tin báo có tiền ngân hàng trong <strong>4.2ms</strong>, giải mã chữ ký số đa luồng trên CPU và khóa Redis để khách không bao giờ bị thanh toán trùng.<br><br>
-              Khối 3 là <strong>Bộ não AI & Điều phối</strong> dùng Temporal: quản lý luồng thanh toán 14 nước và dùng Gemini Flash đọc hóa đơn thuế chỉ mất <strong>258ms</strong>.<br><br>
-              Khối 4 là <strong>ERP & Cảng biển</strong>: tự động gạch nợ trên SAP S/4HANA và gửi lệnh giao hàng điện tử về điện thoại tài xế container trong <strong>chưa đầy 60 giây</strong>."
+              "Hãy hình dung hệ thống gồm đúng 4 khối rõ ràng biến một cú bấm trả tiền thành lệnh mở barie cảng trong chưa đầy 60 giây:<br><br>
+              <strong>Khối 1 là Cửa Trước (Edge Gateway)</strong> dùng Apache APISIX: kiểm tra vé khách hàng ngay trong RAM chỉ mất <strong>0.02ms</strong> và tự đổi đường đi mà không bao giờ làm rớt kết nối đang chạy.<br><br>
+              <strong>Khối 2 là Trạm Đón Tiền Siêu Tốc</strong> viết bằng Go: ngay giây phút ngân hàng báo tiền về, Go xác thực chữ ký trong <strong>4.2ms</strong> và đóng khóa an toàn trên Redis để không bao giờ xảy ra trả trùng.<br><br>
+              <strong>Khối 3 là Bộ Đọc Thuế AI &amp; Bộ Theo Dõi Bước</strong>: AI Gemini đọc ảnh biên lai thuế trong <strong>258ms</strong> — thay 98.4% việc soi tay của kế toán — còn Temporal giữ nhịp từng bước an toàn trên 14 quốc gia.<br><br>
+              <strong>Và Khối 4 chạm thẳng tới hiện trường cảng biển:</strong> tự động đánh dấu đã trả trên SAP và gửi vé QR cho tài xế kéo container rời cảng trong <strong>dưới 60 giây</strong>."
             </div>
           </div>
         </div>
