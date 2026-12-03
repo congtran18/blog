@@ -1157,7 +1157,7 @@ tr:hover td {
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #059669;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.35rem;">3. Reusing 50k Go Memory Buffers &amp; Stopping ClickHouse Timeouts</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Inside our Go sync worker, keeping memory flat kept daily jobs stable. While limiting how many apps sync at once, workers read 50,000 rows at a time into one reusable memory buffer instead of creating fresh objects millions of times. That avoids Go memory cleanup pauses.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Inside our Go sync worker, keeping memory flat kept daily jobs stable. While limiting how many apps sync at once, workers read 50,000 rows at a time into one reusable memory buffer instead of creating fresh objects millions of times. That keeps memory steady and stops Go garbage-collection pauses during busy syncs.</p>
             <p class="page-seamless-para" style="margin: 0;">Early on, busy days often hit ClickHouse connection timeouts. Workers were opening a ClickHouse write stream too early while still downloading slow pages from BigQuery over the internet. Once we separated reading from writing, downloading all 50,000 rows into Go RAM first and flushing locally to ClickHouse in milliseconds, those timeouts stopped completely.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d97706;">
@@ -1173,7 +1173,7 @@ tr:hover td {
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #4f46e5;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.35rem;">6. Postgres Sync State &amp; The 'Swap First, Mark Later' Rule</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">ClickHouse is built for fast charts, not tracking job locks row by row, so sync progress lives in Postgres. It tracks each app and day through running, hot, success, and failed states so one bad day never blocks newer dates.</p>
-            <p class="page-seamless-para" style="margin: 0;">We follow one simple rule called 'Swap First, Mark Later': ClickHouse finishes swapping the day first, and only then does Postgres mark success. If a pod restarts halfway through, the next run simply overwrites the day safely without breaking live charts.</p>
+            <p class="page-seamless-para" style="margin: 0;">We follow one simple rule called 'Swap First, Mark Later': ClickHouse finishes swapping the day first, and only after that does Postgres mark the sync job as completed. If a pod restarts halfway through, the next run simply overwrites the day safely without breaking live charts.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #dc2626;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #dc2626; text-transform: uppercase; margin-bottom: 0.35rem;">7. Catching Late Google Updates &amp; Fast Summary Tables</div>

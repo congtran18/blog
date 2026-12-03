@@ -875,7 +875,7 @@ tr:hover td {
           <span class="lang-vi">Kiến trúc Nền tảng E-Payment & AI FinOps Toàn cầu (ONE)</span>
         </h1>
         <p class="hero-subtitle">
-          <span class="lang-en">Plain-English System Blueprint: Direct bank connections (VietQR, PromptPay, HSBC), a fast 4.2ms Go payment receiver, 258ms AI tax receipt reading, and reliable step-by-step workflows that mark bills paid in SAP and release port containers in about a minute.</span>
+          <span class="lang-en">Plain-English System Blueprint: Direct bank connections (VietQR, PromptPay, HSBC), a fast 4.2ms Go payment receiver, 258ms AI tax receipt reading, and reliable step-by-step workflows that mark bills paid in the SAP system and release port containers in about a minute.</span>
           <span class="lang-vi">Bản thiết kế kiến trúc chuẩn Staff/Principal: Kết nối ngân hàng nội địa trực tiếp (VietQR, PromptPay, BOC), Go Webhook Broker xử lý 4.2ms, AI FinOps trích xuất thuế 258ms, và Temporal Saga gạch nợ SAP S/4HANA để nhả lệnh digital pickup pass lấy container dưới 60 giây.</span>
         </p>
         <div class="hero-stats-grid">
@@ -950,9 +950,9 @@ tr:hover td {
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0284c7;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">1. What the System Does &amp; Why We Built It</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">"I worked on the online payment system at Ocean Network Express across 14 countries, where we move nearly two million containers a year. When a cargo ship arrives, logistics companies pay big bills for each shipment covering ocean freight, port fees, container deposits, and late storage charges. Before a truck can take a container out of the port, three things have to be ready: customs clearance, paid shipping bills, and a digital pickup pass.</p>
-            <p class="arch-seamless-para lang-en">Before we built this, customers had to go to the bank, transfer money by hand, download tax PDFs, and email them to our finance team. Then our accountants spent two or three days checking bank statements and typing updates into SAP by hand. The whole time, containers sat at the port costing extra daily fees. So we moved payments online, connected straight to local banks to skip card fees, and got containers released in about a minute instead of waiting days.</p>
+            <p class="arch-seamless-para lang-en">Before we built this, customers had to go to the bank, transfer money by hand, download tax PDFs, and email them to our finance team. Then our accountants spent two or three days checking bank statements and typing payment updates into the SAP system by hand. The whole time, containers sat at the port costing extra daily fees. So we moved payments online, connected straight to local banks to skip card fees, and got containers released in about a minute instead of waiting days.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">"Tôi làm hệ thống thanh toán online cho hãng tàu Ocean Network Express tại 14 nước, xử lý gần 2 triệu container mỗi năm. Khi tàu cập bến, các công ty giao nhận phải đóng những hóa đơn lớn theo từng lô hàng gồm cước biển, phí cảng, tiền cọc vỏ container và phí lưu bãi. Để xe tải chở container ra khỏi cảng thì phải xong 3 việc: thông quan hải quan, trả đủ tiền cho hãng tàu và có vé lấy hàng điện tử.</p>
-            <p class="arch-seamless-para lang-vi">Trước đây mọi thứ làm tay rất cực. Khách phải ra ngân hàng chuyển khoản, tải PDF thuế rồi gửi email cho kế toán. Kế toán lại mất 2 đến 3 ngày ngồi dò sao kê và gõ tay vào SAP, trong lúc container nằm ngoài cảng tốn thêm tiền phạt mỗi ngày. Thế nên chúng tôi đưa hết lên web, nối thẳng ngân hàng để bỏ phí thẻ và giúp nhả container chỉ trong khoảng một phút.</p>
+            <p class="arch-seamless-para lang-vi">Trước đây mọi thứ làm tay rất cực. Khách phải ra ngân hàng chuyển khoản, tải PDF thuế rồi gửi email cho kế toán. Kế toán lại mất 2 đến 3 ngày ngồi dò sao kê và gõ tay vào hệ thống SAP, trong lúc container nằm ngoài cảng tốn thêm tiền phạt mỗi ngày. Thế nên chúng tôi đưa hết lên web, nối thẳng ngân hàng để bỏ phí thẻ và giúp nhả container chỉ trong khoảng một phút.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #4f46e5;">
@@ -973,7 +973,7 @@ tr:hover td {
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #d97706;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.4rem;">4. Fast Go Bank Alerts &amp; Five Safety Checks</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">As soon as a customer pays on their phone, the bank sends us a webhook alert. Right after weekend bank maintenance, thousands of those alerts can hit in one second, and our old Node.js API started freezing while checking signatures. So I moved that job into a small Go service. It checks bank signatures across CPU cores, drops the message onto RabbitMQ, and answers OK in a few milliseconds without waiting on any database.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">As soon as a customer pays on their phone, the bank sends us a webhook alert. Right after weekend bank maintenance, thousands of those alerts can hit in one second, and our old Node.js API started freezing while checking signatures. So I moved that job into a small Go service. It checks bank signatures across CPU cores, drops the message onto RabbitMQ, and sends back an HTTP 200 OK response in a few milliseconds without waiting on any database.</p>
             <p class="arch-seamless-para lang-en">We also put five safety checks in place so two people clicking Pay before a midnight port deadline can't charge the same bill twice. We lock the Pay button on click, lock all chosen bills together in Redis in one single step, sign payment links so nobody can edit them, block duplicates in MongoDB, and ignore repeat bank alerts. At night, background jobs double-check stuck orders and match daily bank statements so nothing gets missed.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Ngay khi khách bấm trả tiền trên app ngân hàng, phía ngân hàng sẽ gửi webhook báo về. Sau mỗi đợt bảo trì cuối tuần, hàng nghìn tin đổ về cùng một giây khiến API Node.js cũ không kịp kiểm tra chữ ký và bị treo. Tôi liền tách việc nhận tin này ra một service Go nhỏ, chỉ làm việc kiểm tra chữ ký đa luồng, đẩy tin vào RabbitMQ rồi trả OK trong vài mili-giây mà không cần đợi DB.</p>
             <p class="arch-seamless-para lang-vi">Để chống trả tiền hai lần khi nhiều người bấm cùng lúc trước 12 giờ đêm, chúng tôi chặn 5 lớp: khóa nút bấm trên web, khóa cả cụm hóa đơn cùng lúc trên Redis chỉ trong một lệnh, ký link chống sửa, chặn trùng trên MongoDB và bỏ qua tin báo lặp. Ban đêm hệ thống tự rà lại đơn treo và dò sao kê ngân hàng mỗi đêm để không sót đơn nào.</p>
@@ -982,23 +982,23 @@ tr:hover td {
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #7c3aed;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.4rem;">5. Cleaning Messy Tax Photos With AI &amp; Human Checks</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">In Asian countries like Thailand, China, and Indonesia, buyers hold back part of the bill for local tax and upload photos or PDFs of their tax slips. Sending big crooked phone photos straight to AI was slow and pricey. So we broke it into three steps. First, C++ OpenCV straightens tilted photos and trims empty edges. Next, Gemini Flash reads the tax ID, company name, and tax amount in about a quarter of a second, keeping country tax rules saved in memory so we don't pay to resend long prompts.</p>
-            <p class="arch-seamless-para lang-en">After that, Redis Vector Search matches misspelled company names back to SAP and checks the math. Almost 99 percent of valid slips go through on their own, and our finance team still checks a random five percent by hand for financial audits.</p>
+            <p class="arch-seamless-para lang-en">After that, Redis Vector Search matches misspelled company names back to the SAP system and checks the math. Almost 99 percent of valid slips go through on their own, and our finance team still checks a random five percent by hand for financial audits.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Ở các nước châu Á như Thái Lan, Trung Quốc hay Indonesia, khách còn giữ lại một phần thuế và tải ảnh hoặc PDF biên lai lên. Đưa thẳng ảnh chụp nghiêng nặng cho AI rất chậm và tốn tiền nên chúng tôi chia 3 bước. Đầu tiên C++ OpenCV xoay thẳng ảnh và cắt viền thừa, sau đó Gemini Flash đọc mã số thuế, tên công ty với số tiền trong khoảng một phần tư giây nhờ lưu sẵn luật thuế từng nước trên cache.</p>
-            <p class="arch-seamless-para lang-vi">Cuối cùng Redis Vector Search dò tên công ty hay viết tắt về đúng hồ sơ trên SAP và kiểm tra lại phép tính. Gần 99 phần trăm biên lai qua tự động, nhưng kế toán vẫn kiểm tra ngẫu nhiên 5 phần trăm để đảm bảo chuẩn kiểm toán.</p>
+            <p class="arch-seamless-para lang-vi">Cuối cùng Redis Vector Search dò tên công ty hay viết tắt về đúng hồ sơ trên hệ thống SAP và kiểm tra lại phép tính. Gần 99 phần trăm biên lai qua tự động, nhưng kế toán vẫn kiểm tra ngẫu nhiên 5 phần trăm để đảm bảo chuẩn kiểm toán.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0891b2;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.4rem;">6. Keeping Steps Safe With Temporal &amp; Releasing the Container</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Once the payment and tax slip match, Temporal handles the rest of the steps across all 14 countries. Whenever SAP shuts down for weekend maintenance, even for four to 24 hours, Temporal just pauses on a timer without tying up servers and picks back up when SAP returns. And if payment and SAP finish fine, yet the port gate says no, Temporal automatically undoes SAP and sends a refund.</p>
-            <p class="arch-seamless-para lang-en">We kept the two systems cleanly separated too. Instead of copying thirty heavy accounting tables from SAP, SAP stays our official accounting book for bills and deposits, while MongoDB acts like a simple checkout register with two tables: payment orders and payment transactions. Once SAP marks the bill paid, we send a digital pickup pass to the port and the truck driver's phone, turning days of waiting into about a minute.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Khi tiền và thuế đã khớp, Temporal lo toàn bộ các bước tiếp theo ở 14 nước. Cuối tuần SAP bảo trì từ 4 đến 24 tiếng, Temporal chỉ đứng chờ theo đồng hồ chứ không làm treo server, SAP mở lại là chạy tiếp ngay. Còn nếu tiền và SAP đều xong mà cổng cảng từ chối, Temporal tự hoàn tác trên SAP rồi trả tiền lại cho khách.</p>
-            <p class="arch-seamless-para lang-vi">Ranh giới hai hệ thống giữ rất gọn: SAP nắm toàn bộ sổ cái hóa đơn và tiền cọc, còn MongoDB như sổ thu ngân chỉ giữ đúng 2 bảng là đơn thanh toán và giao dịch. Vừa gạch nợ SAP xong là vé lấy hàng điện tử gửi thẳng tới cảng và điện thoại tài xế, rút từ vài ngày chờ xuống chỉ còn khoảng một phút.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Once the payment and tax slip match, Temporal handles the rest of the steps across all 14 countries. Whenever our SAP accounting system shuts down for weekend maintenance, even for four to 24 hours, Temporal just pauses on a timer without tying up servers and picks back up when the SAP system comes back online. And if payment and SAP finish fine, yet the port gate rejects the release, Temporal automatically undoes the SAP entry and sends a refund.</p>
+            <p class="arch-seamless-para lang-en">We kept the two systems cleanly separated too. Instead of copying thirty heavy accounting tables from the SAP system, SAP remains our official accounting book for bills and deposits, while MongoDB acts like a simple checkout register with two tables: payment orders and payment transactions. Once the SAP system marks the bill paid, we send a digital pickup pass to the port and the truck driver's phone, turning days of waiting into about a minute.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Khi tiền và thuế đã khớp, Temporal lo toàn bộ các bước tiếp theo ở 14 nước. Cuối tuần hệ thống hệ thống SAP bảo trì từ 4 đến 24 tiếng, Temporal chỉ đứng chờ theo đồng hồ chứ không làm treo server, hệ thống hệ thống SAP mở lại là chạy tiếp ngay. Còn nếu tiền và SAP đều xong mà cổng cảng từ chối, Temporal tự hoàn tác chứng từ trên hệ thống SAP rồi trả tiền lại cho khách.</p>
+            <p class="arch-seamless-para lang-vi">Ranh giới hai hệ thống giữ rất gọn: Hệ thống Hệ thống SAP nắm toàn bộ sổ cái hóa đơn và tiền cọc, còn MongoDB như sổ thu ngân chỉ giữ đúng 2 bảng là đơn thanh toán và giao dịch. Vừa gạch nợ trên hệ thống SAP xong là vé lấy hàng điện tử gửi thẳng tới cảng và điện thoại tài xế, rút từ vài ngày chờ xuống chỉ còn khoảng một phút.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #e11d48;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.4rem;">7. Fixing a Tough Database Slowdown Under Load</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">During a 5,000-user load test before month-end, MongoDB reads suddenly slowed from 12 milliseconds to nearly five seconds, even though CPU looked fine. Checking database engine stats showed 30 backend pods holding 3,000 database connections open at once, all stuck waiting behind MongoDB's storage engine limit of 128 read and 128 write slots.</p>
-            <p class="arch-seamless-para lang-en">Lowering each pod from 100 sockets down to 15 dropped total connections to 450, cleared the line, and brought reads back under 10 milliseconds. Around the same time, finance staff flipping deep through 25 million old logs waited over five seconds from row skipping. Switching to Keyset Cursor paging, just bookmarking the last date and ID instead, brought deep lookups under 10 milliseconds without adding servers.</p>
+            <p class="arch-seamless-para lang-en">Lowering each pod's connection pool from 100 sockets down to 15 dropped total connections to 450, cleared the line, and brought reads back under 10 milliseconds. Around the same time, finance staff flipping deep through 25 million old logs waited over five seconds from row skipping. Switching to Keyset Cursor paging, just bookmarking the last date and ID instead, brought deep lookups under 10 milliseconds without adding servers.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Lúc thử tải 5,000 người trước đợt chốt sổ cuối tháng, tốc độ đọc MongoDB tự nhiên chậm từ hơn chục mili-giây lên gần 5 giây dù CPU chưa cao. Kiểm tra chỉ số mới thấy 30 pod đang mở tới 3,000 kết nối cùng lúc, chen nhau trước giới hạn chỉ 128 khe đọc và 128 khe ghi của engine bên dưới.</p>
             <p class="arch-seamless-para lang-vi">Tôi hạ mỗi pod từ 100 xuống 15 kết nối, kéo tổng về 450 thì hết kẹt hàng đợi và tốc độ quay về dưới 10 mili-giây. Cùng lúc đó, kế toán xem lại kho 25 triệu log cũ bị chậm hơn 5 giây do nhảy trang kiểu cũ, nên chúng tôi đổi sang Keyset Cursor dựa vào mốc ngày và ID cuối, giúp tìm trang sâu xuống dưới 10 mili-giây mà không tốn thêm máy chủ.</p>
           </div>
@@ -1044,7 +1044,7 @@ tr:hover td {
           </div>
           <div class="lang-en" style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
             <strong>1. Pay Direct to Partner Banks:</strong> Customers bundle shipping bills on our web portal. Apache APISIX checks login passes in fast memory (0.02ms) and shows a QR code linked straight to HSBC, VietQR, or PromptPay, skipping pricey card processors.<br>
-            <strong>2. Fast Alert Handling &amp; Duplicate Protection:</strong> When cash arrives, our Go service checks the bank's signature, snaps a shared lock in Redis across the bundled invoices, and answers OK in ~4.2ms so traffic bursts never cause double clearing.<br>
+            <strong>2. Fast Alert Handling &amp; Duplicate Protection:</strong> When cash arrives, our Go service checks the bank's signature, snaps a shared lock in Redis across the bundled invoices, and returns an HTTP 200 OK response in ~4.2ms so traffic bursts never cause double clearing.<br>
             <strong>3. AI Tax Cleanup &amp; Step Tracking:</strong> Customers upload local tax slip photos; after quick image cleanup, Gemini Flash extracts the numbers in ~258ms (~98.4% automatic) while Temporal coordinates each step safely even across SAP maintenance windows.<br>
             <strong>4. SAP Clearing &amp; Port Release:</strong> SAP stays the single official book for accounting; once bills clear there, we push a digital QR gate pass straight to the seaport and truck driver's phone in about a minute.
           </div>
@@ -1169,7 +1169,7 @@ Physical Cargo & Container Released in < 60s! (Instant e-D/O QR)"]
               <strong>Block 1 is our Front Door</strong>, powered by Apache APISIX. It checks who the customer is right in memory in <strong>0.02 milliseconds</strong> and routes requests cleanly without ever dropping live users.<br><br>
               <strong>Block 2 is our Fast Payment Receiver</strong> built in Go. The second a bank like HSBC or VietQR pings us that cash has landed, Go checks the bank's stamp in <strong>4.2 milliseconds</strong> and snaps a Redis safety lock so no order is ever paid twice.<br><br>
               <strong>Block 3 is our Smart AI &amp; Step Tracker</strong>. Gemini AI reads messy tax photos in <strong>258 milliseconds</strong>, automating 98.4 percent of manual checks, while Temporal safely guides every step across 14 countries.<br><br>
-              <strong>Finally, Block 4 connects straight to business reality:</strong> we mark the bill paid inside SAP and text a digital QR gate pass to the truck driver's phone, releasing the container in <strong>about a minute total</strong>."
+              <strong>Finally, Block 4 connects straight to business reality:</strong> we mark the bill paid inside the SAP system and text a digital QR gate pass to the truck driver's phone, releasing the container in <strong>about a minute total</strong>."
             </div>
             <div class="spoken-text lang-vi">
               "Hãy hình dung hệ thống gồm đúng 4 khối rõ ràng biến một cú bấm trả tiền thành lệnh mở barie cảng trong chưa đầy 60 giây:<br><br>
@@ -1552,7 +1552,7 @@ sequenceDiagram
                   <td><strong>6. AI FinOps Pipeline</strong><br><small style="color: var(--text-tertiary);">OpenCV, Gemini Flash, Redis Vector</small></td>
                   <td><strong>Trợ lý đọc chứng từ thuế</strong><br><small style="color: var(--text-tertiary);">AI Tax Document Clerk</small></td>
                   <td>
-                    <span class="lang-en">Straightens scanned tax PDFs in 18ms (C++), extracts tax numbers in 258ms (Gemini Flash), and maps local fee names to SAP codes in 1.2ms (Vector).</span>
+                    <span class="lang-en">Straightens scanned tax PDFs in 18ms (C++), extracts tax numbers in 258ms (Gemini Flash), and maps local fee names to the SAP system codes in 1.2ms (Vector).</span>
                     <span class="lang-vi">Dùng C++ xoay nét ảnh scan trong 18ms, Gemini Flash đọc tiền thuế trong 258ms, và Redis Vector map tên phí sang mã SAP trong 1.2ms.</span>
                   </td>
                   <td>
@@ -1588,7 +1588,7 @@ sequenceDiagram
                   <td><strong>9. SAP S/4HANA Connector</strong><br><small style="color: var(--text-tertiary);">RFC / OData REST, BRIM FICA</small></td>
                   <td><strong>Cầu nối Kế toán trưởng</strong><br><small style="color: var(--text-tertiary);">Chief Accountant Bridge</small></td>
                   <td>
-                    <span class="lang-en">Translates cleared transaction data into SAP accounting documents, posting accounts receivable clearing in SAP FI-AR.</span>
+                    <span class="lang-en">Translates cleared transaction data into SAP accounting documents, posting accounts receivable clearing in the SAP system FI-AR.</span>
                     <span class="lang-vi">Chuyển dữ liệu giao dịch thành chứng từ kế toán, thực hiện gạch trừ công nợ trên sổ cái SAP FI-AR.</span>
                   </td>
                   <td>
@@ -1864,14 +1864,14 @@ sequenceDiagram
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>⚙️ What Role Does It Play?</strong><br>
-                  • <strong>Step-by-Step Coordination:</strong> Guides the 5-step lifecycle: Validate ➔ Extract Tax with AI ➔ Post Debt to SAP ➔ Call Port for Cargo Release ➔ Text Driver.<br>
+                  • <strong>Step-by-Step Coordination:</strong> Guides the 5-step lifecycle: Validate ➔ Extract Tax with AI ➔ Post Debt to the SAP system ➔ Call Port for Cargo Release ➔ Text Driver.<br>
                   • <strong>Durable Execution:</strong> Saves every single step into an immutable event history. If a server pod crashes at Step 3, a newly launched pod resumes from Step 3 with zero state loss.<br>
-                  • <strong>Zero-CPU Sleep:</strong> When SAP undergoes 4 hours of scheduled weekend maintenance, Temporal puts the workflow to sleep with 0% CPU and automatically wakes up when SAP is back.<br>
+                  • <strong>Zero-CPU Sleep:</strong> When the SAP system undergoes 4 hours of scheduled weekend maintenance, Temporal puts the workflow to sleep with 0% CPU and automatically wakes up when the SAP system is back.<br>
                   • <strong>Saga Rollback:</strong> If the port terminal rejects cargo release, Temporal automatically runs a 5-step rollback: reversing SAP clearing and refunding customer bank money in under 3 minutes.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Why Do We Need It? What Happens Without It?</strong><br>
-                  • <em>If using Kafka queues and database status flags:</em> Pod crashes leave transactions in zombie states (money deducted but cargo not released). When SAP has scheduled downtime, Kafka queues back up and retry cron jobs flood SAP when it reboots.
+                  • <em>If using Kafka queues and database status flags:</em> Pod crashes leave transactions in zombie states (money deducted but cargo not released). When the SAP system has scheduled downtime, Kafka queues back up and retry cron jobs flood SAP when it reboots.
                 </p>
                 <div style="background: rgba(124, 58, 237, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid var(--accent-purple);">
                   🎙️ <strong>Interview Pitch (Basic English):</strong> "Temporal is our Master Conductor. If a server dies, it resumes from the exact line of code; if SAP sleeps for 4 hours, it sleeps with 0% CPU; and if the port fails, it automatically refunds the customer."
@@ -1929,7 +1929,7 @@ sequenceDiagram
                   • <em>Why combine C++, Gemini Flash, and Vector search?</em> Sending raw 15MB PDFs directly to multimodal LLMs takes 8 seconds and costs $0.08 per call. C++ image optimization + prompt caching on Vertex AI RAM cuts AI costs by **77%**, parsing in just **258ms** for under 0.2 cents!
                 </p>
                 <div style="background: rgba(220, 38, 38, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid var(--accent-red);">
-                  🎙️ <strong>Interview Pitch (Basic English):</strong> "AI FinOps is our Smart Tax Clerk. It straightens messy scans, reads tax amounts in 258ms, and maps local fee names to SAP codes with 98.4% accuracy."
+                  🎙️ <strong>Interview Pitch (Basic English):</strong> "AI FinOps is our Smart Tax Clerk. It straightens messy scans, reads tax amounts in 258ms, and maps local fee names to the SAP system codes with 98.4% accuracy."
                 </div>
               </div>
               <div class="lang-vi">
@@ -1979,10 +1979,10 @@ sequenceDiagram
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Why Do We Need It? Golden Architecture Principle:</strong><br>
-                  • <strong>SAP is the Single Source of Truth (SSOT):</strong> Our web platform is not the bank and not the ERP. We never modify customer debt balances directly in our own database. We act like a handheld card swipe machine: we collect money, hand the receipt to SAP, and let SAP clear the debt.
+                  • <strong>SAP is the Single Source of Truth (SSOT):</strong> Our web platform is not the bank and not the ERP. We never modify customer debt balances directly in our own database. We act like a handheld card swipe machine: we collect money, hand the receipt to the SAP system, and let SAP clear the debt.
                 </p>
                 <div style="background: rgba(15, 23, 42, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid #0f172a;">
-                  🎙️ <strong>Interview Pitch (Basic English):</strong> "SAP S/4HANA is our Chief Accountant. It owns 100% of debt ledgers and master data; our platform never edits debt directly, we just hand cleared receipts to SAP."
+                  🎙️ <strong>Interview Pitch (Basic English):</strong> "SAP S/4HANA is our Chief Accountant. It owns 100% of debt ledgers and master data; our platform never edits debt directly, we just hand cleared receipts to the SAP system."
                 </div>
               </div>
               <div class="lang-vi">
@@ -2628,7 +2628,7 @@ sequenceDiagram
                   <strong>1. The Midnight Demurrage Rollover Clock:</strong> Container storage penalties ($300/day) trigger at 23:59:59. If a customer pays at 23:58:30 but bank processing takes 3 minutes, SAP rolls over into the new day and adds $300, causing invoice underpayment! <em>Solution:</em> The platform takes a 15-minute <strong>Balance Freeze Snapshot</strong> at checkout. As long as the bank webhook proves payment before 23:59:59, the original balance is honored and cleared, absorbing the settlement drift.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
-                  <strong>2. SAP 4-Hour Weekend Scheduled Downtime:</strong> Enterprise ERPs take 4-hour maintenance windows on Saturday nights. <em>Solution:</em> Temporal puts the clearing workflow to sleep with <strong>0% CPU burn</strong>, retrying with exponential backoff up to 48 hours. On Sunday morning when SAP boots up, Temporal wakes up and posts the clearing instantly with zero user disruption.
+                  <strong>2. SAP 4-Hour Weekend Scheduled Downtime:</strong> Enterprise ERPs take 4-hour maintenance windows on Saturday nights. <em>Solution:</em> Temporal puts the clearing workflow to sleep with <strong>0% CPU burn</strong>, retrying with exponential backoff up to 48 hours. On Sunday morning when the SAP system boots up, Temporal wakes up and posts the clearing instantly with zero user disruption.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>3. Port Terminal Rejection & Customs Holds:</strong> Customer money is deducted and SAP cleared, but the port terminal refuses to release cargo because customs put a hold on the container. <em>Solution:</em> Temporal triggers its <strong>5-step Saga Rollback</strong>: reversing SAP clearing entries, issuing an instant bank refund to the customer, and notifying operations in under 3 minutes.
@@ -3561,7 +3561,7 @@ flowchart TD
             </div>
             <p class="lang-en">
               A common design mistake is treating the payment database like a full enterprise ledger, duplicating customer master profiles, invoice line items, container tariffs, and double-entry accounting tables across dozens of relational schemas. 
-              This causes dual-maintenance hell, severe data drift when customers update their info in SAP, and massive query degradation under multi-table SQL joins.
+              This causes dual-maintenance hell, severe data drift when customers update their info in the SAP system, and massive query degradation under multi-table SQL joins.
             </p>
             <p class="lang-vi">
               Nhiều đội kỹ sư mắc sai lầm biến database thanh toán thành một bản sao chép của ERP: tạo ra hàng chục bảng quan hệ để lưu hồ sơ khách hàng, chi tiết hóa đơn, bảng giá lưu kho, và sổ cái kế toán kép. 
@@ -3575,7 +3575,7 @@ flowchart TD
             </div>
             <p class="lang-en">
               <strong>SAP S/4HANA is the Chief Accountant and Bank</strong>, owning 100% of customer master data, invoices, and accounting ledgers. 
-              Our MongoDB platform acts purely like a <strong>handheld POS card swipe machine at the port gate</strong>: it only needs to know the bill amount (<code>purchase_orders</code>) and record whether the swipe succeeded (<code>payment_transactions</code>). Once money clears, it hands the receipt to SAP to wipe the debt.
+              Our MongoDB platform acts purely like a <strong>handheld POS card swipe machine at the port gate</strong>: it only needs to know the bill amount (<code>purchase_orders</code>) and record whether the swipe succeeded (<code>payment_transactions</code>). Once money clears, it hands the receipt to the SAP system to wipe the debt.
             </p>
             <p class="lang-vi">
               <strong>SAP S/4HANA là Kế toán trưởng kiêm Ngân hàng</strong>, nắm giữ 100% dữ liệu khách hàng, hóa đơn và sổ cái gốc. 
@@ -3691,7 +3691,7 @@ flowchart TD
         <ul>
           <li>
             <strong><code>purchase_orders</code> <span class="lang-en">(Customer Intent):</span><span class="lang-vi">(Ý định thanh toán / Giỏ hàng):</span></strong>
-            <span class="lang-en">Stores the checkout cart and demurrage calculations temporarily fetched from SAP. A forwarder can combine 1 to 50 container invoices into one order. Mutable while shopping; strictly locked (read-only) once payment is initiated.</span>
+            <span class="lang-en">Stores the checkout cart and demurrage calculations temporarily fetched from the SAP system. A forwarder can combine 1 to 50 container invoices into one order. Mutable while shopping; strictly locked (read-only) once payment is initiated.</span>
             <span class="lang-vi">Lưu thông tin đơn hàng và số tiền cước kéo tạm từ SAP về. Khách hàng có thể gom từ 1 đến 50 container vào cùng một giỏ để trả một lần. Khách có thể sửa giỏ hàng khi đang chọn; khi bấm thanh toán thì bị khóa chặt (Read-Only).</span>
           </li>
           <li>
@@ -4100,7 +4100,7 @@ flowchart TD
             </div>
             <p class="lang-en" style="margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
               <em>What happens if HSBC's delayed webhook arrives at the exact same millisecond that our 60-second polling worker queries the bank?</em><br>
-              The <strong>Redis Mutex Lock (<code>MSETNX lock:payment:{invoice_id}</code>)</strong> guarantees total atomicity. Whichever thread reaches the lock first (the delayed webhook or the polling worker) acquires the lock, sets the state to processing, and initiates the Temporal clearing workflow. The second thread fails to acquire the lock, detects that the invoice is already cleared, and safely drops out. This guarantees zero duplicate ledger postings on SAP.
+              The <strong>Redis Mutex Lock (<code>MSETNX lock:payment:{invoice_id}</code>)</strong> guarantees total atomicity. Whichever thread reaches the lock first (the delayed webhook or the polling worker) acquires the lock, sets the state to processing, and initiates the Temporal clearing workflow. The second thread fails to acquire the lock, detects that the invoice is already cleared, and safely drops out. This guarantees zero duplicate ledger postings on the SAP system.
             </p>
             <p class="lang-vi" style="margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
               <em>Điều gì xảy ra nếu đúng lúc Polling worker đang gọi ngân hàng sau 60 giây thì Webhook của HSBC đột ngột bắn tới cùng 1 mili-giây?</em><br>
@@ -4139,10 +4139,10 @@ flowchart TD
               <span class="lang-vi">❌ Kế toán gõ tay & LLM thô quá chậm</span>
             </div>
             <p class="lang-en">
-              Shippers submitting Withholding Tax (WHT) certificates upload low-quality 15MB scanned PDFs with skewed text and red stamps. 45 accounting clerks manually entered data into SAP, causing <strong>4 to 8 hour cargo clearance backlogs</strong>. Sending full 15MB scans to multimodal LLMs took 8+ seconds and cost $0.08 per document.
+              Shippers submitting Withholding Tax (WHT) certificates upload low-quality 15MB scanned PDFs with skewed text and red stamps. 45 accounting clerks manually entered data into the SAP system, causing <strong>4 to 8 hour cargo clearance backlogs</strong>. Sending full 15MB scans to multimodal LLMs took 8+ seconds and cost $0.08 per document.
             </p>
             <p class="lang-vi">
-              Chủ hàng khi thanh toán cước tàu thường phải nộp chứng từ khấu trừ thuế nhà thầu (WHT) bằng bản scan PDF. Hàng ngày có hàng nghìn file scan 15MB chất lượng kém, chữ mờ, dấu mộc đỏ xiêu vẹo. 45 kế toán phải ngồi gõ tay vào SAP, mất <strong>4–8 tiếng</strong> mới duyệt xong để nhả hàng. Nếu ném thẳng file scan lên LLM thì mất tới 8 giây và tốn $0.08 mỗi lần gọi.
+              Chủ hàng khi thanh toán cước tàu thường phải nộp chứng từ khấu trừ thuế nhà thầu (WHT) bằng bản scan PDF. Hàng ngày có hàng nghìn file scan 15MB chất lượng kém, chữ mờ, dấu mộc đỏ xiêu vẹo. 45 kế toán phải ngồi gõ tay vào hệ thống SAP, mất <strong>4–8 tiếng</strong> mới duyệt xong để nhả hàng. Nếu ném thẳng file scan lên LLM thì mất tới 8 giây và tốn $0.08 mỗi lần gọi.
             </p>
           </div>
           <div class="ps-card solution">
@@ -4239,7 +4239,7 @@ flowchart LR
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Redis Vector DB HNSW Semantic Matching (1.2ms):</strong> Localized line-item descriptions ("container storage fee", "yard lift charge") are converted into 256-dim embeddings, executing in-memory HNSW cosine searches in <strong>1.2ms</strong> to map to SAP condition codes (<code>ZTHC</code>, <code>ZDMR</code>).
+                <strong>Redis Vector DB HNSW Semantic Matching (1.2ms):</strong> Localized line-item descriptions ("container storage fee", "yard lift charge") are converted into 256-dim embeddings, executing in-memory HNSW cosine searches in <strong>1.2ms</strong> to map to the SAP system condition codes (<code>ZTHC</code>, <code>ZDMR</code>).
               </span>
               <span class="lang-vi">
                 <strong>Redis Vector DB HNSW Semantic Matching (1.2ms):</strong> Tên loại phí viết bằng tiếng địa phương ("phí lưu container", "phí nâng hạ") được embed thành vector 256 chiều, quét tìm mã SAP Condition Code chuẩn (<code>ZTHC</code>, <code>ZDMR</code>) trong <strong>1.2ms</strong> trên RAM.
@@ -4331,7 +4331,7 @@ flowchart LR
             </div>
             <p class="lang-en">
               A standard microservices approach uses message queues (Kafka/RabbitMQ) and database flags (<code>status=PAYING</code>, <code>status=SAP_PENDING</code>) with scheduled cron jobs checking for stuck records every 5 minutes. 
-              When a worker pod crashes mid-transaction or when SAP goes down for 4 hours of maintenance, state machines break down: queues pile up, cron jobs cause race conditions, and transactions become permanently orphaned ("zombie states").
+              When a worker pod crashes mid-transaction or when the SAP system goes down for 4 hours of maintenance, state machines break down: queues pile up, cron jobs cause race conditions, and transactions become permanently orphaned ("zombie states").
             </p>
             <p class="lang-vi">
               Cách làm thông thường là dùng hàng đợi (Kafka/RabbitMQ) kết hợp cắm cờ database (<code>status=PAYING</code>, <code>status=SAP_PENDING</code>) và viết hàng chục cron job quét lại mỗi 5 phút. 
@@ -4682,7 +4682,7 @@ flowchart TD
               Under the hood, Temporal executes 5 clean steps:<br>
               First, it validates the payment and freezes the invoice balance.<br>
               Second, if tax certificates are attached, it triggers AI to extract line items in 258ms.<br>
-              Third, it clears the receivable debt in SAP FI-AR.<br>
+              Third, it clears the receivable debt in the SAP system FI-AR.<br>
               Fourth, it calls the port terminal API to generate the digital delivery order.<br>
               Finally, it sends the QR code directly to the truck driver's phone.<br><br>
 
@@ -5631,7 +5631,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Why do we only need 2 collections instead of dozens of tables? We apply the <strong>Handheld POS Terminal Principle</strong>: our platform is not the bank and not the ERP. SAP S/4HANA already owns 100% of customer profiles, debt balances, and general ledgers. Think of our platform like a card swipe machine at the port gate: it only needs to know the bill amount (<code>purchase_orders</code> / Customer Intent) and the swipe result (<code>payment_transactions</code> / Payment Attempt). When money arrives, it hands the digital receipt to SAP to clear the debt. Separating them allows customers to retry failed bank scans without inflating the purchase order, gives us blazing sub-2ms reads with zero SQL joins, and stops any risk of data drifting out of sync with SAP."
+            "Why do we only need 2 collections instead of dozens of tables? We apply the <strong>Handheld POS Terminal Principle</strong>: our platform is not the bank and not the ERP. SAP S/4HANA already owns 100% of customer profiles, debt balances, and general ledgers. Think of our platform like a card swipe machine at the port gate: it only needs to know the bill amount (<code>purchase_orders</code> / Customer Intent) and the swipe result (<code>payment_transactions</code> / Payment Attempt). When money arrives, it hands the digital receipt to the SAP system to clear the debt. Separating them allows customers to retry failed bank scans without inflating the purchase order, gives us blazing sub-2ms reads with zero SQL joins, and stops any risk of data drifting out of sync with SAP."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> The Handheld POS Terminal Principle: SAP is the Chief Accountant & Bank (SSOT). MongoDB holds only the Bill (purchase_orders) and the Swipe Result (payment_transactions), achieving O(1) < 2ms queries with zero data drift.
@@ -5831,7 +5831,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "<strong>No, the platform continues operating with zero customer disruption.</strong> Incoming bank webhooks are acknowledged in 4.2ms by Go brokers and safely buffered in <strong>Temporal Task Queues and MongoDB collections</strong>. Containers are provisionally released because the customer's payment is cryptographically verified by the bank. When SAP comes back online, a <strong>Rate-Limited Catch-Up Worker limits replay to a controlled 50 TPS</strong>. Unique composite constraints on SAP accounting keys guarantee <strong>zero duplicate postings</strong>."
+            "<strong>No, the platform continues operating with zero customer disruption.</strong> Incoming bank webhooks are acknowledged in 4.2ms by Go brokers and safely buffered in <strong>Temporal Task Queues and MongoDB collections</strong>. Containers are provisionally released because the customer's payment is cryptographically verified by the bank. When the SAP system comes back online, a <strong>Rate-Limited Catch-Up Worker limits replay to a controlled 50 TPS</strong>. Unique composite constraints on SAP accounting keys guarantee <strong>zero duplicate postings</strong>."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> Platform stays 100% online during 24-hour SAP maintenance. Webhooks are acknowledged in 4.2ms by Go brokers and queued; Temporal Sagas safely resume once SAP comes back online.
@@ -5900,7 +5900,7 @@ flowchart TD
               <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: TUÂN THỦ & KIỂM TOÁN: KHÔNG TIN TƯỞNG TUYỆT ĐỐI VÀO AI</span>
             </div>
             <div class="qa-question">
-              <span class="lang-en">If AI automatically parses tax deduction certificates and posts clearing entries into SAP, how do you satisfy SOX 404 auditors who don't trust AI models?</span>
+              <span class="lang-en">If AI automatically parses tax deduction certificates and posts clearing entries into the SAP system, how do you satisfy SOX 404 auditors who don't trust AI models?</span>
               <span class="lang-vi">Nếu AI tự động đọc hóa đơn thuế và gạch nợ trên SAP, làm sao bạn thuyết phục được kiểm toán viên quốc tế (PwC, EY) về tính an toàn?</span>
             </div>
           </div>
@@ -5914,7 +5914,7 @@ flowchart TD
             "We enforce <strong>Zero Blind Trust</strong> through 3 structural controls: First, an automated <strong>5% Random Post-Audit Engine</strong> routes 5% of all AI-cleared transactions to human accountants for side-by-side daily matching. Second, all transaction logs are secured with <strong>Cryptographic HMAC-SHA256 Hash Chaining</strong>, stored in immutable WORM cloud storage with a 7-year retention policy. Third, any document with an AI extraction confidence score below 90% is automatically diverted to human review before SAP clearance, satisfying <strong>100% of Big-4 SOX 404 audit standards</strong>."
           </div>
           <div class="qa-anchor">
-            🧠 <strong>Mental Anchor:</strong> Zero Blind Trust in AI FinOps: AI never writes directly to SAP. Random 5% post-audit, cryptographic audit chains, and strict confidence thresholds prevent unreviewed clearing.
+            🧠 <strong>Mental Anchor:</strong> Zero Blind Trust in AI FinOps: AI never writes directly to the SAP system. Random 5% post-audit, cryptographic audit chains, and strict confidence thresholds prevent unreviewed clearing.
           </div>
         </div>
         <div class="lang-vi">

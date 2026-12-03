@@ -519,7 +519,7 @@
             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2.5">
               <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1. Dự án 1: Cổng thanh toán &amp; giải phóng hàng cảng (ONE, 14 nước)</div>
               <p class="seamless-para leading-relaxed">"If I pick three projects that best show how I solve business and scaling problems, the first is the online payment platform at Ocean Network Express across 14 countries, moving nearly two million containers a year. Before we built it, customers wired money at the bank and emailed tax PDFs to finance, leaving containers stuck at the port for two or three days paying daily fees. We skipped pricey card middlemen and connected straight to local banks like HSBC, VietQR, PromptPay, Bank of China, PayCargo, and Khipu. Signed QR codes, virtual accounts, and whole-cent math let cash land the same day and saved tens of millions a year.</p>
-              <p class="seamless-para leading-relaxed">Customers use one React website for all 14 countries, driven by config files. Behind it on Google Cloud, Apache APISIX swaps big four-kilobyte Okta tokens for tiny 400-byte passes paired with HttpOnly cookies. I moved bank webhook alerts into a fast Go service pushing to RabbitMQ in milliseconds, backed by five safety checks with shared Redis locks. In Asia, C++ OpenCV cleans crooked tax photos, cached Gemini Flash reads them in a quarter of a second, and Redis Vector Search matches them to SAP with five-percent human checks. Temporal handles four to 24-hour SAP maintenance windows, while lowering MongoDB pod pools to 15 plus Keyset Cursors over 25M rows cut container release from days down to about a minute.</p>
+              <p class="seamless-para leading-relaxed">Customers use one React website for all 14 countries, driven by config files. Behind it on Google Cloud, Apache APISIX swaps big four-kilobyte Okta tokens for tiny 400-byte passes paired with HttpOnly cookies. I moved bank webhook alerts into a fast Go service pushing to RabbitMQ in milliseconds, backed by five safety checks with shared Redis locks. In Asia, C++ OpenCV cleans crooked tax photos, cached Gemini Flash reads them in a quarter of a second, and Redis Vector Search matches them to our SAP system with five-percent human checks. Temporal handles four to 24-hour SAP maintenance windows, while lowering MongoDB pod pools to 15 plus Keyset Cursors over 25M rows cut container release from days down to about a minute.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-950/60 border border-purple-200/70 dark:border-purple-900/40 space-y-2.5">
               <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 no-speech">2. Dự án 2: Tổng đài gọi tự động Nhật Bản (4SCAMPAIGN, 100k cuộc gọi)</div>
@@ -623,7 +623,7 @@
             Instead of paying heavy card-processor fees on large business invoices, we connected directly to local partner banks like HSBC and PromptPay, saving millions of dollars a year.
           </p>
           <p class="leading-relaxed">
-            I built a fast Go service to verify bank alerts and set safety locks in Redis in around four milliseconds, used Gemini AI to read uploaded tax receipts automatically, and wired Temporal into SAP so containers clear the port in about a minute with zero duplicate payments."
+            I built a fast Go service to verify bank alerts and set safety locks in Redis in around four milliseconds, used Gemini AI to read uploaded tax receipts automatically, and wired Temporal into the SAP system so containers clear the port in about a minute with zero duplicate payments."
           </p>
         </div>
 
@@ -1165,7 +1165,7 @@
             "Our initial AI invoice extraction prototype took 8 seconds per document and was too expensive for thousands of daily invoices.
           </p>
           <p class="leading-relaxed">
-            I optimized the pipeline by adding OpenCV image deskewing. Enabling Gemini Flash prompt caching cut token costs by 40%, and Redis Vector Search matched company names to SAP codes in about a millisecond.
+            I optimized the pipeline by adding OpenCV image deskewing. Enabling Gemini Flash prompt caching cut token costs by 40%, and Redis Vector Search matched company names to the SAP system codes in about a millisecond.
           </p>
           <p class="leading-relaxed">
             This reduced latency from 8 seconds down to under 300 milliseconds and achieved a 98.4% automatic match rate in production."
@@ -1190,7 +1190,7 @@
             2. Low-quality mobile photos caused character recognition errors on invoice numbers.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-rose-400">
-            3. The model occasionally hallucinated local Thai charge descriptions when mapping to SAP codes.
+            3. The model occasionally hallucinated local Thai charge descriptions when mapping to the SAP system codes.
           </p>
           <p class="leading-relaxed">
             I optimized the architecture with three targeted improvements:
@@ -1202,7 +1202,7 @@
             <strong>2. Gemini 2.0 Flash with Prompt Caching.</strong> We cached system prompts and country tax schemas in memory, cutting token costs by <span class="keyword">40%</span>.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-emerald-400">
-            <strong>3. Hybrid Redis Vector Search.</strong> I converted verified tax charge catalogs into Redis vector embeddings. We perform 1-millisecond vector lookups to match local charges to SAP codes cleanly.
+            <strong>3. Hybrid Redis Vector Search.</strong> I converted verified tax charge catalogs into Redis vector embeddings. We perform 1-millisecond vector lookups to match local charges to the SAP system codes cleanly.
           </p>
           <p class="leading-relaxed">
             This cut latency from 8 seconds down to <span class="keyword">under 300 milliseconds</span>. It achieved a <span class="keyword">98.4% auto-clearing rate</span> and cut AI operating costs by 40%."
@@ -5215,7 +5215,7 @@
             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1. Bối cảnh 14 nước &amp; 3 bước nhả container tại cảng</div>
               <p class="seamless-para leading-relaxed">"I worked on the online payment system at Ocean Network Express across 14 countries, moving nearly two million containers a year. When a ship arrives, logistics companies pay big freight bills for each shipment covering sea freight, port fees, container deposits, and late storage fees.</p>
-              <p class="seamless-para leading-relaxed">Before a truck can pick up a container, three things have to be ready: customs clearance, paid shipping bills, and a digital pickup pass. Before we built this, customers wired money at the bank by hand, saved tax PDFs, and emailed finance staff, who took two or three days typing bank updates into SAP while containers racked up port fees. So we moved payments online, connected straight to local banks, and got containers released in about a minute instead of days.</p>
+              <p class="seamless-para leading-relaxed">Before a truck can pick up a container, three things have to be ready: customs clearance, paid shipping bills, and a digital pickup pass. Before we built this, customers wired money at the bank by hand, saved tax PDFs, and emailed finance staff, who took two or three days typing bank updates into the SAP accounting system while containers racked up port fees. So we moved payments online, connected straight to local banks, and got containers released in about a minute instead of days.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">2. Web React dùng chung, APISIX thu gọn vé đăng nhập &amp; Cookie bảo mật</div>
@@ -5229,23 +5229,23 @@
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 dark:bg-slate-950/60 border border-amber-200/70 dark:border-amber-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">4. Service Go đón bão Webhook, Khóa Redis 5 lớp &amp; Đối soát</div>
-              <p class="seamless-para leading-relaxed">As soon as a customer pays on their phone, the bank sends us a webhook alert. Right after weekend maintenance, thousands of alerts hit in one second and used to freeze our Node.js API while checking signatures. So I moved intake into a small Go service that checks signatures across CPU cores, drops events onto RabbitMQ, and answers OK in a few milliseconds without waiting on any database.</p>
+              <p class="seamless-para leading-relaxed">As soon as a customer pays on their phone, the bank sends us a webhook alert. Right after weekend maintenance, thousands of alerts hit in one second and used to freeze our Node.js API while checking signatures. So I moved intake into a small Go service that checks signatures across CPU cores, drops events onto RabbitMQ, and sends back an HTTP 200 OK response in a few milliseconds without waiting on any database.</p>
               <p class="seamless-para leading-relaxed">We also put five safety checks in place so parallel browser tabs before midnight deadlines can't pay twice. We lock the Pay button on click, lock all chosen bills together in Redis in one single step, sign payment links, block duplicates in MongoDB, and ignore repeat alerts. Nightly background jobs and daily bank statements catch any edge cases.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/40 dark:bg-slate-950/60 border border-violet-200/70 dark:border-violet-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">5. AI đọc biên lai thuế nhanh &amp; kiểm tra kiểm toán</div>
               <p class="seamless-para leading-relaxed">In Asian countries like Thailand, China, and Indonesia, buyers hold back local tax and upload photos of tax slips. Sending big crooked phone photos straight to AI was slow and pricey, so C++ OpenCV straightens photos and trims empty edges first.</p>
-              <p class="seamless-para leading-relaxed">Next, Gemini Flash reads the tax ID, company name, and tax amount in about a quarter of a second using cached country rules. Redis Vector Search matches misspelled names back to SAP and checks the math. Almost 99 percent clear on their own, while finance checks a random five percent for financial audits.</p>
+              <p class="seamless-para leading-relaxed">Next, Gemini Flash reads the tax ID, company name, and tax amount in about a quarter of a second using cached country rules. Redis Vector Search matches misspelled company names back to our SAP system records and checks the math. Almost 99 percent clear on their own, while finance checks a random five percent for financial audits.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-cyan-50/40 dark:bg-slate-950/60 border border-cyan-200/70 dark:border-cyan-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300 no-speech">6. Temporal chịu lỗi 24h SAP, ranh giới 2 bảng &amp; Nhả cảng</div>
-              <p class="seamless-para leading-relaxed">Once payment and tax match, Temporal handles the rest of the steps across all 14 countries without holding database locks. Even when SAP shuts down for four to 24 hours on weekends, Temporal pauses on a timer and picks back up when SAP returns. If the port says no after SAP clears, Temporal reverses SAP and sends a refund.</p>
-              <p class="seamless-para leading-relaxed">We keep SAP as our official accounting book for bills and deposits. MongoDB stays small like a checkout register with just two tables: payment orders and payment transactions. Once SAP marks the bill paid, we push a digital pickup pass to the port and driver, cutting days of waiting down to about a minute.</p>
+              <p class="seamless-para leading-relaxed">Once payment and tax match, Temporal handles the rest of the steps across all 14 countries without holding database locks. Even when the SAP system shuts down for four to 24 hours on weekends, Temporal pauses on a timer and picks back up when the SAP system comes back online. If the port system rejects the release after our SAP system clears, Temporal reverses the SAP payment entry and sends a refund.</p>
+              <p class="seamless-para leading-relaxed">We keep the SAP system as our official accounting book for bills and deposits. MongoDB stays small like a checkout register with just two tables: payment orders and payment transactions. Once the SAP system marks the bill paid, we push a digital pickup pass to the port and driver, cutting days of waiting down to about a minute.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/30 dark:bg-slate-950/60 border border-rose-200/70 dark:border-rose-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 no-speech">7. Gỡ kẹt 128 khe MongoDB &amp; Keyset Cursor trên 25M dòng</div>
               <p class="seamless-para leading-relaxed">During a 5,000-user load test, MongoDB reads slowed from 12 milliseconds to nearly five seconds even though CPU looked fine. Checking stats showed 30 backend pods holding 3,000 connections open at once, all stuck waiting behind MongoDB's limit of 128 read and 128 write slots.</p>
-              <p class="seamless-para leading-relaxed">Lowering each pod from 100 down to 15 dropped total connections to 450, cleared the line, and brought reads back under 10 milliseconds. Across 25 million old logs, switching slow row skipping to Keyset Cursor paging on date and ID also brought lookups down from five seconds to under 10 milliseconds.</p>
+              <p class="seamless-para leading-relaxed">Lowering each pod's connection pool from 100 connections down to 15 dropped total connections to 450, cleared the line, and brought reads back under 10 milliseconds. Across 25 million old logs, switching slow row skipping to Keyset Cursor paging on date and ID also brought lookups down from five seconds to under 10 milliseconds.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-100/70 dark:bg-slate-900/80 border border-slate-300/70 dark:border-slate-700 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 no-speech">8. Tách làn DB, Circuit Breaker &amp; ArgoCD GitOps</div>
@@ -5381,7 +5381,7 @@
             First, customers log into our web portal, look up their shipment number, bundle the bills they want to pay, and pay through direct bank links like HSBC, VietQR, and PromptPay. Skipping standard card middlemen saved the company millions of dollars a year and got cash into our bank account the same day. Behind the portal, Apache APISIX checks login passes right in memory in a fraction of a millisecond so traffic stays smooth.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            Second, when money arrives, the bank sends a payment alert to our servers. We built a lean Go service that checks the bank's security signature, locks all bundled bills in Redis so nothing gets paid twice, and replies OK in around four milliseconds. Background jobs and nightly bank-statement checks catch anything missed.
+            Second, when money arrives, the bank sends a payment alert to our servers. We built a lean Go service that checks the bank's security signature, locks all bundled bills in Redis so nothing gets paid twice, and sends back an HTTP 200 OK response in around four milliseconds. Background jobs and nightly bank-statement checks catch anything missed.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
             Third, because buyers across Asia hold back a small percentage for local taxes and upload receipt photos, we added an AI reader using Gemini Flash. After a quick image cleanup, Gemini reads those scans in about a quarter of a second and checks the math against the bill. Almost 99 percent clear on their own, while finance spot-checks a random sample. Temporal coordinates the whole flow safely so even weekend SAP maintenance pauses never lose an order.
@@ -5406,7 +5406,7 @@
             • <strong>3. AI Tax Check &amp; Safe Steps:</strong> Gemini AI reads uploaded tax photos in ~258 milliseconds for nearly 99% of orders, while Temporal tracks every step safely.
           </p>
           <p class="leading-relaxed">
-            • <strong>4. SAP &amp; Port Release:</strong> We mark bills paid in SAP and send a digital QR pass to the truck driver's phone so the container leaves in about a minute.
+            • <strong>4. SAP &amp; Port Release:</strong> We mark bills paid in the SAP system and send a digital QR pass to the truck driver's phone so the container leaves in about a minute.
           </p>
         </div>
 
@@ -5565,7 +5565,7 @@
             Second, we built a fast Go service to verify bank alerts and lock Redis in around four milliseconds, alongside a Gemini AI reader that checks messy tax receipts in roughly a quarter of a second.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            And third, we used Temporal to track updates cleanly into SAP and send digital QR gate passes to the port, shrinking container release from a couple of days down to about a minute."
+            And third, we used Temporal to track updates cleanly into the SAP system and send digital QR gate passes to the port, shrinking container release from a couple of days down to about a minute."
           </p>
         </div>
 
@@ -6094,10 +6094,10 @@
             If bank payment and SAP posting succeed but the port gate API fails, Temporal automatically triggers an automated refund rollback.
           </p>
           <p class="leading-relaxed">
-            It reverses the accounting entry in SAP, refunds the customer money, and alerts our team.
+            It reverses the accounting entry in the SAP system, refunds the customer money, and alerts our team.
           </p>
           <p class="leading-relaxed">
-            Automating container deposit tracking in SAP releases the electronic Delivery Order in about a minute, down from two days.
+            Automating container deposit tracking in the SAP system releases the electronic Delivery Order in about a minute, down from two days.
           </p>
         </div>
 
@@ -6361,7 +6361,7 @@
             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1. Từ v1 copy-paste lên nền tảng v2 Varmeta Fuel (10+ App Mobile)</div>
               <p class="seamless-para leading-relaxed">"At Var-Meta, our small Go team built and ran more than ten mobile apps, like AI Tarot, AR Drawing, English speaking tutors, DrawCat, PrankSound, and Wallpaper apps. Under our old v1 setup, every new app meant copying login code, coin wallets, push alerts, and a brand new CMS Postgres database. That took weeks each time, and busy app traffic easily overloaded the admin database.</p>
-              <p class="seamless-para leading-relaxed">We still keep older v1 APIs like AR Drawing running on Dev for old app versions, while putting everything new onto Varmeta Fuel v2. Now launching a new app usually takes about a day: we just add config entries in Identity and Gateway plus an AI settings file.</p>
+              <p class="seamless-para leading-relaxed">We still keep older v1 APIs like AR Drawing running on Dev for old app versions, while putting everything new onto Varmeta Fuel v2. Now launching a new app usually takes about a day: we just add config entries for our Identity and Gateway services, plus an AI settings file.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">2. Cửa vào không đổi URL, Khóa riêng theo điện thoại &amp; Kiểm tra offline</div>
@@ -6376,7 +6376,7 @@
             <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/40 dark:bg-slate-950/60 border border-violet-200/70 dark:border-violet-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">4. Chat AI, Đặt cọc xu 2 bước &amp; Proxy Apple/Google riêng từng app</div>
               <p class="seamless-para leading-relaxed">When users chat with AI or spend coins, fairness and store safety come first. Go Chat API checks a short Redis cooldown and duplicate-tap lock so shaky Wi-Fi never charges repeat taps twice. It screens prompts for Apple safety and reads per-app settings files to stream words live or return plain JSON replies.</p>
-              <p class="seamless-para leading-relaxed">When a chat feature costs coins, Chat calls Credit in two clear steps: holding coins before calling AI, finishing the charge only after saving the reply in Postgres, and refunding right away on error. Credit also runs AR Sketch jobs, handles AppsFlyer hooks, and checks Apple and Google receipts through separate per-app proxies so limits on one app never block others.</p>
+              <p class="seamless-para leading-relaxed">When a chat feature costs coins, the Chat API calls our Credit wallet service in two clear steps: holding coins before calling AI, finishing the charge only after saving the reply in Postgres, and refunding right away on error. Credit also runs AR Sketch jobs, handles AppsFlyer hooks, and checks Apple and Google receipts through separate per-app proxies so limits on one app never block others.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-cyan-50/40 dark:bg-slate-950/60 border border-cyan-200/70 dark:border-cyan-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300 no-speech">5. Thông báo theo múi giờ &amp; Cloud Save khóa phiên bản qua R2</div>
@@ -6384,7 +6384,7 @@
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-teal-50/40 dark:bg-slate-950/60 border border-teal-200/70 dark:border-teal-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 no-speech">6. Gộp/Xóa tài khoản đa dịch vụ &amp; Dev vs Prod</div>
-              <p class="seamless-para leading-relaxed">You can see how those services work together when someone buys a new phone. When a guest signs in with Apple or Google on a second phone, Identity checks Credit first so paid coins stay safe. Then it tells Credit, Chat, and User Data to combine everything under one account, or remove DB rows and R2 files together when deleting an account. Dev leaves checks open for simulators, while Prod locks down country checks, live Apple and Google safety checks, public R2 security keys, and gradual rollouts.</p>
+              <p class="seamless-para leading-relaxed">You can see how those services work together when someone buys a new phone. When a guest signs in with Apple or Google on a second phone, our Identity service checks our Credit wallet service first so paid coins stay safe. Then it tells our Credit, Chat, and User Data services to combine everything under one account, or remove DB rows and R2 files together when deleting an account. Dev leaves checks open for simulators, while Prod locks down country checks, live Apple and Google safety checks, public R2 security keys, and gradual rollouts.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 dark:bg-slate-950/60 border border-amber-200/70 dark:border-amber-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">7. Khóa dòng Postgres theo App ID &amp; 5 vai trò Cloudflare R2</div>
