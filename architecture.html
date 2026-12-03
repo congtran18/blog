@@ -877,7 +877,7 @@ tr:hover td {
         </h1>
         <p class="hero-subtitle">
           <span class="lang-en">Plain-English System Blueprint: Direct bank connections (VietQR, PromptPay, HSBC), a fast 4.2ms Go payment receiver, 258ms AI tax receipt reading, and reliable step-by-step workflows that mark bills paid in SAP and release port containers in about a minute.</span>
-          <span class="lang-vi">Bản thiết kế kiến trúc chuẩn Staff/Principal: Kết nối ngân hàng nội địa trực tiếp (VietQR, PromptPay, BOC), Go Webhook Broker xử lý 4.2ms, AI FinOps trích xuất thuế 258ms, và Temporal Saga gạch nợ SAP S/4HANA để nhả lệnh e-D/O lấy container dưới 60 giây.</span>
+          <span class="lang-vi">Bản thiết kế kiến trúc chuẩn Staff/Principal: Kết nối ngân hàng nội địa trực tiếp (VietQR, PromptPay, BOC), Go Webhook Broker xử lý 4.2ms, AI FinOps trích xuất thuế 258ms, và Temporal Saga gạch nợ SAP S/4HANA để nhả lệnh digital pickup pass lấy container dưới 60 giây.</span>
         </p>
         <div class="hero-stats-grid">
           <div>
@@ -904,7 +904,7 @@ tr:hover td {
           <div>
             <div class="hero-stat-val">&lt; 60s</div>
             <div class="hero-stat-lbl">
-              <span class="lang-en">Payment to e-D/O Port Release</span>
+              <span class="lang-en">Payment to digital pickup pass Port Release</span>
               <span class="lang-vi">Từ chuyển khoản đến nhả hàng cảng</span>
             </div>
           </div>
@@ -950,18 +950,18 @@ tr:hover td {
                                 <div id="arch-seamless-body" style="display: flex; flex-direction: column; gap: 1.15rem; font-size: 1.02rem; line-height: 1.75; color: var(--text-primary);">
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0284c7;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">1. What the System Does &amp; Why We Built It</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">"I worked on the online payment system at Ocean Network Express across 14 countries, where we move nearly two million containers a year. When a ship arrives, logistics companies pay big bills on their Bill of Lading for sea freight, port fees, container deposits, and late storage fees. Before a truck can take a container out of the port, three things have to be done: customs has to clear it, our shipping bills have to be paid, and they need a digital gate pass called an e-D/O.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">"I worked on the online payment system at Ocean Network Express across 14 countries, where we move nearly two million containers a year. When a cargo ship arrives, logistics companies pay big bills for each shipment covering ocean freight, port fees, container deposits, and late storage charges. Before a truck can take a container out of the port, three things have to be ready: customs clearance, paid shipping bills, and a digital pickup pass.</p>
             <p class="arch-seamless-para lang-en">Before we built this, customers had to go to the bank, transfer money by hand, download tax PDFs, and email them to our finance team. Then our accountants spent two or three days checking bank statements and typing updates into SAP by hand. The whole time, containers sat at the port costing extra daily fees. So we moved payments online, connected straight to local banks to skip card fees, and got containers released in about a minute instead of waiting days.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">"Tôi làm hệ thống thanh toán online cho hãng tàu Ocean Network Express tại 14 nước, xử lý gần 2 triệu container mỗi năm. Khi tàu cập bến, các công ty giao nhận phải đóng những hóa đơn lớn theo vận đơn Bill of Lading như cước biển, phí cảng, tiền cọc vỏ container và phí lưu bãi. Để xe tải lấy được hàng ra khỏi cảng thì phải xong 3 việc: thông quan hải quan, trả đủ tiền cho hãng tàu và có vé điện tử e-D/O.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">"Tôi làm hệ thống thanh toán online cho hãng tàu Ocean Network Express tại 14 nước, xử lý gần 2 triệu container mỗi năm. Khi tàu cập bến, các công ty giao nhận phải đóng những hóa đơn lớn theo từng lô hàng gồm cước biển, phí cảng, tiền cọc vỏ container và phí lưu bãi. Để xe tải chở container ra khỏi cảng thì phải xong 3 việc: thông quan hải quan, trả đủ tiền cho hãng tàu và có vé lấy hàng điện tử.</p>
             <p class="arch-seamless-para lang-vi">Trước đây mọi thứ làm tay rất cực. Khách phải ra ngân hàng chuyển khoản, tải PDF thuế rồi gửi email cho kế toán. Kế toán lại mất 2 đến 3 ngày ngồi dò sao kê và gõ tay vào SAP, trong lúc container nằm ngoài cảng tốn thêm tiền phạt mỗi ngày. Thế nên chúng tôi đưa hết lên web, nối thẳng ngân hàng để bỏ phí thẻ và giúp nhả container chỉ trong khoảng một phút.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #4f46e5;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.4rem;">2. One React Website, Smaller Login Tokens &amp; Safe Cookies</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Customers use one React website for all 14 countries. Each country just loads its own rules and screen layout from config, so our team only maintains one site. Customers type in their shipment number, see all unpaid SAP bills and deposits in one list, and pay dozens of them together in one click.</p>
-            <p class="arch-seamless-para lang-en">Behind the website on Google Cloud, Apache APISIX handles all incoming traffic. Because it keeps routing rules in memory with etcd, we can change traffic rules anytime without restarting servers. Early on, we ran into an Okta bug where login tokens grew past four kilobytes and made our internal APIs fail with 431 errors. So APISIX swaps that big token once at the door for a tiny 400-byte token with just the user's port permissions. Backend services verify that small token in memory without calling Okta again. In the browser, we save logins in HttpOnly cookies instead of localStorage so scripts can't steal them. And when keys refresh, Redis keeps the old one alive for an extra 15 seconds so brief Wi-Fi drops won't kick anyone out while they pay.</p>
+            <p class="arch-seamless-para lang-en">Behind the website on Google Cloud, Apache APISIX handles all incoming traffic. Because it stores routes in fast memory with etcd, we can change traffic rules anytime without restarting servers. Early on, we ran into an Okta bug where login tokens grew past four kilobytes, became too large for internal web headers, and broke API calls. So APISIX swaps that big token once at the door for a tiny 400-byte token with just the user's port permissions. Backend services verify that small token in memory without calling Okta again. In the browser, we save logins in secure HttpOnly cookies instead of localStorage so scripts can't steal them. And when keys refresh, Redis keeps the old one alive for an extra 15 seconds so brief Wi-Fi drops won't kick anyone out while they pay.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Khách hàng vào chung một trang web React cho cả 14 nước. Luật và màn hình từng nước tự đổi theo file cấu hình nên chúng tôi chỉ cần chăm một trang web duy nhất. Khách gõ mã vận đơn là thấy hết hóa đơn SAP và tiền cọc rồi gộp hàng chục hóa đơn trả một lần.</p>
-            <p class="arch-seamless-para lang-vi">Phía sau web trên Google Cloud, Apache APISIX đứng ở cửa trước. Vì nó lưu đường dẫn trong bộ nhớ etcd nên cần đổi luồng mạng lúc nào cũng được, không phải khởi động lại server. Lúc đầu chúng tôi gặp lỗi token đăng nhập của Okta nặng quá 4KB làm các API nội bộ bị lỗi 431. Thế là APISIX đổi ngay một lần ở cửa vào sang token nhỏ chỉ 400 byte chứa đúng quyền cần thiết để các service phía sau kiểm tra thẳng trong RAM. Trên trình duyệt, chúng tôi giữ đăng nhập bằng HttpOnly cookie thay vì localStorage để chống trộm mã độc, kèm giữ lại khóa cũ 15 giây trên Redis lúc đổi phiên để Wi-Fi chập chờn không làm khách bị văng ra giữa chừng.</p>
+            <p class="arch-seamless-para lang-vi">Phía sau web trên Google Cloud, Apache APISIX đứng ở cửa trước. Vì nó lưu đường dẫn trong bộ nhớ etcd nên cần đổi luồng mạng lúc nào cũng được, không phải khởi động lại server. Lúc đầu chúng tôi gặp lỗi token đăng nhập của Okta nặng quá 4KB làm tràn kích thước header nội bộ và gây lỗi API. Thế là APISIX đổi ngay một lần ở cửa vào sang token nhỏ chỉ 400 byte chứa đúng quyền cần thiết để các service phía sau kiểm tra thẳng trong RAM. Trên trình duyệt, chúng tôi giữ đăng nhập bằng cookie an toàn HttpOnly thay vì localStorage để chống trộm mã độc, kèm giữ lại khóa cũ 15 giây trên Redis lúc đổi phiên để Wi-Fi chập chờn không làm khách bị văng ra giữa chừng.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #059669;">
@@ -975,33 +975,33 @@ tr:hover td {
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #d97706;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.4rem;">4. Fast Go Bank Alerts &amp; Five Safety Checks</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">As soon as a customer pays on their phone, the bank sends us a webhook alert. Right after weekend bank maintenance, thousands of those alerts can hit in one second, and our old Node.js API started freezing while checking signatures. So I moved that job into a small Go service. It checks bank signatures across CPU cores, drops the message onto RabbitMQ, and answers OK in a few milliseconds without waiting on any database.</p>
-            <p class="arch-seamless-para lang-en">We also put five safety checks in place so two people clicking Pay before a midnight port deadline can't charge the same bill twice. We lock the Pay button on click, lock all chosen bills together in Redis with MSETNX, sign payment links so nobody can edit them, block duplicates in MongoDB, and ignore repeat bank alerts. At night, background jobs double-check stuck orders and match bank files so nothing gets missed.</p>
+            <p class="arch-seamless-para lang-en">We also put five safety checks in place so two people clicking Pay before a midnight port deadline can't charge the same bill twice. We lock the Pay button on click, lock all chosen bills together in Redis in one single step, sign payment links so nobody can edit them, block duplicates in MongoDB, and ignore repeat bank alerts. At night, background jobs double-check stuck orders and match daily bank statements so nothing gets missed.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Ngay khi khách bấm trả tiền trên app ngân hàng, phía ngân hàng sẽ gửi webhook báo về. Sau mỗi đợt bảo trì cuối tuần, hàng nghìn tin đổ về cùng một giây khiến API Node.js cũ không kịp kiểm tra chữ ký và bị treo. Tôi liền tách việc nhận tin này ra một service Go nhỏ, chỉ làm việc kiểm tra chữ ký đa luồng, đẩy tin vào RabbitMQ rồi trả OK trong vài mili-giây mà không cần đợi DB.</p>
-            <p class="arch-seamless-para lang-vi">Để chống trả tiền hai lần khi nhiều người bấm cùng lúc trước 12 giờ đêm, chúng tôi chặn 5 lớp: khóa nút bấm trên web, khóa cả cụm hóa đơn cùng lúc trên Redis bằng MSETNX, ký link chống sửa, chặn trùng trên MongoDB và bỏ qua tin báo lặp. Ban đêm hệ thống tự rà lại đơn treo và dò sao kê ngân hàng MT940 để không sót đơn nào.</p>
+            <p class="arch-seamless-para lang-vi">Để chống trả tiền hai lần khi nhiều người bấm cùng lúc trước 12 giờ đêm, chúng tôi chặn 5 lớp: khóa nút bấm trên web, khóa cả cụm hóa đơn cùng lúc trên Redis chỉ trong một lệnh, ký link chống sửa, chặn trùng trên MongoDB và bỏ qua tin báo lặp. Ban đêm hệ thống tự rà lại đơn treo và dò sao kê ngân hàng mỗi đêm để không sót đơn nào.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #7c3aed;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.4rem;">5. Cleaning Messy Tax Photos With AI &amp; Human Checks</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">In Asian countries like Thailand, China, and Indonesia, buyers hold back part of the bill for local tax and upload photos or PDFs of their tax slips. Sending big crooked phone photos straight to AI was slow and pricey. So we broke it into three steps. First, C++ OpenCV straightens tilted photos and trims empty edges. Next, Gemini Flash reads the tax ID, company name, and tax amount in about a quarter of a second, keeping country tax rules saved in memory so we don't pay to resend long prompts.</p>
-            <p class="arch-seamless-para lang-en">After that, Redis Vector Search matches misspelled company names back to SAP and checks the math. Almost 99 percent of valid slips go through on their own, and our finance team still checks a random five percent by hand for SOX 404 audits.</p>
+            <p class="arch-seamless-para lang-en">After that, Redis Vector Search matches misspelled company names back to SAP and checks the math. Almost 99 percent of valid slips go through on their own, and our finance team still checks a random five percent by hand for financial audits.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Ở các nước châu Á như Thái Lan, Trung Quốc hay Indonesia, khách còn giữ lại một phần thuế và tải ảnh hoặc PDF biên lai lên. Đưa thẳng ảnh chụp nghiêng nặng cho AI rất chậm và tốn tiền nên chúng tôi chia 3 bước. Đầu tiên C++ OpenCV xoay thẳng ảnh và cắt viền thừa, sau đó Gemini Flash đọc mã số thuế, tên công ty với số tiền trong khoảng một phần tư giây nhờ lưu sẵn luật thuế từng nước trên cache.</p>
-            <p class="arch-seamless-para lang-vi">Cuối cùng Redis Vector Search dò tên công ty hay viết tắt về đúng hồ sơ trên SAP và kiểm tra lại phép tính. Gần 99 phần trăm biên lai qua tự động, nhưng kế toán vẫn kiểm tra ngẫu nhiên 5 phần trăm để đạt chuẩn kiểm toán SOX 404.</p>
+            <p class="arch-seamless-para lang-vi">Cuối cùng Redis Vector Search dò tên công ty hay viết tắt về đúng hồ sơ trên SAP và kiểm tra lại phép tính. Gần 99 phần trăm biên lai qua tự động, nhưng kế toán vẫn kiểm tra ngẫu nhiên 5 phần trăm để đảm bảo chuẩn kiểm toán.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0891b2;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.4rem;">6. Keeping Steps Safe With Temporal &amp; Releasing the Container</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Once the payment and tax slip match, Temporal handles the rest of the steps across all 14 countries. Whenever SAP shuts down for weekend maintenance, even for four to 24 hours, Temporal just pauses on a timer without tying up servers and picks back up when SAP returns. And if payment and SAP finish fine, yet the port gate says no, Temporal automatically undoes SAP and sends a refund.</p>
-            <p class="arch-seamless-para lang-en">We kept the two systems cleanly separated too. Instead of copying thirty heavy ERP tables, SAP S/4HANA stays our official accounting book for bills and deposits, while MongoDB just acts like a checkout register with two tables: payment orders and payment transactions. Once SAP marks the bill paid, we send a QR gate pass to the port and the truck driver's phone, turning days of waiting into about a minute.</p>
+            <p class="arch-seamless-para lang-en">We kept the two systems cleanly separated too. Instead of copying thirty heavy accounting tables from SAP, SAP stays our official accounting book for bills and deposits, while MongoDB acts like a simple checkout register with two tables: payment orders and payment transactions. Once SAP marks the bill paid, we send a digital pickup pass to the port and the truck driver's phone, turning days of waiting into about a minute.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Khi tiền và thuế đã khớp, Temporal lo toàn bộ các bước tiếp theo ở 14 nước. Cuối tuần SAP bảo trì từ 4 đến 24 tiếng, Temporal chỉ đứng chờ theo đồng hồ chứ không làm treo server, SAP mở lại là chạy tiếp ngay. Còn nếu tiền và SAP đều xong mà cổng cảng từ chối, Temporal tự hoàn tác trên SAP rồi trả tiền lại cho khách.</p>
-            <p class="arch-seamless-para lang-vi">Ranh giới hai hệ thống giữ rất gọn: SAP S/4HANA nắm toàn bộ sổ cái hóa đơn và tiền cọc, còn MongoDB như sổ thu ngân chỉ giữ đúng 2 bảng là đơn thanh toán và giao dịch. Vừa gạch nợ SAP xong là vé QR e-D/O gửi thẳng tới cảng và điện thoại tài xế, rút từ vài ngày chờ xuống chỉ còn khoảng một phút.</p>
+            <p class="arch-seamless-para lang-vi">Ranh giới hai hệ thống giữ rất gọn: SAP nắm toàn bộ sổ cái hóa đơn và tiền cọc, còn MongoDB như sổ thu ngân chỉ giữ đúng 2 bảng là đơn thanh toán và giao dịch. Vừa gạch nợ SAP xong là vé lấy hàng điện tử gửi thẳng tới cảng và điện thoại tài xế, rút từ vài ngày chờ xuống chỉ còn khoảng một phút.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #e11d48;">
             <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.4rem;">7. Fixing a Tough Database Slowdown Under Load</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">During a 5,000-user load test before month-end, MongoDB reads suddenly slowed from 12 milliseconds to nearly five seconds, even though CPU looked fine. Checking WiredTiger stats showed 30 backend pods holding 3,000 database connections open at once, all stuck waiting behind WiredTiger's limit of 128 read and 128 write slots.</p>
-            <p class="arch-seamless-para lang-en">Lowering each pod from 100 sockets down to maxPoolSize=15 dropped total connections to 450, cleared the line, and brought reads back under 10 milliseconds. Around the same time, finance staff flipping deep through 25 million old logs waited over five seconds from row skipping. Switching to Keyset Cursor paging, just bookmarking the last date and ID instead, brought deep lookups under 10 milliseconds without adding servers.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Lúc thử tải 5,000 người trước đợt chốt sổ cuối tháng, tốc độ đọc MongoDB tự nhiên chậm từ hơn chục mili-giây lên gần 5 giây dù CPU chưa cao. Kiểm tra chỉ số WiredTiger mới thấy 30 pod đang mở tới 3,000 kết nối cùng lúc, chen nhau trước giới hạn chỉ 128 khe đọc và 128 khe ghi.</p>
-            <p class="arch-seamless-para lang-vi">Tôi hạ mỗi pod từ 100 xuống maxPoolSize=15, kéo tổng kết nối về 450 thì hết kẹt hàng đợi và tốc độ quay về dưới 10 mili-giây. Cùng lúc đó, kế toán xem lại kho 25 triệu log cũ bị chậm hơn 5 giây do nhảy trang kiểu cũ, nên chúng tôi đổi sang Keyset Cursor dựa vào mốc ngày và ID cuối, giúp tìm trang sâu xuống dưới 10 mili-giây mà không tốn thêm máy chủ.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">During a 5,000-user load test before month-end, MongoDB reads suddenly slowed from 12 milliseconds to nearly five seconds, even though CPU looked fine. Checking database engine stats showed 30 backend pods holding 3,000 database connections open at once, all stuck waiting behind MongoDB's storage engine limit of 128 read and 128 write slots.</p>
+            <p class="arch-seamless-para lang-en">Lowering each pod from 100 sockets down to 15 dropped total connections to 450, cleared the line, and brought reads back under 10 milliseconds. Around the same time, finance staff flipping deep through 25 million old logs waited over five seconds from row skipping. Switching to Keyset Cursor paging, just bookmarking the last date and ID instead, brought deep lookups under 10 milliseconds without adding servers.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Lúc thử tải 5,000 người trước đợt chốt sổ cuối tháng, tốc độ đọc MongoDB tự nhiên chậm từ hơn chục mili-giây lên gần 5 giây dù CPU chưa cao. Kiểm tra chỉ số mới thấy 30 pod đang mở tới 3,000 kết nối cùng lúc, chen nhau trước giới hạn chỉ 128 khe đọc và 128 khe ghi của engine bên dưới.</p>
+            <p class="arch-seamless-para lang-vi">Tôi hạ mỗi pod từ 100 xuống 15 kết nối, kéo tổng về 450 thì hết kẹt hàng đợi và tốc độ quay về dưới 10 mili-giây. Cùng lúc đó, kế toán xem lại kho 25 triệu log cũ bị chậm hơn 5 giây do nhảy trang kiểu cũ, nên chúng tôi đổi sang Keyset Cursor dựa vào mốc ngày và ID cuối, giúp tìm trang sâu xuống dưới 10 mili-giây mà không tốn thêm máy chủ.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #334155;">
@@ -1398,19 +1398,19 @@ sequenceDiagram
             <div style="border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent-red); background: var(--bg-surface); padding: 1.25rem; border-radius: 8px;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
                 <span style="font-weight: 700; color: var(--accent-red); font-size: 0.95rem;">
-                  <span class="lang-en">LEG 6: Temporal Workflow ➔ Port Terminal (TOS) & Truck Driver (Instant e-D/O & Gate-Out)</span>
-                  <span class="lang-vi">CHẶNG 6: Temporal ➔ Cổng Cảng biển TOS & Bác tài xế (Cấp lệnh e-D/O & Xe lăn bánh qua cổng)</span>
+                  <span class="lang-en">LEG 6: Temporal Workflow ➔ Port Terminal (TOS) & Truck Driver (Instant digital pickup pass & Gate-Out)</span>
+                  <span class="lang-vi">CHẶNG 6: Temporal ➔ Cổng Cảng biển TOS & Bác tài xế (Cấp lệnh digital pickup pass & Xe lăn bánh qua cổng)</span>
                 </span>
                 <span class="badge" style="background: rgba(220, 38, 38, 0.1); color: var(--accent-red); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">&lt; 60s TOTAL</span>
               </div>
               <p class="lang-en" style="margin-bottom: 0.5rem; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
                 <strong>• Where to Where:</strong> Temporal Workflow ➔ Port Terminal Operating System (TOS) ➔ Truck Driver's Smartphone (SMS/Zalo/Email).<br>
-                <strong>• Exact Job:</strong> With SAP debt cleared, Temporal immediately calls the port terminal's API (Cat Lai, Hai Phong, Laem Chabang). The port issues an Electronic Delivery Order (e-D/O) with an encrypted barcode. The notification service sends the QR code directly to the container truck driver's mobile phone. The driver scans it at the terminal gate, gantry cranes mount the container onto the chassis, and the truck drives out!<br>
+                <strong>• Exact Job:</strong> With SAP debt cleared, Temporal immediately calls the port terminal's API (Cat Lai, Hai Phong, Laem Chabang). The port issues an Electronic Delivery Order (digital pickup pass) with an encrypted barcode. The notification service sends the QR code directly to the container truck driver's mobile phone. The driver scans it at the terminal gate, gantry cranes mount the container onto the chassis, and the truck drives out!<br>
                 <strong>• Interview Key Point:</strong> If the port rejects cargo release (e.g., container under customs inspection), Temporal immediately triggers its 5-step Saga rollback: reversing SAP clearing, refunding customer bank funds, and alerting operations in under 3 minutes.
               </p>
               <p class="lang-vi" style="margin-bottom: 0.5rem; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
                 <strong>• Đi từ đâu tới đâu:</strong> Temporal Workflow ➔ Hệ thống điều hành cảng biển TOS ➔ Điện thoại bác tài xế xe tải.<br>
-                <strong>• Làm nhiệm vụ gì:</strong> Khi SAP xác nhận gạch nợ xong, Temporal lập tức gọi API hệ thống quản lý cảng (Cát Lái, Hải Phòng, Laem Chabang). Cảng phát hành Lệnh giao hàng điện tử (e-D/O) kèm mã PIN bảo mật. Hệ thống tự động bắn mã QR qua SMS/Zalo về máy bác tài xế. Bác tài quét mã tại cổng cảng, cần cẩu gắp container đặt lên xe và xe chạy ra khỏi cảng!<br>
+                <strong>• Làm nhiệm vụ gì:</strong> Khi SAP xác nhận gạch nợ xong, Temporal lập tức gọi API hệ thống quản lý cảng (Cát Lái, Hải Phòng, Laem Chabang). Cảng phát hành Lệnh giao hàng điện tử (digital pickup pass) kèm mã PIN bảo mật. Hệ thống tự động bắn mã QR qua SMS/Zalo về máy bác tài xế. Bác tài quét mã tại cổng cảng, cần cẩu gắp container đặt lên xe và xe chạy ra khỏi cảng!<br>
                 <strong>• Điểm mấu chốt kỹ thuật:</strong> Nếu bước cổng cảng bị trục trặc (ví dụ container bị hải quan giữ lại kiểm tra), Temporal tự động kích hoạt chuỗi bù trừ Saga 5 bước: tự động hủy bút toán trên SAP, hoàn tiền về tài khoản ngân hàng của khách và báo cho hãng tàu trong chưa đầy 3 phút.
               </p>
             </div>
@@ -1436,7 +1436,7 @@ sequenceDiagram
               Third, the bank fires a webhook. Our compiled <strong>Go Broker</strong> verifies the cryptographic signature in 0.8ms, locks all invoice IDs on <strong>Redis</strong> to completely prevent double payment, and sends a 200 OK back to the bank in exactly <strong>4.2ms</strong> before handing off to Temporal.<br><br>
               Fourth, <strong>Temporal</strong> takes command as our workflow coordinator. If the customer attached scanned tax documents, our <strong>AI FinOps pipeline</strong> cleans the image with OpenCV in 18ms and extracts tax lines using Gemini Flash in <strong>258ms</strong>.<br><br>
               Fifth, Temporal calls <strong>SAP S/4HANA</strong> via RFC to clear the accounts receivable debt on the general ledger and receives an official accounting document number.<br><br>
-              Finally, Temporal signals the <strong>Port Terminal System (TOS)</strong> to generate an Electronic Delivery Order (e-D/O), and our notification service texts the QR release pass to the truck driver's phone. The driver scans it at the gate barrier, the crane loads the container, and the truck rolls out.<br><br>
+              Finally, Temporal signals the <strong>Port Terminal System (TOS)</strong> to generate an Electronic Delivery Order (digital pickup pass), and our notification service texts the QR release pass to the truck driver's phone. The driver scans it at the gate barrier, the crane loads the container, and the truck rolls out.<br><br>
               And if the port system fails, Temporal automatically executes a 5-step Saga rollback, refunding customer funds and reversing the SAP entry in under 3 minutes.'"
             </div>
             <div class="spoken-text lang-vi">
@@ -1447,7 +1447,7 @@ sequenceDiagram
               Chặng 3: Ngân hàng bắn webhook báo tiền đã về. Tầng <strong>Go Webhook Broker</strong> giải mã chữ ký số trong 0.8ms, chiếm khóa <strong>Redis</strong> để chống khách bị trừ tiền 2 lần, và trả ngay 200 OK cho ngân hàng trong đúng <strong>4.2ms</strong> trước khi giao việc cho Temporal.<br><br>
               Chặng 4: <strong>Temporal</strong> đóng vai trò Tổng quản điều phối. Nếu khách có đính kèm chứng từ thuế, cụm <strong>AI FinOps</strong> dùng OpenCV xoay nét ảnh trong 18ms và dùng Gemini Flash đọc số tiền thuế chỉ mất <strong>258ms</strong>.<br><br>
               Chặng 5: Temporal gọi sang <strong>SAP S/4HANA</strong> để gạch trừ công nợ trên sổ cái tài chính và nhận lại số chứng từ kế toán chính thức.<br><br>
-              Chặng 6: Temporal gọi hệ thống <strong>Cảng biển (TOS)</strong> phát hành Lệnh giao hàng điện tử (e-D/O) và tự động gửi mã QR về điện thoại bác tài xế xe tải. Bác tài quét mã qua barie cổng cảng, cần cẩu gắp container đặt lên xe và xe chạy ra ngoài.<br><br>
+              Chặng 6: Temporal gọi hệ thống <strong>Cảng biển (TOS)</strong> phát hành Lệnh giao hàng điện tử (digital pickup pass) và tự động gửi mã QR về điện thoại bác tài xế xe tải. Bác tài quét mã qua barie cổng cảng, cần cẩu gắp container đặt lên xe và xe chạy ra ngoài.<br><br>
               Và nếu bước cấp lệnh ở cảng gặp trục trặc, Temporal tự động kích hoạt chuỗi bù trừ Saga để hoàn tiền cho khách và hủy bút toán trên SAP trong chưa đầy 3 phút.'"
             </div>
           </div>
@@ -1601,8 +1601,8 @@ sequenceDiagram
                   <td><strong>10. Port Terminal Adapter (TOS)</strong><br><small style="color: var(--text-tertiary);">REST / AS2 (Cat Lai, Hai Phong)</small></td>
                   <td><strong>Cầu nối Cần cẩu & Cổng cảng</strong><br><small style="color: var(--text-tertiary);">Port Gate & Crane Bridge</small></td>
                   <td>
-                    <span class="lang-en">Transmits cleared container manifests to seaport terminal operating systems to generate Electronic Delivery Orders (e-D/O).</span>
-                    <span class="lang-vi">Gửi lệnh xác nhận đã trả tiền sang hệ thống máy tính của cảng biển để phát hành Lệnh giao hàng điện tử (e-D/O).</span>
+                    <span class="lang-en">Transmits cleared container manifests to seaport terminal operating systems to generate Electronic Delivery Orders (digital pickup pass).</span>
+                    <span class="lang-vi">Gửi lệnh xác nhận đã trả tiền sang hệ thống máy tính của cảng biển để phát hành Lệnh giao hàng điện tử (digital pickup pass).</span>
                   </td>
                   <td>
                     <span class="lang-en">Direct terminal integration allows truck drivers to pick up multi-ton physical containers in about a minute without visiting port counters.</span>
@@ -2078,7 +2078,7 @@ sequenceDiagram
                 <p style="margin-bottom: 0.6rem;">
                   <strong>⚙️ What Role Does It Play?</strong><br>
                   • TOS is the terminal operating software at major international ports (Cat Lai, Hai Phong, Laem Chabang).<br>
-                  • Once SAP clears the debt, Temporal calls the port's API, which issues an encrypted <strong>Electronic Delivery Order (e-D/O)</strong> barcode and PIN.
+                  • Once SAP clears the debt, Temporal calls the port's API, which issues an encrypted <strong>Electronic Delivery Order (digital pickup pass)</strong> barcode and PIN.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Why Do We Need It? What Happens Without It?</strong><br>
@@ -2096,7 +2096,7 @@ sequenceDiagram
                 <p style="margin-bottom: 0.6rem;">
                   <strong>⚙️ Đóng vai trò gì trong hệ thống?</strong><br>
                   • TOS là hệ thống phần mềm quản lý của các cảng biển lớn như Cát Lái, Hải Phòng, Laem Chabang.<br>
-                  • Khi SAP gạch nợ xong, Temporal gọi sang TOS để phát hành một **Lệnh giao hàng điện tử (e-D/O)** có chứa mã PIN và mã vạch bảo mật.
+                  • Khi SAP gạch nợ xong, Temporal gọi sang TOS để phát hành một **Lệnh giao hàng điện tử (digital pickup pass)** có chứa mã PIN và mã vạch bảo mật.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Vì sao bắt buộc phải cần nó? Nếu không có thì sao?</strong><br>
@@ -2128,7 +2128,7 @@ sequenceDiagram
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>⚙️ What Role Does It Play?</strong><br>
-                  • The moment the port issues the e-D/O release pass, this service automatically texts the QR barcode and PIN directly to the container truck driver's smartphone via **Zalo ZNS or SMS**, and emails the tax invoice to the shipper.<br>
+                  • The moment the port issues the digital pickup pass release pass, this service automatically texts the QR barcode and PIN directly to the container truck driver's smartphone via **Zalo ZNS or SMS**, and emails the tax invoice to the shipper.<br>
                   • The driver simply holds up their phone at the terminal gate barrier scanner to roll in.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
@@ -2145,7 +2145,7 @@ sequenceDiagram
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>⚙️ Đóng vai trò gì trong hệ thống?</strong><br>
-                  • Ngay khi cảng biển cấp mã Lệnh giao hàng (e-D/O), dịch vụ này tự động gửi tin nhắn kèm **Mã QR lấy hàng** thẳng về điện thoại di động của bác tài xế xe tải qua **Zalo ZNS hoặc SMS**.<br>
+                  • Ngay khi cảng biển cấp mã Lệnh giao hàng (digital pickup pass), dịch vụ này tự động gửi tin nhắn kèm **Mã QR lấy hàng** thẳng về điện thoại di động của bác tài xế xe tải qua **Zalo ZNS hoặc SMS**.<br>
                   • Bác tài chỉ việc giơ màn hình điện thoại cho máy quét tại barie cổng cảng đọc là xong!
                 </p>
                 <p style="margin-bottom: 0.6rem;">
@@ -2170,7 +2170,7 @@ sequenceDiagram
             <strong>3. Ingest & Lock (Go 4.2ms + Redis Mutex)</strong> ➔ 
             <strong>4. Extract Tax (AI FinOps 258ms)</strong> ➔ 
             <strong>5. Clear Debt (SAP S/4HANA ERP)</strong> ➔ 
-            <strong>6. Gate-Out Cargo (Port TOS e-D/O &lt; 60s)</strong>.<br>
+            <strong>6. Gate-Out Cargo (Port TOS digital pickup pass &lt; 60s)</strong>.<br>
             Remember the real-world metaphor: <em>SAP is the Chief Accountant & Bank. Our system is just the Handheld POS Card Machine outside the port gate!</em>
           </span>
           <span class="lang-vi">
@@ -2905,7 +2905,7 @@ sequenceDiagram
                 </td>
               </tr>
               <tr>
-                <td><strong>e-D/O (Electronic Delivery Order)</strong></td>
+                <td><strong>digital pickup pass (Electronic Delivery Order)</strong></td>
                 <td>
                   <span class="lang-en">Digital voucher required by port terminal gates (TOS) to lift container onto a forwarder truck.</span>
                   <span class="lang-vi">Lệnh giao hàng điện tử: Mã QR cấp cho tài xế xe tải quét tại cổng cảng để xe cẩu nhấc container lên thùng xe.</span>
@@ -3412,7 +3412,7 @@ sequenceDiagram
                 </td>
                 <td>
                   <span class="lang-en">Instant clearing allows cargo gate-out in <strong>&lt; 60 seconds</strong>.</span>
-                  <span class="lang-vi">Tiền về tức thì, cấp lệnh e-D/O lấy hàng ra khỏi cảng trong <strong>&lt; 60 giây</strong>.</span>
+                  <span class="lang-vi">Tiền về tức thì, cấp lệnh digital pickup pass lấy hàng ra khỏi cảng trong <strong>&lt; 60 giây</strong>.</span>
                 </td>
               </tr>
             </tbody>
@@ -3493,10 +3493,10 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Event-Driven Fast-Path (&lt; 1s • 99% Normal Path):</strong> As soon as funds hit the bank account, the bank fires a Webhook to APISIX and the Go Broker. The entire sequence of RSA verification, Redis mutex acquisition, SAP clearing, and e-D/O dispatch finishes in about a minute.
+                <strong>Event-Driven Fast-Path (&lt; 1s • 99% Normal Path):</strong> As soon as funds hit the bank account, the bank fires a Webhook to APISIX and the Go Broker. The entire sequence of RSA verification, Redis mutex acquisition, SAP clearing, and digital pickup pass dispatch finishes in about a minute.
               </span>
               <span class="lang-vi">
-                <strong>Webhook thời gian thực (&lt; 1s • 99% Giao dịch chuẩn):</strong> Ngay khi khách chuyển tiền, ngân hàng bắn webhook. Go Broker xử lý trong 4.2ms, kích hoạt Temporal gạch nợ SAP và cấp e-D/O cho tài xế trong 1 phút.
+                <strong>Webhook thời gian thực (&lt; 1s • 99% Giao dịch chuẩn):</strong> Ngay khi khách chuyển tiền, ngân hàng bắn webhook. Go Broker xử lý trong 4.2ms, kích hoạt Temporal gạch nợ SAP và cấp digital pickup pass cho tài xế trong 1 phút.
               </span>
             </div>
           </div>
@@ -4013,11 +4013,11 @@ flowchart TD
             </div>
             <p class="lang-en" style="margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
               • <strong>Why 60s Grace Period?</strong> 99% of normal webhooks arrive within 4.2ms. We deliberately wait 60 seconds before probing HSBC so we do not flood the bank gateway with premature requests. If an order remains in <code>WAITING_FOR_PAYMENT</code> after 60 seconds, it is mathematically anomalous and flagged as a dropped webhook.<br>
-              • <strong>Short Lifecycle &amp; Controlled Backoff:</strong> Polling does not run forever. A lightweight worker queries HSBC's Single Payment Inquiry API on a controlled schedule: <strong>60s ➔ 2m ➔ 5m ➔ 10m</strong>. As soon as HSBC confirms payment, the worker grabs the Redis Mutex lock, signals Temporal, and releases the seaport Delivery Order (e-D/O) in under 60-120 seconds. If the 15-minute checkout window expires without payment, the session cancels and the invoice is unlocked.
+              • <strong>Short Lifecycle &amp; Controlled Backoff:</strong> Polling does not run forever. A lightweight worker queries HSBC's Single Payment Inquiry API on a controlled schedule: <strong>60s ➔ 2m ➔ 5m ➔ 10m</strong>. As soon as HSBC confirms payment, the worker grabs the Redis Mutex lock, signals Temporal, and releases the seaport Delivery Order (digital pickup pass) in under 60-120 seconds. If the 15-minute checkout window expires without payment, the session cancels and the invoice is unlocked.
             </p>
             <p class="lang-vi" style="margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
               • <strong>Vì sao là 60 giây chờ (Grace Period)?</strong> 99% webhook bình thường sẽ đến trong 4.2ms. Hệ thống chủ động đợi đúng 60 giây trước khi bắt đầu hỏi thăm ngân hàng để tránh spam quá tải cổng HSBC. Nếu sau 60 giây mà hóa đơn vẫn ở trạng thái chờ thanh toán, đây là dấu hiệu chắc chắn Webhook đã bị nghẽn hoặc rớt.<br>
-              • <strong>Vòng đời ngắn &amp; Tần suất giãn dần:</strong> Worker không thăm dò vô tận. Nó chỉ tra cứu API đơn lẻ của HSBC theo lịch trình kiểm soát: <strong>60 giây ➔ 2 phút ➔ 5 phút ➔ 10 phút</strong>. Ngay khi HSBC báo tiền đã vào, worker lập tức chiếm khóa Redis Mutex, báo sang Temporal và cấp lệnh giao hàng điện tử (e-D/O) cho tài xế trong vòng chưa đầy 1-2 phút. Nếu sau 15 phút vẫn chưa thanh toán, phiên QR tự hủy và trả lại hóa đơn cho khách.
+              • <strong>Vòng đời ngắn &amp; Tần suất giãn dần:</strong> Worker không thăm dò vô tận. Nó chỉ tra cứu API đơn lẻ của HSBC theo lịch trình kiểm soát: <strong>60 giây ➔ 2 phút ➔ 5 phút ➔ 10 phút</strong>. Ngay khi HSBC báo tiền đã vào, worker lập tức chiếm khóa Redis Mutex, báo sang Temporal và cấp lệnh giao hàng điện tử (digital pickup pass) cho tài xế trong vòng chưa đầy 1-2 phút. Nếu sau 15 phút vẫn chưa thanh toán, phiên QR tự hủy và trả lại hóa đơn cho khách.
             </p>
           </div>
 
@@ -4085,7 +4085,7 @@ flowchart TD
                   </tr>
                   <tr>
                     <td style="padding: 0.5rem 0.75rem; font-weight: 600; color: var(--text-primary);"><span class="lang-en">Later Action</span><span class="lang-vi">Hành động kích hoạt</span></td>
-                    <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Signal Temporal ➔ Release Port e-D/O instantly</span><span class="lang-vi">Bắn tín hiệu Temporal ➔ Cấp e-D/O nhả hàng tức thì</span></td>
+                    <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Signal Temporal ➔ Release Port digital pickup pass instantly</span><span class="lang-vi">Bắn tín hiệu Temporal ➔ Cấp digital pickup pass nhả hàng tức thì</span></td>
                     <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Auto-generate SAP FI-AR journal adjustments</span><span class="lang-vi">Tự động sinh bút toán bù trừ sai lệch trên SAP FI-AR</span></td>
                   </tr>
                 </tbody>
@@ -4551,10 +4551,10 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>IssuePortDeliveryOrderActivity (1.0s):</strong> Uses the SAP accounting document ID to invoke the port Terminal Operating System (TOS) APIs (Cat Lai, Laem Chabang). The port issues an encrypted digital Electronic Delivery Order (e-D/O) authorizing the container to be lifted onto a truck.
+                <strong>IssuePortDeliveryOrderActivity (1.0s):</strong> Uses the SAP accounting document ID to invoke the port Terminal Operating System (TOS) APIs (Cat Lai, Laem Chabang). The port issues an encrypted digital Electronic Delivery Order (digital pickup pass) authorizing the container to be lifted onto a truck.
               </span>
               <span class="lang-vi">
-                <strong>Cấp lệnh giao hàng điện tử tại cảng (IssuePortDeliveryOrderActivity • 1.0s):</strong> Dùng mã chứng từ kế toán SAP gọi API hệ thống cảng TOS (Cát Lái, Laem Chabang) để phát hành mã QR lệnh giao hàng điện tử (e-D/O), cho phép xe cẩu nhấc container lên xe tải.
+                <strong>Cấp lệnh giao hàng điện tử tại cảng (IssuePortDeliveryOrderActivity • 1.0s):</strong> Dùng mã chứng từ kế toán SAP gọi API hệ thống cảng TOS (Cát Lái, Laem Chabang) để phát hành mã QR lệnh giao hàng điện tử (digital pickup pass), cho phép xe cẩu nhấc container lên xe tải.
               </span>
             </div>
           </div>
@@ -4565,10 +4565,10 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>NotifyCustomerAndFinalizeActivity (0.5s):</strong> Sends an SMS and email with the e-D/O QR code directly to the truck driver's mobile phone, updates MongoDB status to <code>RELEASED</code>, appends to the HMAC-SHA256 audit chain, and releases the Redis session lock.
+                <strong>NotifyCustomerAndFinalizeActivity (0.5s):</strong> Sends an SMS and email with the digital pickup pass QR code directly to the truck driver's mobile phone, updates MongoDB status to <code>RELEASED</code>, appends to the HMAC-SHA256 audit chain, and releases the Redis session lock.
               </span>
               <span class="lang-vi">
-                <strong>Bắn mã QR cho tài xế & Chốt hoàn tất (NotifyCustomerAndFinalizeActivity • 0.5s):</strong> Bắn SMS và Email chứa mã QR e-D/O thẳng về điện thoại tài xế container, cập nhật MongoDB sang trạng thái <code>RELEASED</code>, chốt chuỗi băm HMAC-SHA256 và mở khóa Redis.
+                <strong>Bắn mã QR cho tài xế & Chốt hoàn tất (NotifyCustomerAndFinalizeActivity • 0.5s):</strong> Bắn SMS và Email chứa mã QR digital pickup pass thẳng về điện thoại tài xế container, cập nhật MongoDB sang trạng thái <code>RELEASED</code>, chốt chuỗi băm HMAC-SHA256 và mở khóa Redis.
               </span>
             </div>
           </div>
@@ -4634,7 +4634,7 @@ flowchart TD
                 <strong>Revoke Port TOS Release Order:</strong> Dispatches a cancellation signal to the port terminal operating system, ensuring no unauthorized container can pass through the gate.
               </span>
               <span class="lang-vi">
-                <strong>Thu hồi lệnh nhả hàng tại hệ thống cảng TOS:</strong> Gửi tín hiệu hủy mã e-D/O sang hệ thống cảng biển, bảo đảm tuyệt đối không có container nào bị nhấc nhầm ra khỏi cảng khi tiền đã hoàn.
+                <strong>Thu hồi lệnh nhả hàng tại hệ thống cảng TOS:</strong> Gửi tín hiệu hủy mã digital pickup pass sang hệ thống cảng biển, bảo đảm tuyệt đối không có container nào bị nhấc nhầm ra khỏi cảng khi tiền đã hoàn.
               </span>
             </div>
           </div>
@@ -4698,7 +4698,7 @@ flowchart TD
               Bước 1: Tiếp nhận và đóng băng số dư hóa đơn để tránh phí bãi tăng qua nửa đêm.<br>
               Bước 2: Nếu có chứng từ thuế, gọi AI bóc tách trong 258ms và map mã SAP.<br>
               Bước 3: Gọi SAP S/4HANA để gạch nợ công nợ.<br>
-              Bước 4: Gọi hệ thống cảng biển TOS cấp Lệnh giao hàng điện tử e-D/O.<br>
+              Bước 4: Gọi hệ thống cảng biển TOS cấp Lệnh giao hàng điện tử digital pickup pass.<br>
               Bước 5: Bắn mã QR về điện thoại tài xế xe tải để cẩu hàng ra khỏi cổng cảng.<br><br>
 
               Và nếu bước cấp lệnh ở cảng gặp sự cố không thể giải phóng container, Temporal tự động chạy chuỗi bù trừ Saga theo thứ tự ngược lại: hoàn lại tiền qua ngân hàng cho khách, hủy bút toán trên SAP và thu hồi mã giữ chỗ tại cảng, đưa toàn bộ hệ thống về trạng thái cân bằng trong chưa đầy 3 phút."
@@ -5201,7 +5201,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Two-Phase Commit bắt buộc phải giữ khóa dòng trên database và khóa bảng trên SAP qua đường truyền mạng. Nếu SAP bảo trì hoặc mạng lag, 2PC sẽ khóa cứng toàn bộ cổng thanh toán. Tại sao dùng Temporal thay vì Kafka hay cron job? Vì điều phối 3 thế giới khác nhau (Ngân hàng, SAP, Cảng biển) bằng hàng đợi và cắm cờ database sẽ tạo ra 'địa ngục state machine' cực kỳ dễ sinh ra giao dịch ma khi server bị sập. Temporal mang lại cơ chế Thực thi bền bỉ (Durable Execution): code chạy tuần tự qua 5 bước (Khóa đơn ➔ AI đọc thuế ➔ Gạch nợ SAP ➔ Cấp e-D/O cảng ➔ Bắn QR cho tài xế). Nếu Pod bị chết giữa chừng hoặc SAP ngủ 4 tiếng, Temporal tự động chạy tiếp đúng dòng code đó mà không mất dữ liệu, và tự động hoàn tiền bù trừ nếu cảng từ chối nhả hàng."
+            "Two-Phase Commit bắt buộc phải giữ khóa dòng trên database và khóa bảng trên SAP qua đường truyền mạng. Nếu SAP bảo trì hoặc mạng lag, 2PC sẽ khóa cứng toàn bộ cổng thanh toán. Tại sao dùng Temporal thay vì Kafka hay cron job? Vì điều phối 3 thế giới khác nhau (Ngân hàng, SAP, Cảng biển) bằng hàng đợi và cắm cờ database sẽ tạo ra 'địa ngục state machine' cực kỳ dễ sinh ra giao dịch ma khi server bị sập. Temporal mang lại cơ chế Thực thi bền bỉ (Durable Execution): code chạy tuần tự qua 5 bước (Khóa đơn ➔ AI đọc thuế ➔ Gạch nợ SAP ➔ Cấp digital pickup pass cảng ➔ Bắn QR cho tài xế). Nếu Pod bị chết giữa chừng hoặc SAP ngủ 4 tiếng, Temporal tự động chạy tiếp đúng dòng code đó mà không mất dữ liệu, và tự động hoàn tiền bù trừ nếu cảng từ chối nhả hàng."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> 2PC bắt giữ khóa DB trên mạng qua SAP, chỉ cần mạng lag là treo cổng thanh toán. Dùng Temporal Saga chạy async, nếu SAP lỗi thì bù trừ hoàn tiền tự động.
