@@ -1222,7 +1222,7 @@ tr:hover td { background: #f8fafc; }
           <div class="spoken-content-block">
             <div class="spoken-text lang-vi">
               "Ở Var-Meta, tôi tham gia xây dựng và vận hành nền tảng backend dùng chung cho hơn 10 app mobile AI và nội dung. Chúng tôi chia hệ thống thành 4 phần rất rõ:<br><br>
-              Thứ nhất là <strong>Cửa ngõ &amp; Xác thực (Identity)</strong>: thay vì cho user đăng nhập rườm rà hoặc nhúng key dễ lộ vào app, tụi em cấp thẻ gắn với khóa riêng trên chính điện thoại đó, và cho các service tự kiểm tra thẻ offline.<br><br>
+              Thứ nhất là <strong>Cửa ngõ &amp; Xác thực (Identity)</strong>: thay vì cho user đăng nhập rườm rà hoặc nhúng key dễ lộ vào app, chúng tôi cấp thẻ gắn với khóa riêng trên chính điện thoại đó, và cho các service tự kiểm tra thẻ offline.<br><br>
               Thứ hai là <strong>Hệ thống Content tốc độ cao</strong>: Admin soạn bài trong CMS rồi đóng gói thành file JSON đẩy lên Cloudflare. Các Gateway từng app chỉ việc đọc file đó vào RAM để trả về cho mobile ngay lập tức mà không hề đụng vào Database.<br><br>
               Thứ ba là <strong>Khu dịch vụ động gồm Ví Xu (Credit), Chat AI, Thông báo và Lưu tiến trình</strong>: mọi lượt chat AI đều đặt cọc xu trước, trả lời xong mới trừ thật, có lọc nội dung an toàn và chống gửi đúp.<br><br>
               Cuối cùng là <strong>Số liệu &amp; Vận hành tự động</strong>: mỗi service có Database và Redis riêng, dữ liệu người dùng kéo về ClickHouse để xem doanh thu, còn code merge xong thì GitLab và ArgoCD tự đưa lên server."
@@ -1441,7 +1441,7 @@ tr:hover td { background: #f8fafc; }
               </tr>
               <tr>
                 <td><strong><code>Credit / Chat / Save</code> ➔ <code>Identity JWKS</code></strong></td>
-                <td><span class="lang-vi">Không gọi mỗi request! Chỉ tải danh sách khóa công khai 1 lần rồi giữ trong RAM (từ R2 ở Prod / endpoint nội bộ ở Dev) để tự kiểm tra vé người dùng tại chỗ.</span><span class="lang-en">Zero per-request call! Downstream services cache Identity's public keys once from R2/cluster to verify tokens locally.</span></td>
+                <td><span class="lang-vi">Không gọi mỗi request! Chỉ tải danh sách khóa công khai 1 lần rồi giữ trong RAM (từ R2 ở Prod / endpoint nội bộ ở Dev) để tự kiểm tra vé người dùng tại chỗ.</span><span class="lang-en">Zero per-request call! backend services cache Identity's public keys once from R2/cluster to verify tokens locally.</span></td>
                 <td><span class="lang-vi">Khóa công khai chỉ đọc + Verify chữ ký ES256</span><span class="lang-en">Read-only public keys + ES256 signature check</span></td>
               </tr>
               <tr>
@@ -1544,7 +1544,7 @@ flowchart TB
 
         <div class="mental-anchor-box">
           <span class="lang-vi">
-            🧠 <strong>Câu nói ăn điểm khi phỏng vấn:</strong> <em>"Thay vì để hàng triệu máy gọi thẳng vào Database của CMS, mỗi lần Admin bấm Publish, tụi em đóng gói sẵn toàn bộ nội dung thành file JSON tĩnh đẩy lên Cloudflare R2. Mỗi app có một Gateway viết bằng Go siêu nhẹ nạp file đó vào RAM, nên trả dữ liệu cực nhanh, Database có bảo trì app vẫn mở được bài bình thường, và khi nâng cấp Gateway tụi em còn test Canary trước rồi mới đẩy ra 100% user."</em>
+            🧠 <strong>Câu nói ăn điểm khi phỏng vấn:</strong> <em>"Thay vì để hàng triệu máy gọi thẳng vào Database của CMS, mỗi lần Admin bấm Publish, chúng tôi đóng gói sẵn toàn bộ nội dung thành file JSON tĩnh đẩy lên Cloudflare R2. Mỗi app có một Gateway viết bằng Go siêu nhẹ nạp file đó vào RAM, nên trả dữ liệu cực nhanh, Database có bảo trì app vẫn mở được bài bình thường, và khi nâng cấp Gateway chúng tôi còn test Canary trước rồi mới đẩy ra 100% user."</em>
           </span>
           <span class="lang-en">
             🧠 <strong>Interview takeaway:</strong> <em>"Instead of letting millions of mobile reads hammer our CMS database, publishing bundles content into signed static JSON snapshots on Cloudflare R2. Lightweight Go gateways load those snapshots straight into RAM, giving zero-DB reads, rock-solid uptime, and safe canary rollouts per app."</em>
@@ -1573,7 +1573,7 @@ flowchart TB
             <ul class="lang-en">
               <li>Users can fake receipts or request store refunds after spending coins.</li>
               <li>If AI crashes mid-request, charging upfront upsets users; charging afterward lets users drain balance with parallel taps.</li>
-              <li>Calling Apple/Google servers from one shared IP risks throttling across all apps.</li>
+              <li>Calling Apple/Google servers from one shared IP risks rate limits across all apps.</li>
             </ul>
           </div>
           <div class="ps-card solution">
@@ -1924,7 +1924,7 @@ sequenceDiagram
             <span class="qa-toggle-icon">▼</span>
           </div>
           <div class="qa-answer" style="display:none;">
-            <p class="lang-vi">Vì lượng người mở app xem hình nền hay lá bài gấp hàng nghìn lần lượng Admin bấm sửa bài. Nếu cho mobile chọc thẳng vào Database thì lúc cao điểm Database sẽ nghẽn và làm sập cả trang Admin. Tụi em cho CMS đóng gói sẵn bài thành file JSON trên Cloudflare R2, rồi mỗi app có 1 Gateway nạp file đó lên RAM để trả về ngay với 0 lượt chạm Database.</p>
+            <p class="lang-vi">Vì lượng người mở app xem hình nền hay lá bài gấp hàng nghìn lần lượng Admin bấm sửa bài. Nếu cho mobile chọc thẳng vào Database thì lúc cao điểm Database sẽ nghẽn và làm sập cả trang Admin. Chúng tôi cho CMS đóng gói sẵn bài thành file JSON trên Cloudflare R2, rồi mỗi app có 1 Gateway nạp file đó lên RAM để trả về ngay với 0 lượt chạm Database.</p>
             <p class="lang-en">Mobile read traffic is thousands of times higher than editor writes. Reading straight from the CMS database would overload it during peaks. Instead, our CMS exports static JSON snapshots to Cloudflare R2, and tiny Go gateways serve them straight from RAM with zero database queries.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Separate writes from reads, publish to R2, serve from RAM."</div>
           </div>
@@ -1946,7 +1946,7 @@ sequenceDiagram
             <span class="qa-toggle-icon">▼</span>
           </div>
           <div class="qa-answer" style="display:none;">
-            <p class="lang-vi">Tụi em dùng thẻ JWT gắn với khóa riêng tạo ngay trên điện thoại (DPoP), kèm kiểm tra độ tin cậy thiết bị của Apple và Google. Kẻ xấu có nhái lại hoặc copy token đem sang máy khác hay sửa đường dẫn gọi API đều bị chặn ngay vì không có chìa khóa gốc của máy đó.</p>
+            <p class="lang-vi">Chúng tôi dùng thẻ JWT gắn với khóa riêng tạo ngay trên điện thoại (DPoP), kèm kiểm tra độ tin cậy thiết bị của Apple và Google. Kẻ xấu có nhái lại hoặc copy token đem sang máy khác hay sửa đường dẫn gọi API đều bị chặn ngay vì không có chìa khóa gốc của máy đó.</p>
             <p class="lang-en">Each device generates a private key and gets a token tied to that exact key (DPoP), backed by Google Play Integrity and Apple App Attest. Even if someone copies the token out of network logs, they cannot replay it from another device.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Device-bound token (DPoP) + Store Attestation."</div>
           </div>
@@ -1958,7 +1958,7 @@ sequenceDiagram
             <div class="qa-q-row">
               <span class="qa-num-badge">Q04</span>
               <div>
-                <div class="qa-trap">Microservice Bottleneck</div>
+                <div class="qa-trap">Microservice Slowdown</div>
                 <div class="qa-question">
                   <span class="lang-vi">Mỗi lần user chat hay dùng xu có phải gọi hỏi lại service Identity để check token không?</span>
                   <span class="lang-en">Do Chat and Credit services have to call Identity on every single user request to verify tokens?</span>
@@ -1969,7 +1969,7 @@ sequenceDiagram
           </div>
           <div class="qa-answer" style="display:none;">
             <p class="lang-vi">Không ạ, nếu gọi thế Identity sẽ thành nút thắt cổ chai. Identity chỉ phát hành bộ khóa công khai (JWKS) ra file tĩnh trên Cloudflare R2 (hoặc endpoint nội bộ), còn Chat, Credit và Cloud Save tự tải về cache trong RAM để kiểm tra chữ ký token ngay tại chỗ.</p>
-            <p class="lang-en">No, that would make Identity a single bottleneck. Identity publishes its public verification keys (JWKS) to Cloudflare R2, and downstream services cache them in RAM so every token check happens offline in microseconds.</p>
+            <p class="lang-en">No, that would make Identity a single slowdown. Identity publishes its public verification keys (JWKS) to Cloudflare R2, and backend services cache them in RAM so every token check happens offline in microseconds.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Offline JWT check via cached JWKS on R2."</div>
           </div>
         </div>
@@ -1990,7 +1990,7 @@ sequenceDiagram
             <span class="qa-toggle-icon">▼</span>
           </div>
           <div class="qa-answer" style="display:none;">
-            <p class="lang-vi">Tụi em làm giống tiền đặt cọc khách sạn: bước 1 tạm giữ xu (Hold) bên Credit để chắc chắn user đủ tiền và không spam song song; bước 2 gọi AI; bước 3 AI trả lời ngon lành mới trừ thật (Capture), còn AI chết hay timeout thì nhả cọc trả lại ví (Release). Thêm worker chạy ngầm đối soát nếu lỡ sập mạng lúc chốt đơn.</p>
+            <p class="lang-vi">Chúng tôi làm giống tiền đặt cọc khách sạn: bước 1 tạm giữ xu (Hold) bên Credit để chắc chắn user đủ tiền và không spam song song; bước 2 gọi AI; bước 3 AI trả lời ngon lành mới trừ thật (Capture), còn AI chết hay timeout thì nhả cọc trả lại ví (Release). Thêm worker chạy ngầm đối soát nếu lỡ sập mạng lúc chốt đơn.</p>
             <p class="lang-en">We use a two-step deposit flow: first we put a hold on the user's coins in Credit, then we call the AI. If the AI finishes, we capture the coins; if it crashes or times out, we release the hold right back, with a background worker reconciling any stuck holds.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Hold before AI ➔ Capture on success, Release on failure."</div>
           </div>
@@ -2012,9 +2012,9 @@ sequenceDiagram
             <span class="qa-toggle-icon">▼</span>
           </div>
           <div class="qa-answer" style="display:none;">
-            <p class="lang-vi">Tụi em bắt buộc app gửi kèm một mã duy nhất cho mỗi lượt bấm (<code>Idempotency-Key</code>) và khóa trên Redis để 1 user chỉ chạy 1 luồng chat tại một thời điểm. Nếu bấm gửi lại đúng mã cũ trong 15 phút, Redis trả luôn câu trả lời đã lưu mà không gọi lại AI hay trừ tiền lần 2.</p>
+            <p class="lang-vi">Chúng tôi bắt buộc app gửi kèm một mã duy nhất cho mỗi lượt bấm (<code>Idempotency-Key</code>) và khóa trên Redis để 1 user chỉ chạy 1 luồng chat tại một thời điểm. Nếu bấm gửi lại đúng mã cũ trong 15 phút, Redis trả luôn câu trả lời đã lưu mà không gọi lại AI hay trừ tiền lần 2.</p>
             <p class="lang-en">Every chat turn requires a unique <code>Idempotency-Key</code> header plus a per-user stream lock in Redis. Retrying with the same key returns the cached response from Redis without calling AI or charging again.</p>
-            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Per-user Redis lock + 15-min Idempotency replay."</div>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Per-user Redis lock + 15-min Duplicate safety replay."</div>
           </div>
         </div>
 
@@ -2034,7 +2034,7 @@ sequenceDiagram
             <span class="qa-toggle-icon">▼</span>
           </div>
           <div class="qa-answer" style="display:none;">
-            <p class="lang-vi">Ví dụ app Tarot: App có 2 phần, 78 lá bài tĩnh đi qua Gateway không tốn xu AI, còn phần hỏi đáp đi qua <code>chat-api</code> miễn phí (<code>hold_credit: false</code>). Team AI Tarot chỉ trả API riêng (khác chuẩn OpenAI của Speak English) và có app muốn nhận 1 cục JSON không stream. Em viết 1 adapter riêng kích hoạt đúng cho cấu hình <code>tarot_info_chat</code>, thêm tùy chọn trả thẳng JSON hoặc stream, và đặt timeout riêng 60 giây trong file YAML của Tarot. Toàn bộ app đang chạy như Speak English không bị sửa 1 dòng logic nào.</p>
+            <p class="lang-vi">Ví dụ app Tarot: App có 2 phần, 78 lá bài tĩnh đi qua Gateway không tốn xu AI, còn phần hỏi đáp đi qua <code>chat-api</code> miễn phí (<code>hold_credit: false</code>). Team AI Tarot chỉ trả API riêng (khác chuẩn OpenAI của Speak English) và có app muốn nhận 1 cục JSON không stream. Tôi viết một bộ chuyển đổi riêng kích hoạt đúng cho cấu hình <code>tarot_info_chat</code>, thêm tùy chọn trả thẳng JSON hoặc stream, và đặt timeout riêng 60 giây trong file YAML của Tarot. Toàn bộ app đang chạy như Speak English không bị sửa 1 dòng logic nào.</p>
             <p class="lang-en">For AI Tarot, static card data stays on Content Gateway, while chat routes through <code>chat-api</code> as free turns (<code>hold_credit: false</code>). Because its AI backend used a custom format and mobile wanted both one-shot JSON and streaming options, I isolated a dedicated adapter and 60s timeout purely inside Tarot's YAML config, zero impact on other live apps.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Config-driven adapter + zero side-effects on existing tenants."</div>
           </div>
@@ -2056,7 +2056,7 @@ sequenceDiagram
             <span class="qa-toggle-icon">▼</span>
           </div>
           <div class="qa-answer" style="display:none;">
-            <p class="lang-vi">Ngoài kiểm tra trên code Go, tụi em khóa ngay trong PostgreSQL bằng luật phân quyền theo dòng (Row-Level Security). Đặc biệt tài khoản DB dùng lúc app chạy bị tước quyền Admin/Bypass, còn tài khoản có quyền sửa bảng chỉ dùng riêng trong job chạy migrate lúc deploy.</p>
+            <p class="lang-vi">Ngoài kiểm tra trên code Go, chúng tôi khóa ngay trong PostgreSQL bằng luật phân quyền theo dòng (Row-Level Security). Đặc biệt tài khoản DB dùng lúc app chạy bị tước quyền Admin/Bypass, còn tài khoản có quyền sửa bảng chỉ dùng riêng trong job chạy migrate lúc deploy.</p>
             <p class="lang-en">Every shared database enforces PostgreSQL Row-Level Security by <code>app_id</code> and <code>user_id</code>. Even better, the runtime pod uses a restricted DB role that cannot bypass those rules, while schema changes run in a separate migration job.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Postgres RLS + separate migrate vs restricted runtime roles."</div>
           </div>
@@ -2078,7 +2078,7 @@ sequenceDiagram
             <span class="qa-toggle-icon">▼</span>
           </div>
           <div class="qa-answer" style="display:none;">
-            <p class="lang-vi">Tụi em tách hẳn cổng nội bộ (<code>:8081</code>) không mở ra Internet, chặn bằng NetworkPolicy chỉ cho phép đúng Pod được chỉ định gọi vào, và dùng Token tạm do chính Kubernetes cấp tự động cho mỗi Pod (Projected ServiceAccount Token) theo đúng mục đích sử dụng.</p>
+            <p class="lang-vi">Chúng tôi tách hẳn cổng nội bộ (<code>:8081</code>) không mở ra Internet, chặn bằng NetworkPolicy chỉ cho phép đúng Pod được chỉ định gọi vào, và dùng Token tạm do chính Kubernetes cấp tự động cho mỗi Pod (Projected ServiceAccount Token) theo đúng mục đích sử dụng.</p>
             <p class="lang-en">Internal APIs listen on a private port (<code>:8081</code>) blocked from public ingress, restricted by Kubernetes NetworkPolicies, and require short-lived Pod tokens issued automatically by Kubernetes for that exact service audience.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Private port + NetworkPolicy + K8s Pod Tokens."</div>
           </div>
@@ -2122,7 +2122,7 @@ sequenceDiagram
             <span class="qa-toggle-icon">▼</span>
           </div>
           <div class="qa-answer" style="display:none;">
-            <p class="lang-vi">Tụi em dùng kiểm tra phiên bản nhẹ bằng HTTP <code>ETag</code> và <code>If-Match</code>: khi máy B muốn lưu đè phải báo đúng mã phiên bản nó vừa đọc; nếu máy A đã lưu bản mới hơn trước đó thì server báo xung đột ngay để app gộp lại chứ không im lặng ghi đè.</p>
+            <p class="lang-vi">Chúng tôi dùng kiểm tra phiên bản nhẹ bằng HTTP <code>ETag</code> và <code>If-Match</code>: khi máy B muốn lưu đè phải báo đúng mã phiên bản nó vừa đọc; nếu máy A đã lưu bản mới hơn trước đó thì server báo xung đột ngay để app gộp lại chứ không im lặng ghi đè.</p>
             <p class="lang-en">We use optimistic locking with HTTP <code>ETag</code> and <code>If-Match</code> headers. If another device updated the save first, the write is rejected cleanly instead of silently losing progress.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "HTTP ETag optimistic check prevents silent overwrites."</div>
           </div>
@@ -2174,7 +2174,7 @@ sequenceDiagram
               "Tóm lại, điểm hay nhất của kiến trúc App Studio nằm ở 3 chữ: <strong>Dùng chung nhưng Tách ly</strong>.<br><br>
               1. <strong>Tốc độ cực nhanh nhờ tách Read Path:</strong> Đưa nội dung tĩnh ra Cloudflare R2 và RAM Gateway giúp app tải mượt với 0 truy vấn Database.<br><br>
               2. <strong>An toàn tiền và dữ liệu:</strong> Dùng khóa thiết bị (DPoP), kiểm tra thẻ offline bằng JWKS, đặt cọc xu 2 bước (Hold/Capture) và khóa dữ liệu từng app ngay ở tầng Postgres (RLS).<br><br>
-              3. <strong>Mở app mới cực lẹ:</strong> Thay vì dựng lại hệ thống cho từng app, tụi em chỉ cần thêm config là có ngay Auth, Thanh toán, Chat AI, Cloud Save và đo lường số liệu về ClickHouse."
+              3. <strong>Mở app mới cực lẹ:</strong> Thay vì dựng lại hệ thống cho từng app, chúng tôi chỉ cần thêm config là có ngay Auth, Thanh toán, Chat AI, Cloud Save và đo lường số liệu về ClickHouse."
             </div>
             <div class="spoken-text lang-en">
               "To wrap up, our App Studio platform stands on three practical pillars: <strong>Speed, Safety, and Reusability</strong>.<br><br>

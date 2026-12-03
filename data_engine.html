@@ -1205,7 +1205,7 @@ tr:hover td {
           Firebase Analytics &rarr; ClickHouse High-Throughput Data Engine
         </h1>
         <p style="font-size: 1.1rem; color: #475569; max-width: 950px; line-height: 1.6; margin-bottom: 1.5rem;">
-          A high-performance columnar data engine built with Go and ClickHouse. Implements a <strong>3-tier Medallion Architecture (Bronze &rarr; Silver &rarr; Gold)</strong> syncing tens of millions of mobile events daily from BigQuery into a self-hosted ClickHouse warehouse. Cuts storage by <strong>39.6x</strong> (from 3,024 to 76 bytes/row), slashes dashboard latency from &gt;20s timeouts to <strong>under 70 milliseconds</strong>, and eliminates memory jitter with <strong>Zero-Allocation Go buffers (<code>buf = buf[:0]</code>)</strong> and atomic 15ms partition swaps.
+          A high-performance columnar data engine built with Go and ClickHouse. Implements a <strong>3-tier Medallion Architecture (Bronze &rarr; Silver &rarr; Gold)</strong> syncing tens of millions of mobile events daily from BigQuery into a self-hosted ClickHouse warehouse. Cuts storage by <strong>39.6x</strong> (from 3,024 to 76 bytes/row), slashes dashboard latency from &gt;20s timeouts to <strong>under 70 milliseconds</strong>, and stops memory jitter with <strong>Zero-Allocation Go buffers (<code>buf = buf[:0]</code>)</strong> and atomic 15ms partition swaps.
         </p>
 
         <!-- Key Metrics Grid -->
@@ -1233,7 +1233,7 @@ tr:hover td {
           <div class="metric-card">
             <div class="metric-label">Streaming Deduplication</div>
             <div class="metric-val" style="color: #4f46e5;">0.64% Dedup</div>
-            <div class="metric-sub">Eliminated duplicates in BigQuery QUALIFY without unnesting</div>
+            <div class="metric-sub">Stopped duplicates in BigQuery QUALIFY without unnesting</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">Data Receiving &amp; Pipeline Integrity</div>
@@ -1315,13 +1315,13 @@ tr:hover td {
           </div>
           <div class="spoken-content">
             <p>
-              "So, this project actually started from a painful bottleneck we had. We were managing analytics for about 50 mobile apps, handling tens of millions of events daily. The original setup just dumped raw JSON blobs straight into Postgres.
+              "So, this project actually started from a painful slowdown we had. We were managing analytics for about 50 mobile apps, handling tens of millions of events daily. The original setup just dumped raw JSON blobs straight into Postgres.
             </p>
             <p>
               Obviously, that didn't scale. Our dashboards were taking 20-plus seconds to load, and our storage bills were crazy high, mostly just storing repeated JSON keys over and over.
             </p>
             <p>
-              So I redesigned the pipeline: we migrated to ClickHouse, shredded those JSON blobs into typed columns and maps, and built a custom Go ingestion worker to pull data from BigQuery in 50k-row batches.
+              So I redesigned the pipeline: we migrated to ClickHouse, shredded those JSON blobs into typed columns and maps, and built a custom Go intake worker to pull data from BigQuery in 50k-row batches.
             </p>
             <p>
               It ended up cutting our storage by almost <strong>40x</strong>, and brought query times down to <strong>under 70 milliseconds</strong>.
@@ -1369,9 +1369,9 @@ tr:hover td {
                   <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-blue">Zero-Allocation</span> Exactly 0 heap re-allocations, flat memory footprint, 0 GC pause jitter.</td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
-                  <td style="padding: 0.65rem 0.85rem; font-weight: 700;">3. Network Clock Decoupling</td>
+                  <td style="padding: 0.65rem 0.85rem; font-weight: 700;">3. Network Clock Separating</td>
                   <td style="padding: 0.65rem 0.85rem; color: #64748b;">Holding ClickHouse insert open while streaming over WAN. Latency blips trigger <strong>Code 209 (receive_timeout)</strong>.</td>
-                  <td style="padding: 0.65rem 0.85rem; font-weight: 600; color: #0f172a;"><strong>Decoupled Clocks</strong>: Accumulates full 50,000 rows in RAM first, then flushes locally in milliseconds.</td>
+                  <td style="padding: 0.65rem 0.85rem; font-weight: 600; color: #0f172a;"><strong>Separated Clocks</strong>: Accumulates full 50,000 rows in RAM first, then flushes locally in milliseconds.</td>
                   <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Separate Download &amp; Write</div><div style="font-size:0.75rem; color:#475569;">"Download network data and write to disk in separate steps so network blips never cause timeouts."</div><div style="margin-top:3px;">Zero connection timeouts, completely isolated from cloud WAN jitter.</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
@@ -1393,10 +1393,10 @@ tr:hover td {
                   <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-purple">Sparse Granules</span> Skips 99.8% of disk blocks on filtered queries, sub-50ms latency.</td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
-                  <td style="padding: 0.65rem 0.85rem; font-weight: 700;">7. Idempotent Data Receiving</td>
+                  <td style="padding: 0.65rem 0.85rem; font-weight: 700;">7. Duplicate-safe Data Receiving</td>
                   <td style="padding: 0.65rem 0.85rem; color: #64748b;">Long-running transaction (<code>DELETE + COPY + COMMIT</code>) taking 4h05m, locking tables and blocking dashboards.</td>
                   <td style="padding: 0.65rem 0.85rem; font-weight: 600; color: #0f172a;"><strong>Staging + O(1) REPLACE PARTITION</strong>: Loads staging table, then swaps partition in 15ms.</td>
-                  <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-emerald">Exactly-Once Semantics</span> Zero table locks, zero downtime, 100% idempotent re-runs.</td>
+                  <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-emerald">Exactly-Once Semantics</span> Zero table locks, zero downtime, 100% duplicate-safe re-runs.</td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">8. Pre-Swap Quality Gate</td>
@@ -1407,14 +1407,14 @@ tr:hover td {
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">9. Backfill-Safe Rollups</td>
                   <td style="padding: 0.65rem 0.85rem; color: #64748b;">ClickHouse Materialized Views (MVs). MVs fire on insert blocks; backfills double-count metrics.</td>
-                  <td style="padding: 0.65rem 0.85rem; font-weight: 600; color: #0f172a;"><strong>Orchestrated Partition Rollups</strong>: <code>user_daily</code> computed per partition and swapped atomically.</td>
+                  <td style="padding: 0.65rem 0.85rem; font-weight: 600; color: #0f172a;"><strong>Coordinated Partition Rollups</strong>: <code>user_daily</code> computed per partition and swapped atomically.</td>
                   <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-purple">Backfill Safety</span> 125x smaller than raw events, 100% immune to MV duplication bugs.</td>
                 </tr>
                 <tr style="background: #fbfcfe;">
-                  <td style="padding: 0.65rem 0.85rem; font-weight: 700;">10. State &amp; Concurrency Guard</td>
+                  <td style="padding: 0.65rem 0.85rem; font-weight: 700;">10. State &amp; Parallel traffic Guard</td>
                   <td style="padding: 0.65rem 0.85rem; color: #64748b;">Storing state in flat files; client cancellation aborts transactions in a halfway desynced state.</td>
                   <td style="padding: 0.65rem 0.85rem; font-weight: 600; color: #0f172a;"><strong>Postgres State Machine</strong> + Go <code>context.WithoutCancel</code> protecting swap &amp; <code>chan struct{}</code> semaphore.</td>
-                  <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-emerald">Crash Resilience</span> Atomic bookkeeping, automated backfill healing via free metadata polling.</td>
+                  <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-emerald">Crash Reliability</span> Atomic bookkeeping, automated backfill healing via free metadata polling.</td>
                 </tr>
               </tbody>
             </table>
@@ -1482,7 +1482,7 @@ tr:hover td {
           </h3>
           <div style="display: flex; flex-direction: column; gap: 0.75rem;">
             <div style="background: #f8fafc; border-left: 4px solid #059669; padding: 0.75rem 1rem; border-radius: 0 6px 6px 0;">
-              <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">1. Explaining Architectural Layering (Medallion Pattern)</div>
+              <div style="font-size: 0.8rem; font-weight: 700; color: #059669; text-transform: uppercase;">1. Explaining Design Layering (Medallion Pattern)</div>
               <div style="font-size: 0.9rem; color: #1e293b; font-style: italic; margin-top: 0.25rem;">
                 "To give you high-level context, we organized our analytical warehouse around a strict 3-tier Medallion Architecture: raw Bronze events in BigQuery, deduplicated Silver columnar storage in ClickHouse, and curated Gold aggregation marts."
               </div>
@@ -1490,19 +1490,19 @@ tr:hover td {
             <div style="background: #f8fafc; border-left: 4px solid #0284c7; padding: 0.75rem 1rem; border-radius: 0 6px 6px 0;">
               <div style="font-size: 0.8rem; font-weight: 700; color: #0284c7; text-transform: uppercase;">2. Justifying Low-Level Go Optimizations (Zero-Allocation)</div>
               <div style="font-size: 0.9rem; color: #1e293b; font-style: italic; margin-top: 0.25rem;">
-                "Under the hood, in our Go ingestion workers, we enforced zero-allocation memory slicing using buf[:0]. This allowed us to reuse the underlying 50,000-pointer heap chunk across billions of events with zero GC pauses."
+                "Under the hood, in our Go intake workers, we enforced zero-allocation memory slicing using buf[:0]. This allowed us to reuse the underlying 50,000-pointer heap chunk across billions of events with zero GC pauses."
               </div>
             </div>
             <div style="background: #f8fafc; border-left: 4px solid #7c3aed; padding: 0.75rem 1rem; border-radius: 0 6px 6px 0;">
-              <div style="font-size: 0.8rem; font-weight: 700; color: #7c3aed; text-transform: uppercase;">3. Defending Idempotency &amp; Atomic Swaps</div>
+              <div style="font-size: 0.8rem; font-weight: 700; color: #7c3aed; text-transform: uppercase;">3. Defending Duplicate safety &amp; Atomic Swaps</div>
               <div style="font-size: 0.9rem; color: #1e293b; font-style: italic; margin-top: 0.25rem;">
-                "Instead of wrapping WAN ingestion inside slow 4-hour relational transactions, we decoupled the load path into an isolated staging table, asserted row counts, and executed an O(1) metadata partition swap in 15 milliseconds."
+                "Instead of wrapping WAN intake inside slow 4-hour relational transactions, we separated the load path into an isolated staging table, asserted row counts, and executed an O(1) metadata partition swap in 15 milliseconds."
               </div>
             </div>
             <div style="background: #f8fafc; border-left: 4px solid #d97706; padding: 0.75rem 1rem; border-radius: 0 6px 6px 0;">
               <div style="font-size: 0.8rem; font-weight: 700; color: #d97706; text-transform: uppercase;">4. Explaining the Rollup Decision (Why Not MVs)</div>
               <div style="font-size: 0.9rem; color: #1e293b; font-style: italic; margin-top: 0.25rem;">
-                "The deliberate trade-off was rejecting ClickHouse Materialized Views. Because MVs trigger on block inserts, any historical backfill duplicates metrics. We chose orchestrated partition swaps for our user_daily marts to guarantee 100% backfill immunity."
+                "The deliberate choice was rejecting ClickHouse Materialized Views. Because MVs trigger on block inserts, any historical backfill duplicates metrics. We chose coordinated partition swaps for our user_daily marts to guarantee 100% backfill immunity."
               </div>
             </div>
             <div style="background: #f8fafc; border-left: 4px solid #dc2626; padding: 0.75rem 1rem; border-radius: 0 6px 6px 0;">
@@ -1543,7 +1543,7 @@ tr:hover td {
                   <td style="padding: 0.6rem 0.75rem; color: #64748b;">Stress second syllable: "DAL", not "me-da-li-on".</td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
-                  <td style="padding: 0.6rem 0.75rem; font-weight: 700; color: #7c3aed;">Idempotent</td>
+                  <td style="padding: 0.6rem 0.75rem; font-weight: 700; color: #7c3aed;">Duplicate-safe</td>
                   <td style="padding: 0.6rem 0.75rem; font-family: var(--font-mono);">/ˌaɪ.dəmˈpoʊ.tənt/</td>
                   <td style="padding: 0.6rem 0.75rem;"><em>eye-dem-POH-tent</em></td>
                   <td style="padding: 0.6rem 0.75rem; color: #64748b;">Stress "POH". Don't say "i-dem-po-ten".</td>
@@ -1573,7 +1573,7 @@ tr:hover td {
                   <td style="padding: 0.6rem 0.75rem; color: #64748b;">Seamless blend. Not "rô-lắp".</td>
                 </tr>
                 <tr>
-                  <td style="padding: 0.6rem 0.75rem; font-weight: 700; color: #059669;">Granularity</td>
+                  <td style="padding: 0.6rem 0.75rem; font-weight: 700; color: #059669;">Detail level</td>
                   <td style="padding: 0.6rem 0.75rem; font-family: var(--font-mono);">/ˌɡræn.jəˈlær.ə.ti/</td>
                   <td style="padding: 0.6rem 0.75rem;"><em>gran-yuh-LAIR-uh-tee</em></td>
                   <td style="padding: 0.6rem 0.75rem; color: #64748b;">Stress on "LAIR". Refers to ClickHouse 8,192-row granule marks.</td>
@@ -1617,7 +1617,7 @@ tr:hover td {
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">3</td>
                   <td style="padding: 0.65rem 0.85rem;">ClickHouse Error 209 (receive_timeout)</td>
-                  <td style="padding: 0.65rem 0.85rem;">Decoupled WAN read from local send in Go RAM</td>
+                  <td style="padding: 0.65rem 0.85rem;">Separated WAN read from local send in Go RAM</td>
                   <td style="padding: 0.65rem 0.85rem; color: #7c3aed; font-weight: 700;">0 timeouts</td>
                   <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Separate Download &amp; Write</div><div style="font-size:0.75rem; color:#475569;">"Download network data and write to disk in separate steps so network blips never cause timeouts."</div></td>
                 </tr>
@@ -1654,12 +1654,12 @@ tr:hover td {
                   <td style="padding: 0.65rem 0.85rem;">Unnecessary disk reads on event filters</td>
                   <td style="padding: 0.65rem 0.85rem;">Sparse primary key: (app_id, event_name, ...)</td>
                   <td style="padding: 0.65rem 0.85rem; color: #7c3aed; font-weight: 700;">Skips 99.8% blocks</td>
-                  <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-purple">Sparse Granularity</span></td>
+                  <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-purple">Sparse Detail level</span></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">9</td>
                   <td style="padding: 0.65rem 0.85rem;">Materialized Views duplicate backfilled data</td>
-                  <td style="padding: 0.65rem 0.85rem;">Orchestrated derived rollups swapped atomically</td>
+                  <td style="padding: 0.65rem 0.85rem;">Coordinated derived rollups swapped atomically</td>
                   <td style="padding: 0.65rem 0.85rem; color: #d97706; font-weight: 700;">125x smaller rollup</td>
                   <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#d97706; margin-bottom:2px;">Double-Count Protection</div><div style="font-size:0.75rem; color:#475569;">"Pre-compute daily totals independently so importing historical data never double-counts revenue."</div></td>
                 </tr>
@@ -1700,8 +1700,8 @@ tr:hover td {
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">15</td>
-                  <td style="padding: 0.65rem 0.85rem;">Multi-tenant sync exhausts sockets/CPU</td>
-                  <td style="padding: 0.65rem 0.85rem;">Channel semaphore (chan struct{}) bounded concurrency</td>
+                  <td style="padding: 0.65rem 0.85rem;">Multi-tenant sync uses up sockets/CPU</td>
+                  <td style="padding: 0.65rem 0.85rem;">Channel semaphore (chan struct{}) bounded parallel traffic</td>
                   <td style="padding: 0.65rem 0.85rem; color: #7c3aed; font-weight: 700;">Bounded pool (4 max)</td>
                   <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Taking a Number in Line</div><div style="font-size:0.75rem; color:#475569;">"Cap heavy tasks at 4 concurrent jobs to protect server CPU from catching fire under heavy load."</div></td>
                 </tr>
@@ -1720,10 +1720,10 @@ tr:hover td {
         <!-- 10 Architectural Trade-Offs Table -->
         <div style="margin-top: 1.5rem; background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem;">
           <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;">
-            ⚖️ 10 Senior Architectural Trade-Offs &amp; Design Decisions
+            ⚖️ 10 Senior Design pros and cons &amp; Design Decisions
           </h3>
           <p style="font-size: 0.88rem; color: #475569; margin-bottom: 1rem;">
-            Staff interviewers test whether you understand the trade-offs of your choices. Here is why we made each call:
+            Staff interviewers test whether you understand the pros and cons of your choices. Here is why we made each call:
           </p>
           <div style="overflow-x: auto;">
             <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 0.82rem;">
@@ -1732,7 +1732,7 @@ tr:hover td {
                   <th style="padding: 0.65rem 0.85rem;">#</th>
                   <th style="padding: 0.65rem 0.85rem;">Design Decision</th>
                   <th style="padding: 0.65rem 0.85rem; color: #059669;">What We Gained</th>
-                  <th style="padding: 0.65rem 0.85rem; color: #dc2626;">What We Sacrificed (Trade-off)</th>
+                  <th style="padding: 0.65rem 0.85rem; color: #dc2626;">What We Sacrificed (choice)</th>
                   <th style="padding: 0.65rem 0.85rem;">Senior Rationale</th>
                 </tr>
               </thead>
@@ -1762,15 +1762,15 @@ tr:hover td {
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">4</td>
                   <td style="padding: 0.65rem 0.85rem; font-weight: 600;">Manual Rollups vs. Materialized Views</td>
                   <td style="padding: 0.65rem 0.85rem;">100% backfill immunity; no duplicate metrics.</td>
-                  <td style="padding: 0.65rem 0.85rem; color: #64748b;">Requires explicit orchestrator trigger after partition swap.</td>
+                  <td style="padding: 0.65rem 0.85rem; color: #64748b;">Requires explicit coordinator trigger after partition swap.</td>
                   <td style="padding: 0.65rem 0.85rem;">ClickHouse MVs fire on insert blocks, causing silent metric corruption during backfills.</td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">5</td>
                   <td style="padding: 0.65rem 0.85rem; font-weight: 600;">QUALIFY Dedup vs. ReplacingMergeTree</td>
-                  <td style="padding: 0.65rem 0.85rem;">Deterministic zero-duplicate guarantee before load.</td>
+                  <td style="padding: 0.65rem 0.85rem;">Exact zero-duplicate guarantee before load.</td>
                   <td style="padding: 0.65rem 0.85rem; color: #64748b;">Window function adds ~3 seconds to BigQuery read.</td>
-                  <td style="padding: 0.65rem 0.85rem;">ReplacingMergeTree duplicates rows until asynchronous background merges complete.</td>
+                  <td style="padding: 0.65rem 0.85rem;">ReplacingMergeTree duplicates rows until background background merges complete.</td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">6</td>
@@ -1796,7 +1796,7 @@ tr:hover td {
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">9</td>
                   <td style="padding: 0.65rem 0.85rem; font-weight: 600;">Go vs. Python/Node.js for ETL</td>
-                  <td style="padding: 0.65rem 0.85rem;">Native concurrency, zero-allocation memory, single binary.</td>
+                  <td style="padding: 0.65rem 0.85rem;">Native parallel traffic, zero-allocation memory, single binary.</td>
                   <td style="padding: 0.65rem 0.85rem; color: #64748b;">More verbose code than Python Pandas/PySpark scripts.</td>
                   <td style="padding: 0.65rem 0.85rem;">Go gives microsecond-level buffer control and zero runtime dependencies in Docker.</td>
                 </tr>
@@ -1826,7 +1826,7 @@ tr:hover td {
           01. BigQuery Extraction Mechanics: Bronze Layer &amp; Streaming vs. Finalised Tables
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          In our 3-tier Medallion Architecture, <strong>Google BigQuery acts as the Bronze Layer</strong> (raw, immutable event logs exported directly from mobile SDKs). GA4 exports data into two distinct table shapes in BigQuery. Understanding this dichotomy is essential to building an accurate, low-cost ingestion pipeline:
+          In our 3-tier Medallion Architecture, <strong>Google BigQuery acts as the Bronze Layer</strong> (raw, immutable event logs exported directly from mobile SDKs). GA4 exports data into two distinct table shapes in BigQuery. Understanding this dichotomy is essential to building an accurate, low-cost intake pipeline:
         </p>
 
         <!-- BigQuery Table Shapes Table -->
@@ -1838,7 +1838,7 @@ tr:hover td {
                 <th style="padding: 0.75rem 1rem;">Table Naming Pattern</th>
                 <th style="padding: 0.75rem 1rem;">Availability &amp; Quota</th>
                 <th style="padding: 0.75rem 1rem;">Deduplication Characteristics</th>
-                <th style="padding: 0.75rem 1rem;">Pipeline Ingestion Treatment</th>
+                <th style="padding: 0.75rem 1rem;">Pipeline Intake Treatment</th>
               </tr>
             </thead>
             <tbody>
@@ -1922,7 +1922,7 @@ QUALIFY ROW_NUMBER() OVER (
         </div>
 
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
-          02. Go Fast Data Receiver Engine &amp; Decoupled 50,000-Row Zero-Allocation Memory Buffer
+          02. Go Fast Data Receiver Engine &amp; Separated 50,000-Row Zero-Allocation Memory Buffer
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
           Streaming millions of rows across cloud providers is fraught with network variability. Here is how our Go runtime completely removed server receive timeouts and Garbage Collection pauses:
@@ -1931,7 +1931,7 @@ QUALIFY ROW_NUMBER() OVER (
         <!-- Diagram Decoupled Buffer -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>🛡️ FIGURE 2: DECOUPLED BUFFERING PREVENTING CLICKHOUSE CODE 209 TIMEOUT</span>
+            <span>🛡️ FIGURE 2: Separated BUFFERING PREVENTING CLICKHOUSE CODE 209 TIMEOUT</span>
             <button class="copy-btn">📋 Copy</button>
           </div>
           <div class="diagram-body">
@@ -2000,7 +2000,7 @@ for row := range bigqueryRows {
             </div>
           </div>
           <p style="font-size: 0.84rem; color: #475569; margin: 0;">
-            <strong>Result:</strong> Flat memory profile, zero GC latency jitter, and sustained 100k+ rows/second ingestion throughput.
+            <strong>Result:</strong> Flat memory profile, zero GC latency jitter, and sustained 100k+ rows/second intake throughput.
           </p>
         </div>
 
@@ -2008,10 +2008,10 @@ for row := range bigqueryRows {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
             <div style="font-weight: 700; color: #7c3aed; font-size: 0.95rem; margin-bottom: 0.25rem;">
-              🚦 Bounded Concurrency Semaphore
+              🚦 Bounded Parallel traffic Semaphore
             </div>
             <p style="font-size: 0.82rem; color: #475569; line-height: 1.5; margin: 0;">
-              Ingestion uses a buffered channel semaphore <code>sem := make(chan struct{}, SyncConcurrency)</code> (default 4). This guarantees multi-tenant Firebase projects never exhaust TCP socket limits or cause CPU cache contention.
+              Intake uses a buffered channel semaphore <code>sem := make(chan struct{}, SyncConcurrency)</code> (default 4). This guarantees multi-tenant Firebase projects never use up TCP socket limits or cause CPU cache wait queues.
             </p>
           </div>
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
@@ -2027,7 +2027,7 @@ for row := range bigqueryRows {
         <!-- 🎙️ Spoken Script for Section 2 -->
         <div class="spoken-script">
           <div class="spoken-header">
-            <span>🎙️ Spoken Script, Explaining Decoupled Buffering &amp; GC in Interviews</span>
+            <span>🎙️ Spoken Script, Explaining Separated Buffering &amp; GC in Interviews</span>
           </div>
           <div class="spoken-content">
             <p>
@@ -2037,7 +2037,7 @@ for row := range bigqueryRows {
               The culprit was that our code kept an open insert batch to ClickHouse while streaming data from BigQuery over the WAN. If BigQuery stuttered for a few seconds, ClickHouse gave up and killed the connection, crashing the entire load.
             </p>
             <p>
-              To fix this, we decoupled the read and write loops in Go: we pull 50,000 rows into RAM first using a reusable slice (<code>buf = buf[:0]</code> to avoid GC pauses), and only when that batch is full do we open the ClickHouse connection and flush it locally in about 150 milliseconds. After that, we had zero timeouts."
+              To fix this, we separated the read and write loops in Go: we pull 50,000 rows into RAM first using a reusable slice (<code>buf = buf[:0]</code> to avoid GC pauses), and only when that batch is full do we open the ClickHouse connection and flush it locally in about 150 milliseconds. After that, we had zero timeouts."
             </p>
           </div>
         </div>
@@ -2055,7 +2055,7 @@ for row := range bigqueryRows {
           03. Silver Layer Column Shredding: Cutting Storage by 39.6x and Query Times to 45ms
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          In our Medallion Architecture, <strong>ClickHouse acts as the Silver Layer</strong> (conformed, deduplicated, columnar storage). Storing raw JSON documents in databases is one of the most widespread architectural anti-patterns in enterprise data engineering. Here is why:
+          In our Medallion Architecture, <strong>ClickHouse acts as the Silver Layer</strong> (conformed, deduplicated, columnar storage). Storing raw JSON documents in databases is one of the most widespread design anti-patterns in enterprise data engineering. Here is why:
         </p>
 
         <!-- Before / After Storage Breakdown -->
@@ -2094,7 +2094,7 @@ for row := range bigqueryRows {
                 <th style="padding: 0.75rem 1rem;">ClickHouse Physical Type</th>
                 <th style="padding: 0.75rem 1rem;">Compressed Bytes / Row</th>
                 <th style="padding: 0.75rem 1rem;">% of Total Storage</th>
-                <th style="padding: 0.75rem 1rem;">Architectural Rationale</th>
+                <th style="padding: 0.75rem 1rem;">Design Rationale</th>
               </tr>
             </thead>
             <tbody>
@@ -2214,7 +2214,7 @@ SETTINGS index_granularity = 8192;
       <section id="section-4" class="section-card">
         <div class="badge-row">
           <span class="badge badge-emerald">SECTION 04</span>
-          <span class="badge badge-blue">IDEMPOTENT ATOMICITY</span>
+          <span class="badge badge-blue">Duplicate-safe ATOMICITY</span>
           <span class="badge badge-purple">PRE-SWAP QUALITY GATE</span>
         </div>
 
@@ -2222,7 +2222,7 @@ SETTINGS index_granularity = 8192;
           04. The Atomic Load Path: Staging Table, Quality Gates &amp; O(1) REPLACE PARTITION
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          In high-volume analytics, long-running write transactions are a major headache. Here is how we achieved <strong>zero-downtime, lock-free ingestion</strong> with Exactly-Once Semantics (EOS):
+          In high-volume analytics, long-running write transactions are a major headache. Here is how we achieved <strong>zero-downtime, lock-free intake</strong> with Exactly-Once Semantics (EOS):
         </p>
 
         <!-- 4-Step Load Path Box -->
@@ -2432,8 +2432,8 @@ SETTINGS index_granularity = 8192;
         </p>
 
         <ul style="color: #334155; font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
-          <li><strong>Per-Day State Granularity:</strong> One row per <code>(app_id, event_date)</code> tracks lifecycle: <code>running ➔ hot ➔ success ➔ failed</code>. A failed day never blocks subsequent days; the next cycle retries it cleanly.</li>
-          <li><strong>The 'Swap First, Mark Later' Rule:</strong> We execute the ClickHouse <code>REPLACE PARTITION</code> first, and only once it succeeds do we record <code>success</code> in Postgres. If the worker crashes between the swap and the mark, the worst-case scenario is a redundant re-load next cycle, which is 100% safe because the swap is idempotent. Marking first would risk reporting incomplete data as final.</li>
+          <li><strong>Per-Day State Detail level:</strong> One row per <code>(app_id, event_date)</code> tracks lifecycle: <code>running ➔ hot ➔ success ➔ failed</code>. A failed day never blocks subsequent days; the next cycle retries it cleanly.</li>
+          <li><strong>The 'Swap First, Mark Later' Rule:</strong> We execute the ClickHouse <code>REPLACE PARTITION</code> first, and only once it succeeds do we record <code>success</code> in Postgres. If the worker crashes between the swap and the mark, the worst-case scenario is a redundant re-load next cycle, which is 100% safe because the swap is duplicate-safe. Marking first would risk reporting incomplete data as final.</li>
         </ul>
       </section>
 
@@ -2472,13 +2472,13 @@ SETTINGS index_granularity = 8192;
         <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
             <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0;">
-              ⚡ STAR Case 2: Eliminating ClickHouse Code 209 (receive_timeout) Outages
+              ⚡ STAR Case 2: Stopping ClickHouse Code 209 (receive_timeout) Outages
             </h3>
             <span class="badge badge-emerald">Pipeline Reliability</span>
           </div>
           <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
-            <p><strong>Situation:</strong> On multi-million row days, our Go loader frequently aborted with ClickHouse error Code 209. The root cause was that the code kept an insert batch open while reading chunks from BigQuery over the internet. A slow read window left the insert connection idle past ClickHouse's receive timeout, killing 4-hour ingestion jobs.</p>
-            <p><strong>Task:</strong> Decouple the cloud read pace from the local database insert clock to guarantee 100% completion.</p>
+            <p><strong>Situation:</strong> On multi-million row days, our Go loader frequently aborted with ClickHouse error Code 209. The root cause was that the code kept an insert batch open while reading chunks from BigQuery over the internet. A slow read window left the insert connection idle past ClickHouse's receive timeout, killing 4-hour intake jobs.</p>
+            <p><strong>Task:</strong> Separate the cloud read pace from the local database insert clock to guarantee 100% completion.</p>
             <p><strong>Action:</strong> I re-architected the loader to accumulate a full <strong>50,000-row batch in Go memory</strong> before touching ClickHouse. Once full, the batch opens and transmits locally in milliseconds, then immediately closes.</p>
             <p><strong>Result:</strong> Completely removed Code 209 timeouts across all applications. Network stalls on BigQuery no longer affect database insert connections.</p>
           </div>
@@ -2511,7 +2511,7 @@ SETTINGS index_granularity = 8192;
           <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
             <p><strong>Situation:</strong> In mobile apps, hundreds of user sessions cross midnight (e.g. 23:50 to 00:20). User journey and funnel cards showed artificial drops because the session conversion events landed in the next day's partition.</p>
             <p><strong>Task:</strong> Accurately capture multi-day sessions in flow rollups without rebuilding the entire historical database every cycle.</p>
-            <p><strong>Action:</strong> I implemented <code>prevDayFlowDue()</code>: whenever an intraday load runs for today, it evaluates whether yesterday's flow facts should be re-built using evidence from both partitions. We cached build timestamps to throttle this to once every few hours.</p>
+            <p><strong>Action:</strong> I implemented <code>prevDayFlowDue()</code>: whenever an intraday load runs for today, it evaluates whether yesterday's flow facts should be re-built using evidence from both partitions. We cached build timestamps to limit this to once every few hours.</p>
             <p><strong>Result:</strong> Corrected conversion attribution across midnight sessions while saving 90% of rollup computational overhead.</p>
           </div>
         </div>
@@ -2622,7 +2622,7 @@ SETTINGS index_granularity = 8192;
                   "In traditional databases, loading a day requires a long-lived transaction: <code>DELETE FROM events WHERE date = X; INSERT ...; COMMIT;</code>. This holds table locks for hours, blocks concurrent readers, and crashes if the network blips.
                 </p>
                 <p>
-                  In ClickHouse, <code>ALTER TABLE events REPLACE PARTITION (app_id, event_date) FROM events_staging</code> is an <strong>atomic, O(1) metadata operation</strong>. It swaps disk directory hard links in <strong>under 15 milliseconds</strong>. Dashboards never experience table locks during the 4-hour ingestion read, and data visibility is instant."
+                  In ClickHouse, <code>ALTER TABLE events REPLACE PARTITION (app_id, event_date) FROM events_staging</code> is an <strong>atomic, O(1) metadata operation</strong>. It swaps disk directory hard links in <strong>under 15 milliseconds</strong>. Dashboards never experience table locks during the 4-hour intake read, and data visibility is instant."
                 </p>
               </div>
             </div>
@@ -2648,7 +2648,7 @@ SETTINGS index_granularity = 8192;
                   "Increasing timeouts is a fragile workaround. Code 209 happens when a client opens an insert connection and appends to it while reading from a slow remote API.
                 </p>
                 <p>
-                  We solved this by <strong>decoupling the read and send clocks</strong> in Go: we accumulate a full <strong>50,000-row batch in local RAM</strong> first using <strong>zero-allocation slice reuse (<code>buf = buf[:0]</code>)</strong>. Once full, we open the ClickHouse batch, transmit the 50k rows over the local network in under 150ms, and close it. Resetting slice length without re-allocating memory ensures zero Garbage Collection pauses. BigQuery network latency never touches the database connection timer."
+                  We solved this by <strong>separating the read and send clocks</strong> in Go: we accumulate a full <strong>50,000-row batch in local RAM</strong> first using <strong>zero-allocation slice reuse (<code>buf = buf[:0]</code>)</strong>. Once full, we open the ClickHouse batch, transmit the 50k rows over the local network in under 150ms, and close it. Resetting slice length without re-allocating memory ensures zero Garbage Collection pauses. BigQuery network latency never touches the database connection timer."
                 </p>
               </div>
             </div>
@@ -2671,7 +2671,7 @@ SETTINGS index_granularity = 8192;
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
                 <p>
-                  "GA4 streaming intraday tables exhibit a ~0.64% duplicate rate. ReplacingMergeTree in ClickHouse only deduplicates eventually during background merges, causing non-deterministic counts on live dashboards.
+                  "GA4 streaming intraday tables exhibit a ~0.64% duplicate rate. ReplacingMergeTree in ClickHouse only deduplicates eventually during background merges, causing non-exact counts on live dashboards.
                 </p>
                 <p>
                   We filter duplicates upfront in BigQuery using <code>QUALIFY ROW_NUMBER() OVER (...) = 1</code> partitioned across the five native batch coordinates: <code>user_pseudo_id</code>, <code>event_name</code>, <code>event_timestamp</code>, <code>event_bundle_sequence_id</code>, and <code>batch_event_index</code>. All five are top-level scalar columns, scanning <strong>zero extra query bytes</strong>."
@@ -2700,7 +2700,7 @@ SETTINGS index_granularity = 8192;
                   "ClickHouse Materialized Views act as insert triggers on incoming blocks. If you re-sync a day (due to a backfill or error), the Materialized View appends duplicate aggregated values.
                 </p>
                 <p>
-                  We built our rollups (like <code>user_daily</code>) as an explicit step inside the day's load pipeline using <strong>staging + REPLACE PARTITION</strong>. When a day re-syncs, its rollups are completely overwritten cleanly, guaranteeing strict idempotency and zero duplicate counts."
+                  We built our rollups (like <code>user_daily</code>) as an explicit step inside the day's load pipeline using <strong>staging + REPLACE PARTITION</strong>. When a day re-syncs, its rollups are completely overwritten cleanly, guaranteeing strict duplicate safety and zero duplicate counts."
                 </p>
               </div>
             </div>
@@ -2726,7 +2726,7 @@ SETTINGS index_granularity = 8192;
                   "Sync state requires ACID guarantees: row-level locking, unique primary keys, and immediate read-after-write consistency. ClickHouse is an OLAP engine designed for append-only columnar analytics; it does not offer row-level locking.
                 </p>
                 <p>
-                  Storing <code>sync_state</code> in Postgres ensures that concurrency status transitions (<code>running</code>, <code>hot</code>, <code>success</code>, <code>failed</code>) are strictly consistent, preventing two workers from syncing the same day simultaneously."
+                  Storing <code>sync_state</code> in Postgres ensures that parallel traffic status transitions (<code>running</code>, <code>hot</code>, <code>success</code>, <code>failed</code>) are strictly consistent, preventing two workers from syncing the same day simultaneously."
                 </p>
               </div>
             </div>
@@ -2752,7 +2752,7 @@ SETTINGS index_granularity = 8192;
                   "ClickHouse and Postgres cannot share a distributed transaction. If we marked 'success' in Postgres before the ClickHouse partition swap, a crash would leave the database recording a day as loaded when it never arrived.
                 </p>
                 <p>
-                  By <strong>swapping in ClickHouse first, then marking in Postgres</strong>, a crash between the two simply results in the next cycle re-syncing the day. Because the partition swap is idempotent, a redundant reload has zero side effects."
+                  By <strong>swapping in ClickHouse first, then marking in Postgres</strong>, a crash between the two simply results in the next cycle re-syncing the day. Because the partition swap is duplicate-safe, a redundant reload has zero side effects."
                 </p>
               </div>
             </div>
@@ -2990,7 +2990,7 @@ SETTINGS index_granularity = 8192;
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
                 <p>
-                  "For the main <code>events_staging</code> table, concurrency is safe because <code>REPLACE PARTITION (app_id, event_date)</code> only touches the specific named partition.
+                  "For the main <code>events_staging</code> table, parallel traffic is safe because <code>REPLACE PARTITION (app_id, event_date)</code> only touches the specific named partition.
                 </p>
                 <p>
                   For auxiliary rollup staging tables that require full truncation, we serialize operations using an in-memory <code>swapMu sync.Map</code> per table in Go, preventing concurrent workers from clearing each other's staged data."
@@ -3068,7 +3068,7 @@ SETTINGS index_granularity = 8192;
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
                 <p>
-                  "Two architectural extensions:
+                  "Two design extensions:
                   <br>
                   1. <strong>S3 Tiered Storage with Cold Partitions:</strong> Configure ClickHouse storage policies to automatically migrate partitions older than 90 days to AWS S3/GCS object storage, cutting disk costs by another 80% while keeping data queryable.
                   <br>
@@ -3087,7 +3087,7 @@ SETTINGS index_granularity = 8192;
                   <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
                     Why did you NOT use Apache Spark, Kafka, and Airflow? Isn't that the industry standard Big Data stack?
                   </h4>
-                  <div class="qa-trap">⚠️ TRAP: Saying 'we did not have time' or 'we did not know Spark'. A Staff Engineer justifies architectural minimalism through workload sizing, compute pushdown, and operational TCO.</div>
+                  <div class="qa-trap">⚠️ TRAP: Saying 'we did not have time' or 'we did not know Spark'. A Staff Engineer justifies design minimalism through workload sizing, compute pushdown, and operational TCO.</div>
                 </div>
               </div>
               <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
@@ -3147,7 +3147,7 @@ SETTINGS index_granularity = 8192;
               "To wrap up, the biggest win on this project isn't just the speed numbers, it's how reliable and low-maintenance the pipeline turned out to be.
             </p>
             <p>
-              Because we made three practical choices: <strong>shredding JSON into typed columns</strong>, <strong>keeping the ingestion path lock-free with atomic partition swaps</strong>, and <strong>decoupling our network buffers in Go</strong>, we turned a system that was constantly timing out and burning cash into one that runs silently, scales easily, and delivers sub-100ms dashboards for our product team every single day.
+              Because we made three practical choices: <strong>shredding JSON into typed columns</strong>, <strong>keeping the intake path lock-free with atomic partition swaps</strong>, and <strong>separating our network buffers in Go</strong>, we turned a system that was constantly timing out and burning cash into one that runs silently, scales easily, and delivers sub-100ms dashboards for our product team every single day.
             </p>
             <p>
               That's the kind of practical, production-first engineering mindset I try to bring to every system I build."

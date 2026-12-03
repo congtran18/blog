@@ -1055,7 +1055,7 @@ tr:hover td {
         <span class="brand-badge" style="background: #7c3aed;">S4</span>
         <span>S4 Campaign &bull; Automated Voice &amp; IVR Architecture</span>
       </a>
-      <span class="header-meta">| High-Concurrency System Blueprint</span>
+      <span class="header-meta">| High-traffic System Blueprint</span>
     </div>
     <div class="header-actions">
       <a href="index.html" class="btn" style="border: 1px solid #cbd5e1; font-weight: 600;" title="Quay lại Blog / AI Interview Portal">
@@ -1098,12 +1098,12 @@ tr:hover td {
         <a href="#section-2" class="toc-link"><span class="toc-num">02</span> Core Microservices Fleet</a>
         <a href="#section-3" class="toc-link"><span class="toc-num">03</span> Database &amp; Messaging Strategy</a>
 
-        <div class="toc-group-title">Execution Flow &amp; Resiliency</div>
+        <div class="toc-group-title">Execution Flow &amp; Reliability</div>
         <a href="#section-4" class="toc-link"><span class="toc-num">04</span> End-to-End 7-Step Campaign Flow</a>
         <a href="#section-5" class="toc-link"><span class="toc-num">05</span> Zero-Trust Security &amp; Mesh</a>
         <a href="#section-6" class="toc-link"><span class="toc-num">06</span> KEDA Event-Driven Autoscaling</a>
-        <a href="#section-7" class="toc-link"><span class="toc-num">07</span> Resiliency Patterns (DLX 3-Tier)</a>
-        <a href="#section-8" class="toc-link"><span class="toc-num">08</span> Observability &amp; Incident Triage</a>
+        <a href="#section-7" class="toc-link"><span class="toc-num">07</span> Reliability Patterns (DLX 3-Tier)</a>
+        <a href="#section-8" class="toc-link"><span class="toc-num">08</span> Monitoring &amp; Incident Triage</a>
 
         <div class="toc-group-title">Staff Technical Playbook</div>
         <a href="#section-9" class="toc-link"><span class="toc-num">09</span> Staff STAR Production Incidents</a>
@@ -1190,8 +1190,8 @@ tr:hover td {
 
       <section id="hero-summary" class="section-card" style="background: linear-gradient(135deg, #ffffff 0%, #faf5ff 50%, #f3e8ff 100%); border-left: 6px solid #7c3aed;">
         <div class="badge-row" style="margin-bottom: 0.75rem;">
-          <span class="badge badge-purple" style="font-size: 0.8rem; padding: 0.25rem 0.65rem;">TELEPHONY &amp; REAL-TIME PLATFORM ARCHITECTURE</span>
-          <span class="badge badge-blue">HIGH-CONCURRENCY DISTRIBUTED SYSTEMS</span>
+          <span class="badge badge-purple" style="font-size: 0.8rem; padding: 0.25rem 0.65rem;">Phone calling &amp; REAL-TIME PLATFORM ARCHITECTURE</span>
+          <span class="badge badge-blue">High-traffic DISTRIBUTED SYSTEMS</span>
           <span class="badge badge-emerald">JAPAN ENTERPRISE PRODUCTION</span>
         </div>
         
@@ -1199,7 +1199,7 @@ tr:hover td {
           Automated Outbound Voice &amp; Dynamic IVR Campaign Platform
         </h1>
         <p style="font-size: 1.1rem; color: #475569; max-width: 950px; line-height: 1.6; margin-bottom: 1.5rem;">
-          High-concurrency outbound telephony platform built for the Japanese market. Processes over <strong>100,000 automated calls</strong> at peak, ingests carrier webhooks in <strong>under 10 milliseconds</strong>, strictly enforces telco CPS rate limits using Redis Token Bucket, and handles transient carrier failures via a resilient 3-tier RabbitMQ Dead Letter Exchange.
+          High-traffic outbound phone calling platform built for the Japanese market. Processes over <strong>100,000 automated calls</strong> at peak, ingests carrier webhooks in <strong>under 10 milliseconds</strong>, strictly enforces telco CPS rate limits using Redis Token Bucket, and handles transient carrier failures via a reliable 3-tier RabbitMQ Dead Letter Exchange.
         </p>
 
         <!-- Key Metrics Grid -->
@@ -1207,10 +1207,10 @@ tr:hover td {
           <div class="metric-card">
             <div class="metric-label">Concurrent Call Capacity</div>
             <div class="metric-val" style="color: #7c3aed;">100,000+</div>
-            <div class="metric-sub">Simultaneous active calls without telephony congestion</div>
+            <div class="metric-sub">Simultaneous active calls without phone calling congestion</div>
           </div>
           <div class="metric-card">
-            <div class="metric-label">Webhook Ingestion Latency</div>
+            <div class="metric-label">Webhook Intake Latency</div>
             <div class="metric-val" style="color: #059669;">&lt; 10ms</div>
             <div class="metric-sub">Non-blocking queue push prevents Twilio timeouts</div>
           </div>
@@ -1264,7 +1264,7 @@ tr:hover td {
         <!-- Whiteboard ASCII Diagram Box -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>🗺️ FIGURE 1: S4 CAMPAIGN 4-BLOCK HIGH-CONCURRENCY ARCHITECTURE</span>
+            <span>🗺️ FIGURE 1: S4 CAMPAIGN 4-BLOCK High-traffic ARCHITECTURE</span>
             <button class="copy-btn">📋 Copy ASCII Model</button>
           </div>
           <div class="diagram-body">
@@ -1317,19 +1317,19 @@ tr:hover td {
           </div>
           <div class="spoken-content">
             <p>
-              "At S4 Campaign, we built a <strong>high-concurrency outbound telephony platform</strong> that executes over <strong>100,000 automated phone calls</strong> across Japan. To handle this scale reliably, I structured the system into <strong>four clean architectural blocks</strong>:
+              "At S4 Campaign, we built an automated calling platform for business clients in Japan, running over 100,000 calls a day. We split it into four clear parts:
             </p>
             <p>
-              <strong>First, Edge and Ingress:</strong> We use an AWS Application Load Balancer with Pod IP targeting via VPC CNI, paired with NGINX Ingress to strip untrusted headers and inject verified user context.
+              First, at the edge, an AWS Load Balancer routes straight to pod IPs, and NGINX clears untrusted headers before passing the company context inside.
             </p>
             <p>
-              <strong>Second, Fast Ingestion and Rate Limiting:</strong> When Twilio fires callback webhooks, our Node.js gateway validates signatures and pushes raw events straight into RabbitMQ in <strong>under 10 milliseconds</strong>, returning 200 OK immediately. To obey telco quotas, an atomic Redis Token Bucket limits calls per second, while Redis Redlock prevents duplicate webhook processing.
+              Second, for fast intake and speed limits, when Twilio sends callbacks, our Node.js intake gateway checks signatures and puts the raw event on RabbitMQ under 10 milliseconds. A Redis rate limiter keeps us inside carrier call limits, and Redis locks stop duplicate updates.
             </p>
             <p>
-              <strong>Third, Async Processing and Analytics:</strong> Our Node.js Call Orchestrator runs the call state machine, while a Python FastAPI engine communicates over <strong>gRPC</strong> to pre-aggregate campaign metrics like ASR and conversion rate directly into MongoDB Atlas, cutting inter-service latency by 30%.
+              Third, for calling vs reporting, Node.js manages live call steps while Python calculates metrics like answer rate over gRPC, cutting internal delay by 30 percent.
             </p>
             <p>
-              <strong>Fourth, Resilient Storage and Archiving:</strong> We host a high-throughput RabbitMQ cluster on EKS with 3-tier Dead Letter Exchange retries to safely handle transient telco failures. Audio recordings stream to AWS S3, where automated lifecycle rules move them to S3 Glacier after 30 days, <strong>cutting storage costs by 75%</strong>."
+              Fourth, RabbitMQ gives failed calls three wait lanes before manual review, and S3 lifecycle rules move 30-day call recordings to Glacier, saving 75 percent on storage."
             </p>
           </div>
         </div>
@@ -1363,7 +1363,7 @@ tr:hover td {
             </div>
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
               <div style="font-weight: 800; color: #0284c7; font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 2: 15 MINS</div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Review 10 Trade-Offs</div>
+              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Review 10 pros and cons</div>
               <p style="font-size: 0.82rem; color: #64748b; margin-top: 0.25rem;">
                 Scan the table below. Memorize why we picked RabbitMQ over SQS and Redis Token Bucket over Leaky Bucket.
               </p>
@@ -1395,11 +1395,11 @@ tr:hover td {
             <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.86rem; color: #334155; line-height: 1.7;">
               <li style="margin-bottom: 0.5rem; padding-left: 1.25rem; position: relative;">
                 <span style="position: absolute; left: 0; color: #7c3aed; font-weight: bold;">1.</span>
-                <em>"When orchestrating 100,000 concurrent calls, our primary bottleneck was..."</em>
+                <em>"When coordinating 100,000 concurrent calls, our primary slowdown was..."</em>
               </li>
               <li style="margin-bottom: 0.5rem; padding-left: 1.25rem; position: relative;">
                 <span style="position: absolute; left: 0; color: #7c3aed; font-weight: bold;">2.</span>
-                <em>"Instead of writing directly to MongoDB upon webhook ingestion, we chose to..."</em>
+                <em>"Instead of writing directly to MongoDB upon webhook intake, we chose to..."</em>
               </li>
               <li style="margin-bottom: 0.5rem; padding-left: 1.25rem; position: relative;">
                 <span style="position: absolute; left: 0; color: #7c3aed; font-weight: bold;">3.</span>
@@ -1411,7 +1411,7 @@ tr:hover td {
               </li>
               <li style="padding-left: 1.25rem; position: relative;">
                 <span style="position: absolute; left: 0; color: #7c3aed; font-weight: bold;">5.</span>
-                <em>"To protect our downstream providers during sudden outages, we wrapped all calls in..."</em>
+                <em>"To protect our later providers during sudden outages, we wrapped all calls in..."</em>
               </li>
             </ul>
           </div>
@@ -1423,15 +1423,15 @@ tr:hover td {
             </h4>
             <div style="font-size: 0.84rem; line-height: 1.6; color: #334155;">
               <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
-                <span><strong>Idempotency:</strong> <code>/ˌaɪ.dəmˈpoʊ.tən.si/</code></span>
+                <span><strong>Duplicate safety:</strong> <code>/ˌaɪ.dəmˈpoʊ.tən.si/</code></span>
                 <span style="color: #059669; font-weight: 600;">"Eye-dem-POH-ten-see"</span>
               </div>
               <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
-                <span><strong>Telephony:</strong> <code>/təˈlef.ə.ni/</code></span>
+                <span><strong>Phone calling:</strong> <code>/təˈlef.ə.ni/</code></span>
                 <span style="color: #059669; font-weight: 600;">"Tuh-LEF-uh-nee"</span>
               </div>
               <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
-                <span><strong>Ingestion:</strong> <code>/ɪnˈdʒes.tʃən/</code></span>
+                <span><strong>Intake:</strong> <code>/ɪnˈdʒes.tʃən/</code></span>
                 <span style="color: #059669; font-weight: 600;">"In-JES-chun"</span>
               </div>
               <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
@@ -1439,7 +1439,7 @@ tr:hover td {
                 <span style="color: #059669; font-weight: 600;">"PROH-toh-buf"</span>
               </div>
               <div style="display: flex; justify-content: space-between; padding-top: 0.35rem;">
-                <span style="color: #dc2626;">❌ <em>Avoid:</em> "utilize", "bifurcate", "preclude"</span>
+                <span style="color: #dc2626;">❌ <em>Avoid:</em> "use", "bifurcate", "preclude"</span>
                 <span style="color: #059669; font-weight: 600;">✅ <em>Say:</em> "use", "split", "prevent"</span>
               </div>
             </div>
@@ -1457,7 +1457,7 @@ tr:hover td {
           <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem;">
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #7c3aed;">
               <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">1. Handling 100k Concurrent Calls Smoothly (Xử lý 100k cuộc gọi cùng lúc)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Asynchronous queuing with RabbitMQ &amp; BullMQ prevents telephony bottlenecks.</div>
+              <div style="font-size: 0.8rem; color: #64748b;">Background queuing with RabbitMQ &amp; BullMQ prevents phone calling slowdowns.</div>
             </div>
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #0284c7;">
               <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">2. Sub-10ms Fast Handshake (Tiếp nhận sự kiện siêu tốc &lt; 10ms)</div>
@@ -1481,7 +1481,7 @@ tr:hover td {
             </div>
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #059669;">
               <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">7. Randomized Retry Timing (Giãn cách thời gian thử lại để không làm sập server)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Randomized retry intervals remove thundering herd spikes against downstream APIs.</div>
+              <div style="font-size: 0.8rem; color: #64748b;">Randomized retry intervals remove thundering herd spikes against backend APIs.</div>
             </div>
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #7c3aed;">
               <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">8. Automatic Safety Fuse on Partner Errors (Cầu chì tự ngắt khi đối tác lỗi)</div>
@@ -1504,7 +1504,7 @@ tr:hover td {
               <div style="font-size: 0.8rem; color: #64748b;">Automated transition after 30 days saves 75% on 50,000+ customer audio recordings.</div>
             </div>
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #059669;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">13. Telemetry 500ms Debouncing</div>
+              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">13. Monitoring 500ms Debouncing</div>
               <div style="font-size: 0.8rem; color: #64748b;">AngularJS client buffers WebSocket metric batches to keep DOM rendering fluid.</div>
             </div>
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #7c3aed;">
@@ -1513,7 +1513,7 @@ tr:hover td {
             </div>
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #0284c7;">
               <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">15. Secretless OIDC CI/CD</div>
-              <div style="font-size: 0.8rem; color: #64748b;">GitHub Actions uses AWS IAM Workload Identity; eliminates static credential keys.</div>
+              <div style="font-size: 0.8rem; color: #64748b;">GitHub Actions uses AWS IAM Workload Identity; stops static credential keys.</div>
             </div>
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #d97706;">
               <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">16. Datadog Flame Graph Triage</div>
@@ -1525,10 +1525,10 @@ tr:hover td {
         <!-- 10 Architectural Trade-Offs Table -->
         <div style="margin-top: 2rem;">
           <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">
-            ⚖️ The 10 Non-Negotiable Engineering Trade-Offs (Why X and NOT Y)
+            ⚖️ The 10 Non-Negotiable Engineering pros and cons (Why X and NOT Y)
           </h3>
           <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
-            Senior and Staff engineers are judged on trade-off rationale. Here is the exact decision matrix defending our choices:
+            Senior and Staff engineers are judged on choice rationale. Here is the exact decision matrix defending our choices:
           </p>
 
           <div style="overflow-x: auto; background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md);">
@@ -1536,7 +1536,7 @@ tr:hover td {
               <thead>
                 <tr style="background: #f1f5f9; text-align: left; border-bottom: 2px solid var(--border-light);">
                   <th style="padding: 0.75rem 1rem;">#</th>
-                  <th style="padding: 0.75rem 1rem;">Architectural Area</th>
+                  <th style="padding: 0.75rem 1rem;">Design Area</th>
                   <th style="padding: 0.75rem 1rem;">What We Picked (Option A)</th>
                   <th style="padding: 0.75rem 1rem;">What We Rejected (Option B)</th>
                   <th style="padding: 0.75rem 1rem;">Core Engineering Justification</th>
@@ -1562,11 +1562,11 @@ tr:hover td {
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">03</td>
-                  <td style="padding: 0.75rem 1rem; font-weight: 600;">Webhook Ingestion Strategy</td>
+                  <td style="padding: 0.75rem 1rem; font-weight: 600;">Webhook Intake Strategy</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Non-blocking Push to RabbitMQ (&lt;10ms)</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Direct MongoDB Writes</span></td>
-                  <td style="padding: 0.75rem 1rem;">Eliminates disk I/O wait; returns 200 OK instantly to prevent Twilio timeout retry storms.</td>
-                  <td style="padding: 0.75rem 1rem;"><em>"Writing webhooks directly to the DB caused disk contention. Pushing raw events straight to RabbitMQ ensures sub-10ms responses and zero dropped webhooks."</em></td>
+                  <td style="padding: 0.75rem 1rem;">Stops disk I/O wait; returns 200 OK instantly to prevent Twilio timeout retry storms.</td>
+                  <td style="padding: 0.75rem 1rem;"><em>"Writing webhooks directly to the DB caused disk wait queues. Pushing raw events straight to RabbitMQ ensures sub-10ms responses and zero dropped webhooks."</em></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">04</td>
@@ -1589,23 +1589,23 @@ tr:hover td {
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">DB Connection Pool Sizing</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Bounded Driver Pool (maxPoolSize=25)</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Default Settings (maxPoolSize=100)</span></td>
-                  <td style="padding: 0.75rem 1rem;">Caps total cluster sockets at ~1,600 across 50 pods; avoids connection exhaustion crashes on primary.</td>
+                  <td style="padding: 0.75rem 1rem;">Caps total cluster sockets at ~1,600 across 50 pods; avoids running out of connections crashes on primary.</td>
                   <td style="padding: 0.75rem 1rem;"><em>"Default driver settings would have opened 5,000+ connections during autoscaling, crashing the primary. Capping pool size to 25 kept total connections at ~1,600."</em></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">07</td>
-                  <td style="padding: 0.75rem 1rem; font-weight: 600;">Concurrency &amp; Idempotency</td>
+                  <td style="padding: 0.75rem 1rem; font-weight: 600;">Parallel traffic &amp; Duplicate safety</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Redis Redlock on CallSid</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Database Optimistic Locks</span></td>
-                  <td style="padding: 0.75rem 1rem;">Prevents out-of-order Twilio callbacks without inflicting heavy write contention on Mongo collections.</td>
-                  <td style="padding: 0.75rem 1rem;"><em>"Twilio callbacks often arrive out of sequence. Locking on CallSid in Redis resolved race conditions without database row lock contention."</em></td>
+                  <td style="padding: 0.75rem 1rem;">Prevents out-of-order Twilio callbacks without inflicting heavy write wait queues on Mongo collections.</td>
+                  <td style="padding: 0.75rem 1rem;"><em>"Twilio callbacks often arrive out of sequence. Locking on CallSid in Redis resolved race conditions without database row lock wait queues."</em></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">08</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">Error Handling &amp; Retry</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">RabbitMQ 3-Tier DLX</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Continuous nack(requeue=true)</span></td>
-                  <td style="padding: 0.75rem 1rem;">Delayed retry queues (10s, 60s) protect downstream services; poison pills land in DLQ without burning CPU.</td>
+                  <td style="padding: 0.75rem 1rem;">Delayed retry queues (10s, 60s) protect backend services; poison pills land in DLQ without burning CPU.</td>
                   <td style="padding: 0.75rem 1rem;"><em>"Re-queueing failed messages immediately causes CPU hot loops. Dead Letter Exchanges with 10-second and 60-second delay queues give external APIs time to recover."</em></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
@@ -1643,7 +1643,7 @@ tr:hover td {
           01. Edge Infrastructure, Ingress Routing &amp; Perimeter Protection
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          Handling 100,000 concurrent calls and thousands of incoming Twilio webhook callbacks per second requires a rock-solid edge. Any delay or TLS handshake bottleneck at the ingress layer immediately degrades real-time call telemetry.
+          Handling 100,000 concurrent calls and thousands of incoming Twilio webhook callbacks per second requires a rock-solid edge. Any delay or TLS handshake slowdown at the ingress layer immediately degrades real-time call monitoring.
         </p>
 
         <!-- Edge Architecture Diagram -->
@@ -1709,7 +1709,7 @@ tr:hover td {
           1.2. NGINX Ingress Controller, Policy &amp; Security Layer
         </h3>
         <ul style="color: #334155; font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
-          <li><strong>Clean Path Separation:</strong> Splits incoming traffic into three dedicated paths: high-frequency webhook ingestion, persistent WebSockets for live operator telemetry, and standard REST management APIs.</li>
+          <li><strong>Clean Path Separation:</strong> Splits incoming traffic into three dedicated paths: high-frequency webhook intake, persistent WebSockets for live operator monitoring, and standard REST management APIs.</li>
           <li><strong>Header Sanitization &amp; Context Enrichment:</strong> Strips out any untrusted external <code>X-User-*</code> headers sent from public clients. It validates the user JWT and injects an authenticated <code>X-User-Context</code> header carrying user ID, tenant ID, and permissions down to internal pods.</li>
           <li><strong>WebSocket Protocol Upgrades:</strong> Handles HTTP 101 Switching Protocols reliably to power the live AngularJS real-time call monitoring dashboard.</li>
         </ul>
@@ -1721,10 +1721,7 @@ tr:hover td {
           </div>
           <div class="spoken-content">
             <p>
-              "At the edge, we terminated TLS on an <strong>AWS Application Load Balancer</strong> backed by AWS WAF. Instead of routing traffic through typical <code>kube-proxy</code> NodePorts, we used <strong>Pod IP targeting via AWS VPC CNI</strong>. This allowed the load balancer to route webhook packets directly into Pod IPs, cutting 2 to 5 milliseconds off every status callback.
-            </p>
-            <p>
-              Behind the ALB, our <strong>NGINX Ingress Controller</strong> stripped untrusted external headers and injected a verified <code>X-User-Context</code> header containing tenant metadata. It also managed WebSocket upgrades for live operator dashboards."
+              "At the front door, we run HTTPS on an AWS Load Balancer protected by AWS WAF. Instead of sending packets through extra NodePort network hops, it sends requests straight to pod IP addresses. That saves two to five milliseconds on every single call update. Behind the load balancer, NGINX strips outside headers, passes a clean X-User-Context header inside, and handles WebSocket connections for live manager screens."
             </p>
           </div>
         </div>
@@ -1742,7 +1739,7 @@ tr:hover td {
           02. Core Microservices Fleet (Polyglot Node.js &amp; Python)
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          S4 Campaign relies on a polyglot microservices fleet designed to separate fast I/O ingestion from heavy CPU-bound analytics. Each service has a single responsibility and scales independently.
+          S4 Campaign relies on a polyglot microservices fleet designed to separate fast I/O intake from heavy CPU-bound analytics. Each service has a single responsibility and scales independently.
         </p>
 
         <!-- Service Fleet Cards Grid -->
@@ -1751,11 +1748,11 @@ tr:hover td {
           <!-- 1. Webhook Ingestion Service -->
           <div class="card" style="padding: 1.25rem; border-top: 4px solid #059669; background: #ffffff;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">1. Webhook Ingestion Service</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">1. Webhook Intake Service</h4>
               <span class="badge badge-emerald">Node.js / Express</span>
             </div>
             <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 0.75rem;">
-              Lightweight ingestion gateway built exclusively to receive external Twilio call callbacks.
+              Lightweight intake gateway built exclusively to receive external Twilio call callbacks.
             </p>
             <ul style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-left: 1.1rem; padding: 0;">
               <li><strong>HMAC Signature Validation:</strong> Hashes URL and payload with our Auth Token to verify <code>X-Twilio-Signature</code> in under 1ms.</li>
@@ -1766,7 +1763,7 @@ tr:hover td {
           <!-- 2. Call Orchestrator Engine -->
           <div class="card" style="padding: 1.25rem; border-top: 4px solid #7c3aed; background: #ffffff;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">2. Call Orchestrator Engine</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">2. Call Coordinator Engine</h4>
               <span class="badge badge-purple">Node.js / TypeScript</span>
             </div>
             <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 0.75rem;">
@@ -1813,7 +1810,7 @@ tr:hover td {
           <!-- 5. Telemetry Service -->
           <div class="card" style="padding: 1.25rem; border-top: 4px solid #4f46e5; background: #ffffff;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">5. Real-Time Telemetry Service</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">5. Real-Time Monitoring Service</h4>
               <span class="badge badge-indigo">Socket.io WebSockets</span>
             </div>
             <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 0.75rem;">
@@ -1821,7 +1818,7 @@ tr:hover td {
             </p>
             <ul style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-left: 1.1rem; padding: 0;">
               <li><strong>Redis Pub/Sub Subscriber:</strong> Listens to real-time status events from all worker pods.</li>
-              <li><strong>500ms Client Throttling:</strong> Batches metric updates before rendering on the AngularJS UI, keeping the browser smooth.</li>
+              <li><strong>500ms Client Rate limits:</strong> Batches metric updates before rendering on the AngularJS UI, keeping the browser smooth.</li>
             </ul>
           </div>
 
@@ -1849,13 +1846,7 @@ tr:hover td {
           </div>
           <div class="spoken-content">
             <p>
-              "We chose a <strong>polyglot microservices model</strong>: Node.js handles fast I/O ingestion and telephony state transitions, while Python handles statistical calculations.
-            </p>
-            <p>
-              When Twilio fires a webhook, our <strong>Node.js Ingestion Gateway</strong> verifies the HMAC signature and pushes the raw event into RabbitMQ in <strong>under 10 milliseconds</strong>, returning 200 OK immediately.
-            </p>
-            <p>
-              Downstream, when calls finish, our <strong>Python Analytics Engine</strong> calculates metrics like Answer-Seizure Ratio. To connect Node.js and Python, we used <strong>gRPC over HTTP/2</strong> with Protobuf binary serialization. This removed JSON parsing overhead and <strong>reduced inter-service communication latency by 30%</strong>."
+              "We used Node.js for fast call events and Python for campaign math. Whenever Twilio fires a callback, our Node.js gateway checks the HMAC stamp, puts the raw event into RabbitMQ in under 10 milliseconds, and replies 200 OK right away. Once calls finish, Python workers compute rates like Answer-Seizure Ratio. Connecting Node and Python with binary Protobuf over gRPC instead of JSON REST removed extra text parsing and cut internal delay by 30 percent."
             </p>
           </div>
         </div>
@@ -1866,14 +1857,14 @@ tr:hover td {
         <div class="badge-row">
           <span class="badge badge-purple">SECTION 03</span>
           <span class="badge badge-blue">DATA &amp; MESSAGING</span>
-          <span class="badge badge-emerald">HIGH CONCURRENCY TUNING</span>
+          <span class="badge badge-emerald">HIGH Parallel traffic TUNING</span>
         </div>
 
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
           03. Database Strategy: Managed Atlas vs. Self-Hosted, Sizing &amp; Write Concerns
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          In high-concurrency systems, poor database choices cause connection exhaustion and lock contention. Here is our exact data tier strategy:
+          In high-traffic systems, poor database choices cause running out of connections and lock wait queues. Here is our exact data tier strategy:
         </p>
 
         <!-- Managed vs Self-Hosted Table -->
@@ -1941,7 +1932,7 @@ tr:hover td {
         </div>
 
         <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1.25rem; margin-bottom: 0.5rem;">
-          3.2. Connection Pool Sizing Formula (Preventing Socket Exhaustion)
+          3.2. Connection Pool Sizing Formula (Preventing Socket running out)
         </h3>
         <p style="font-size: 0.9rem; color: #475569; margin-bottom: 0.75rem;">
           During auto-scaling events, unbounded driver pools will overwhelm database socket limits. We sized pools strictly with this mathematical formula:
@@ -1950,9 +1941,9 @@ tr:hover td {
           Total DB Connections = &sum; (Max Pods of Service_i &times; maxPoolSize_i)
         </div>
         <ul style="color: #334155; font-size: 0.88rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
-          <li><strong>Call Orchestrator (Max 50 Pods):</strong> <code>maxPoolSize = 25</code> &rarr; $50 	imes 25 = 1,250$ connections max.</li>
+          <li><strong>Call Coordinator (Max 50 Pods):</strong> <code>maxPoolSize = 25</code> &rarr; $50 	imes 25 = 1,250$ connections max.</li>
           <li><strong>Python Analytics (Max 20 Pods):</strong> <code>maxPoolSize = 15</code> &rarr; $20 	imes 15 = 300$ connections max.</li>
-          <li><strong>Ingestion Service (Max 10 Pods):</strong> <code>maxPoolSize = 5</code> &rarr; $10 	imes 5 = 50$ connections max.</li>
+          <li><strong>Intake Service (Max 10 Pods):</strong> <code>maxPoolSize = 5</code> &rarr; $10 	imes 5 = 50$ connections max.</li>
           <li><strong>Total Peak Connections:</strong> $pprox 1,600$ connections, well within the 10,000+ connection limit of MongoDB Atlas M60.</li>
         </ul>
 
@@ -1963,13 +1954,7 @@ tr:hover td {
           </div>
           <div class="spoken-content">
             <p>
-              "To keep database performance smooth under 100,000 active calls, we tuned write concerns and connection pools carefully.
-            </p>
-            <p>
-              For raw call status logs, we used <code>{ w: 1, j: false }</code> to write to primary memory, achieving over <strong>100,000 write ops per second</strong>. For critical campaign states and billing data, we enforced <code>{ w: 'majority', j: true }</code> to ensure zero data loss during failovers.
-            </p>
-            <p>
-              To prevent connection exhaustion when KEDA scales our cluster up to 50 pods, we capped the driver's <code>maxPoolSize</code> to 25 per pod. This kept total cluster connections around <strong>1,600</strong>, safely below our database limit."
+              "To keep MongoDB fast during 100,000 active calls, we split write safety rules by importance. For live call logs, fast primary writes handle over 100,000 writes per second. For campaign status and billing data, safe multi-server writes make sure nothing is lost on a failover. When KEDA scales us up to 50 worker pods, capping each pod's connection pool at 25 keeps total connections around 1,600, safely under database limits."
             </p>
           </div>
         </div>
@@ -1984,7 +1969,7 @@ tr:hover td {
         </div>
 
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
-          04. End-to-End Campaign Execution Flow (From Launch to Reconciliation)
+          04. End-to-End Campaign Execution Flow (From Launch to Daily matching)
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
           Every voice campaign progresses through 7 synchronized steps from operator launch to final financial settlement:
@@ -2009,7 +1994,7 @@ tr:hover td {
               <span class="badge badge-blue">Redis Lua ➔ Twilio REST</span>
             </div>
             <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
-              Call Orchestrators pull 500 phone numbers per batch. Before dialing, worker pods request tokens from Redis via Lua script. Only when tokens are granted does the worker invoke Twilio's Outbound Call REST API.
+              Call Coordinators pull 500 phone numbers per batch. Before dialing, worker pods request tokens from Redis via Lua script. Only when tokens are granted does the worker invoke Twilio's Outbound Call REST API.
             </p>
           </div>
 
@@ -2025,21 +2010,21 @@ tr:hover td {
 
           <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #d97706; border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 4: Fast Ingestion &amp; Idempotent State Transitions</span>
+              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 4: Fast Intake &amp; Duplicate-safe State Transitions</span>
               <span class="badge badge-amber">&lt;10ms Ingest ➔ Redis Redlock</span>
             </div>
             <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
-              Twilio sends status callbacks (<code>ringing</code>, <code>in-progress</code>, <code>completed</code>). Ingestion returns 200 OK in &lt;10ms. The Orchestrator acquires a Redis lock on <code>CallSid</code> and advances the call state machine.
+              Twilio sends status callbacks (<code>ringing</code>, <code>in-progress</code>, <code>completed</code>). Intake returns 200 OK in &lt;10ms. The Coordinator acquires a Redis lock on <code>CallSid</code> and advances the call state machine.
             </p>
           </div>
 
           <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #4f46e5; border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 5: Live Telemetry with Client Debouncing</span>
+              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 5: Live Monitoring with Client Debouncing</span>
               <span class="badge badge-indigo">WebSockets ➔ 500ms Buffer</span>
             </div>
             <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
-              State events publish to Redis Pub/Sub. The Telemetry Service forwards metrics over WebSockets to the AngularJS dashboard. Client-side 500ms debouncing prevents browser DOM freezing during peak call spikes.
+              State events publish to Redis Pub/Sub. The Monitoring Service forwards metrics over WebSockets to the AngularJS dashboard. Client-side 500ms debouncing prevents browser DOM freezing during peak call spikes.
             </p>
           </div>
 
@@ -2055,11 +2040,11 @@ tr:hover td {
 
           <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #059669; border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 7: Billing Reconciliation &amp; Campaign Report</span>
+              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 7: Billing Daily matching &amp; Campaign Report</span>
               <span class="badge badge-emerald">Telco Audit ➔ ROI Export</span>
             </div>
             <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
-              At campaign conclusion, the system reconciles billable call minutes with telco rate tables, detects discrepancies, and generates comprehensive ROI reports for business stakeholders.
+              At campaign conclusion, the system reconciles billable call minutes with telco rate tables, detects discrepancies, and generates complete ROI reports for business stakeholders.
             </p>
           </div>
 
@@ -2071,14 +2056,14 @@ tr:hover td {
         <div class="badge-row">
           <span class="badge badge-purple">SECTION 05</span>
           <span class="badge badge-blue">ZERO-TRUST SECURITY</span>
-          <span class="badge badge-emerald">CONTEXT PROPAGATION</span>
+          <span class="badge badge-emerald">CONTEXT Forwarding</span>
         </div>
 
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
-          05. Security Architecture, Context Propagation &amp; Service Mesh
+          05. Security Architecture, Context Forwarding &amp; Service Mesh
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          Multi-tenant telephony platforms require strict security isolation. Here is how we enforced zero-trust security and seamless context propagation across services:
+          Multi-tenant phone calling platforms require strict security isolation. Here is how we enforced zero-trust security and seamless context forwarding across services:
         </p>
 
         <ul style="color: #334155; font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
@@ -2139,15 +2124,15 @@ tr:hover td {
       <section id="section-7" class="section-card">
         <div class="badge-row">
           <span class="badge badge-purple">SECTION 07</span>
-          <span class="badge badge-blue">RESILIENCY ENGINEERING</span>
+          <span class="badge badge-blue">Reliability ENGINEERING</span>
           <span class="badge badge-emerald">FAULT TOLERANCE</span>
         </div>
 
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
-          07. Advanced Resiliency Patterns: 3-Tier RabbitMQ DLX, Jitter &amp; Circuit Breakers
+          07. Advanced Reliability Patterns: 3-Tier RabbitMQ DLX, Jitter &amp; Circuit Breakers
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          Telephony systems deal with unreliable public networks and telco carrier timeouts. We implemented layered resiliency patterns to prevent cascading failures:
+          Phone calling systems deal with unreliable public networks and telco carrier timeouts. We implemented layered reliability patterns to prevent cascading failures:
         </p>
 
         <!-- DLX Diagram -->
@@ -2198,7 +2183,7 @@ tr:hover td {
           7.1. Why 3-Tier DLX Instead of Immediate Re-queueing?
         </h3>
         <p style="font-size: 0.9rem; color: #334155; line-height: 1.7; margin-bottom: 1.25rem;">
-          Continuous <code>nack(requeue=true)</code> is a deadly antipattern. If an external telco API goes down, re-queued messages immediately hit the worker again, causing <strong>100% CPU burn loops</strong> and log explosion. Our 3-tier DLX queues let messages sit dormant during their TTL, giving downstream dependencies time to heal.
+          Continuous <code>nack(requeue=true)</code> is a deadly antipattern. If an external telco API goes down, re-queued messages immediately hit the worker again, causing <strong>100% CPU burn loops</strong> and log explosion. Our 3-tier DLX queues let messages sit dormant during their TTL, giving later dependencies time to heal.
         </p>
 
         <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1rem; margin-bottom: 0.5rem;">
@@ -2223,20 +2208,11 @@ tr:hover td {
         <!-- 🎙️ Spoken Script for Section 7 -->
         <div class="spoken-script">
           <div class="spoken-header">
-            <span>🎙️ Spoken Script, Explaining Resiliency Patterns in Interviews</span>
+            <span>🎙️ Spoken Script, Explaining Reliability Patterns in Interviews</span>
           </div>
           <div class="spoken-content">
             <p>
-              "To prevent cascading outages when external telco carriers fail, we implemented three resiliency layers:
-            </p>
-            <p>
-              <strong>First, a 3-tier RabbitMQ Dead Letter Exchange:</strong> Rather than using continuous re-queueing, failed messages route to 10-second and 60-second TTL delay queues. This gives external APIs time to recover without burning worker CPU cycles. Persistent poison pills land in a dedicated DLQ for inspection.
-            </p>
-            <p>
-              <strong>Second, Exponential Backoff with Full Jitter:</strong> We randomize retry intervals to prevent the thundering herd problem.
-            </p>
-            <p>
-              <strong>Third, Circuit Breakers:</strong> If Twilio errors exceed 50% over 10 seconds, our Opossum circuit breaker trips open, failing fast and alerting on-call engineers immediately."
+              "To stop phone carrier hiccups from breaking our system, we added three protections. First, instead of retrying failed calls right away and burning CPU, RabbitMQ routes them to 10-second and 60-second delay queues, and puts repeated errors into a manual check queue. Second, adding small random delays spreads out retries so we don't flood carriers at once. Third, if Twilio errors cross 50 percent over 10 seconds, an Opossum Circuit Breaker pauses calls right away and alerts the team."
             </p>
           </div>
         </div>
@@ -2246,12 +2222,12 @@ tr:hover td {
       <section id="section-8" class="section-card">
         <div class="badge-row">
           <span class="badge badge-purple">SECTION 08</span>
-          <span class="badge badge-blue">OBSERVABILITY &amp; APM</span>
+          <span class="badge badge-blue">Monitoring &amp; APM</span>
           <span class="badge badge-emerald">INCIDENT TRIAGE</span>
         </div>
 
         <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
-          08. Full Observability &amp; Incident Triage Playbook
+          08. Full Monitoring &amp; Incident Triage Playbook
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
           When an incident hits in production, Senior and Staff Engineers follow a structured, top-down investigation playbook:
@@ -2263,7 +2239,7 @@ tr:hover td {
               1. Datadog APM Flame Graphs
             </h4>
             <p style="font-size: 0.85rem; color: #475569; line-height: 1.6;">
-              When p99 latency spikes, we look up the Trace ID in Datadog. The <strong>Flame Graph</strong> visually shows whether the delay is in the NGINX Ingress, Node.js event loop, Python gRPC processing, or MongoDB WiredTiger write lock contention.
+              When p99 latency spikes, we look up the Trace ID in Datadog. The <strong>Flame Graph</strong> visually shows whether the delay is in the NGINX Ingress, Node.js event loop, Python gRPC processing, or MongoDB WiredTiger write lock wait queues.
             </p>
           </div>
 
@@ -2312,8 +2288,8 @@ tr:hover td {
           </div>
           <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
             <p><strong>Situation:</strong> During a nationwide financial notification campaign, Twilio delivered over 10,000 status callbacks per second. Our initial gateway attempted to update call records directly in MongoDB, causing disk write queues to spike and webhook response latency to climb past 5 seconds. Twilio interpreted this as a server failure and triggered aggressive retries, threatening a complete gateway collapse.</p>
-            <p><strong>Task:</strong> I was tasked with decoupling webhook ingestion from database persistence to bring response times under 50ms and remove retry storms.</p>
-            <p><strong>Action:</strong> I re-architected the ingestion layer into a lightweight Node.js gateway that only verifies the HMAC signature, serializes the raw event to a RabbitMQ queue, and returns <code>200 OK</code> immediately. I pushed all database persistence downstream to decoupled worker pods.</p>
+            <p><strong>Task:</strong> I was tasked with separating webhook intake from database persistence to bring response times under 50ms and remove retry storms.</p>
+            <p><strong>Action:</strong> I re-architected the intake layer into a lightweight Node.js gateway that only verifies the HMAC signature, serializes the raw event to a RabbitMQ queue, and returns <code>200 OK</code> immediately. I pushed all database persistence later to separated worker pods.</p>
             <p><strong>Result:</strong> Webhook response times dropped from <strong>5,000ms to under 8ms</strong>. Twilio retries dropped to zero, and the system ingested 100% of callback events with zero dropped calls.</p>
           </div>
         </div>
@@ -2322,9 +2298,9 @@ tr:hover td {
         <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
             <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0;">
-              ⚖️ STAR Case 2: Eliminating Telco Rate Violations via Distributed Token Bucket
+              ⚖️ STAR Case 2: Stopping Telco Rate Violations via Distributed Token Bucket
             </h3>
-            <span class="badge badge-emerald">High Concurrency</span>
+            <span class="badge badge-emerald">High Parallel traffic</span>
           </div>
           <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
             <p><strong>Situation:</strong> Japanese telecom regulations impose strict limits on outbound Calls Per Second (CPS). Exceeding 100 CPS triggers automatic account suspension. With 50 worker pods dialing concurrently, in-memory rate limiters allowed bursts to exceed the quota, risking a critical enterprise account ban.</p>
@@ -2344,9 +2320,9 @@ tr:hover td {
           </div>
           <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
             <p><strong>Situation:</strong> Over public cellular networks, Twilio status callbacks occasionally arrive out of chronological order (for example, <code>completed</code> arriving milliseconds before <code>in-progress</code> due to network routing). Worker pods processing these simultaneously caused race conditions, overwriting final call states with intermediate states.</p>
-            <p><strong>Task:</strong> Prevent out-of-order state corruption without degrading worker concurrency.</p>
+            <p><strong>Task:</strong> Prevent out-of-order state corruption without degrading worker parallel traffic.</p>
             <p><strong>Action:</strong> I implemented a dual safeguard: (1) Workers acquire a <strong>Redis Redlock</strong> on the unique <code>CallSid</code> before updating state, and (2) The call state machine enforces monotonic transitions, rejecting backward transitions if the call is already marked completed.</p>
-            <p><strong>Result:</strong> Eliminated 100% of call state corruption, ensuring perfectly accurate billing duration records.</p>
+            <p><strong>Result:</strong> Stopped 100% of call state corruption, ensuring perfectly accurate billing duration records.</p>
           </div>
         </div>
 
@@ -2470,14 +2446,14 @@ tr:hover td {
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
                 <p>
-                  "We separate webhook ingestion from webhook processing completely.
+                  "We separate webhook intake from webhook processing completely.
                 </p>
                 <p>
-                  Our <strong>Webhook Ingestion Service</strong> is a lightweight Node.js gateway that does only two fast tasks:
+                  Our <strong>Webhook Intake Service</strong> is a lightweight Node.js gateway that does only two fast tasks:
                   1. Validates the HMAC-SHA1 signature in <code>X-Twilio-Signature</code> in under 1ms.
                   2. Serializes the raw event and pushes it straight to a high-throughput RabbitMQ queue.
                   <br>
-                  It responds with <code>200 OK</code> in <strong>under 10 milliseconds</strong>. All database writes, state machine transitions, and billing calculations are performed asynchronously by decoupled background workers."
+                  It responds with <code>200 OK</code> in <strong>under 10 milliseconds</strong>. All database writes, state machine transitions, and billing calculations are performed in the background by separated background workers."
                 </p>
               </div>
             </div>
@@ -2570,7 +2546,7 @@ tr:hover td {
                 <span class="qa-num-badge">Q07</span>
                 <div>
                   <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
-                    How did you tune MongoDB connection pooling to prevent socket exhaustion?
+                    How did you tune MongoDB connection pooling to prevent socket running out?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Leaving maxPoolSize at default (100) across 50 pods.</div>
                 </div>
@@ -2585,7 +2561,7 @@ tr:hover td {
                 <p>
                   We applied the connection sizing formula:
                   <br>
-                  <code>maxPoolSize = 25</code> for Call Orchestrators ($50 	imes 25 = 1,250$), <code>maxPoolSize = 15</code> for Analytics ($20 	imes 15 = 300$), and <code>maxPoolSize = 5</code> for Ingestion ($10 	imes 5 = 50$). Total peak connections capped at <strong>~1,600</strong>, ensuring zero socket exhaustion."
+                  <code>maxPoolSize = 25</code> for Call Coordinators ($50 	imes 25 = 1,250$), <code>maxPoolSize = 15</code> for Analytics ($20 	imes 15 = 300$), and <code>maxPoolSize = 5</code> for Intake ($10 	imes 5 = 50$). Total peak connections capped at <strong>~1,600</strong>, ensuring zero socket running out."
                 </p>
               </div>
             </div>
@@ -2638,7 +2614,7 @@ tr:hover td {
                   "CPU and RAM metrics are trailing indicators; when a campaign starts dialing 100,000 numbers, CPU takes several minutes to climb, by which time queues are choked.
                 </p>
                 <p>
-                  <strong>KEDA (Kubernetes Event-driven Autoscaling)</strong> monitors RabbitMQ queue depth directly. When pending messages exceed 1,000, KEDA triggers HPA to scale pods from <strong>5 to 50 within seconds</strong>. This preemptive scaling eliminates queue backlogs before performance degrades."
+                  <strong>KEDA (Kubernetes Event-driven Autoscaling)</strong> monitors RabbitMQ queue depth directly. When pending messages exceed 1,000, KEDA triggers HPA to scale pods from <strong>5 to 50 within seconds</strong>. This preemptive scaling stops queue backlogs before performance degrades."
                 </p>
               </div>
             </div>
@@ -2667,7 +2643,7 @@ tr:hover td {
                   <br>
                   • <strong>Tier 2:</strong> If it fails again, it routes to <code>call.retry.60s</code> with TTL=60,000ms for a longer recovery window.
                   <br>
-                  • <strong>Tier 3:</strong> If retries exhaust, it moves to <code>call.poison.dlq</code>. An alert fires, and engineers inspect the message without worker CPU burn."
+                  • <strong>Tier 3:</strong> If retries use up, it moves to <code>call.poison.dlq</code>. An alert fires, and engineers inspect the message without worker CPU burn."
                 </p>
               </div>
             </div>
@@ -2690,7 +2666,7 @@ tr:hover td {
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
                 <p>
-                  "Plain exponential backoff (e.g. 2s, 4s, 8s) spaces retries, but if 1,000 calls fail at the same moment, all 1,000 retry simultaneously at the 2-second mark, hammering the recovering downstream service.
+                  "Plain exponential backoff (e.g. 2s, 4s, 8s) spaces retries, but if 1,000 calls fail at the same moment, all 1,000 retry simultaneously at the 2-second mark, hammering the recovering later service.
                 </p>
                 <p>
                   <strong>Full Jitter</strong> applies a random multiplier: <code>random(0, min(Max, Base * 2^attempt))</code>. This completely smooths out the retry wave across the entire time window, removing traffic spikes."
@@ -2771,7 +2747,7 @@ tr:hover td {
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
                 <p>
-                  "We use <strong>Context Propagation via Async Storage</strong>:
+                  "We use <strong>Context Forwarding via Async Storage</strong>:
                   <br>
                   • In Node.js, we use <code>AsyncLocalStorage</code>; in Python, we use <code>contextvars</code> to hold tenant metadata and W3C <code>traceparent</code> IDs.
                   <br>
@@ -2863,7 +2839,7 @@ tr:hover td {
                   "If 5,000 WebSocket events arrive every second, triggering Angular's digest cycle on each event freezes the browser.
                 </p>
                 <p>
-                  We solved this with <strong>Client-Side Buffering &amp; 500ms Throttling</strong>:
+                  We solved this with <strong>Client-Side Buffering &amp; 500ms Rate limits</strong>:
                   <br>
                   Incoming WebSocket metric updates are pushed into an in-memory client buffer. A throttled timer flushes and updates the AngularJS UI only once every 500 milliseconds, keeping browser CPU low and the dashboard silky smooth."
                 </p>
@@ -2890,7 +2866,7 @@ tr:hover td {
                 <p>
                   "I follow a top-down incident triage protocol:
                   <br>
-                  1. <strong>Datadog APM Flame Graphs:</strong> Inspect traces with elevated p99 latency to identify whether the bottleneck is NGINX Ingress, RabbitMQ queuing delay, or MongoDB lock contention.
+                  1. <strong>Datadog APM Flame Graphs:</strong> Inspect traces with elevated p99 latency to identify whether the slowdown is NGINX Ingress, RabbitMQ queuing delay, or MongoDB lock wait queues.
                   <br>
                   2. <strong>Trace-Log Correlation:</strong> Jump directly from the failing trace to correlated container logs via injected <code>trace_id</code>.
                   <br>
@@ -2945,9 +2921,9 @@ tr:hover td {
                 <p>
                   "While our architecture handled 100,000 CCU flawlessly, there are two enhancements I would implement today:
                   <br>
-                  1. <strong>Apache Kafka for Analytics Ingestion:</strong> While RabbitMQ is ideal for worker task distribution, streaming raw call event history into an Apache Kafka topic would allow long-term analytics and ML voice model training without loading MongoDB.
+                  1. <strong>Apache Kafka for Analytics Intake:</strong> While RabbitMQ is ideal for worker task distribution, streaming raw call event history into an Apache Kafka topic would allow long-term analytics and ML voice model training without loading MongoDB.
                   <br>
-                  2. <strong>eBPF-based Networking (Cilium):</strong> Replacing traditional iptables and standard kube-proxy with Cilium eBPF would further accelerate pod-to-pod network throughput and provide kernel-level observability for microsecond latency tracking."
+                  2. <strong>eBPF-based Networking (Cilium):</strong> Replacing traditional iptables and standard kube-proxy with Cilium eBPF would further accelerate pod-to-pod network throughput and provide kernel-level monitoring for microsecond latency tracking."
                 </p>
               </div>
             </div>
@@ -2968,7 +2944,7 @@ tr:hover td {
           The 5-Pillar Closing Architect Pitch (Bản Tuyên Ngôn Khép Lại Phỏng Vấn)
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          When the interview ends and they ask: <em>"Do you have anything else to summarize your architectural approach?"</em>, deliver this 5-pillar wrap-up:
+          When the interview ends and they ask: <em>"Do you have anything else to summarize your design approach?"</em>, deliver this 5-pillar wrap-up:
         </p>
 
         <div class="spoken-script">
@@ -2977,13 +2953,7 @@ tr:hover td {
           </div>
           <div class="spoken-content">
             <p>
-              "To wrap up on S4 Campaign, the core reason this system succeeded was architectural decoupling under strict constraints.
-            </p>
-            <p>
-              When you're dealing with external telecommunications carriers, you can't control when they slow down or send traffic bursts. By putting a 10ms RabbitMQ ingestion buffer at the edge, enforcing carrier CPS quotas through atomic Redis Lua scripts, and using a 3-tier dead-letter retry strategy, we made sure downstream carrier hiccups never turned into internal outages.
-            </p>
-            <p>
-              It kept the system rock solid under 100,000 active calls while keeping our cloud storage costs down by 75% with automated Glacier archiving."
+              "To wrap up S4 Campaign, separating intake from carrier slowdowns is what kept it steady. You can't control when phone companies lag or send traffic spikes. Putting a 10-millisecond RabbitMQ buffer at the front, enforcing carrier call limits in Redis, and using three-step wait queues meant carrier hiccups never crashed our servers. The platform stayed steady at 100,000 calls while S3 Glacier rules cut storage bills by 75 percent."
             </p>
           </div>
         </div>
@@ -2993,7 +2963,7 @@ tr:hover td {
       <!-- Page Footer -->
       <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-light); text-align: center; color: var(--text-muted); font-size: 0.85rem;">
         <p>
-          <strong>S4 Campaign &bull; Distributed Telephony &amp; Real-Time Voice Platform Architecture</strong>
+          <strong>S4 Campaign &bull; Distributed Phone calling &amp; Real-Time Voice Platform Architecture</strong>
         </p>
         <p style="margin-top: 0.35rem;">
           Designed &amp; Maintained by <strong>Trần Văn Thành Công</strong> &bull; Senior / Staff Fullstack &amp; Cloud Architect

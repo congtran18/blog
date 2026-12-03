@@ -830,7 +830,7 @@ tr:hover td {
         </a>
         <a href="#sec-07" class="toc-link">
           <span class="toc-num">07</span>
-          <span class="lang-en">Database: WiredTiger Concurrency</span>
+          <span class="lang-en">Database: WiredTiger Parallel traffic</span>
           <span class="lang-vi">Tối ưu CSDL: Xử lý 128 Tickets</span>
         </a>
         <a href="#sec-08" class="toc-link">
@@ -840,7 +840,7 @@ tr:hover td {
         </a>
         <a href="#sec-09" class="toc-link">
           <span class="toc-num">09</span>
-          <span class="lang-en">SRE Resiliency & Bulkheads</span>
+          <span class="lang-en">SRE Reliability & Bulkheads</span>
           <span class="lang-vi">Vách ngăn Bulkhead chống chìm tàu</span>
         </a>
         <a href="#sec-10" class="toc-link">
@@ -1030,7 +1030,7 @@ tr:hover td {
         <!-- CORE PROJECT IDENTITY & ELEVATOR PITCH -->
         <div class="mental-anchor-box" style="margin-bottom: 1.25rem;">
           <span class="lang-en">
-            🎯 <strong>The Business Context (Why We Built This):</strong> In ocean shipping across 14 countries, customers pay large business invoices rather than small retail carts. Under the old offline process, customers wired money manually and emailed PDF tax receipts, leaving accountants two to three days of hand checks while cargo waited at port gates. Our goal was to connect customers directly to local partner banks, saving millions of dollars a year in card fees, and automate the whole flow down to about a minute.
+            🎯 <strong>The Business Context (Why We Built This):</strong> In ocean shipping across 14 countries, customers pay large business invoices rather than small retail carts. Before we built this, customers wired money by hand and emailed PDF tax receipts, leaving accountants two to three days of hand checks while cargo waited at port gates. Our goal was to connect customers directly to local partner banks, saving millions of dollars a year in card fees, and automate the whole flow down to about a minute.
           </span>
           <span class="lang-vi">
             🎯 <strong>Bối cảnh thực tế &amp; Mục tiêu dự án:</strong> Ở mảng vận tải biển trên 14 quốc gia, khách thanh toán các hóa đơn doanh nghiệp giá trị lớn chứ không phải giỏ hàng nhỏ. Quy trình cũ phải chuyển khoản tay rồi gửi ảnh biên lai thuế cho kế toán kiểm tra 2–3 ngày khiến container nằm chờ ở cảng. Hệ thống mới nối thẳng vào ngân hàng nội địa (tiết kiệm hàng triệu USD phí mỗi năm) và tự động hóa từ lúc thanh toán đến khi mở cổng cảng trong chưa đầy 60 giây.
@@ -1186,7 +1186,7 @@ Physical Cargo & Container Released in < 60s! (Instant e-D/O QR)"]
           <span class="lang-en">
             🧠 <strong>Core Mental Anchor (Interview Formula):</strong> Remember the 4 horizontal layers: 
             <strong>1. Edge (APISIX 0.02ms) ➔ 2. Ingest (Go Broker 4.2ms + Redis Lock) ➔ 3. Process (Temporal + AI FinOps 258ms) ➔ 4. Settle (SAP FI-AR + Port TOS &lt; 60s)</strong>. 
-            Downstream failures never block incoming payments; clear boundaries ensure a failure in one service never brings down the rest of the system.
+            Later failures never block incoming payments; clear boundaries ensure a failure in one service never brings down the rest of the system.
           </span>
           <span class="lang-vi">
             🧠 <strong>Mẹo ghi nhớ 4 khối (Mental Anchor):</strong><br>
@@ -1343,7 +1343,7 @@ sequenceDiagram
               <p class="lang-en" style="margin-bottom: 0.5rem; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
                 <strong>• Where to Where:</strong> Bank Server ➔ APISIX ➔ Go Payment Receiver ➔ Redis Mutex.<br>
                 <strong>• Exact Job:</strong> The bank sends an HTTP POST webhook proving payment received. Go verifies the bank's RSA-2048 cryptographic signature across multi-core goroutines in 0.8ms, then executes an atomic <code>MSETNX</code> lock in Redis (TTL 15 minutes) across all invoices. It immediately returns <code>HTTP 200 OK</code> to the bank in exactly 4.2ms and hands off the transaction to Temporal.<br>
-                <strong>• Interview Key Point:</strong> Compiled Go eliminates Node.js event-loop CPU freezing during traffic bursts. Returning 200 OK in 4.2ms stops the bank from spamming duplicate retries, while the Redis lock guarantees zero double-charging.
+                <strong>• Interview Key Point:</strong> Compiled Go stops Node.js event-loop CPU freezing during traffic bursts. Returning 200 OK in 4.2ms stops the bank from spamming duplicate retries, while the Redis lock guarantees zero double-charging.
               </p>
               <p class="lang-vi" style="margin-bottom: 0.5rem; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
                 <strong>• Đi từ đâu tới đâu:</strong> Server ngân hàng ➔ APISIX ➔ Bộ đón tin Go Payment Receiver ➔ Bộ nhớ Redis Mutex.<br>
@@ -1356,13 +1356,13 @@ sequenceDiagram
             <div style="border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent-amber); background: var(--bg-surface); padding: 1.25rem; border-radius: 8px;">
               <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
                 <span style="font-weight: 700; color: var(--accent-amber); font-size: 0.95rem;">
-                  <span class="lang-en">LEG 4: Temporal Workflow ➔ AI FinOps Pipeline (Workflow Orchestration & Tax Extraction)</span>
+                  <span class="lang-en">LEG 4: Temporal Workflow ➔ AI FinOps Pipeline (Workflow Coordination & Tax Extraction)</span>
                   <span class="lang-vi">CHẶNG 4: Nhạc trưởng Temporal ➔ Trợ lý AI FinOps (Điều phối tiến trình & Đọc chứng từ thuế)</span>
                 </span>
                 <span class="badge" style="background: rgba(217, 119, 6, 0.1); color: var(--accent-amber); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">258ms</span>
               </div>
               <p class="lang-en" style="margin-bottom: 0.5rem; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
-                <strong>• Where to Where:</strong> Temporal Saga Orchestrator ➔ AI FinOps Engine (OpenCV + Gemini Flash + Redis Vector).<br>
+                <strong>• Where to Where:</strong> Temporal Saga Coordinator ➔ AI FinOps Engine (OpenCV + Gemini Flash + Redis Vector).<br>
                 <strong>• Exact Job:</strong> Temporal takes ownership of the workflow. If the customer attached scanned withholding tax (WHT) certificates, Temporal activates the AI pipeline: C++ OpenCV straightens tilted scans in 18ms; Gemini 1.5 Flash extracts tax numbers and amounts in 258ms; Redis Vector matches localized fee descriptions to standard SAP accounting codes in 1.2ms. Hard mathematical checks verify the totals before proceeding.<br>
                 <strong>• Interview Key Point:</strong> Temporal provides Durable Execution (pod crashes resume from the exact line without data loss). Prompt caching on Vertex AI RAM cuts AI costs by 77%, achieving 98.4% automated clearing with zero manual data entry.
               </p>
@@ -1434,7 +1434,7 @@ sequenceDiagram
               First, the forwarder opens our <strong>Web Portal</strong> and clicks [Pay Now]. The request hits our <strong>APISIX Gateway</strong>, which checks their security token in memory in <strong>0.02ms</strong>.<br><br>
               Second, APISIX calls domestic bank rails to generate a <strong>Dynamic QR code</strong>. The customer scans it with their mobile banking app, transferring funds directly into our corporate bank account in 3 seconds.<br><br>
               Third, the bank fires a webhook. Our compiled <strong>Go Broker</strong> verifies the cryptographic signature in 0.8ms, locks all invoice IDs on <strong>Redis</strong> to completely prevent double payment, and sends a 200 OK back to the bank in exactly <strong>4.2ms</strong> before handing off to Temporal.<br><br>
-              Fourth, <strong>Temporal</strong> takes command as our workflow orchestrator. If the customer attached scanned tax documents, our <strong>AI FinOps pipeline</strong> cleans the image with OpenCV in 18ms and extracts tax lines using Gemini Flash in <strong>258ms</strong>.<br><br>
+              Fourth, <strong>Temporal</strong> takes command as our workflow coordinator. If the customer attached scanned tax documents, our <strong>AI FinOps pipeline</strong> cleans the image with OpenCV in 18ms and extracts tax lines using Gemini Flash in <strong>258ms</strong>.<br><br>
               Fifth, Temporal calls <strong>SAP S/4HANA</strong> via RFC to clear the accounts receivable debt on the general ledger and receives an official accounting document number.<br><br>
               Finally, Temporal signals the <strong>Port Terminal System (TOS)</strong> to generate an Electronic Delivery Order (e-D/O), and our notification service texts the QR release pass to the truck driver's phone. The driver scans it at the gate barrier, the crane loads the container, and the truck rolls out.<br><br>
               And if the port system fails, Temporal automatically executes a 5-step Saga rollback, refunding customer funds and reversing the SAP entry in under 3 minutes.'"
@@ -1717,7 +1717,7 @@ sequenceDiagram
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Why Do We Need It? What Happens Without It?</strong><br>
-                  • <em>If using international card aggregators (Stripe, Visa, PayPal):</em> They charge <strong>2.8% to 3.0%</strong>. On a $50,000 container shipment, that single payment fee costs <strong>$1,450 USD!</strong> Across billions in maritime volume, percentage fees bleed tens of millions of dollars annually. Furthermore, aggregators freeze a 10% rolling reserve for 90 days.<br>
+                  • <em>If using international card aggregators (Stripe, Visa, PayPal):</em> They charge <strong>2.8% to 3.0%</strong>. On a $50,000 container shipment, that single payment fee costs <strong>$1,450 USD!</strong> Across billions in maritime volume, percentage fees bleed tens of millions of dollars annually. Also, aggregators freeze a 10% rolling reserve for 90 days.<br>
                   • <em>With Direct Bank Rails:</em> Fees drop to a <strong>flat 10 cents ($0.10) per payment</strong>. This saves ONE over <strong>$25M USD every year</strong>, deposits money into corporate accounts in seconds, and requires zero rolling reserves.
                 </p>
                 <div style="background: rgba(37, 99, 235, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid var(--accent-blue);">
@@ -2031,7 +2031,7 @@ sequenceDiagram
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Why Only 2 Collections While Other Payment Apps Have 40+ Tables?</strong><br>
                   • Consumer apps like Stripe or MoMo need 40+ tables because they act as both the wallet and the bank (managing KYC, wallet balances, reward points, merchant accounts, and ledgers).<br>
-                  • Our platform is NOT the bank and NOT the ERP, SAP already owns all master data. Keeping only 2 collections gives us sub-2ms query speed, requires zero complex SQL joins, and completely eliminates any risk of data drifting out of sync with SAP.
+                  • Our platform is NOT the bank and NOT the ERP, SAP already owns all master data. Keeping only 2 collections gives us sub-2ms query speed, requires zero complex SQL joins, and completely stops any risk of data drifting out of sync with SAP.
                 </p>
                 <div style="background: rgba(16, 185, 129, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid #10b981;">
                   🎙️ <strong>Interview Pitch (Basic English):</strong> "MongoDB is our Handheld POS Card Machine. Because SAP owns all master data, we only need 2 collections (the Bill and the Swipe Log), giving us sub-2ms speed with zero data drift."
@@ -2190,11 +2190,11 @@ sequenceDiagram
         <!-- ========================================================================= -->
         <div class="subsection-title" style="margin-top: 2.5rem;">
           <span>🌟</span>
-          <span class="lang-en">THE 10 MASTER ARCHITECTURAL DIMENSIONS: THE COMPLETE SYSTEM PLAYBOOK</span>
+          <span class="lang-en">THE 10 MASTER Design DIMENSIONS: THE COMPLETE SYSTEM PLAYBOOK</span>
           <span class="lang-vi">10 TRỤ CỘT KIẾN TRÚC TỔNG THỂ: BẢN THIẾT KẾ TOÀN DIỆN TỪ A ĐẾN Z</span>
         </div>
         <p class="lang-en" style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
-          To ace Principal and Staff System Design interviews, you must see the system from every angle: its core business purpose, high-ticket invoice math, multi-country controls, fault tolerance, and real-world failure modes. Here is the complete 10-dimension architectural playbook, explained in <strong>plain basic English</strong> and natural real-world analogies:
+          To ace Principal and Staff System Design interviews, you must see the system from every angle: its core business purpose, high-ticket invoice math, multi-country controls, fault tolerance, and real-world failure modes. Here is the complete 10-dimension design playbook, explained in <strong>plain basic English</strong> and natural real-world analogies:
         </p>
         <p class="lang-vi" style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">
           Để vượt qua vòng phỏng vấn Principal và Staff System Design xuất sắc nhất, bạn cần nắm trọn vẹn hệ thống từ mọi góc độ: bài toán kinh tế, cách tính tiền hóa đơn, cơ chế kiểm soát 14 quốc gia, khả năng chịu tải và cách xử lý từng rủi ro thực tế. Dưới đây là 10 trụ cột kiến trúc toàn cảnh, giải thích bằng <strong>từ ngữ đời thường, tiếng Anh cơ bản và hình tượng thực tế</strong>:
@@ -2406,7 +2406,7 @@ sequenceDiagram
             <div style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
               <div class="lang-en">
                 <p style="margin-bottom: 0.6rem;">
-                  Interviewers frequently ask: <em>"Why can't you just install an off-the-shelf payment gateway like Stripe or ShopeePay?"</em>. The fundamental architectural differences are:
+                  Interviewers frequently ask: <em>"Why can't you just install an off-the-shelf payment gateway like Stripe or ShopeePay?"</em>. The fundamental design differences are:
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>1. No Wallet Balances (Zero Stored Funds):</strong> Consumer wallets manage user KYC profiles, stored cash balances, linked cards, and merchant accounts across 40+ database tables. Our platform stores zero wallet balances, money transfers directly into ONE's corporate bank accounts in seconds.
@@ -2465,7 +2465,7 @@ sequenceDiagram
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>How the Architecture Controls It Without Spaghetti Code:</strong><br>
-                  1. <em>Strategy Pattern + Factory Registry:</em> Each nation is encapsulated in an isolated <code>CountryStrategy</code> class implementing a strict interface (<code>generatePaymentQR()</code>, <code>verifyWebhook()</code>, <code>extractTaxRules()</code>, <code>callPortTOS()</code>). Adding country #15 requires creating one new strategy file with zero edits to core orchestration code.<br>
+                  1. <em>Strategy Pattern + Factory Registry:</em> Each nation is encapsulated in an isolated <code>CountryStrategy</code> class implementing a strict interface (<code>generatePaymentQR()</code>, <code>verifyWebhook()</code>, <code>extractTaxRules()</code>, <code>callPortTOS()</code>). Adding country #15 requires creating one new strategy file with zero edits to core coordination code.<br>
                   2. <em>Two-Tier Dynamic CMS on Redis:</em> Non-breaking business parameters (bank logos, payment cutoff windows, currency masks) are stored in Redis. Local country teams update them via a live CMS dashboard, taking effect in real-time with zero code redeployments.
                 </p>
               </div>
@@ -2495,18 +2495,18 @@ sequenceDiagram
                 <span class="lang-vi">Trụ cột 6: Hệ thống scale và chịu lỗi như thế nào? (Kiến trúc vách ngăn)</span>
               </h4>
               <span class="badge" style="background: rgba(220, 38, 38, 0.1); color: var(--accent-red); padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;">
-                <span class="lang-en">Resiliency Engine</span>
+                <span class="lang-en">Reliability Engine</span>
                 <span class="lang-vi">Chịu tải & Cách ly lỗi</span>
               </span>
             </div>
             <div style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
               <div class="lang-en">
                 <p style="margin-bottom: 0.6rem;">
-                  The platform is built on the principle of <strong>Blast Radius Containment</strong>: a failure in any downstream system must never crash upstream checkout.
+                  The platform is built on the principle of <strong>Blast Radius Containment</strong>: a failure in any later system must never crash incoming checkout.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>• Stateless Autoscaling at Edge:</strong> APISIX and Go Brokers run stateless on GKE. In bursts, APISIX scales from 3 to 30 pods in 15 seconds without reloading workers, handling 50,000+ requests/sec per pod.<br>
-                  <strong>• Solving MongoDB WiredTiger 128 Ticket Contention:</strong> WiredTiger has a hard limit of 128 read and 128 write tickets in RAM. With 30 pods opening 100 connections, 3,000 connections flooded the database, causing 5-second query lines. Lowering <code>maxPoolSize</code> to 15 per pod kept active queries well under 128, removing queues and locking query latency to <strong>8ms flat</strong>.<br>
+                  <strong>• Solving MongoDB WiredTiger 128 Ticket Wait queues:</strong> WiredTiger has a hard limit of 128 read and 128 write tickets in RAM. With 30 pods opening 100 connections, 3,000 connections flooded the database, causing 5-second query lines. Lowering <code>maxPoolSize</code> to 15 per pod kept active queries well under 128, removing queues and locking query latency to <strong>8ms flat</strong>.<br>
                   <strong>• Watertight Bulkhead Pattern:</strong> Connection pools are split into 3 watertight buckets: 35 for checkout, 10 for finance team Excel report downloads, and 5 for health checks. A massive 500,000-row Excel export never starves live customer checkout.<br>
                   <strong>• Circuit Breaker with Passive Probing:</strong> Trips OPEN during bank outages. When cooling down, Half-Open mode allows exactly 1 real request through to probe bank recovery, avoiding synthetic traffic storms.
                 </p>
@@ -2540,7 +2540,7 @@ sequenceDiagram
             <div style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
               <div class="lang-en">
                 <p style="margin-bottom: 0.6rem;">
-                  <strong>• Multi-Zone GKE Cloud Platform:</strong> Runs on Google Cloud Platform (GCP) across 3 distinct availability zones. If one data center experiences a physical power failure, the remaining two zones absorb traffic seamlessly.
+                  <strong>• Multi-Zone GKE Cloud Platform:</strong> Runs on Google Cloud Platform (GCP) across 3 distinct availability zones. If one data center experiences a physical power failure, the remaining two zones absorb traffic smoothly.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>• ArgoCD GitOps & 2-Second Rollbacks:</strong> Infrastructure is fully declared in Git code. Updates roll out via Canary Deployment: 5% of traffic is routed to the new release; if error spikes appear in Prometheus metrics, ArgoCD rolls back to the stable revision in <strong>2 seconds flat</strong>.
@@ -2589,8 +2589,8 @@ sequenceDiagram
                 <p style="margin-bottom: 0.6rem;">
                   • <strong>Layer 1 (Edge Gateway):</strong> Validates user JWT tokens against in-memory public keys in 0.02ms, enforces IP rate limits, and strips malicious payload headers.<br>
                   • <strong>Layer 2 (Go Payment Receiver):</strong> Verifies the bank's RSA-2048 cryptographic signature against official x.509 certificates to verify that the webhook actually came from the bank.<br>
-                  • <strong>Layer 3 (Redis Mutex):</strong> Enforces an atomic <code>MSETNX</code> lock to verify idempotency and reject concurrent duplicate payment clicks.<br>
-                  • <strong>Layer 4 (AI FinOps):</strong> Enforces hard deterministic math checks (<code>Invoice Net + VAT == Total</code>) and requires vector semantic confidence &gt; 0.88 before code matching.<br>
+                  • <strong>Layer 3 (Redis Mutex):</strong> Enforces an atomic <code>MSETNX</code> lock to verify duplicate safety and reject concurrent duplicate payment clicks.<br>
+                  • <strong>Layer 4 (AI FinOps):</strong> Enforces hard exact math checks (<code>Invoice Net + VAT == Total</code>) and requires vector semantic confidence &gt; 0.88 before code matching.<br>
                   • <strong>Layer 5 (SAP S/4HANA):</strong> Verifies open receivable item balances to ensure the invoice has not already been cleared via another channel.<br>
                   • <strong>Layer 6 (Port Terminal):</strong> Validates container numbers, customs release status, and seal numbers before issuing the electronic release pass.
                 </p>
@@ -2602,7 +2602,7 @@ sequenceDiagram
                 <p style="margin-bottom: 0.6rem;">
                   • <strong>Tầng 1 (Gateway):</strong> Kiểm tra vé JWT token trong RAM (0.02ms), lọc IP và chặn request rác.<br>
                   • <strong>Tầng 2 (Bộ đón tin ngân hàng Go):</strong> Xác thực chữ ký số RSA-2048 của ngân hàng bằng chứng chỉ công khai x.509 để đảm bảo tin nhắn đúng từ ngân hàng gửi sang.<br>
-                  • <strong>Tầng 3 (Redis Mutex):</strong> Kiểm tra và chiếm khóa Idempotency Key để chặn đứng các giao dịch bấm trùng lặp.<br>
+                  • <strong>Tầng 3 (Redis Mutex):</strong> Kiểm tra và chiếm khóa unique request ID để chặn đứng các giao dịch bấm trùng lặp.<br>
                   • <strong>Tầng 4 (AI FinOps):</strong> Kiểm tra số học Banker's rounding và yêu cầu độ tương đồng vector phải trên 0.88 mới cho khớp mã kế toán.<br>
                   • <strong>Tầng 5 (SAP S/4HANA):</strong> Kiểm tra trạng thái nợ của hóa đơn (Open Items) để bảo đảm hóa đơn chưa bị gạch nợ bởi kênh khác.<br>
                   • <strong>Tầng 6 (Cảng TOS):</strong> Kiểm tra mã số container, trạng thái thông quan hải quan và số niêm chì trước khi cấp lệnh eDO.
@@ -2677,8 +2677,8 @@ sequenceDiagram
               <div class="lang-en">
                 <div style="background: rgba(2, 132, 199, 0.05); padding: 1rem 1.25rem; border-radius: 6px; font-style: italic; border-left: 3px solid #0284c7;">
                   "Our platform is the real-time bridge connecting three distinct worlds: <strong>Domestic Digital Banks ➔ Enterprise SAP ERP ➔ Physical Seaport Terminal Cranes</strong>.<br><br>
-                  We solved the high-ticket maritime payment bottleneck by connecting directly to local bank rails across 14 countries, saving <strong>$25 million USD annually</strong> in transaction fees with instant 3-second cash settlement.<br><br>
-                  With our <strong>4.2ms Go Broker</strong>, <strong>0.3ms Redis Mutex Lock</strong>, <strong>258ms AI FinOps pipeline</strong>, and <strong>Temporal Durable Execution</strong>, we compressed a 2-day manual paper trail down to <strong>about a minute end-to-end</strong>, empowering truck drivers to pick up multi-ton physical containers at the port gate in about a minute!"
+                  We solved the high-ticket maritime payment slowdown by connecting directly to local bank rails across 14 countries, saving <strong>$25 million USD annually</strong> in transaction fees with instant 3-second cash settlement.<br><br>
+                  With our <strong>4.2ms Go Broker</strong>, <strong>0.3ms Redis Mutex Lock</strong>, <strong>258ms AI FinOps pipeline</strong>, and <strong>Temporal Durable Execution</strong>, we compressed a 2-day manual paper trail down to <strong>about a minute end-to-end</strong>, helping truck drivers to pick up multi-ton physical containers at the port gate in about a minute!"
                 </div>
               </div>
               <div class="lang-vi">
@@ -2696,11 +2696,11 @@ sequenceDiagram
         <!-- 10 NON-NEGOTIABLE TRADE-OFFS TABLE -->
         <div class="subsection-title">
           <span>⚖️</span>
-          <span class="lang-en">10 Non-Negotiable Architectural Trade-Offs</span>
-          <span class="lang-vi">10 Quyết định kiến trúc đánh đổi (10 Non-Negotiable Trade-Offs)</span>
+          <span class="lang-en">10 Non-Negotiable Design pros and cons</span>
+          <span class="lang-vi">10 Quyết định kiến trúc đánh đổi (10 Non-Negotiable pros and cons)</span>
         </div>
         <p class="lang-en">
-          A Staff/Principal Engineer never says <em>"this tool is the best"</em>, but explains <strong>why a trade-off was chosen and what alternatives were rejected</strong>:
+          A Staff/Principal Engineer never says <em>"this tool is the best"</em>, but explains <strong>why a choice was chosen and what alternatives were rejected</strong>:
         </p>
         <p class="lang-vi">
           Một kỹ sư Senior/Staff không nói <em>"công nghệ này là tốt nhất"</em>, mà luôn nói <strong>tại sao tôi chọn cái này và đánh đổi cái gì</strong>. Dưới đây là bảng 10 quyết định đánh đổi then chốt:
@@ -2754,12 +2754,12 @@ sequenceDiagram
               </tr>
               <tr>
                 <td>
-                  <span class="lang-en">Saga Orchestration vs. 2PC Across ERP</span>
+                  <span class="lang-en">Saga Coordination vs. 2PC Across ERP</span>
                   <span class="lang-vi">Dùng Saga (Temporal) vs. 2PC trên SAP ERP</span>
                 </td>
                 <td>
-                  <span class="lang-en">Temporal Sagas with asynchronous compensating transactions and exponential backoff.</span>
-                  <span class="lang-vi">Temporal Saga chạy bất đồng bộ với các bước bồi hoàn tự động (Compensating Actions), chịu được mạng chập chờn xuyên quốc gia.</span>
+                  <span class="lang-en">Temporal Sagas with background undo transactions and exponential backoff.</span>
+                  <span class="lang-vi">Temporal Saga chạy bất đồng bộ với các bước bồi hoàn tự động (Undo Actions), chịu được mạng chập chờn xuyên quốc gia.</span>
                 </td>
                 <td>
                   <span class="lang-en">Distributed 2-Phase Commit (2PC): Held row-level database locks across WAN, crashing during SAP maintenance windows.</span>
@@ -2776,7 +2776,7 @@ sequenceDiagram
                   <span class="lang-vi">Redis index thuật toán HNSW trực tiếp trên RAM, trả kết quả so sánh cosine trong <strong>1.2ms</strong> không tốn I/O đĩa.</span>
                 </td>
                 <td>
-                  <span class="lang-en">pgvector / Elasticsearch: 45ms–120ms cold-start query latency, causing downstream invoice clearing backpressure.</span>
+                  <span class="lang-en">pgvector / Elasticsearch: 45ms–120ms cold-start query latency, causing later invoice clearing backpressure.</span>
                   <span class="lang-vi">PostgreSQL / Elasticsearch: Độ trễ truy vấn vector tốn 45ms–120ms, làm nghẽn dòng xử lý hóa đơn tự động.</span>
                 </td>
               </tr>
@@ -2800,7 +2800,7 @@ sequenceDiagram
                   <span class="lang-vi">Phân trang Keyset vs. Dùng skip(N)</span>
                 </td>
                 <td>
-                  <span class="lang-en">Deterministic cursor <code>_id &lt; last_seen_id</code>; returns in <strong>1.62ms flat</strong> at 25.4 million records.</span>
+                  <span class="lang-en">Exact cursor <code>_id &lt; last_seen_id</code>; returns in <strong>1.62ms flat</strong> at 25.4 million records.</span>
                   <span class="lang-vi">Duyệt con trỏ O(1) theo <code>_id &lt; lastSeenId</code>; trả kết quả trong <strong>1.62ms phẳng</strong> trên bảng 25.4 triệu dòng log.</span>
                 </td>
                 <td>
@@ -2832,7 +2832,7 @@ sequenceDiagram
                   <span class="lang-vi">APISIX dùng etcd watch đồng bộ bảng định tuyến vào RAM; Pod tự động scale liên tục mà không cần reload worker process.</span>
                 </td>
                 <td>
-                  <span class="lang-en">NGINX Ingress: Worker process reload on upstream pod changes caused dropped WebSocket packets and 502 Bad Gateways.</span>
+                  <span class="lang-en">NGINX Ingress: Worker process reload on incoming pod changes caused dropped WebSocket packets and 502 Bad Gateways.</span>
                   <span class="lang-vi">NGINX Ingress: Mỗi lần Pod scale là reload worker, gây rớt gói tin WebSocket và sinh lỗi HTTP 502 Bad Gateway trong giờ cao điểm.</span>
                 </td>
               </tr>
@@ -2846,7 +2846,7 @@ sequenceDiagram
                   <span class="lang-vi">Lưu sẵn 3,200 token luật thuế trên RAM GPU của Vertex AI; giảm <strong>77% chi phí token</strong> và giảm độ trễ xuống 258ms.</span>
                 </td>
                 <td>
-                  <span class="lang-en">Sending full prompt per image: $0.08 per call, 4.2s latency, and frequent Gemini rate-limit throttling.</span>
+                  <span class="lang-en">Sending full prompt per image: $0.08 per call, 4.2s latency, and frequent Gemini rate-limit rate limits.</span>
                   <span class="lang-vi">Mỗi ảnh lại gửi kèm 3,200 token chữ: Tốn $0.08 mỗi lần gọi, mất 4.2 giây và liên tục bị Google Cloud bóp băng thông (rate limit).</span>
                 </td>
               </tr>
@@ -2887,7 +2887,7 @@ sequenceDiagram
                   <span class="lang-vi">Ý nghĩa thực tế ngoài đời</span>
                 </th>
                 <th style="width: 38%;">
-                  <span class="lang-en">System Architectural Impact</span>
+                  <span class="lang-en">System Design Impact</span>
                   <span class="lang-vi">Tác động kỹ thuật trong hệ thống</span>
                 </th>
               </tr>
@@ -2933,7 +2933,7 @@ sequenceDiagram
                   <span class="lang-vi">Phân hệ quản lý công nợ (FI-AR) và quản lý hóa đơn dịch vụ (BRIM) trong phần mềm quản trị SAP của doanh nghiệp.</span>
                 </td>
                 <td>
-                  <span class="lang-en">Single Source of Truth (SSOT) for debt; our platform posts clearing records asynchronously.</span>
+                  <span class="lang-en">Single Source of Truth (SSOT) for debt; our platform posts clearing records in the background.</span>
                   <span class="lang-vi">Nguồn chân lý tài chính duy nhất (SSOT); hệ thống của mình chỉ gạch nợ chứ không tự ý tạo số dư mới.</span>
                 </td>
               </tr>
@@ -3302,7 +3302,7 @@ sequenceDiagram
           <div class="ps-card problem">
             <div class="ps-title">
               <span class="lang-en">❌ The High-Volume Aggregator Trap</span>
-              <span class="lang-vi">❌ Vấn đề thực tế (The Bottleneck)</span>
+              <span class="lang-vi">❌ Vấn đề thực tế (The Slowdown)</span>
             </div>
             <p class="lang-en">
               Container shipping operates on thin margins with high ticket sizes ($50,000 to $200,000 per consignment). Using third-party aggregators like Stripe or Adyen charged <strong>2.8% + $0.30 per payment</strong>, costing ONE nearly <strong>$28 million annually</strong>. Even worse, payments were held for 2 to 3 days, delaying cargo release and causing forwarders to incur expensive storage fees at the port.
@@ -3441,8 +3441,8 @@ sequenceDiagram
         <!-- SUBSECTION: 3-TIER RESILIENCY SAFETY NET -->
         <div class="subsection-title">
           <span>🛡️</span>
-          <span class="lang-en">THE 3-TIER RESILIENCY SAFETY NET FOR PAYMENT CLEARING</span>
-          <span class="lang-vi">Lưới an toàn 3 tầng (3-Tier Payment Resiliency Safety Net)</span>
+          <span class="lang-en">THE 3-TIER Reliability SAFETY NET FOR PAYMENT CLEARING</span>
+          <span class="lang-vi">Lưới an toàn 3 tầng (3-Tier Payment Reliability Safety Net)</span>
         </div>
         <p class="lang-en">
           Corporate bank webhook callbacks are notoriously fragile across 14 countries due to bank maintenance, ISP fiber cuts, and TLS timeout drops. We engineered a <strong>3-tier defense-in-depth safety net</strong> guaranteeing 100% financial consistency without manual support tickets:
@@ -3454,7 +3454,7 @@ sequenceDiagram
         <!-- FIGURE 3: 3-TIER SAFETY NET DIAGRAM -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>🛡️ FIGURE 3: THE 3-TIER PAYMENT CLEARING RESILIENCY SAFETY NET</span>
+            <span>🛡️ FIGURE 3: THE 3-TIER PAYMENT CLEARING Reliability SAFETY NET</span>
             <button class="copy-btn">Copy Diagram</button>
           </div>
           <div class="diagram-body">
@@ -3521,7 +3521,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Nightly Batch SFTP Reconciliation (23:00 GMT+7 • 0.1% Syntax Edge Cases):</strong> At 23:00 every night, servers pull bank MT940 / CAMT.053 statement files via secure SFTP. Automatic reconciliation matches bank reference numbers against MongoDB, resolving any edge-case payments with zero manual human effort.
+                <strong>Nightly Batch SFTP Daily matching (23:00 GMT+7 • 0.1% Syntax Edge Cases):</strong> At 23:00 every night, servers pull bank MT940 / CAMT.053 statement files via secure SFTP. Automatic daily matching matches bank reference numbers against MongoDB, resolving any edge-case payments with zero manual human effort.
               </span>
               <span class="lang-vi">
                 <strong>Đối soát sao kê đêm (Nightly Batch MT940 SFTP • 0.1% Giao dịch sai cú pháp):</strong> 23:00 mỗi đêm, server tự động kéo file sao kê ngân hàng MT940 qua SFTP. Khớp số tham chiếu giữa sổ phụ ngân hàng và database, tự động đối soát và phát hiện các giao dịch chuyển tiền thừa thiếu để xử lý dứt điểm.
@@ -3561,7 +3561,7 @@ flowchart TD
               <span class="lang-vi">❌ Sai lầm: Copy lại toàn bộ bảng của ERP (30+ Bảng)</span>
             </div>
             <p class="lang-en">
-              A common architectural mistake is treating the payment database like a full enterprise ledger, duplicating customer master profiles, invoice line items, container tariffs, and double-entry accounting tables across dozens of relational schemas. 
+              A common design mistake is treating the payment database like a full enterprise ledger, duplicating customer master profiles, invoice line items, container tariffs, and double-entry accounting tables across dozens of relational schemas. 
               This causes dual-maintenance hell, severe data drift when customers update their info in SAP, and massive query degradation under multi-table SQL joins.
             </p>
             <p class="lang-vi">
@@ -3592,7 +3592,7 @@ flowchart TD
           <span class="lang-vi">VÌ SAO DỰ ÁN NÀY CẦN RẤT ÍT BẢNG SO VỚI CÁC CỔNG THANH TOÁN KHÁC?</span>
         </div>
         <p class="lang-en">
-          Interviewers often ask: <em>"Typical e-commerce or digital wallet backends (Stripe, ShopeePay, MoMo) require 30 to 50 relational tables. Why does your maritime platform only need 2 operational collections?"</em>. Here is the architectural reason:
+          Interviewers often ask: <em>"Typical e-commerce or digital wallet backends (Stripe, ShopeePay, MoMo) require 30 to 50 relational tables. Why does your maritime platform only need 2 operational collections?"</em>. Here is the design reason:
         </p>
         <p class="lang-vi">
           Người phỏng vấn thường hỏi: <em>"Các hệ thống ví điện tử hay cổng thanh toán tiêu dùng (Stripe, ShopeePay, MoMo) đều cần 30 đến 50 bảng quan hệ phức tạp. Tại sao dự án này của bạn chỉ cần đúng 2 collection chính?"</em>. Dưới đây là câu trả lời mang tính quyết định:
@@ -3604,7 +3604,7 @@ flowchart TD
             <thead>
               <tr>
                 <th style="width: 25%;">
-                  <span class="lang-en">Architectural Aspect</span>
+                  <span class="lang-en">Design Aspect</span>
                   <span class="lang-vi">Tiêu chí so sánh</span>
                 </th>
                 <th style="width: 37.5%; color: #dc2626;">
@@ -3628,7 +3628,7 @@ flowchart TD
                   <span class="lang-vi">Đóng vai trò là Ngân hàng / Ví điện tử; phải tự quản lý số dư ví, tài khoản thẻ, hồ sơ người dùng, điểm thưởng và sổ cái kế toán kép.</span>
                 </td>
                 <td>
-                  <span class="lang-en">Acts as a <strong>Handheld POS Terminal</strong>; does NOT act as the bank. It only facilitates checkout and tells SAP to wipe debt once money clears.</span>
+                  <span class="lang-en">Acts as a <strong>Handheld POS Terminal</strong>; does NOT act as the bank. It only helps checkout and tells SAP to wipe debt once money clears.</span>
                   <span class="lang-vi">Đóng vai trò như <strong>Máy quẹt thẻ POS cầm tay</strong>; không làm ngân hàng, chỉ nhận tiền và báo cho SAP gạch nợ.</span>
                 </td>
               </tr>
@@ -3652,7 +3652,7 @@ flowchart TD
                   <span class="lang-vi">Hiệu năng truy vấn tải cao</span>
                 </td>
                 <td>
-                  <span class="lang-en">Multi-table SQL <code>JOIN</code>s across 8–12 tables cause lock contention and slow queries under peak traffic.</span>
+                  <span class="lang-en">Multi-table SQL <code>JOIN</code>s across 8–12 tables cause lock wait queues and slow queries under peak traffic.</span>
                   <span class="lang-vi">Các câu lệnh SQL JOIN qua 8–12 bảng gây khóa dòng dữ liệu và nghẽn CPU khi hàng nghìn người cùng thanh toán trước nửa đêm.</span>
                 </td>
                 <td>
@@ -3662,11 +3662,11 @@ flowchart TD
               </tr>
               <tr>
                 <td>
-                  <span class="lang-en">Data Drift & Reconciliation</span>
+                  <span class="lang-en">Data Drift & Daily matching</span>
                   <span class="lang-vi">Nguy cơ lệch số liệu</span>
                 </td>
                 <td>
-                  <span class="lang-en">Constant risk of data drift between internal wallet ledgers and external bank settlements; requires massive reconciliation teams.</span>
+                  <span class="lang-en">Constant risk of data drift between internal wallet ledgers and external bank settlements; requires massive daily matching teams.</span>
                   <span class="lang-vi">Nguy cơ lệch số liệu thường trực giữa số dư ví trong app và tiền thật ngoài ngân hàng; tốn đội ngũ đối soát khổng lồ.</span>
                 </td>
                 <td>
@@ -3807,7 +3807,7 @@ erDiagram
         <div class="problem-solution-grid">
           <div class="ps-card problem">
             <div class="ps-title">
-              <span class="lang-en">❌ Node.js Single-Threaded CPU Bottleneck</span>
+              <span class="lang-en">❌ Node.js Single-Threaded CPU Slowdown</span>
               <span class="lang-vi">❌ Nghẽn CPU đơn luồng ở Node.js</span>
             </div>
             <p class="lang-en">
@@ -3823,7 +3823,7 @@ erDiagram
               <span class="lang-vi">✅ Tách riêng Bộ đón tin Go Payment Receiver (4.2ms flat)</span>
             </div>
             <p class="lang-en">
-              We extracted webhook ingestion into a dedicated <strong>Golang microservice</strong>. Go compiles directly to machine code, verifies RSA signatures concurrently on native CPU goroutines in <strong>&lt; 1ms</strong>, acquires an atomic Redis <code>MSETNX</code> lock to remove double-spending, and returns HTTP 200 OK to the bank in exactly <strong>4.2ms flat</strong>!
+              We extracted webhook intake into a dedicated <strong>Golang microservice</strong>. Go compiles directly to machine code, verifies RSA signatures concurrently on native CPU goroutines in <strong>&lt; 1ms</strong>, acquires an atomic Redis <code>MSETNX</code> lock to remove double-spending, and returns HTTP 200 OK to the bank in exactly <strong>4.2ms flat</strong>!
             </p>
             <p class="lang-vi">
               Tách riêng tầng tiếp nhận webhook thành một service viết bằng <strong>Golang</strong>. Go biên dịch trực tiếp ra mã máy, tận dụng tối đa đa nhân CPU để giải mã chữ ký RSA trong <strong>&lt; 1ms</strong> bằng goroutines. Ngay sau đó, Go gọi lệnh nguyên tử <code>MSETNX</code> trên Redis để khóa giao dịch chống double-spend, trả ngay 200 OK cho ngân hàng trong đúng <strong>4.2ms</strong>!
@@ -3834,7 +3834,7 @@ erDiagram
         <!-- FIGURE 5: GO BROKER PIPELINE -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>⚡ FIGURE 5: SUB-5MS GO INGESTION BROKER & DISTRIBUTED MUTEX PIPELINE</span>
+            <span>⚡ FIGURE 5: SUB-5MS GO Intake BROKER & DISTRIBUTED MUTEX PIPELINE</span>
             <button class="copy-btn">Copy Diagram</button>
           </div>
           <div class="diagram-body">
@@ -3873,7 +3873,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Native Goroutine RSA-SHA256 Signature Verification (&lt; 1ms):</strong> Go utilizes standard <code>crypto/rsa</code>, distributing CPU-heavy signature validation across thousands of lightweight goroutines. 100% of tampered or spoofed payloads are dropped at the gate.
+                <strong>Native Goroutine RSA-SHA256 Signature Verification (&lt; 1ms):</strong> Go uses standard <code>crypto/rsa</code>, distributing CPU-heavy signature validation across thousands of lightweight goroutines. 100% of tampered or spoofed payloads are dropped at the gate.
               </span>
               <span class="lang-vi">
                 <strong>Xác thực chữ ký số RSA-SHA256 trên Native Goroutine (&lt; 1ms):</strong> Go dùng package chuẩn <code>crypto/rsa</code>, phân phối tải tính toán qua hàng nghìn Goroutine trên tất cả các core của CPU. Bắt trọn 100% các request giả mạo ngay tại cửa ngõ.
@@ -3887,10 +3887,10 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Atomic Redis Distributed Mutex Acquisition (&lt; 1.5ms):</strong> Executes atomic <code>MSETNX lock:payment:{invoice_id} {tx_uid} EX 30</code>. If the key exists (duplicate bank webhook or double tab submit), the broker immediately returns 200 OK and silently drops duplicate execution, guaranteeing 100% idempotency.
+                <strong>Atomic Redis Distributed Mutex Acquisition (&lt; 1.5ms):</strong> Executes atomic <code>MSETNX lock:payment:{invoice_id} {tx_uid} EX 30</code>. If the key exists (duplicate bank webhook or double tab submit), the broker immediately returns 200 OK and silently drops duplicate execution, guaranteeing 100% duplicate safety.
               </span>
               <span class="lang-vi">
-                <strong>Chiếm Distributed Mutex trên Redis (&lt; 1.5ms):</strong> Chạy lệnh nguyên tử <code>MSETNX lock:payment:{invoice_id} {tx_uid} EX 30</code>. Nếu key đã tồn tại (do ngân hàng bắn đúp webhook hoặc khách quét 2 lần), broker lập tức trả 200 OK và loại bỏ payload trùng lặp, đảm bảo tính Idempotency tuyệt đối.
+                <strong>Chiếm Distributed Mutex trên Redis (&lt; 1.5ms):</strong> Chạy lệnh nguyên tử <code>MSETNX lock:payment:{invoice_id} {tx_uid} EX 30</code>. Nếu key đã tồn tại (do ngân hàng bắn đúp webhook hoặc khách quét 2 lần), broker lập tức trả 200 OK và loại bỏ payload trùng lặp, đảm bảo tính Duplicate safety tuyệt đối.
               </span>
             </div>
           </div>
@@ -3901,7 +3901,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Return 200 OK in 4.2ms & Dispatch to Temporal:</strong> Responds to the bank in 4.2ms to prevent bank retry storms. Asynchronously pushes the payload to the Temporal Task Queue for ERP clearing.
+                <strong>Return 200 OK in 4.2ms & Dispatch to Temporal:</strong> Responds to the bank in 4.2ms to prevent bank retry storms. in the background pushes the payload to the Temporal Task Queue for ERP clearing.
               </span>
               <span class="lang-vi">
                 <strong>Trả 200 OK trong 4.2ms & Bắn việc vào Temporal:</strong> Trả ngay phản hồi cho ngân hàng để ngân hàng không retry. Đẩy toàn bộ payload giao dịch vào Temporal Task Queue để xử lý gạch nợ bất đồng bộ.
@@ -3932,7 +3932,7 @@ flowchart TD
           </div>
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
-              "During peak cut-off hours, our old Node.js service struggled because verifying bank RSA signatures tied up the single-threaded event loop, pushing p99 latency to nearly 4 seconds. We moved webhook ingestion into a lightweight Go service. Go verifies cryptographic signatures across all CPU cores in under 1ms, grabs an atomic Redis lock to prevent duplicate payments, and returns a 200 OK to the bank in exactly <strong>4.2ms</strong> before handing off the payment to Temporal."
+              "During peak cut-off hours, our old Node.js service struggled because verifying bank RSA signatures tied up the single-threaded event loop, pushing p99 latency to nearly 4 seconds. We moved webhook intake into a lightweight Go service. Go verifies cryptographic signatures across all CPU cores in under 1ms, grabs an atomic Redis lock to prevent duplicate payments, and returns a 200 OK to the bank in exactly <strong>4.2ms</strong> before handing off the payment to Temporal."
             </div>
             <div class="spoken-text lang-vi">
               "Vào giờ cao điểm buổi chiều, dịch vụ Node.js cũ bị nghẽn vì hàm giải mã chữ ký RSA của ngân hàng chiếm sạch CPU đơn luồng, làm thời gian phản hồi kéo dài gần 4 giây. Tụi em tách riêng tầng nhận webhook sang một service Go nhỏ gọn. Go tận dụng đa nhân CPU giải mã chữ ký trong chưa đầy 1 mili-giây, chiếm khóa nguyên tử trên Redis để chống thanh toán trùng, và trả ngay 200 OK cho ngân hàng trong đúng <strong>4.2ms</strong> rồi mới giao việc cho Temporal xử lý tiếp."
@@ -3942,7 +3942,7 @@ flowchart TD
               <!-- SUBSECTION: ACTIVE FALLBACK POLLING FOR DROPPED HSBC WEBHOOKS -->
         <div class="subsection-title" style="margin-top: 2rem;">
           <span>🔄</span>
-          <span class="lang-en">THE COMPLETE SAFETY NET: 2-TIER POLLING &amp; RECONCILIATION FOR HSBC</span>
+          <span class="lang-en">THE COMPLETE SAFETY NET: 2-TIER POLLING &amp; Daily matching FOR HSBC</span>
           <span class="lang-vi">HỆ THỐNG PHAO CỨU SINH TOÀN DIỆN: CƠ CHẾ 2 TẦNG POLLING &amp; ĐỐI SOÁT CHO HSBC</span>
         </div>
 
@@ -3955,7 +3955,7 @@ flowchart TD
             In financial systems, engineers often ask: <em>"Why poll after 60 seconds instead of running a scheduled batch once a day or every few hours?"</em><br>
             The answer lies in the fundamental difference between <strong>Physical Operations (Logistics)</strong> and <strong>Accounting Books (Finance)</strong>:<br>
             • <strong>Why we CANNOT wait for daily/periodic polling:</strong> A 30-ton container truck driver is parked outside the seaport gate (e.g., Cat Lai or Laem Chabang) at 2:00 PM with the diesel engine running. The dynamic QR checkout session expires in 15 minutes. If HSBC deducts $50,000 from the payer but drops the webhook callback due to a transient gateway restart, <em>we cannot tell the truck driver to wait until 11:30 PM for the nightly batch job to release their container!</em> Delaying cargo causes terminal gridlock and demurrage penalties ($150-$300/day).<br>
-            • <strong>The 2-Tier Architectural Solution:</strong> We deploy <strong>Tier 1: In-Flight Real-Time Rescue Polling</strong> (proactive queries at 60s, 2m, 5m, 10m within the 15-minute checkout window) to unlock cargo immediately, coupled with <strong>Tier 2: End-of-Day (EOD) Batch Reconciliation</strong> (nightly at 23:30 via MT940/CAMT.053 bank statements) to balance general ledgers to the exact penny.
+            • <strong>The 2-Tier Design Solution:</strong> We deploy <strong>Tier 1: In-Flight Real-Time Rescue Polling</strong> (proactive queries at 60s, 2m, 5m, 10m within the 15-minute checkout window) to unlock cargo immediately, coupled with <strong>Tier 2: End-of-Day (EOD) Batch Daily matching</strong> (nightly at 23:30 via MT940/CAMT.053 bank statements) to balance general ledgers to the exact penny.
           </p>
           <p class="lang-vi" style="margin-bottom: 0.75rem; line-height: 1.6; color: var(--text-secondary);">
             Trong thiết kế hệ thống tài chính, các kỹ sư thường đặt câu hỏi: <em>"Tại sao lại phải Polling sau 60 giây mà không đợi chạy batch theo chu kỳ vài tiếng hoặc 1 lần mỗi ngày?"</em><br>
@@ -3968,7 +3968,7 @@ flowchart TD
         <!-- FIGURE: 2-TIER POLLING ARCHITECTURE -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>⚡ FIGURE: 2-TIER HSBC RECONCILIATION ARCHITECTURE (IN-FLIGHT RESCUE VS. EOD BATCH)</span>
+            <span>⚡ FIGURE: 2-TIER HSBC Daily matching ARCHITECTURE (IN-FLIGHT RESCUE VS. EOD BATCH)</span>
             <button class="copy-btn">Copy Diagram</button>
           </div>
           <div class="diagram-body">
@@ -4024,8 +4024,8 @@ flowchart TD
           <!-- CARD 2: TIER 2 EOD BATCH RECONCILIATION -->
           <div style="border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent-blue); background: var(--bg-surface); padding: 1.25rem; border-radius: 8px;">
             <div style="font-weight: 700; color: var(--accent-blue); font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <span class="lang-en">Tier 2: Daily End-of-Day (EOD) Batch Reconciliation (Mission: Financial Audit &amp; Ledger Close)</span>
-              <span class="lang-vi">Tầng 2: Đối soát theo ngày EOD Batch Reconciliation (Sứ mệnh: Chốt sổ cái &amp; Kiểm toán tài chính)</span>
+              <span class="lang-en">Tier 2: Daily End-of-Day (EOD) Batch Daily matching (Mission: Financial Audit &amp; Ledger Close)</span>
+              <span class="lang-vi">Tầng 2: Đối soát theo ngày EOD Batch Daily matching (Sứ mệnh: Chốt sổ cái &amp; Kiểm toán tài chính)</span>
             </div>
             <p class="lang-en" style="margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
               • <strong>Why Daily at 23:30?</strong> Banks do not issue official accounting statements second-by-second. At the close of each banking business day, HSBC generates certified digital statement files (standard <strong>SWIFT MT940 or ISO 20022 CAMT.053 XML</strong>) and uploads them to an enterprise SFTP vault.<br>
@@ -4040,7 +4040,7 @@ flowchart TD
           <!-- CARD 3: COMPARISON MATRIX TABLE -->
           <div style="border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent-purple); background: var(--bg-surface); padding: 1.25rem; border-radius: 8px;">
             <div style="font-weight: 700; color: var(--accent-purple); font-size: 0.95rem; margin-bottom: 0.75rem;">
-              <span class="lang-en">Side-by-Side Comparison: In-Flight Rescue Polling vs. Daily EOD Batch Reconciliation</span>
+              <span class="lang-en">Side-by-Side Comparison: In-Flight Rescue Polling vs. Daily EOD Batch Daily matching</span>
               <span class="lang-vi">Bảng so sánh trực diện: Polling cứu hộ trong phiên (Tier 1) vs. Đối soát theo ngày (Tier 2)</span>
             </div>
             <div style="overflow-x: auto;">
@@ -4049,7 +4049,7 @@ flowchart TD
                   <tr style="border-bottom: 2px solid var(--border-subtle); text-align: left;">
                     <th style="padding: 0.5rem 0.75rem; color: var(--text-primary);"><span class="lang-en">Dimension</span><span class="lang-vi">Tiêu chí</span></th>
                     <th style="padding: 0.5rem 0.75rem; color: var(--accent-green);"><span class="lang-en">Tier 1: In-Flight Rescue Polling</span><span class="lang-vi">Tầng 1: Polling cứu hộ trong phiên</span></th>
-                    <th style="padding: 0.5rem 0.75rem; color: var(--accent-blue);"><span class="lang-en">Tier 2: Daily EOD Batch Reconciliation</span><span class="lang-vi">Tầng 2: Đối soát theo ngày (EOD Batch)</span></th>
+                    <th style="padding: 0.5rem 0.75rem; color: var(--accent-blue);"><span class="lang-en">Tier 2: Daily EOD Batch Daily matching</span><span class="lang-vi">Tầng 2: Đối soát theo ngày (EOD Batch)</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -4079,12 +4079,12 @@ flowchart TD
                     <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">All 10,000+ transactions of the entire day</span><span class="lang-vi">Toàn bộ 10,000+ giao dịch trong ngày</span></td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
-                    <td style="padding: 0.5rem 0.75rem; font-weight: 600; color: var(--text-primary);"><span class="lang-en">Concurrency Protection</span><span class="lang-vi">Bảo vệ tranh chấp</span></td>
+                    <td style="padding: 0.5rem 0.75rem; font-weight: 600; color: var(--text-primary);"><span class="lang-en">Parallel traffic Protection</span><span class="lang-vi">Bảo vệ tranh chấp</span></td>
                     <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Redis Mutex Lock (<code>MSETNX</code>) vs. late webhook</span><span class="lang-vi">Khóa Redis Mutex (<code>MSETNX</code>) chặn webhook đến muộn</span></td>
-                    <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Idempotent MongoDB ledger reconciliation key</span><span class="lang-vi">Khóa idempotent đối soát sổ cái trên MongoDB</span></td>
+                    <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Duplicate-safe MongoDB ledger daily matching key</span><span class="lang-vi">Khóa duplicate-safe đối soát sổ cái trên MongoDB</span></td>
                   </tr>
                   <tr>
-                    <td style="padding: 0.5rem 0.75rem; font-weight: 600; color: var(--text-primary);"><span class="lang-en">Downstream Action</span><span class="lang-vi">Hành động kích hoạt</span></td>
+                    <td style="padding: 0.5rem 0.75rem; font-weight: 600; color: var(--text-primary);"><span class="lang-en">Later Action</span><span class="lang-vi">Hành động kích hoạt</span></td>
                     <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Signal Temporal ➔ Release Port e-D/O instantly</span><span class="lang-vi">Bắn tín hiệu Temporal ➔ Cấp e-D/O nhả hàng tức thì</span></td>
                     <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Auto-generate SAP FI-AR journal adjustments</span><span class="lang-vi">Tự động sinh bút toán bù trừ sai lệch trên SAP FI-AR</span></td>
                   </tr>
@@ -4114,7 +4114,7 @@ flowchart TD
         <div class="mental-anchor-box" style="margin-bottom: 2rem;">
           <span class="lang-en">
             🧠 <strong>Interview Gold: Why 60s for Cargo, Daily for Accounting:</strong><br>
-            "Remember the operational difference: <strong>In-Flight 60s Polling</strong> saves the physical truck driver waiting at the port gate right now (SLA &lt; 60s). <strong>Daily 23:30 Batch Reconciliation</strong> balances the Chief Accountant's general ledger (MT940/CAMT.053). A production fintech system needs BOTH!"
+            "Remember the operational difference: <strong>In-Flight 60s Polling</strong> saves the physical truck driver waiting at the port gate right now (SLA &lt; 60s). <strong>Daily 23:30 Batch Daily matching</strong> balances the Chief Accountant's general ledger (MT940/CAMT.053). A production fintech system needs BOTH!"
           </span>
           <span class="lang-vi">
             🧠 <strong>Câu nói vàng khi phỏng vấn: Vì sao 60s để cứu hàng, theo ngày để chốt sổ:</strong><br>
@@ -4254,7 +4254,7 @@ flowchart LR
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Banker's Rounding Math Validation & Automated SAP Posting:</strong> Go deterministic math engine validates <code>Base * Rate == Tax Amount</code> with 0 cent deviation. Yields <strong>98.4% Zero-Touch Automation</strong> without human review!
+                <strong>Banker's Rounding Math Validation & Automated SAP Posting:</strong> Go exact math engine validates <code>Base * Rate == Tax Amount</code> with 0 cent deviation. Yields <strong>98.4% Zero-Touch Automation</strong> without human review!
               </span>
               <span class="lang-vi">
                 <strong>Kiểm tra số học Banker's Rounding & Gạch nợ SAP tự động:</strong> Thuật toán Go kiểm tra <code>Tiền gốc × Tỷ lệ thuế == Tiền thuế</code> với sai số 0 cent. Đạt <strong>98.4% Zero-Touch Automation</strong>, không cần kế toán kiểm duyệt tay!
@@ -4307,7 +4307,7 @@ flowchart LR
         <div class="section-header">
           <span class="section-tag">CHAPTER 05</span>
           <h2 class="section-title">
-            <span class="lang-en">Temporal Saga Orchestration & End-to-End Cargo Release Flow</span>
+            <span class="lang-en">Temporal Saga Coordination & End-to-End Cargo Release Flow</span>
             <span class="lang-vi">Điều phối Temporal Saga: 5 Bước giải phóng hàng & Cơ chế tự phục hồi</span>
           </h2>
         </div>
@@ -4345,8 +4345,8 @@ flowchart LR
               <span class="lang-vi">✅ Giải pháp Temporal: Thực thi bền bỉ (Durable Execution)</span>
             </div>
             <p class="lang-en">
-              Temporal turns complex asynchronous workflows into clean, linear code. If a pod crashes at Step 3, another worker resumes at that exact line of code with zero state loss. 
-              If SAP is down, Temporal puts the workflow to sleep and retries with exponential backoff for hours without burning CPU or database sockets. If the port gate rejects the cargo, it executes an automatic compensating refund in reverse order.
+              Temporal turns complex background workflows into clean, linear code. If a pod crashes at Step 3, another worker resumes at that exact line of code with zero state loss. 
+              If SAP is down, Temporal puts the workflow to sleep and retries with exponential backoff for hours without burning CPU or database sockets. If the port gate rejects the cargo, it executes an automatic automatic refund in reverse order.
             </p>
             <p class="lang-vi">
               Temporal biến toàn bộ quy trình phân tán phức tạp thành các dòng code tuần tự, dễ đọc. Nếu Pod bị crash ở Bước 3, một Pod khác sẽ tự động chạy tiếp đúng dòng code đó mà không mất dữ liệu. 
@@ -4358,7 +4358,7 @@ flowchart LR
         <!-- SUBSECTION: WHY TEMPORAL COMPARISON TABLE -->
         <div class="subsection-title">
           <span>⚖️</span>
-          <span class="lang-en">ARCHITECTURAL DECISION: WHY TEMPORAL OVER KAFKA + CRON?</span>
+          <span class="lang-en">Design DECISION: WHY TEMPORAL OVER KAFKA + CRON?</span>
           <span class="lang-vi">BÀI TOÁN KIẾN TRÚC: VÌ SAO CHỌN TEMPORAL THAY VÌ KAFKA + CRON JOB?</span>
         </div>
         <p class="lang-en">
@@ -4374,7 +4374,7 @@ flowchart LR
             <thead>
               <tr>
                 <th style="width: 25%;">
-                  <span class="lang-en">Architectural Criterion</span>
+                  <span class="lang-en">Design Criterion</span>
                   <span class="lang-vi">Tiêu chí kỹ thuật</span>
                 </th>
                 <th style="width: 37.5%; color: #dc2626;">
@@ -4382,7 +4382,7 @@ flowchart LR
                   <span class="lang-vi">❌ Truyền thống (Kafka + DB Flags + Cron)</span>
                 </th>
                 <th style="width: 37.5%; color: #059669;">
-                  <span class="lang-en">✅ Temporal Saga Orchestrator (ONE)</span>
+                  <span class="lang-en">✅ Temporal Saga Coordinator (ONE)</span>
                   <span class="lang-vi">✅ Giải pháp Temporal (Hệ thống ONE)</span>
                 </th>
               </tr>
@@ -4404,7 +4404,7 @@ flowchart LR
               </tr>
               <tr>
                 <td>
-                  <span class="lang-en">Worker Crash Resilience</span>
+                  <span class="lang-en">Worker Crash Reliability</span>
                   <span class="lang-vi">Khả năng chịu lỗi khi sập server</span>
                 </td>
                 <td>
@@ -4451,11 +4451,11 @@ flowchart LR
         <!-- SUBSECTION: THE 5 FORWARD STEPS & THE 5 COMPENSATING STEPS -->
         <div class="subsection-title">
           <span>🔄</span>
-          <span class="lang-en">THE COMPLETE TEMPORAL WORKFLOW: 5 FORWARD STEPS & 5 COMPENSATING STEPS</span>
+          <span class="lang-en">THE COMPLETE TEMPORAL WORKFLOW: 5 FORWARD STEPS & 5 Undo STEPS</span>
           <span class="lang-vi">CHI TIẾT WORKFLOW TEMPORAL: 5 BƯỚC LUỒNG THUẬN & 5 BƯỚC BÙ TRỪ KHI LỖI</span>
         </div>
         <p class="lang-en">
-          Every payment follows a strictly orchestrated 5-step lifecycle. Below is the breakdown of the <strong>Forward Path (Sub-60-second Cargo Release)</strong> and the <strong>Compensating Path (Automated Refund on Failure)</strong>:
+          Every payment follows a strictly coordinated 5-step lifecycle. Below is the breakdown of the <strong>Forward Path (Sub-60-second Cargo Release)</strong> and the <strong>Undo Path (Automated Refund on Failure)</strong>:
         </p>
         <p class="lang-vi">
           Mỗi giao dịch trong Temporal đều trải qua 5 bước hoạt động (Activities) được điều phối chặt chẽ. Dưới đây là chi tiết <strong>Luồng Thuận (Nhả hàng trong 60 giây)</strong> và <strong>Luồng Nghịch (Tự động hoàn tiền khi gặp sự cố)</strong>:
@@ -4464,7 +4464,7 @@ flowchart LR
         <!-- FIGURE 7: SAGA WORKFLOW DIAGRAM -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>🛡️ FIGURE 7: TEMPORAL 5-STEP FORWARD RELEASE & COMPENSATING SAGA FLOW</span>
+            <span>🛡️ FIGURE 7: TEMPORAL 5-STEP FORWARD RELEASE & Undo SAGA FLOW</span>
             <button class="copy-btn">Copy Diagram</button>
           </div>
           <div class="diagram-body">
@@ -4509,7 +4509,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>ValidateAndLockActivity (0.3s):</strong> Receives the gRPC trigger from the Go Payment Receiver. Verifies the bank transaction reference, checks the Redis idempotency lock, and captures an AR balance snapshot to freeze invoice tariffs against midnight rate jumps.
+                <strong>ValidateAndLockActivity (0.3s):</strong> Receives the gRPC trigger from the Go Payment Receiver. Verifies the bank transaction reference, checks the Redis duplicate safety lock, and captures an AR balance snapshot to freeze invoice tariffs against midnight rate jumps.
               </span>
               <span class="lang-vi">
                 <strong>Khóa giao dịch & Đóng băng số dư (ValidateAndLockActivity • 0.3s):</strong> Nhận tín hiệu gRPC từ Bộ đón tin ngân hàng Go. Kiểm tra số tham chiếu ngân hàng, xác nhận khóa Redis và đóng băng số dư nợ trên hóa đơn để chống việc qua 12h đêm bị nhảy thêm phí phạt lưu bãi.
@@ -4577,8 +4577,8 @@ flowchart TD
         <!-- 5 COMPENSATING STEPS BREAKDOWN -->
         <div class="subsection-title" style="margin-top: 1.5rem;">
           <span>🛡️</span>
-          <span class="lang-en">5-Step Compensating Rollback (The Failure Recovery Path)</span>
-          <span class="lang-vi">5 Bước Luồng Bù Trừ: Tự động hoàn tiền khi gặp sự cố (Compensating Saga)</span>
+          <span class="lang-en">5-Step Undo Rollback (The Failure Recovery Path)</span>
+          <span class="lang-vi">5 Bước Luồng Bù Trừ: Tự động hoàn tiền khi gặp sự cố (Undo Saga)</span>
         </div>
 
         <div class="flow-breakdown-card">
@@ -4603,7 +4603,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Invoke Idempotent Bank Refund API:</strong> Calls the origin bank rail (VietQR / PromptPay / BOC) with a unique idempotency key to return 100% of the funds back to the customer's bank account.
+                <strong>Invoke Duplicate-safe Bank Refund API:</strong> Calls the origin bank rail (VietQR / PromptPay / BOC) with a unique unique request ID to return 100% of the funds back to the customer's bank account.
               </span>
               <span class="lang-vi">
                 <strong>Gọi API hoàn tiền ngân hàng:</strong> Gọi API ngân hàng (VietQR / PromptPay / BOC) kèm mã chống lặp để hoàn trả 100% số tiền cước về lại tài khoản ngân hàng của khách hàng.
@@ -4657,7 +4657,7 @@ flowchart TD
         <div class="flow-anchor">
           <span class="lang-en">
             🧠 <strong>Interview Memory Takeaway:</strong> Why Temporal? 
-            <strong>1. Eliminates Cron & State-Machine Hell</strong> ➔ <strong>2. Durable Execution across Pod crashes</strong> ➔ <strong>3. Zero-resource sleep during SAP downtime</strong> ➔ <strong>4. Automatic Saga rollback when port gates reject release</strong>.
+            <strong>1. Stops Cron & State-Machine Hell</strong> ➔ <strong>2. Durable Execution across Pod crashes</strong> ➔ <strong>3. Zero-resource sleep during SAP downtime</strong> ➔ <strong>4. Automatic Saga rollback when port gates reject release</strong>.
           </span>
           <span class="lang-vi">
             🧠 <strong>Mẹo nhớ khi phỏng vấn:</strong> Vì sao cần Temporal? 
@@ -4678,7 +4678,7 @@ flowchart TD
             <div class="spoken-text lang-en">
               "Why did we choose Temporal instead of message queues or cron jobs? Because this platform coordinates three external worlds that move at completely different speeds: instant commercial banks, enterprise SAP ERPs that have scheduled downtime, and private port terminal systems.<br><br>
 
-              If you use Kafka and database status flags, handling a pod crash in the middle of a transaction turns into a state-machine mess that is hard to maintain or clean up. Temporal gives us Durable Execution: our workflow code looks like standard linear code. If a server dies at Step 3, another worker seamlessly resumes from that exact line. If SAP is down for 4 hours, Temporal simply sleeps and retries with exponential backoff without burning CPU.<br><br>
+              If you use Kafka and database status flags, handling a pod crash in the middle of a transaction turns into a state-machine mess that is hard to maintain or clean up. Temporal gives us Durable Execution: our workflow code looks like standard linear code. If a server dies at Step 3, another worker smoothly resumes from that exact line. If SAP is down for 4 hours, Temporal simply sleeps and retries with exponential backoff without burning CPU.<br><br>
 
               Under the hood, Temporal executes 5 clean steps:<br>
               First, it validates the payment and freezes the invoice balance.<br>
@@ -4723,7 +4723,7 @@ flowchart TD
               <span class="lang-vi">❌ NGINX Ingress rớt gói tin khi Pod autoscaling</span>
             </div>
             <p class="lang-en">
-              Under Kubernetes Horizontal Pod Autoscaling (HPA), backend pods dynamically spin up and down. Traditional NGINX Ingress reloads its master and worker processes to apply updated upstream IP tables. This reload drops active WebSocket connections and triggers HTTP 502 Bad Gateways during traffic surges.
+              Under Kubernetes Horizontal Pod Autoscaling (HPA), backend pods dynamically spin up and down. Traditional NGINX Ingress reloads its master and worker processes to apply updated incoming IP tables. This reload drops active WebSocket connections and triggers HTTP 502 Bad Gateways during traffic surges.
             </p>
             <p class="lang-vi">
               Khi lượng truy cập tăng vọt, Kubernetes Horizontal Pod Autoscaler (HPA) liên tục bật thêm hoặc tắt bớt các Pod backend. NGINX Ingress truyền thống mỗi lần thấy danh sách IP pod thay đổi là phải reload lại tiến trình master/worker. Quá trình reload này làm rớt các kết nối WebSocket đang mở và gây ra lỗi HTTP 502 Bad Gateway.
@@ -4735,16 +4735,16 @@ flowchart TD
               <span class="lang-vi">✅ Apache APISIX etcd Dynamic Watchers (0ms reload)</span>
             </div>
             <p class="lang-en">
-              Migrating to <strong>Apache APISIX on GCP GKE</strong> solved this cleanly. APISIX utilizes etcd dynamic watchers to synchronize upstream routing directly into shared memory with zero worker reloads! In addition, APISIX validates public RSA keys (JWKS) directly in worker RAM, completing token authentication in <strong>0.02ms (52,000 RPS per pod)</strong>.
+              Migrating to <strong>Apache APISIX on GCP GKE</strong> solved this cleanly. APISIX uses etcd dynamic watchers to synchronize incoming routing directly into shared memory with zero worker reloads! In addition, APISIX validates public RSA keys (JWKS) directly in worker RAM, completing token authentication in <strong>0.02ms (52,000 RPS per pod)</strong>.
             </p>
             <p class="lang-vi">
-              Chuyển sang <strong>Apache APISIX trên GCP GKE</strong>. APISIX dùng etcd watch để đồng bộ danh sách IP upstream trực tiếp vào bộ nhớ RAM dùng chung (shared memory). Pod scale liên tục hàng trăm lần mà worker không cần reload một lần nào! APISIX còn cache public key (JWKS) trong RAM để xác thực JWT token trong đúng <strong>0.02ms (đạt 52,000 RPS/pod)</strong>.
+              Chuyển sang <strong>Apache APISIX trên GCP GKE</strong>. APISIX dùng etcd watch để đồng bộ danh sách IP incoming trực tiếp vào bộ nhớ RAM dùng chung (shared memory). Pod scale liên tục hàng trăm lần mà worker không cần reload một lần nào! APISIX còn cache public key (JWKS) trong RAM để xác thực JWT token trong đúng <strong>0.02ms (đạt 52,000 RPS/pod)</strong>.
             </p>
           </div>
         </div>
 
         <p class="lang-en">
-          On the frontend, we adopted <strong>Webpack Module Federation</strong> to split our corporate portal into isolated micro-frontends (Payment Checkout, AI Tax Uploader, Financial Reconciliation). Each domain team deploys independently without re-bundling the monolithic shell.
+          On the frontend, we adopted <strong>Webpack Module Federation</strong> to split our corporate portal into isolated micro-frontends (Payment Checkout, AI Tax Uploader, Financial Daily matching). Each domain team deploys independently without re-bundling the monolithic shell.
         </p>
         <p class="lang-vi">
           Ở tầng giao diện người dùng, chúng tôi áp dụng <strong>Webpack Module Federation</strong> để chia nhỏ cổng thanh toán thành các Micro-Frontend độc lập (Checkout giỏ hàng, Upload hóa đơn thuế AI, Báo cáo đối soát tài chính). Mỗi đội nghiệp vụ có thể deploy giao diện độc lập mà không cần build lại toàn bộ ứng dụng nguyên khối.
@@ -4761,7 +4761,7 @@ flowchart TD
           </div>
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
-              "During traffic spikes, Kubernetes scales pods up and down frequently. Traditional NGINX Ingress reloads its worker processes every time upstream IPs change, which drops in-flight connections. Apache APISIX watches etcd and updates routing tables directly in memory with zero worker restarts. It also caches public keys in RAM to verify security tokens in just <strong>0.02ms</strong>, easily handling over <strong>50,000 requests per second</strong> on a single pod."
+              "During traffic spikes, Kubernetes scales pods up and down frequently. Traditional NGINX Ingress reloads its worker processes every time incoming IPs change, which drops in-flight connections. Apache APISIX watches etcd and updates routing tables directly in memory with zero worker restarts. It also caches public keys in RAM to verify security tokens in just <strong>0.02ms</strong>, easily handling over <strong>50,000 requests per second</strong> on a single pod."
             </div>
             <div class="spoken-text lang-vi">
               "Khi lượng truy cập tăng vọt, Kubernetes liên tục thêm bớt Pod. NGINX Ingress truyền thống mỗi lần thấy danh sách Pod đổi là phải reload worker, làm rớt các kết nối đang chạy. Apache APISIX theo dõi etcd để cập nhật bảng đường đi trực tiếp trong bộ nhớ mà không cần khởi động lại tiến trình. Nó cũng lưu sẵn khóa công khai trong RAM để kiểm tra token chỉ mất <strong>0.02ms</strong>, xử lý mượt mà hơn <strong>50,000 request mỗi giây</strong> trên một Pod."
@@ -4775,7 +4775,7 @@ flowchart TD
         <div class="section-header">
           <span class="section-tag">CHAPTER 07</span>
           <h2 class="section-title">
-            <span class="lang-en">Database Concurrency: Solving WiredTiger 128-Ticket Contention</span>
+            <span class="lang-en">Database Parallel traffic: Solving WiredTiger 128-Ticket Wait queues</span>
             <span class="lang-vi">Tối ưu CSDL: Giải quyết tắc nghẽn 128 tickets của MongoDB WiredTiger</span>
           </h2>
         </div>
@@ -4783,7 +4783,7 @@ flowchart TD
         <div class="problem-solution-grid">
           <div class="ps-card problem">
             <div class="ps-title">
-              <span class="lang-en">❌ MongoDB Queue Exhaustion (128-Ticket Limit)</span>
+              <span class="lang-en">❌ MongoDB Queue running out (128-Ticket Limit)</span>
               <span class="lang-vi">❌ Quá tải hàng đợi vé trong MongoDB (128 vé)</span>
             </div>
             <p class="lang-en">
@@ -4818,8 +4818,8 @@ db.payment_transactions.find({
         <div class="spoken-script-container">
           <div class="spoken-script-header">
             <span class="spoken-badge">
-              <span class="lang-en">🎙️ Spoken Script: Answering Database Concurrency Questions</span>
-              <span class="lang-vi">🎙️ Spoken Script: Trả lời câu hỏi Database Concurrency</span>
+              <span class="lang-en">🎙️ Spoken Script: Answering Database Parallel traffic Questions</span>
+              <span class="lang-vi">🎙️ Spoken Script: Trả lời câu hỏi Database Parallel traffic</span>
             </span>
             <button class="copy-btn">Copy Script</button>
           </div>
@@ -4909,7 +4909,7 @@ db.payment_transactions.find({
         <div class="section-header">
           <span class="section-tag">CHAPTER 09</span>
           <h2 class="section-title">
-            <span class="lang-en">SRE Resiliency: Watertight Bulkheads & Circuit Breakers</span>
+            <span class="lang-en">SRE Reliability: Watertight Bulkheads & Circuit Breakers</span>
             <span class="lang-vi">Hạ tầng SRE: Vách ngăn Bulkhead chống chìm tàu & Circuit Breaker</span>
           </h2>
         </div>
@@ -4924,7 +4924,7 @@ db.payment_transactions.find({
         <!-- FIGURE 8: BULKHEAD DIAGRAM -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>🛡️ FIGURE 8: WATERTIGHT BULKHEAD RESOURCE ISOLATION & CONCURRENCY POOLS</span>
+            <span>🛡️ FIGURE 8: WATERTIGHT BULKHEAD RESOURCE ISOLATION & Parallel traffic POOLS</span>
             <button class="copy-btn">Copy Diagram</button>
           </div>
           <div class="diagram-body">
@@ -4990,7 +4990,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Finance Export & Analytics Pool (10 Dedicated Slots):</strong> When finance clerks trigger heavy multi-million-row Excel exports, queries queue within these 10 slots without starving customer payments.
+                <strong>Finance Export & Analytics Pool (10 Dedicated Slots):</strong> When finance clerks trigger heavy multi-million-row Excel exports, queries queue within these 10 slots without blocking customer payments.
               </span>
               <span class="lang-vi">
                 <strong>Khoang Báo cáo Kế toán & Xuất Excel (10 Slots):</strong> Khi kế toán bấm tải báo cáo hàng triệu dòng, request bị khống chế tối đa 10 slot. Dù có nghẽn tải cũng chỉ nghẽn ở khoang này, tuyệt đối không cướp slot thanh toán ngoài cảng.
@@ -5072,7 +5072,7 @@ flowchart TD
         </div>
         <p class="lang-en"><strong>Situation:</strong> ONE was losing nearly $28M annually in transaction fees to third-party aggregators (2.8% + $0.30 per payment) while experiencing 2-to-3-day settlement delays that stalled cargo release.</p>
         <p class="lang-en"><strong>Task:</strong> Architect a direct domestic payment platform across 14 Asia-Pacific countries that connects to native bank rails (VietQR, PromptPay, BOC NetBank) and settles funds in seconds.</p>
-        <p class="lang-en"><strong>Action:</strong> Designed dynamic QR invoice generation with PO reference hashing, sub-5ms Go webhook ingestion, and a 3-tier resiliency safety net (Webhook ➔ Active Inquiry ➔ Nightly Batch MT940 SFTP).</p>
+        <p class="lang-en"><strong>Action:</strong> Designed dynamic QR invoice generation with PO reference hashing, sub-5ms Go webhook intake, and a 3-tier reliability safety net (Webhook ➔ Active Inquiry ➔ Nightly Batch MT940 SFTP).</p>
         <p class="lang-en"><strong>Result:</strong> Cut transaction fees from 2.8% to a flat $0.10, generating <strong>$25M in net annual savings</strong>, getting funds into our bank account instantly, and slashing container pickup time from hours to about a minute.</p>
 
         <p class="lang-vi"><strong>Situation (Hoàn cảnh):</strong> Hãng tàu ONE mất gần 28 triệu USD mỗi năm tiền phí cổng thanh toán cho các bên thứ ba (2.8% + $0.30/đơn) và tiền bị giam 2–3 ngày khiến hàng bị tắc ở cảng.</p>
@@ -5082,17 +5082,17 @@ flowchart TD
 
         <div class="subsection-title">
           <span>⭐</span>
-          <span class="lang-en">STAR Story 2: Fixing Node.js CPU Bottlenecks with a Compiled Go Payment Receiver</span>
+          <span class="lang-en">STAR Story 2: Fixing Node.js CPU Slowdowns with a Compiled Go Payment Receiver</span>
           <span class="lang-vi">STAR Story 2: Xử lý nghẽn CPU Node.js bằng Bộ đón tin ngân hàng Go 4.2ms</span>
         </div>
         <p class="lang-en"><strong>Situation:</strong> Under peak logistics cut-off hours, webhook callbacks spiked to 3,500 RPS, pushing Node.js p99 response times to 3.8s and triggering bank retry storms.</p>
         <p class="lang-en"><strong>Task:</strong> Stop CPU-heavy RSA signature checks from freezing the event loop and ensure webhooks respond in under 10ms.</p>
-        <p class="lang-en"><strong>Action:</strong> Extracted ingestion into a compiled Go broker running native <code>crypto/rsa</code> over worker goroutines and executing Redis atomic <code>MSETNX</code> locks.</p>
+        <p class="lang-en"><strong>Action:</strong> Extracted intake into a compiled Go broker running native <code>crypto/rsa</code> over worker goroutines and executing Redis atomic <code>MSETNX</code> locks.</p>
         <p class="lang-en"><strong>Result:</strong> Slashed p99 webhook latency from 3,800ms to <strong>4.2ms flat</strong>, dropping server memory consumption by 65% and removing duplicate webhooks.</p>
 
         <p class="lang-vi"><strong>Situation (Hoàn cảnh):</strong> Giờ cao điểm chiều, ngân hàng bắn webhook dồn dập khiến Node.js bị nghẽn đơn luồng ở hàm giải mã RSA, độ trễ tăng vọt lên 3.8s gây retry storm.</p>
         <p class="lang-vi"><strong>Task (Nhiệm vụ):</strong> Giải quyết triệt để tình trạng đơ CPU khi giải mã RSA và đưa thời gian phản hồi webhook xuống dưới 10ms.</p>
-        <p class="lang-vi"><strong>Action (Hành động):</strong> Tách tầng ingestion sang Golang, tận dụng đa luồng CPU goroutines giải mã RSA và chiếm khóa nguyên tử <code>MSETNX</code> trên Redis.</p>
+        <p class="lang-vi"><strong>Action (Hành động):</strong> Tách tầng intake sang Golang, tận dụng đa luồng CPU goroutines giải mã RSA và chiếm khóa nguyên tử <code>MSETNX</code> trên Redis.</p>
         <p class="lang-vi"><strong>Result (Kết quả):</strong> Độ trễ p99 giảm từ 3,800ms xuống còn <strong>4.2ms phẳng</strong>, giảm 65% RAM server và loại bỏ hoàn toàn tình trạng thanh toán trùng lặp.</p>
 
         <div class="subsection-title">
@@ -5122,7 +5122,7 @@ flowchart TD
         </div>
 
         <p class="lang-en">
-          These 20 questions represent high-frequency architectural challenges asked in Principal Architect and Staff Interview panels. Each answer highlights the <strong>interviewer's trap</strong>, the spoken script, and the core mental takeaway:
+          These 20 questions represent high-frequency design challenges asked in Principal Architect and Staff Interview panels. Each answer highlights the <strong>interviewer's trap</strong>, the spoken script, and the core mental takeaway:
         </p>
         <p class="lang-vi">
           20 câu hỏi dưới đây được tổng hợp từ các vòng phỏng vấn Principal & Staff Architect thực tế. Mỗi câu đều chỉ rõ <strong>bẫy của người phỏng vấn</strong>, kèm câu trả lời mẫu bằng tiếng Anh và <strong>bản chất cốt lõi bằng tiếng Việt</strong> giúp bạn trả lời tự tin, chuẩn xác:
@@ -5141,7 +5141,7 @@ flowchart TD
               <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: BẪY CỔNG THANH TOÁN SAAS TRUNG GIAN</span>
             </div>
             <div class="qa-question">
-              <span class="lang-en">Why not just use Stripe or Adyen for international freight payments? It is plug-and-play and eliminates regional compliance overhead.</span>
+              <span class="lang-en">Why not just use Stripe or Adyen for international freight payments? It is plug-and-play and stops regional compliance overhead.</span>
               <span class="lang-vi">Tại sao không dùng luôn Stripe hay Adyen cho nhanh gọn, có sẵn SDK và không phải tự đi xin giấy phép ngân hàng ở từng nước?</span>
             </div>
           </div>
@@ -5192,10 +5192,10 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Two-Phase Commit requires holding distributed database locks across external network calls. If SAP goes down for maintenance, 2PC freezes your entire checkout platform. Why Temporal instead of Kafka or cron jobs? Because coordinating 3 external worlds (Banks, SAP, and Port Terminals) with queues and database flags creates a fragile state-machine mess when pods crash. Temporal provides Durable Execution: our workflow runs as clean linear code across 5 activities (Validate & Lock ➔ AI Tax Extraction ➔ SAP Clearing ➔ Port TOS Delivery Order ➔ Notify Driver). If a server crashes or SAP sleeps for 4 hours, Temporal resumes from that exact line without state loss, and automatically executes compensating refunds in reverse order if the port rejects cargo."
+            "Two-Phase Commit keeps database locks open while calling external systems. So if SAP shuts down for maintenance, our whole checkout freezes. Why Temporal instead of Kafka or cron jobs? Because coordinating 3 external worlds (Banks, SAP, and Port Terminals) with queues and database flags creates a fragile state-machine mess when pods crash. Temporal provides Durable Execution: our workflow runs as clean linear code across 5 activities (Validate & Lock ➔ AI Tax Extraction ➔ SAP Clearing ➔ Port TOS Delivery Order ➔ Notify Driver). If a server crashes or SAP sleeps for 4 hours, Temporal resumes from that exact line without state loss, and automatically executes undo refunds in reverse order if the port rejects cargo."
           </div>
           <div class="qa-anchor">
-            🧠 <strong>Mental Anchor:</strong> 2PC locks database rows across WAN networks; if SAP lags, checkout freezes. Temporal Sagas run asynchronously with automated compensating refunds.
+            🧠 <strong>Mental Anchor:</strong> 2PC locks database rows across WAN networks; if SAP lags, checkout freezes. Temporal Sagas run in the background with automated undo refunds.
           </div>
         </div>
         <div class="lang-vi">
@@ -5217,8 +5217,8 @@ flowchart TD
           <span class="qa-num-badge">Q03</span>
           <div>
             <div class="qa-trap">
-              <span class="lang-en">⚠️ INTERVIEW TRAP: CONCURRENCY & IDEMPOTENCY: MULTI-TAB RACE CONDITION</span>
-              <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: CONCURRENCY: TRÁNH TRẢ ĐÚP KHI MỞ NHIỀU TAB</span>
+              <span class="lang-en">⚠️ INTERVIEW TRAP: Parallel traffic & Duplicate safety: MULTI-TAB RACE CONDITION</span>
+              <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: Parallel traffic: TRÁNH TRẢ ĐÚP KHI MỞ NHIỀU TAB</span>
             </div>
             <div class="qa-question">
               <span class="lang-en">How do you prevent double payment when multiple freight forwarder clerks click 'Pay' simultaneously on the same invoice before midnight?</span>
@@ -5232,7 +5232,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "We prevent duplicate payments using a <strong>Redis <code>MSETNX</code> distributed lock</strong> across all invoices in the batch (<code>lock:invoice:INV_01</code>, TTL 900s). Only the first thread acquires the lock in 0.3ms; concurrent tabs are rejected immediately with HTTP 409 Conflict. If Redis fails, a <strong>MongoDB unique composite index on <code>purchase_order_id + transaction_reference</code></strong> acts as a strict storage backstop, guaranteeing no customer can ever be charged twice."
+            "We prevent duplicate payments using a <strong>Redis <code>MSETNX</code> distributed lock</strong> across all invoices in the batch (<code>lock:invoice:INV_01</code>, TTL 900s). Only the first request gets the lock in 0.3ms; concurrent tabs are rejected immediately with HTTP 409 Conflict. If Redis fails, a <strong>MongoDB unique composite index on <code>purchase_order_id + transaction_reference</code></strong> acts as a strict storage backstop, guaranteeing no customer can ever be charged twice."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> When forwarders open multiple tabs to pay before midnight, Redis MSETNX locks invoice keys in 0.3ms while MongoDB unique compound index guarantees exactly-once payment.
@@ -5272,7 +5272,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "When partner banks flush tens of thousands of queued webhooks after weekend maintenance, <strong>Node.js event loops freeze under CPU-bound RSA-SHA256 signature verification</strong>. In Go, lightweight goroutines verify cryptographic signatures across all CPU cores in parallel. The broker locks a Redis idempotency key in 0.3ms, buffers the event to Temporal, and returns 200 OK to the bank in exactly <strong>4.2ms P99</strong>, sustaining 5,000 RPS on just 45MB of RAM per pod."
+            "When partner banks flush tens of thousands of queued webhooks after weekend maintenance, <strong>Node.js event loops freeze under CPU-bound RSA-SHA256 signature verification</strong>. In Go, lightweight goroutines verify cryptographic signatures across all CPU cores in parallel. The broker locks a Redis unique request ID in 0.3ms, buffers the event to Temporal, and returns 200 OK to the bank in exactly <strong>4.2ms P99</strong>, sustaining 5,000 RPS on just 45MB of RAM per pod."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> Bank webhook bursts freeze Node.js single-threaded crypto. Golang goroutines verify RSA on multi-core CPU, responding with 200 OK in 4.2ms using only 45MB RAM.
@@ -5381,7 +5381,7 @@ flowchart TD
               <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: ZERO TRUST: PHÌNH TO TOKEN VÀ QUYỀN HẠN</span>
             </div>
             <div class="qa-question">
-              <span class="lang-en">Why do you exchange the Okta Workforce token for an internal JWT instead of passing Okta's token to downstream microservices?</span>
+              <span class="lang-en">Why do you exchange the Okta Workforce token for an internal JWT instead of passing Okta's token to later microservices?</span>
               <span class="lang-vi">Tại sao phải đổi token Okta lấy token nội bộ JWT siêu nhẹ thay vì dùng luôn token Okta cho toàn bộ microservices?</span>
             </div>
           </div>
@@ -5392,7 +5392,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Think of it as a <strong>National Passport versus a Port Security Pass</strong>. Okta proves identity (who you are), but its enterprise tokens are bloated with Active Directory groups (exceeding 4KB), causing HTTP 431 header errors across microservices. At our edge APISIX gateway, we exchange it for a lightweight <strong>400-byte internal token</strong> that injects exact functional scopes (e.g., <code>can_release_container:SGN_PORT</code>, currency approval thresholds). This eliminates header bloat and prevents vendor lock-in."
+            "Think of it as a <strong>National Passport versus a Port Security Pass</strong>. Okta proves identity (who you are), but its enterprise tokens are bloated with Active Directory groups (exceeding 4KB), causing HTTP 431 header errors across microservices. At our edge APISIX gateway, we exchange it for a lightweight <strong>400-byte internal token</strong> that injects exact functional scopes (e.g., <code>can_release_container:SGN_PORT</code>, currency approval thresholds). This stops header bloat and prevents vendor lock-in."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> Okta tokens are like national passports (>4KB with enterprise AD groups, causing header overflow). Exchange for a 400-byte internal token with fine-grained port release scopes.
@@ -5472,7 +5472,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Under high-frequency Kubernetes autoscaling, traditional NGINX Ingress reloads its master and worker processes to update upstream routing tables, causing packet drops and severed WebSockets during traffic spikes. <strong>Apache APISIX uses etcd dynamic watchers to sync routing rules in shared memory with zero worker reloads</strong>. On top of that, APISIX validates public RSA keys (JWKS) directly in worker RAM, completing token authentication in <strong>0.02ms (52,000 RPS per pod)</strong>."
+            "Under high-frequency Kubernetes autoscaling, traditional NGINX Ingress reloads its master and worker processes to update incoming routing tables, causing packet drops and severed WebSockets during traffic spikes. <strong>Apache APISIX uses etcd dynamic watchers to sync routing rules in shared memory with zero worker reloads</strong>. On top of that, APISIX validates public RSA keys (JWKS) directly in worker RAM, completing token authentication in <strong>0.02ms (52,000 RPS per pod)</strong>."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> NGINX reloads worker processes on every Kubernetes pod scaling event, dropping packets. APISIX uses etcd watchers for zero-reload dynamic routing and 0.02ms JWKS token checks.
@@ -5497,8 +5497,8 @@ flowchart TD
           <span class="qa-num-badge">Q10</span>
           <div>
             <div class="qa-trap">
-              <span class="lang-en">⚠️ INTERVIEW TRAP: DATABASE CONCURRENCY: WIREDTIGER THREAD CONTENTION</span>
-              <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: CONCURRENCY CSDL: TRANH CHẤP LUỒNG WIREDTIGER</span>
+              <span class="lang-en">⚠️ INTERVIEW TRAP: DATABASE Parallel traffic: WIREDTIGER THREAD Wait queues</span>
+              <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: Parallel traffic CSDL: TRANH CHẤP LUỒNG WIREDTIGER</span>
             </div>
             <div class="qa-question">
               <span class="lang-en">Why did your MongoDB Atlas CPU spike to 95% at only 420 TPS, and how did reducing connection pool size fix it?</span>
@@ -5512,10 +5512,10 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "The bottleneck was not database query execution, it was <strong>WiredTiger Ticket Contention</strong>. MongoDB's WiredTiger engine has only 128 concurrent read tickets. 30 GKE application pods with default <code>maxPoolSize=100</code> opened 3,000 active connections fighting for those 128 tickets, forcing the Linux kernel into heavy context switching. By reducing <code>maxPoolSize=15</code> per pod (450 total sockets) and offloading dashboards to secondary replicas, <strong>available tickets stayed above 70, CPU cooled to 32%, and latency plummeted from 4,200ms to 6ms</strong>."
+            "The slowdown was not database query execution, it was <strong>WiredTiger Ticket Wait queues</strong>. MongoDB's WiredTiger engine has only 128 concurrent read tickets. 30 GKE application pods with default <code>maxPoolSize=100</code> opened 3,000 active connections fighting for those 128 tickets, forcing the Linux kernel into heavy context switching. By reducing <code>maxPoolSize=15</code> per pod (450 total sockets) and offloading dashboards to secondary replicas, <strong>available tickets stayed above 70, CPU cooled to 32%, and latency plummeted from 4,200ms to 6ms</strong>."
           </div>
           <div class="qa-anchor">
-            🧠 <strong>Mental Anchor:</strong> When upstream Kafka or Sagas fail, exponential backoff retries without blocking. Dead Letter Queues (DLQ) quarantine poison pills so they never block the queue.
+            🧠 <strong>Mental Anchor:</strong> When incoming Kafka or Sagas fail, exponential backoff retries without blocking. Dead Letter Queues (DLQ) quarantine poison pills so they never block the queue.
           </div>
         </div>
         <div class="lang-vi">
@@ -5632,7 +5632,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Why do we only need 2 collections instead of dozens of tables? We apply the <strong>Handheld POS Terminal Principle</strong>: our platform is not the bank and not the ERP. SAP S/4HANA already owns 100% of customer profiles, debt balances, and general ledgers. Think of our platform like a card swipe machine at the port gate: it only needs to know the bill amount (<code>purchase_orders</code> / Customer Intent) and the swipe result (<code>payment_transactions</code> / Payment Attempt). When money arrives, it hands the digital receipt to SAP to clear the debt. Decoupling them allows customers to retry failed bank scans without inflating the purchase order, gives us blazing sub-2ms reads with zero SQL joins, and eliminates any risk of data drifting out of sync with SAP."
+            "Why do we only need 2 collections instead of dozens of tables? We apply the <strong>Handheld POS Terminal Principle</strong>: our platform is not the bank and not the ERP. SAP S/4HANA already owns 100% of customer profiles, debt balances, and general ledgers. Think of our platform like a card swipe machine at the port gate: it only needs to know the bill amount (<code>purchase_orders</code> / Customer Intent) and the swipe result (<code>payment_transactions</code> / Payment Attempt). When money arrives, it hands the digital receipt to SAP to clear the debt. Separating them allows customers to retry failed bank scans without inflating the purchase order, gives us blazing sub-2ms reads with zero SQL joins, and stops any risk of data drifting out of sync with SAP."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> The Handheld POS Terminal Principle: SAP is the Chief Accountant & Bank (SSOT). MongoDB holds only the Bill (purchase_orders) and the Swipe Result (payment_transactions), achieving O(1) < 2ms queries with zero data drift.
@@ -5701,7 +5701,7 @@ flowchart TD
               <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: KHẢ NĂNG CHỊU LỖI: TRẠNG THÁI HALF-OPEN CỦA CIRCUIT BREAKER</span>
             </div>
             <div class="qa-question">
-              <span class="lang-en">In your Circuit Breaker implementation, how does the Half-Open state work without spamming downstream systems with health probes?</span>
+              <span class="lang-en">In your Circuit Breaker implementation, how does the Half-Open state work without spamming backend systems with health probes?</span>
               <span class="lang-vi">Trong Circuit Breaker của bạn, trạng thái Half-Open hoạt động như thế nào để ngăn chặn sự cố sập nguồn trở lại khi đối tác vừa hồi phục?</span>
             </div>
           </div>
@@ -5737,11 +5737,11 @@ flowchart TD
           <span class="qa-num-badge">Q16</span>
           <div>
             <div class="qa-trap">
-              <span class="lang-en">⚠️ INTERVIEW TRAP: SYSTEM RESILIENCY: BULKHEAD RESOURCE ISOLATION</span>
+              <span class="lang-en">⚠️ INTERVIEW TRAP: SYSTEM Reliability: BULKHEAD RESOURCE ISOLATION</span>
               <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: ĐỘ BỀN VỮNG HỆ THỐNG: CÔ LẬP TÀI NGUYÊN BULKHEAD</span>
             </div>
             <div class="qa-question">
-              <span class="lang-en">How do you ensure that heavy month-end finance Excel report exports don't exhaust database sockets and take down live port checkout?</span>
+              <span class="lang-en">How do you ensure that heavy month-end finance Excel report exports don't use up database sockets and take down live port checkout?</span>
               <span class="lang-vi">Làm sao bảo đảm việc phòng kế toán bấm tải báo cáo Excel thuế hàng triệu dòng cuối tháng không làm nghẽn cổng thanh toán ngoài cảng?</span>
             </div>
           </div>
@@ -5832,7 +5832,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "<strong>No, the platform continues operating with zero customer disruption.</strong> Incoming bank webhooks are acknowledged in 4.2ms by Go brokers and safely buffered in <strong>Temporal Task Queues and MongoDB collections</strong>. Containers are provisionally released because the customer's payment is cryptographically verified by the bank. When SAP comes back online, a <strong>Rate-Limited Catch-Up Worker throttles replay to a controlled 50 TPS</strong>. Unique composite constraints on SAP accounting keys guarantee <strong>zero duplicate postings</strong>."
+            "<strong>No, the platform continues operating with zero customer disruption.</strong> Incoming bank webhooks are acknowledged in 4.2ms by Go brokers and safely buffered in <strong>Temporal Task Queues and MongoDB collections</strong>. Containers are provisionally released because the customer's payment is cryptographically verified by the bank. When SAP comes back online, a <strong>Rate-Limited Catch-Up Worker limits replay to a controlled 50 TPS</strong>. Unique composite constraints on SAP accounting keys guarantee <strong>zero duplicate postings</strong>."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> Platform stays 100% online during 24-hour SAP maintenance. Webhooks are acknowledged in 4.2ms by Go brokers and queued; Temporal Sagas safely resume once SAP comes back online.
@@ -5912,7 +5912,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "We enforce <strong>Zero Blind Trust</strong> through 3 structural controls: First, an automated <strong>5% Random Post-Audit Engine</strong> routes 5% of all AI-cleared transactions to human accountants for side-by-side reconciliation. Second, all transaction logs are secured with <strong>Cryptographic HMAC-SHA256 Hash Chaining</strong>, stored in immutable WORM cloud storage with a 7-year retention policy. Third, any document with an AI extraction confidence score below 90% is automatically diverted to human review before SAP clearance, satisfying <strong>100% of Big-4 SOX 404 audit standards</strong>."
+            "We enforce <strong>Zero Blind Trust</strong> through 3 structural controls: First, an automated <strong>5% Random Post-Audit Engine</strong> routes 5% of all AI-cleared transactions to human accountants for side-by-side daily matching. Second, all transaction logs are secured with <strong>Cryptographic HMAC-SHA256 Hash Chaining</strong>, stored in immutable WORM cloud storage with a 7-year retention policy. Third, any document with an AI extraction confidence score below 90% is automatically diverted to human review before SAP clearance, satisfying <strong>100% of Big-4 SOX 404 audit standards</strong>."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> Zero Blind Trust in AI FinOps: AI never writes directly to SAP. Random 5% post-audit, cryptographic audit chains, and strict confidence thresholds prevent unreviewed clearing.
@@ -5955,7 +5955,7 @@ flowchart TD
             <div class="spoken-text lang-en">
               "To sum up, our platform rests on three practical principles:<br><br>
               <strong>First, Real Business Value</strong>: Instead of paying 2.8% fees to international payment gateways, we connected directly to local bank networks across 14 countries. That saved $25 million every year and got money into our account in seconds, so cargo is never stuck waiting at the port.<br><br>
-              <strong>Second, Rock-Solid Ingestion</strong>: By using Go instead of Node.js for heavy crypto checks and locking Redis, we handle bank webhooks in <strong>4.2ms</strong> and completely prevent duplicate payments during peak hours.<br><br>
+              <strong>Second, Rock-Solid Intake</strong>: By using Go instead of Node.js for heavy crypto checks and locking Redis, we handle bank webhooks in <strong>4.2ms</strong> and completely prevent duplicate payments during peak hours.<br><br>
               <strong>Third, Practical AI</strong>: Instead of treating AI as a slow, expensive black box, we clean up images with C++, cache prompts in RAM, and match fees with vector search. This reads messy tax documents in <strong>258ms</strong> with 98.4% accuracy.<br><br>
               In short, we turned a 2-day manual paperwork headache into a clean, 60-second digital checkout."
             </div>
