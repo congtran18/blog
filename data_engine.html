@@ -1429,7 +1429,7 @@ tr:hover td {
           <p style="font-size: 0.9rem; line-height: 1.6;">
             <strong>1. Tại sao không lưu JSON? (Chiếc hộp rỗng):</strong> Lưu JSON blob vào database giống như bạn đi thuê kho để chứa đồ, nhưng đồ thì bé tí còn mỗi món lại bọc trong một chiếc thùng các-tông khổng lồ có in đầy đủ nhãn mác. 88% dung lượng bạn trả tiền là trả cho "tên của các thuộc tính JSON" bị lặp đi lặp lại hàng triệu lần. Column Shredding là vứt hết các vỏ thùng, xếp đồ gọn gàng vào từng ngăn kéo định kiểu (Typed Columns), giúp dung lượng giảm ngay <strong>39.6 lần</strong>.
             <br>
-            <strong>2. Tại sao dùng REPLACE PARTITION? (Tráo mục lục sách):</strong> Thay vì bạn xóa trang sách cũ rồi ngồi cặm cụi chép từng dòng trang mới vào (vừa lâu vừa làm người đọc bị gián đoạn), bạn in trang mới ở một cuốn sổ nháp (staging), kiểm tra khớp số chữ 100%, rồi trong 1 tích tắc tráo tờ giấy nháp vào cuốn sách chính. Chi phí chỉ là đổi con trỏ thư mục trên ổ đĩa ($O(1)$), mất vài mili-giây.
+            <strong>2. Tại sao dùng REPLACE PARTITION? (Tráo mục lục sách):</strong> Thay vì bạn xóa trang sách cũ rồi ngồi cặm cụi chép từng dòng trang mới vào (vừa lâu vừa làm người đọc bị gián đoạn), bạn in trang mới ở một cuốn sổ nháp (staging), kiểm tra khớp số chữ 100%, rồi trong 1 tích tắc tráo tờ giấy nháp vào cuốn sách chính. Chi phí chỉ là đổi con trỏ thư mục trên ổ đĩa (O(1)), mất vài mili-giây.
             <br>
             <strong>3. Đệm 50k dòng trong RAM bằng Zero-Allocation (Khay bưng nước tái sử dụng):</strong> Người bồi bàn gom đủ 50 ly nước vào một chiếc khay cố định rồi bưng ra bàn 1 lần trong 2 giây. Sau khi giao xong, người đó không vứt chiếc khay vào sọt rác để đi mua khay mới (tránh Garbage Collection làm đứng đơ hệ thống), mà chỉ việc đặt 50 ly khác lên đúng chiếc khay đó (<code>buf = buf[:0]</code>). Vừa không bị đổ nước (Zero Code 209 Timeout) vừa không tốn tiền mua khay mới (Zero-Allocation Heap).
           </p>
@@ -1770,7 +1770,7 @@ tr:hover td {
                   <td style="padding: 0.65rem 0.85rem; font-weight: 600;">QUALIFY Dedup vs. ReplacingMergeTree</td>
                   <td style="padding: 0.65rem 0.85rem;">Exact zero-duplicate guarantee before load.</td>
                   <td style="padding: 0.65rem 0.85rem; color: #64748b;">Window function adds ~3 seconds to BigQuery read.</td>
-                  <td style="padding: 0.65rem 0.85rem;">ReplacingMergeTree duplicates rows until background background merges complete.</td>
+                  <td style="padding: 0.65rem 0.85rem;">ReplacingMergeTree duplicates rows until background merges complete.</td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">6</td>

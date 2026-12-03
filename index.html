@@ -1699,7 +1699,7 @@
             Here is what works best for me week to week:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>1. Treat Time Like an Agile Backlog:</strong> At the start of each week, I identify my top two high-priority architecture deliverables. I protect morning hours for deep coding and design design, scheduling routine meetings in the afternoon.
+            <strong>1. Treat Time Like an Agile Backlog:</strong> At the start of each week, I identify my top two high-priority architecture deliverables. I protect morning hours for deep coding and system design, scheduling routine meetings in the afternoon.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
             <strong>2. Async Communication Over Unnecessary Meetings:</strong> For status updates and technical proposals, I write clear, concise documentation with diagrams in Slack or Notion. This saves hours of meeting time and creates a permanent knowledge base for the entire engineering team.
@@ -1734,7 +1734,7 @@
         <div id="sd1-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>I'd design it around three guarantees: <span class="keyword">duplicate safety</span>, <span class="keyword">distributed locking</span>, and an <span class="keyword">async workflow engine</span>.</p>
-            <p>Every payment request carries a unique <strong>unique request ID</strong>. The API layer checks Redis first, if that key already exists, we return the cached result immediately without touching the database. No duplicates.</p>
+            <p>Every payment request carries a <strong>unique request ID</strong>. The API layer checks Redis first, if that key already exists, we return the cached result immediately without touching the database. No duplicates.</p>
             <p>For the actual charge, we use <span class="keyword">optimistic locking</span> on the account balance row. We only commit if the version number hasn't changed. If two requests race, only one wins; the other retries cleanly.</p>
             <p>Long-running steps, like calling a payment gateway, updating ledgers, and sending notifications, run as a <span class="keyword">Temporal workflow</span>. Each step is retryable and resumable, so a server crash mid-payment doesn't leave money in an unknown state.</p>
           </div>
@@ -1743,7 +1743,7 @@
         <div id="sd1-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-rose-700 dark:text-rose-400 uppercase text-xs tracking-wide">Layer 1: API Gateway: Duplicate safety</h3>
-            <p>Every payment request from the client includes a <span class="keyword">unique unique request ID</span> (typically a UUID generated client-side). Before doing anything, the API checks Redis: <em>Has this key been processed?</em></p>
+            <p>Every payment request from the client includes a <span class="keyword">unique request ID</span> (typically a UUID generated client-side). Before doing anything, the API checks Redis: <em>Has this key been processed?</em></p>
             <ul class="list-disc list-inside space-y-1 pl-2">
               <li>If <strong>yes</strong>: return the cached response immediately. The client gets a consistent result even on retry.</li>
               <li>If <strong>no</strong>: reserve the key in Redis with a short TTL (like 24 hours) and proceed.</li>
@@ -5146,7 +5146,7 @@
         </p>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
           <div class="flex flex-wrap gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-emerald-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">💰 $Tiết Kiệm Hàng Triệu USD/Năm</span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-emerald-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">💰 Tiết Kiệm Hàng Triệu USD/Năm</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-sky-700 dark:text-sky-300 border border-slate-200 dark:border-slate-700">🤖 98.4% AI Đọc Thuế Tự Động</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-amber-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700">⏱️ &lt; 60s Mở Cổng Cảng</span>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-purple-700 dark:text-purple-300 border border-slate-200 dark:border-slate-700">🛡️ 0% Trả Trùng Hóa Đơn</span>

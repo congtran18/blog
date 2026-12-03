@@ -2000,7 +2000,7 @@ sequenceDiagram
                   • **SAP là Nguồn chân lý duy nhất (SSOT):** Hệ thống web bên ngoài tuyệt đối không được tự ý sửa số nợ của khách trên DB riêng. Hệ thống web chỉ như chiếc máy quẹt thẻ POS cầm tay: thu tiền xong là đem biên lai về nộp cho Kế toán trưởng SAP ghi sổ.
                 </p>
                 <div style="background: rgba(15, 23, 42, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid #0f172a;">
-                  🎙️ <strong>Câu chốt phỏng vấn:</strong> "SAP S/4HANA là Kế toán trưởng: nắm giữ 100% sổ nợ và dữ liệu gốc; hệ thống của tụi em không bao giờ tự ý sửa nợ, chỉ đưa biên lai cho SAP gạch nợ."
+                  🎙️ <strong>Câu chốt phỏng vấn:</strong> "SAP S/4HANA là Kế toán trưởng: nắm giữ 100% sổ nợ và dữ liệu gốc; hệ thống của chúng tôi không bao giờ tự ý sửa nợ, chỉ đưa biên lai cho SAP gạch nợ."
                 </div>
               </div>
             </div>
@@ -2053,7 +2053,7 @@ sequenceDiagram
                   • Dự án này không phải ngân hàng và không phải kế toán, mọi thông tin đã nằm trong SAP rồi! Giữ đúng 2 bảng giúp hệ thống đạt tốc độ **dưới 2 mili-giây**, không cần SQL JOIN, và **không bao giờ lo bị lệch dữ liệu so với SAP**.
                 </p>
                 <div style="background: rgba(16, 185, 129, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid #10b981;">
-                  🎙️ <strong>Câu chốt phỏng vấn:</strong> "MongoDB là máy quẹt POS cầm tay: vì SAP đã giữ hết dữ liệu gốc, tụi em chỉ cần 2 bảng (Hóa đơn & Nhật ký quẹt thẻ), đạt tốc độ dưới 2ms và không bao giờ lệch số liệu với SAP."
+                  🎙️ <strong>Câu chốt phỏng vấn:</strong> "MongoDB là máy quẹt POS cầm tay: vì SAP đã giữ hết dữ liệu gốc, chúng tôi chỉ cần 2 bảng (Hóa đơn & Nhật ký quẹt thẻ), đạt tốc độ dưới 2ms và không bao giờ lệch số liệu với SAP."
                 </div>
               </div>
             </div>
@@ -2181,7 +2181,7 @@ sequenceDiagram
             <strong>4. Đọc thuế (AI FinOps 258ms)</strong> ➔ 
             <strong>5. Gạch nợ sổ cái (SAP S/4HANA ERP)</strong> ➔ 
             <strong>6. Nhả container ra cổng (Cảng biển TOS &lt; 60s)</strong>.<br>
-            Cứ nhớ đúng một câu cửa miệng: <em>SAP là Kế toán trưởng & Ngân hàng tối cao. Hệ thống tụi em chỉ là chiếc Máy quẹt thẻ POS cầm tay đặt ở cổng cảng!</em>
+            Cứ nhớ đúng một câu cửa miệng: <em>SAP là Kế toán trưởng & Ngân hàng tối cao. Hệ thống chúng tôi chỉ là chiếc Máy quẹt thẻ POS cầm tay đặt ở cổng cảng!</em>
           </span>
         </div>
 
@@ -2412,7 +2412,7 @@ sequenceDiagram
                   <strong>1. No Wallet Balances (Zero Stored Funds):</strong> Consumer wallets manage user KYC profiles, stored cash balances, linked cards, and merchant accounts across 40+ database tables. Our platform stores zero wallet balances, money transfers directly into ONE's corporate bank accounts in seconds.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
-                  <strong>2. The Handheld POS Principle (Only 2 Collections):</strong> SAP S/4HANA is the company's Chief Accountant and master ledger (SSOT). Our MongoDB only acts like a handheld card swipe machine outside the port gate: it only stores the Bill (<code>purchase_orders</code>) and the Swipe Result (<code>payment_transactions</code>). This gives us $O(1)$ sub-2ms speed, zero SQL joins, and zero data drift against SAP.
+                  <strong>2. The Handheld POS Principle (Only 2 Collections):</strong> SAP S/4HANA is the company's Chief Accountant and master ledger (SSOT). Our MongoDB only acts like a handheld card swipe machine outside the port gate: it only stores the Bill (<code>purchase_orders</code>) and the Swipe Result (<code>payment_transactions</code>). This gives us O(1) sub-2ms speed, zero SQL joins, and zero data drift against SAP.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>3. Backed by Real 30-Ton Physical Assets:</strong> In retail ecommerce, if a payment fails or glitches, the seller cancels the order and refunds money days later. In maritime logistics, every payment click controls a <strong>physical 30-ton container sitting on seaport asphalt</strong> and a truck driver waiting at the terminal barrier gate.
@@ -2507,7 +2507,7 @@ sequenceDiagram
                 <p style="margin-bottom: 0.6rem;">
                   <strong>• Stateless Autoscaling at Edge:</strong> APISIX and Go Brokers run stateless on GKE. In bursts, APISIX scales from 3 to 30 pods in 15 seconds without reloading workers, handling 50,000+ requests/sec per pod.<br>
                   <strong>• Solving MongoDB WiredTiger 128 Ticket Wait queues:</strong> WiredTiger has a hard limit of 128 read and 128 write tickets in RAM. With 30 pods opening 100 connections, 3,000 connections flooded the database, causing 5-second query lines. Lowering <code>maxPoolSize</code> to 15 per pod kept active queries well under 128, removing queues and locking query latency to <strong>8ms flat</strong>.<br>
-                  <strong>• Watertight Bulkhead Pattern:</strong> Connection pools are split into 3 watertight buckets: 35 for checkout, 10 for finance team Excel report downloads, and 5 for health checks. A massive 500,000-row Excel export never starves live customer checkout.<br>
+                  <strong>• Separate Traffic Lanes (Bulkhead):</strong> Connection pools are split into 3 watertight buckets: 35 for checkout, 10 for finance team Excel report downloads, and 5 for health checks. A massive 500,000-row Excel export never starves live customer checkout.<br>
                   <strong>• Circuit Breaker with Passive Probing:</strong> Trips OPEN during bank outages. When cooling down, Half-Open mode allows exactly 1 real request through to probe bank recovery, avoiding synthetic traffic storms.
                 </p>
               </div>
@@ -2518,7 +2518,7 @@ sequenceDiagram
                 <p style="margin-bottom: 0.6rem;">
                   <strong>• Scale tức thì ở tầng Gateway:</strong> APISIX và Go Broker chạy stateless trên GKE. Giờ cao điểm scale từ 3 lên 30 Pod trong 15 giây mà không rớt kết nối, chịu tải hơn 50,000 req/s mỗi Pod.<br>
                   <strong>• Giải quyết nghẽn vé WiredTiger 128:</strong> MongoDB giới hạn 128 vé đọc/ghi trong RAM. Giảm <code>maxPoolSize</code> của mỗi Pod từ 100 xuống 15 kết nối giúp loại bỏ hoàn toàn hàng đợi, hạ thời gian truy vấn từ 5 giây xuống **8ms phẳng lỳ**.<br>
-                  <strong>• Vách ngăn khoang tàu chống chìm (Bulkhead):</strong> Chia connection pool thành 3 khoang kín: 35 chỗ cho khách thanh toán, 10 chỗ cho kế toán tải Excel, 5 cho kiểm tra hệ thống. Kế toán tải file nặng hết 10 kết nối thì khách thanh toán vẫn chạy mượt mà.<br>
+                  <strong>• Tách làn kết nối riêng (Bulkhead):</strong> Chia connection pool thành 3 khoang kín: 35 chỗ cho khách thanh toán, 10 chỗ cho kế toán tải Excel, 5 cho kiểm tra hệ thống. Kế toán tải file nặng hết 10 kết nối thì khách thanh toán vẫn chạy mượt mà.<br>
                   <strong>• Chốt ngắt mạch (Circuit Breaker):</strong> Tự ngắt khi ngân hàng chập chờn. Khi hồi phục, trạng thái Half-Open chỉ cho đúng 1 request thật đi qua thăm dò để tránh làm ngân hàng bị nghẽn thêm.
                 </p>
               </div>
@@ -2683,9 +2683,9 @@ sequenceDiagram
               </div>
               <div class="lang-vi">
                 <div style="background: rgba(2, 132, 199, 0.05); padding: 1rem 1.25rem; border-radius: 6px; font-style: italic; border-left: 3px solid #0284c7;">
-                  "Nền tảng E-Payment của tụi em là chiếc cầu nối thời gian thực giữa 3 thế giới: <strong>Ngân hàng số nội địa ➔ Kế toán trưởng SAP ERP ➔ Cần cẩu bãi cảng biển</strong>.<br><br>
-                  Tụi em giải quyết bài toán cước tàu biển giá trị lớn bằng cách đấu nối trực tiếp cổng ngân hàng 14 nước, tiết kiệm <strong>25 triệu USD tiền phí mỗi năm</strong> và đưa tiền về tài khoản trong 3 giây.<br><br>
-                  Nhờ tầng đón nhận <strong>Go Broker 4.2ms</strong>, chiếc khóa an toàn <strong>Redis Mutex</strong>, trợ lý bóc tách thuế <strong>AI FinOps 258ms</strong>, và vị nhạc trưởng <strong>Temporal</strong>, tụi em biến quy trình 2 ngày làm giấy tờ thủ công thành <strong>chưa đầy 60 giây hoàn toàn tự động</strong>, giúp bác tài xế xe tải kéo thùng container 30 tấn ra khỏi cổng cảng ngay tức thì!"
+                  "Nền tảng E-Payment của chúng tôi là chiếc cầu nối thời gian thực giữa 3 thế giới: <strong>Ngân hàng số nội địa ➔ Kế toán trưởng SAP ERP ➔ Cần cẩu bãi cảng biển</strong>.<br><br>
+                  Chúng tôi giải quyết bài toán cước tàu biển giá trị lớn bằng cách đấu nối trực tiếp cổng ngân hàng 14 nước, tiết kiệm <strong>25 triệu USD tiền phí mỗi năm</strong> và đưa tiền về tài khoản trong 3 giây.<br><br>
+                  Nhờ tầng đón nhận <strong>Go Broker 4.2ms</strong>, chiếc khóa an toàn <strong>Redis Mutex</strong>, trợ lý bóc tách thuế <strong>AI FinOps 258ms</strong>, và vị nhạc trưởng <strong>Temporal</strong>, chúng tôi biến quy trình 2 ngày làm giấy tờ thủ công thành <strong>chưa đầy 60 giây hoàn toàn tự động</strong>, giúp bác tài xế xe tải kéo thùng container 30 tấn ra khỏi cổng cảng ngay tức thì!"
                 </div>
               </div>
             </div>
@@ -2990,7 +2990,7 @@ sequenceDiagram
               <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>🏢 Everyday Analogy:</strong> A bank branch with 128 counters. If customers do quick transactions, queues move fast. If 128 people sit down to fill out 20-page forms with no index, all counters get blocked and thousands wait outside.</p>
               <p class="lang-vi" style="margin: 0 0 0.4rem 0;"><strong>🏢 Ẩn dụ đời thường:</strong> Chi nhánh ngân hàng có đúng 128 quầy phục vụ. Nếu ai cũng chỉ rút tiền nhanh, dòng người trôi rất lẹ. Nếu 128 người vào ngồi ôm quầy làm thủ tục giấy tờ chậm chạp, toàn bộ quầy bị tắc và hàng nghìn người phía sau phải đứng chờ ngoài cửa.</p>
               <p class="lang-en" style="margin: 0;"><strong>🎤 Spoken Answer:</strong> <em>"Our database can only run 128 queries at the exact same time. We prevent slowdowns by setting up smart indexes so queries finish in milliseconds instead of holding up the system."</em></p>
-              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Cơ sở dữ liệu chỉ chạy được tối đa 128 lệnh cùng một lúc. Tụi em đánh chỉ mục (index) cẩn thận để lệnh nào cũng chạy xong trong vài mili-giây, không để lệnh chậm chiếm chỗ làm nghẽn cả hệ thống."</em></p>
+              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Cơ sở dữ liệu chỉ chạy được tối đa 128 lệnh cùng một lúc. Chúng tôi đánh chỉ mục (index) cẩn thận để lệnh nào cũng chạy xong trong vài mili-giây, không để lệnh chậm chiếm chỗ làm nghẽn cả hệ thống."</em></p>
             </div>
           </div>
 
@@ -3032,7 +3032,7 @@ sequenceDiagram
               <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>🚢 Everyday Analogy:</strong> Watertight compartment walls in a ship hull. If water leaks into Cabin 1, steel walls seal it off so water cannot spread and sink the whole ship.</p>
               <p class="lang-vi" style="margin: 0 0 0.4rem 0;"><strong>🚢 Ẩn dụ đời thường:</strong> Các vách ngăn kín nước trên thân tàu thủy. Nếu khoang số 1 bị thủng nước tràn vào, vách ngăn lập tức đóng kín lại, không cho nước tràn sang các khoang khác để giữ cho toàn bộ con tàu an toàn.</p>
               <p class="lang-en" style="margin: 0;"><strong>🎤 Spoken Answer:</strong> <em>"We give each bank partner its own separate connection pool. If Thailand bank servers go down, it cannot consume server memory and affect Vietnam or Singapore payments."</em></p>
-              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Tụi em chia đường truyền riêng cho từng ngân hàng. Nếu hệ thống ngân hàng bên Thái Lan bị treo, nó chỉ bị cô lập ở vùng của nó, cổng thanh toán Việt Nam và Singapore vẫn chạy phăng phăng 100%."</em></p>
+              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Chúng tôi chia đường truyền riêng cho từng ngân hàng. Nếu hệ thống ngân hàng bên Thái Lan bị treo, nó chỉ bị cô lập ở vùng của nó, cổng thanh toán Việt Nam và Singapore vẫn chạy phăng phăng 100%."</em></p>
             </div>
           </div>
 
@@ -3074,7 +3074,7 @@ sequenceDiagram
               <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>🪪 Everyday Analogy:</strong> Normal website visits are like a guest checking a hotel's sign. Here, BOTH the hotel and the guest must show notarized government ID cards before opening the door.</p>
               <p class="lang-vi" style="margin: 0 0 0.4rem 0;"><strong>🪪 Ẩn dụ đời thường:</strong> Lướt web bình thường giống như khách nhìn biển hiệu khách sạn. Ở đây thì CẢ HAI BÊN (khách sạn và vị khách) đều phải xuất trình căn cước công dân có công chứng trước khi bắt tay mở cửa.</p>
               <p class="lang-en" style="margin: 0;"><strong>🎤 Spoken Answer:</strong> <em>"We don't just rely on passwords. Both our gateway and the bank must present verified digital security certificates to talk to each other."</em></p>
-              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Hệ thống không chỉ dùng mật khẩu thông thường. Cả cổng của tụi em và ngân hàng đều phải xuất trình chứng chỉ bảo mật số đã được phê duyệt trước khi truyền tin chuyển tiền."</em></p>
+              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Hệ thống không chỉ dùng mật khẩu thông thường. Cả cổng của chúng tôi và ngân hàng đều phải xuất trình chứng chỉ bảo mật số đã được phê duyệt trước khi truyền tin chuyển tiền."</em></p>
             </div>
           </div>
 
@@ -3116,7 +3116,7 @@ sequenceDiagram
               <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>🐦 Everyday Analogy:</strong> Coal miners carrying a canary bird to test for toxic air. If danger appears, the canary reacts first so miners can walk away safely.</p>
               <p class="lang-vi" style="margin: 0 0 0.4rem 0;"><strong>🐦 Ẩn dụ đời thường:</strong> Thợ mỏ mang chim hoàng yến vào hầm than để thử khí độc. Nếu có sự cố, chú chim sẽ báo động trước để công nhân kịp rút lui an toàn.</p>
               <p class="lang-en" style="margin: 0;"><strong>🎤 Spoken Answer:</strong> <em>"We don't release updates to everyone at once. We route 5% of traffic to the new version. If any error occurs, it rolls back in seconds without affecting 95% of users."</em></p>
-              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Khi cập nhật phần mềm mới, tụi em chỉ cho 5% khách hàng dùng thử trước. Nếu thấy có lỗi phát sinh, hệ thống tự quay về bản cũ ngay trong vài giây mà 95% người dùng không hề hay biết."</em></p>
+              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Khi cập nhật phần mềm mới, chúng tôi chỉ cho 5% khách hàng dùng thử trước. Nếu thấy có lỗi phát sinh, hệ thống tự quay về bản cũ ngay trong vài giây mà 95% người dùng không hề hay biết."</em></p>
             </div>
           </div>
 
@@ -3158,7 +3158,7 @@ sequenceDiagram
               <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>🏷️ Everyday Analogy:</strong> The barcode tag stuck on your suitcase at the airport. It gets scanned through conveyor belts, cargo planes, and baggage claim carousels so staff can locate delays instantly.</p>
               <p class="lang-vi" style="margin: 0 0 0.4rem 0;"><strong>🏷️ Ẩn dụ đời thường:</strong> Tem mã vạch dán trên va-li ở sân bay. Qua từng băng chuyền, khoang máy bay đều được quét để biết chính xác va-li đang ở đâu và bị chậm trễ ở khâu nào.</p>
               <p class="lang-en" style="margin: 0;"><strong>🎤 Spoken Answer:</strong> <em>"We attach a unique tracking ID to every payment request. If something slows down, engineers can pinpoint the exact service causing the delay in one dashboard."</em></p>
-              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Tụi em gắn một mã theo dõi duy nhất cho mỗi giao dịch. Khi có lệnh bị chậm, kỹ sư nhìn vào một màn hình là biết chính xác dịch vụ nào đang bị nghẽn bao nhiêu mili-giây."</em></p>
+              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Chúng tôi gắn một mã theo dõi duy nhất cho mỗi giao dịch. Khi có lệnh bị chậm, kỹ sư nhìn vào một màn hình là biết chính xác dịch vụ nào đang bị nghẽn bao nhiêu mili-giây."</em></p>
             </div>
           </div>
 
@@ -3186,7 +3186,7 @@ sequenceDiagram
               <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>📑 Everyday Analogy:</strong> A bank teller who checks your deposit slip, stamps it officially, and gives you a stamped receipt number instead of letting you write directly into the master vault ledger.</p>
               <p class="lang-vi" style="margin: 0 0 0.4rem 0;"><strong>📑 Ẩn dụ đời thường:</strong> Thủ quỹ ngân hàng kiểm tra giấy nộp tiền, đóng dấu và phát cho bạn một số biên lai chính thức thay vì cho bạn tự cầm bút viết vào cuốn sổ cái của ngân hàng.</p>
               <p class="lang-en" style="margin: 0;"><strong>🎤 Spoken Answer:</strong> <em>"We never touch raw accounting database tables. We call official accounting APIs, which validate entries and return an official voucher code as legal proof of payment."</em></p>
-              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Hệ thống không bao giờ tự ý sửa bảng kế toán. Tụi em gọi hàm chính thống của phần mềm kế toán để kiểm tra hợp lệ và nhận về mã số chứng từ làm bằng chứng pháp lý."</em></p>
+              <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Hệ thống không bao giờ tự ý sửa bảng kế toán. Chúng tôi gọi hàm chính thống của phần mềm kế toán để kiểm tra hợp lệ và nhận về mã số chứng từ làm bằng chứng pháp lý."</em></p>
             </div>
           </div>
 
@@ -3283,7 +3283,7 @@ sequenceDiagram
           </span>
           <span class="lang-vi">
             🧠 <strong>Câu nói vàng khi phỏng vấn: Cách kỹ sư thực chiến giao tiếp:</strong><br>
-            "Đừng nói: 'Em dùng HNSW, WiredTiger tickets với Saga compensation.' Hãy nói: 'Tụi em có cơ chế tìm kiếm thông minh để khách gõ sai nội dung vẫn gạch nợ được trong 15ms, có cơ chế đánh index để chống nghẽn database, và có quy trình tự động hoàn tiền nếu gặp sự cố.' Nói bằng từ ngữ thực tế mới chứng minh bạn là một kỹ sư thực chiến dày dặn kinh nghiệm!"
+            "Đừng nói: 'Em dùng HNSW, WiredTiger tickets với Saga compensation.' Hãy nói: 'Chúng tôi có cơ chế tìm kiếm thông minh để khách gõ sai nội dung vẫn gạch nợ được trong 15ms, có cơ chế đánh index để chống nghẽn database, và có quy trình tự động hoàn tiền nếu gặp sự cố.' Nói bằng từ ngữ thực tế mới chứng minh bạn là một kỹ sư thực chiến dày dặn kinh nghiệm!"
           </span>
         </div>
       </section>
@@ -3433,7 +3433,7 @@ sequenceDiagram
               "In ocean container shipping, invoices range from $10,000 to $250,000 per consignment. Paying a 2.8% fee to third-party aggregators was costing ONE nearly $28 million every year. By connecting directly to domestic bank rails like VietQR in Vietnam, PromptPay in Thailand, and BOC NetBank in China, we cut transaction fees to a flat 10 cents per payment. That gave us <strong>over $25 million in recurring annual savings</strong>, and got money directly into our company bank account in seconds instead of waiting 2 or 3 days."
             </div>
             <div class="spoken-text lang-vi">
-              "Trong ngành vận tải container, mỗi đơn hàng có giá trị rất lớn, từ vài chục nghìn đến hàng trăm nghìn USD. Nếu dùng cổng thanh toán SaaS như Stripe hay Adyen với mức phí 2.8%, mỗi năm công ty mất gần 28 triệu USD tiền phí. Bằng cách kết nối trực tiếp với cổng ngân hàng nội địa như VietQR, PromptPay và BOC NetBank, tụi em hạ phí xử lý xuống chỉ còn 10 xu một đơn. Giải pháp này giúp công ty <strong>tiết kiệm hơn 25 triệu USD mỗi năm</strong>, và tiền đổ thẳng vào tài khoản ngân hàng của công ty chỉ sau vài giây thay vì phải chờ 2–3 ngày như trước."
+              "Trong ngành vận tải container, mỗi đơn hàng có giá trị rất lớn, từ vài chục nghìn đến hàng trăm nghìn USD. Nếu dùng cổng thanh toán SaaS như Stripe hay Adyen với mức phí 2.8%, mỗi năm công ty mất gần 28 triệu USD tiền phí. Bằng cách kết nối trực tiếp với cổng ngân hàng nội địa như VietQR, PromptPay và BOC NetBank, chúng tôi hạ phí xử lý xuống chỉ còn 10 xu một đơn. Giải pháp này giúp công ty <strong>tiết kiệm hơn 25 triệu USD mỗi năm</strong>, và tiền đổ thẳng vào tài khoản ngân hàng của công ty chỉ sau vài giây thay vì phải chờ 2–3 ngày như trước."
             </div>
           </div>
         </div>
@@ -3533,7 +3533,7 @@ flowchart TD
             <span class="lang-en">
               🧠 <strong>Interview Memory Takeaway:</strong> 3-Tier Safety Net: 
               <strong>1. Webhook (Passive, &lt; 1s) ➔ 2. Inquiry Polling (Active verification) ➔ 3. Batch MT940 SFTP (Nightly sweep)</strong>. 
-              Never let customer money get stuck in an unconfirmed unconfirmed state.
+              Never let customer money get stuck in an unconfirmed state.
             </span>
             <span class="lang-vi">
               🧠 <strong>Mẹo nhớ khi phỏng vấn:</strong> Lưới 3 tầng: 
@@ -3580,7 +3580,7 @@ flowchart TD
             </p>
             <p class="lang-vi">
               <strong>SAP S/4HANA là Kế toán trưởng kiêm Ngân hàng</strong>, nắm giữ 100% dữ liệu khách hàng, hóa đơn và sổ cái gốc. 
-              Hệ thống MongoDB của tụi em chỉ đóng vai trò như một <strong>chiếc máy quẹt thẻ POS cầm tay ngoài cổng cảng</strong>: nó chỉ cần biết đơn này hết bao nhiêu tiền (<code>purchase_orders</code>) và ghi lại lượt quét mã thành công hay thất bại (<code>payment_transactions</code>). Tiền về là đưa biên lai cho SAP gạch nợ.
+              Hệ thống MongoDB của chúng tôi chỉ đóng vai trò như một <strong>chiếc máy quẹt thẻ POS cầm tay ngoài cổng cảng</strong>: nó chỉ cần biết đơn này hết bao nhiêu tiền (<code>purchase_orders</code>) và ghi lại lượt quét mã thành công hay thất bại (<code>payment_transactions</code>). Tiền về là đưa biên lai cho SAP gạch nợ.
             </p>
           </div>
         </div>
@@ -3771,12 +3771,12 @@ erDiagram
             <div class="spoken-text lang-vi">
               "Tại sao hệ thống này chỉ cần đúng 2 collection mà không phải hàng chục bảng như Momo hay Stripe?<br><br>
 
-              Vì khác với các ví điện tử tiêu dùng, hệ thống của tụi em không đóng vai trò làm ngân hàng hay sổ cái kế toán. Toàn bộ thông tin khách hàng, công nợ hóa đơn và sổ sách tài chính đã nằm 100% trên SAP S/4HANA rồi.<br><br>
+              Vì khác với các ví điện tử tiêu dùng, hệ thống của chúng tôi không đóng vai trò làm ngân hàng hay sổ cái kế toán. Toàn bộ thông tin khách hàng, công nợ hóa đơn và sổ sách tài chính đã nằm 100% trên SAP S/4HANA rồi.<br><br>
 
-              Hãy tưởng tượng hệ thống của tụi em giống như một <strong>chiếc máy quẹt thẻ POS cầm tay ngoài cổng cảng</strong>:<br>
+              Hãy tưởng tượng hệ thống của chúng tôi giống như một <strong>chiếc máy quẹt thẻ POS cầm tay ngoài cổng cảng</strong>:<br>
               Chiếc máy POS ngoài đời đâu cần quản lý hồ sơ khách hàng hay ghi sổ kép kế toán. Nó chỉ cần biết đúng 2 thứ:<br>
-              Thứ nhất: Đơn này tính bao nhiêu tiền? Tụi em lưu thông tin giỏ hàng tạm thời trong <code>purchase_orders</code>.<br>
-              Thứ hai: Lượt quét mã này thành công hay thất bại? Tụi em ghi lại thành một dòng nhật ký bất biến trong <code>payment_transactions</code>.<br><br>
+              Thứ nhất: Đơn này tính bao nhiêu tiền? Chúng tôi lưu thông tin giỏ hàng tạm thời trong <code>purchase_orders</code>.<br>
+              Thứ hai: Lượt quét mã này thành công hay thất bại? Chúng tôi ghi lại thành một dòng nhật ký bất biến trong <code>payment_transactions</code>.<br><br>
 
               Ngay khi tiền về tài khoản ngân hàng, hệ thống đưa biên lai cho 'kế toán trưởng' SAP gạch nợ là xong việc. Việc chỉ dùng 2 collection giúp hệ thống hoàn toàn không cần JOIN bảng phức tạp, đạt tốc độ truy vấn dưới 2 mili-giây kể cả lúc nghẽn mạng nửa đêm, và triệt tiêu 100% nguy cơ dữ liệu bị lệch so với SAP."
             </div>
@@ -3935,7 +3935,7 @@ flowchart TD
               "During peak cut-off hours, our old Node.js service struggled because verifying bank RSA signatures tied up the single-threaded event loop, pushing p99 latency to nearly 4 seconds. We moved webhook intake into a lightweight Go service. Go verifies cryptographic signatures across all CPU cores in under 1ms, grabs an atomic Redis lock to prevent duplicate payments, and returns a 200 OK to the bank in exactly <strong>4.2ms</strong> before handing off the payment to Temporal."
             </div>
             <div class="spoken-text lang-vi">
-              "Vào giờ cao điểm buổi chiều, dịch vụ Node.js cũ bị nghẽn vì hàm giải mã chữ ký RSA của ngân hàng chiếm sạch CPU đơn luồng, làm thời gian phản hồi kéo dài gần 4 giây. Tụi em tách riêng tầng nhận webhook sang một service Go nhỏ gọn. Go tận dụng đa nhân CPU giải mã chữ ký trong chưa đầy 1 mili-giây, chiếm khóa nguyên tử trên Redis để chống thanh toán trùng, và trả ngay 200 OK cho ngân hàng trong đúng <strong>4.2ms</strong> rồi mới giao việc cho Temporal xử lý tiếp."
+              "Vào giờ cao điểm buổi chiều, dịch vụ Node.js cũ bị nghẽn vì hàm giải mã chữ ký RSA của ngân hàng chiếm sạch CPU đơn luồng, làm thời gian phản hồi kéo dài gần 4 giây. Chúng tôi tách riêng tầng nhận webhook sang một service Go nhỏ gọn. Go tận dụng đa nhân CPU giải mã chữ ký trong chưa đầy 1 mili-giây, chiếm khóa nguyên tử trên Redis để chống thanh toán trùng, và trả ngay 200 OK cho ngân hàng trong đúng <strong>4.2ms</strong> rồi mới giao việc cho Temporal xử lý tiếp."
             </div>
           </div>
         </div>
@@ -4292,7 +4292,7 @@ flowchart LR
               Finally, we verify arithmetic totals before anything touches SAP. This gives us <strong>98.4% automated clearing</strong> without anyone needing to enter data manually."
             </div>
             <div class="spoken-text lang-vi">
-              "Để xử lý các tờ khai thuế scan mờ và nghiêng của khách, tụi em làm một pipeline 4 bước:<br><br>
+              "Để xử lý các tờ khai thuế scan mờ và nghiêng của khách, chúng tôi làm một pipeline 4 bước:<br><br>
               Bước 1: dùng thư viện C++ xoay thẳng và làm nét ảnh trong <strong>18ms</strong>, nén file lại vừa vặn 4 tile ảnh của Gemini.<br><br>
               Bước 2: lưu sẵn prompt luật thuế trên RAM của Vertex AI, giúp tiết kiệm 77% chi phí và nhận kết quả JSON chỉ trong <strong>258ms</strong>.<br><br>
               Bước 3: dùng Redis Vector tìm kiếm trong <strong>1.2ms</strong> để khớp các tên phí viết tắt hoặc bằng tiếng địa phương sang đúng mã kế toán SAP.<br><br>
@@ -4346,7 +4346,7 @@ flowchart LR
             </div>
             <p class="lang-en">
               Temporal turns complex background workflows into clean, linear code. If a pod crashes at Step 3, another worker resumes at that exact line of code with zero state loss. 
-              If SAP is down, Temporal puts the workflow to sleep and retries with exponential backoff for hours without burning CPU or database sockets. If the port gate rejects the cargo, it executes an automatic automatic refund in reverse order.
+              If SAP is down, Temporal puts the workflow to sleep and retries with exponential backoff for hours without burning CPU or database sockets. If the port gate rejects the cargo, it executes an automatic refund in reverse order.
             </p>
             <p class="lang-vi">
               Temporal biến toàn bộ quy trình phân tán phức tạp thành các dòng code tuần tự, dễ đọc. Nếu Pod bị crash ở Bước 3, một Pod khác sẽ tự động chạy tiếp đúng dòng code đó mà không mất dữ liệu. 
@@ -4603,7 +4603,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Invoke Duplicate-safe Bank Refund API:</strong> Calls the origin bank rail (VietQR / PromptPay / BOC) with a unique unique request ID to return 100% of the funds back to the customer's bank account.
+                <strong>Invoke Duplicate-safe Bank Refund API:</strong> Calls the origin bank rail (VietQR / PromptPay / BOC) with a unique request ID to return 100% of the funds back to the customer's bank account.
               </span>
               <span class="lang-vi">
                 <strong>Gọi API hoàn tiền ngân hàng:</strong> Gọi API ngân hàng (VietQR / PromptPay / BOC) kèm mã chống lặp để hoàn trả 100% số tiền cước về lại tài khoản ngân hàng của khách hàng.
@@ -4690,7 +4690,7 @@ flowchart TD
               And if the port system rejects the release, Temporal automatically runs our Saga compensation in reverse order: it refunds the customer's money, cancels the SAP entry, and revokes the port pass, restoring 100% financial consistency in under 3 minutes."
             </div>
             <div class="spoken-text lang-vi">
-              "Tại sao tụi em chọn Temporal thay vì dùng hàng đợi hay cron job? Vì hệ thống này phải điều phối 3 thế giới hoàn toàn khác nhau: ngân hàng phản hồi tức thì, SAP ERP doanh nghiệp có thể bảo trì nhiều tiếng cuối tuần, và hệ thống cảng biển với đường truyền riêng.<br><br>
+              "Tại sao chúng tôi chọn Temporal thay vì dùng hàng đợi hay cron job? Vì hệ thống này phải điều phối 3 thế giới hoàn toàn khác nhau: ngân hàng phản hồi tức thì, SAP ERP doanh nghiệp có thể bảo trì nhiều tiếng cuối tuần, và hệ thống cảng biển với đường truyền riêng.<br><br>
 
               Nếu chỉ dùng Kafka và cắm cờ database, việc xử lý khi server bị sập giữa chừng sẽ biến thành một cơn ác mộng state machine với hàng tá cron job sửa lỗi. Temporal mang lại cơ chế Thực thi bền bỉ (Durable Execution): code viết hoàn toàn tuần tự, dễ đọc. Nếu một Pod bị chết ở Bước 3, Pod khác tự động chạy tiếp đúng dòng code đó mà không mất dữ liệu. Nếu SAP bảo trì 4 tiếng, Temporal tự động ngủ đông và thử lại theo số mũ mà không tốn CPU.<br><br>
 
@@ -4828,7 +4828,7 @@ db.payment_transactions.find({
               "With MongoDB, opening more connections does not mean more throughput. WiredTiger can only process 128 read and 128 write operations concurrently in memory. When we ran 30 pods with pool size 100, 3,000 connections flooded the database, using up all those internal tickets and making queries wait in line for nearly 5 seconds. By lowering each pod's pool size to 15, active queries stayed well under the limit, lines disappeared, and query times dropped to a steady <strong>8ms flat</strong>."
             </div>
             <div class="spoken-text lang-vi">
-              "Với MongoDB, mở càng nhiều kết nối không có nghĩa là chạy càng nhanh. Engine WiredTiger chỉ xử lý tối đa 128 lượt đọc và 128 lượt ghi đồng thời trong RAM. Khi chạy 30 Pod với kích thước pool 100, 3,000 kết nối ồ ạt đổ vào làm cạn sạch số vé này, khiến truy vấn phải xếp hàng chờ gần 5 giây. Khi tụi em giảm pool của mỗi Pod xuống còn 15, số truy vấn đồng thời luôn nằm an toàn dưới ngưỡng giới hạn, hàng đợi biến mất và thời gian phản hồi ổn định ở mức <strong>8ms phẳng</strong>."
+              "Với MongoDB, mở càng nhiều kết nối không có nghĩa là chạy càng nhanh. Engine WiredTiger chỉ xử lý tối đa 128 lượt đọc và 128 lượt ghi đồng thời trong RAM. Khi chạy 30 Pod với kích thước pool 100, 3,000 kết nối ồ ạt đổ vào làm cạn sạch số vé này, khiến truy vấn phải xếp hàng chờ gần 5 giây. Khi chúng tôi giảm pool của mỗi Pod xuống còn 15, số truy vấn đồng thời luôn nằm an toàn dưới ngưỡng giới hạn, hàng đợi biến mất và thời gian phản hồi ổn định ở mức <strong>8ms phẳng</strong>."
             </div>
           </div>
         </div>
@@ -4895,8 +4895,8 @@ db.payment_transactions.find({
               For releases, ArgoCD sends 5% of traffic to the new version first and automatically rolls back in 2 seconds if error rates rise."
             </div>
             <div class="spoken-text lang-vi">
-              "Về bảo mật, tụi em làm rất gọn gàng:<br><br>
-              Token Okta giống như cuốn hộ chiếu, nó chứng minh bạn là ai, nhưng nặng hơn 4KB vì chứa danh sách phòng ban công ty, truyền qua lại giữa các service sẽ rất tốn mạng. Tại Gateway, tụi em đổi nó lấy một <strong>token nội bộ chỉ 400 byte</strong>, gọn nhẹ và chỉ chứa đúng quyền hạn cần thiết.<br><br>
+              "Về bảo mật, chúng tôi làm rất gọn gàng:<br><br>
+              Token Okta giống như cuốn hộ chiếu, nó chứng minh bạn là ai, nhưng nặng hơn 4KB vì chứa danh sách phòng ban công ty, truyền qua lại giữa các service sẽ rất tốn mạng. Tại Gateway, chúng tôi đổi nó lấy một <strong>token nội bộ chỉ 400 byte</strong>, gọn nhẹ và chỉ chứa đúng quyền hạn cần thiết.<br><br>
               Ở trình duyệt, token được cất trong Cookie HttpOnly để mã JavaScript không thể đọc trộm được, tránh rủi ro bị tấn công XSS.<br><br>
               Khi cập nhật phiên bản mới, ArgoCD chuyển 5% lượng khách sang bản mới trước, nếu thấy phát sinh lỗi là tự động quay về bản cũ trong 2 giây."
             </div>
@@ -4909,22 +4909,22 @@ db.payment_transactions.find({
         <div class="section-header">
           <span class="section-tag">CHAPTER 09</span>
           <h2 class="section-title">
-            <span class="lang-en">SRE Reliability: Watertight Bulkheads & Circuit Breakers</span>
-            <span class="lang-vi">Hạ tầng SRE: Vách ngăn Bulkhead chống chìm tàu & Circuit Breaker</span>
+            <span class="lang-en">SRE Reliability: Separate Traffic Lanes &amp; Circuit Breakers</span>
+            <span class="lang-vi">Độ ổn định hệ thống: Tách làn kết nối &amp; Circuit Breaker</span>
           </h2>
         </div>
 
         <p class="lang-en">
-          Just as a container ship hull is partitioned into watertight compartments so that a breach in one section never sinks the vessel, we partition our cloud infrastructure into <strong>watertight resource bulkheads</strong>:
+          Just like separating express highway lanes for fast cars from heavy truck lanes, we split our backend and database resources into <strong>separate traffic lanes</strong> so heavy reports never block live checkouts:
         </p>
         <p class="lang-vi">
-          Giống như một chiếc tàu chở hàng hiện đại chia thân tàu thành nhiều <strong>khoang chống chìm (Bulkhead Compartments)</strong>: nếu một khoang bị thủng và ngập nước, nước chỉ nằm trong khoang đó, các khoang khác vẫn khô ráo và con tàu tiếp tục hành trình. Chúng tôi áp dụng triết lý này vào hạ tầng tài chính:
+          Giống như tách riêng làn xe con chạy nhanh khỏi làn xe tải chở nặng ngoài đường cao tốc, chúng tôi chia tài nguyên hệ thống thành <strong>các làn kết nối độc lập</strong> để báo cáo nặng không bao giờ làm kẹt luồng trả tiền ngoài cảng:
         </p>
 
         <!-- FIGURE 8: BULKHEAD DIAGRAM -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>🛡️ FIGURE 8: WATERTIGHT BULKHEAD RESOURCE ISOLATION & Parallel traffic POOLS</span>
+            <span>🛡️ FIGURE 8: SEPARATE TRAFFIC LANES & CONNECTION POOLS</span>
             <button class="copy-btn">Copy Diagram</button>
           </div>
           <div class="diagram-body">
@@ -5014,12 +5014,10 @@ flowchart TD
 
           <div class="flow-anchor">
             <span class="lang-en">
-              🧠 <strong>Core Mental Anchor:</strong> Container ship hull bulkhead analogy: 
-              Heavy Excel exports queue inside their own 10 slots, <strong>customer payments in the 35-slot compartment remain 100% untouched</strong>, and the ship never sinks!
+              🧠 <strong>Core Mental Anchor:</strong> Separate database lanes: Heavy Excel exports stay inside their own 10 connections, so <strong>customer payments in the 35-connection lane stay 100% fast</strong>!
             </span>
             <span class="lang-vi">
-              🧠 <strong>Bản chất cốt lõi:</strong> Thiết kế vách ngăn khoang tàu: 
-              Kế toán tải Excel nặng đơ máy chỉ được đơ trong khoang 10 slot của họ, <strong>khoang 35 slot thanh toán của khách vẫn chạy mượt</strong>, tàu không bao giờ chìm!
+              🧠 <strong>Bản chất cốt lõi:</strong> Tách làn kết nối database riêng: Kế toán tải Excel nặng chỉ ảnh hưởng trong nhóm 10 kết nối của họ, <strong>nhóm 35 kết nối thanh toán của khách vẫn chạy mượt</strong>!
             </span>
           </div>
         </div>
@@ -5040,8 +5038,8 @@ flowchart TD
               If an accountant downloads a giant report that uses up all 10 finance connections, customer payments in the 35-slot bucket keep running at full speed without missing a beat."
             </div>
             <div class="spoken-text lang-vi">
-              "Tụi em mượn ý tưởng vách ngăn khoang tàu chở hàng: nếu một khoang thủng thì các khoang khác vẫn an toàn:<br><br>
-              Trong database, tụi em chia kết nối thành 3 nhóm riêng: 35 chỗ dành riêng cho khách thanh toán và webhook, 10 chỗ cho kế toán tải file Excel báo cáo, và 5 chỗ cho kiểm tra hệ thống.<br><br>
+              "Chúng tôi tách làn kết nối database giống như tách làn xe con và xe tải ngoài đường:<br><br>
+              Trong database, chúng tôi chia kết nối thành 3 nhóm riêng: 35 chỗ dành riêng cho khách thanh toán và webhook, 10 chỗ cho kế toán tải file Excel báo cáo, và 5 chỗ cho kiểm tra hệ thống.<br><br>
               Nếu kế toán có tải một file báo cáo cực nặng dùng hết sạch 10 chỗ của họ, thì 35 chỗ thanh toán của khách hàng vẫn chạy bình thường, xe ngoài cảng vẫn nhận lệnh lấy hàng mượt mà."
             </div>
           </div>
@@ -5241,7 +5239,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Tụi em chống thanh toán trùng bằng <strong>khóa phân tán Redis <code>MSETNX</code></strong> trên tất cả các mã hóa đơn với TTL 30 giây ngay tại cổng Go broker. Khi request đầu tiên lọt vào, nó chiếm khóa và gán mã giao dịch duy nhất. Các request bấm sau từ tab khác bị trượt khóa sẽ lập tức nhận lại phiên thanh toán đang chạy dở chứ không bao giờ tạo thêm giao dịch mới. Ở tầng database, bản ghi MongoDB có index duy nhất (unique compound index) <code>{poId: 1, sessionStatus: 1}</code> bảo đảm không bao giờ có 2 giao dịch thanh toán thành công cho cùng một đơn hàng."
+            "Chúng tôi chống thanh toán trùng bằng <strong>khóa phân tán Redis <code>MSETNX</code></strong> trên tất cả các mã hóa đơn với TTL 30 giây ngay tại cổng Go broker. Khi request đầu tiên lọt vào, nó chiếm khóa và gán mã giao dịch duy nhất. Các request bấm sau từ tab khác bị trượt khóa sẽ lập tức nhận lại phiên thanh toán đang chạy dở chứ không bao giờ tạo thêm giao dịch mới. Ở tầng database, bản ghi MongoDB có index duy nhất (unique compound index) <code>{poId: 1, sessionStatus: 1}</code> bảo đảm không bao giờ có 2 giao dịch thanh toán thành công cho cùng một đơn hàng."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> Khách mở nhiều tab bấm Pay cùng lúc trước 12h đêm. Dùng Redis MSETNX khóa các invoice key trong 0.3ms, kèm unique compound index trên MongoDB để chặn đứng double-spend.
@@ -5321,7 +5319,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Nếu ném cả file PDF scan 15MB kèm prompt dài lên LLM, bạn sẽ mất 8 giây và tốn $0.08 mỗi lần gọi. Tụi em tối ưu bằng 3 lớp: Thứ nhất, dùng C++ PyMuPDF và OpenCV xoay thẳng và nén ảnh xuống đúng 280KB, vừa vặn <strong>4 vision tiles của Gemini (1,032 tokens)</strong> trong 18ms. Thứ hai, dùng <strong>Vertex AI Context Caching</strong> lưu sẵn 3,200 token prompt luật thuế và schema JSON trên RAM GPU trong 24 giờ. Request gửi đi chỉ tốn token ảnh, giảm <strong>77% chi phí và cắt độ trễ xuống 258ms</strong>. Thứ ba, kết quả trích xuất được kiểm tra số học bằng thuật toán Banker's rounding trước khi gạch nợ SAP."
+            "Nếu ném cả file PDF scan 15MB kèm prompt dài lên LLM, bạn sẽ mất 8 giây và tốn $0.08 mỗi lần gọi. Chúng tôi tối ưu bằng 3 lớp: Thứ nhất, dùng C++ PyMuPDF và OpenCV xoay thẳng và nén ảnh xuống đúng 280KB, vừa vặn <strong>4 vision tiles của Gemini (1,032 tokens)</strong> trong 18ms. Thứ hai, dùng <strong>Vertex AI Context Caching</strong> lưu sẵn 3,200 token prompt luật thuế và schema JSON trên RAM GPU trong 24 giờ. Request gửi đi chỉ tốn token ảnh, giảm <strong>77% chi phí và cắt độ trễ xuống 258ms</strong>. Thứ ba, kết quả trích xuất được kiểm tra số học bằng thuật toán Banker's rounding trước khi gạch nợ SAP."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> C++ OpenCV nén ảnh 18ms vừa đúng 4 vision tiles. Vertex AI RAM Context Caching lưu prompt giảm 77% tiền và đưa độ trễ về 258ms.
@@ -5361,7 +5359,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Tên phí trên chứng từ vận tải do hàng nghìn chủ hàng ở 14 nước viết bằng tiếng địa phương rất đa dạng: ví dụ 'Phí lưu container', 'Tiền bãi Cát Lái', 'Demurrage', 'D&D charge'. Nếu nhét cả bảng danh mục hàng nghìn mã SAP vào prompt của LLM, prompt sẽ bị phình to, gây ảo giác và tăng độ trễ lên vài giây. Ngược lại, Regex thì không thể bao quát hết các biến thể từ ngữ. Tụi em dùng mô hình embedding tạo vector 256 chiều và dùng <strong>Redis Vector DB quét tìm kiếm HNSW trên RAM trong 1.2ms</strong>, map chính xác tên phí địa phương sang mã điều kiện chuẩn của SAP như <code>ZTHC</code>, <code>ZDMR</code>."
+            "Tên phí trên chứng từ vận tải do hàng nghìn chủ hàng ở 14 nước viết bằng tiếng địa phương rất đa dạng: ví dụ 'Phí lưu container', 'Tiền bãi Cát Lái', 'Demurrage', 'D&D charge'. Nếu nhét cả bảng danh mục hàng nghìn mã SAP vào prompt của LLM, prompt sẽ bị phình to, gây ảo giác và tăng độ trễ lên vài giây. Ngược lại, Regex thì không thể bao quát hết các biến thể từ ngữ. Chúng tôi dùng mô hình embedding tạo vector 256 chiều và dùng <strong>Redis Vector DB quét tìm kiếm HNSW trên RAM trong 1.2ms</strong>, map chính xác tên phí địa phương sang mã điều kiện chuẩn của SAP như <code>ZTHC</code>, <code>ZDMR</code>."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> Tên phí viết bằng nhiều thứ tiếng địa phương. Đưa hết vào prompt thì đắt và ảo giác, Regex thì sót. Dùng Redis Vector HNSW tìm kiếm trong 1.2ms ra ngay mã SAP.
@@ -5401,7 +5399,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Token xác thực Okta của doanh nghiệp chứa đầy đủ danh sách hàng chục nhóm Active Directory, khiến kích thước vượt quá <strong>4KB</strong>. Khi các microservice gọi nhau liên tục qua mạng nội bộ, token 4KB này gây tràn bộ đệm header và làm tăng băng thông mạng vô ích. Tụi em áp dụng nguyên lý Zero-Trust: tại Gateway APISIX, đổi token Okta lấy <strong>Token nội bộ 400-byte</strong> chỉ chứa định danh người dùng và các quyền hạn nghiệp vụ cụ thể như <code>can_release_container:SGN_PORT</code>. Token này được ký bằng RSA-256 nội bộ và APISIX xác thực trong 0.02ms nhờ public key cache sẵn trong RAM."
+            "Token xác thực Okta của doanh nghiệp chứa đầy đủ danh sách hàng chục nhóm Active Directory, khiến kích thước vượt quá <strong>4KB</strong>. Khi các microservice gọi nhau liên tục qua mạng nội bộ, token 4KB này gây tràn bộ đệm header và làm tăng băng thông mạng vô ích. Chúng tôi áp dụng nguyên lý Zero-Trust: tại Gateway APISIX, đổi token Okta lấy <strong>Token nội bộ 400-byte</strong> chỉ chứa định danh người dùng và các quyền hạn nghiệp vụ cụ thể như <code>can_release_container:SGN_PORT</code>. Token này được ký bằng RSA-256 nội bộ và APISIX xác thực trong 0.02ms nhờ public key cache sẵn trong RAM."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> Token Okta nặng hơn 4KB gây tràn header HTTP. Đổi sang token nội bộ 400-byte tại Gateway chỉ chứa quyền hạn cần thiết, xác thực trong 0.02ms.
@@ -5441,7 +5439,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Lưu token trong LocalStorage hoặc SessionStorage khiến ứng dụng dễ bị mã độc XSS đánh cắp token. Kẻ tấn công có thể chèn một đoạn script độc hại qua thư viện npm để trộm token và ký lệnh nhả container giả mạo. Tụi em lưu token trong <strong>Double HttpOnly Cookie có cờ <code>__Host-</code>, <code>Secure</code> và <code>SameSite=Strict</code></strong>. JavaScript hoàn toàn không thể đọc được cookie này, chặn đứng 100% nguy cơ XSS. Đồng thời, trình duyệt chặn các request từ trang ngoài (CSRF), bảo vệ toàn diện cổng thanh toán."
+            "Lưu token trong LocalStorage hoặc SessionStorage khiến ứng dụng dễ bị mã độc XSS đánh cắp token. Kẻ tấn công có thể chèn một đoạn script độc hại qua thư viện npm để trộm token và ký lệnh nhả container giả mạo. Chúng tôi lưu token trong <strong>Double HttpOnly Cookie có cờ <code>__Host-</code>, <code>Secure</code> và <code>SameSite=Strict</code></strong>. JavaScript hoàn toàn không thể đọc được cookie này, chặn đứng 100% nguy cơ XSS. Đồng thời, trình duyệt chặn các request từ trang ngoài (CSRF), bảo vệ toàn diện cổng thanh toán."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> LocalStorage bị mã độc XSS đọc trộm token. Dùng Cookie HttpOnly có cờ __Host- và SameSite=Strict thì JS không đọc được, miễn nhiễm hoàn toàn với XSS và CSRF.
@@ -5521,7 +5519,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Đó là hiện tượng cạn kiệt hàng đợi vé đọc ghi của engine WiredTiger trong MongoDB. WiredTiger có giới hạn cứng <strong>128 vé đọc và 128 vé ghi đồng thời</strong>. 30 Pod backend của tụi em để cấu hình mặc định <code>maxPoolSize=100</code>, tạo ra 3,000 kết nối TCP lao vào đòi vé, gây nghẽn hàng đợi và làm độ trễ vọt lên 4.8 giây. Em giải quyết bằng cách giảm <code>maxPoolSize=15</code> cho mỗi Pod. 30 Pod chỉ tạo tối đa 450 kết nối, giữ số luồng hoạt động trung bình ~45, thấp hơn hẳn ngưỡng 128 vé. Hàng đợi chờ vé về 0ms ngay lập tức, độ trễ ổn định ở 8ms phẳng."
+            "Đó là hiện tượng cạn kiệt hàng đợi vé đọc ghi của engine WiredTiger trong MongoDB. WiredTiger có giới hạn cứng <strong>128 vé đọc và 128 vé ghi đồng thời</strong>. 30 Pod backend của chúng tôi để cấu hình mặc định <code>maxPoolSize=100</code>, tạo ra 3,000 kết nối TCP lao vào đòi vé, gây nghẽn hàng đợi và làm độ trễ vọt lên 4.8 giây. Em giải quyết bằng cách giảm <code>maxPoolSize=15</code> cho mỗi Pod. 30 Pod chỉ tạo tối đa 450 kết nối, giữ số luồng hoạt động trung bình ~45, thấp hơn hẳn ngưỡng 128 vé. Hàng đợi chờ vé về 0ms ngay lập tức, độ trễ ổn định ở 8ms phẳng."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> WiredTiger chỉ có 128 vé đọc/ghi. 30 Pod để pool 100 tạo ra 3,000 socket tranh vé gây nghẽn 4.8s. Giảm maxPoolSize=15 giữ tải dưới 50 luồng, độ trễ về 8ms phẳng.
@@ -5561,7 +5559,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Hàm <code>skip(50000)</code> của MongoDB là thuật toán O(N): nó bắt buộc con trỏ B-tree phải duyệt qua từng bản ghi từ đầu bảng rồi mới bỏ qua, gây tốn I/O đĩa khủng khiếp. Tụi em thay thế toàn bộ bằng <strong>Keyset Cursor Pagination (con trỏ tìm kiếm O(1))</strong> dựa trên chỉ mục kép <code>{createdAt: -1, _id: -1}</code>: câu query chỉ cần tìm <code>createdAt &lt; lastSeenCreatedAt</code>. Con trỏ nhảy thẳng tới đúng vị trí bản ghi kế tiếp trên cây B-tree trong <strong>1.62ms phẳng</strong>, bất kể người dùng đang xem trang thứ nhất hay trang thứ một triệu trên bảng 25.4 triệu dòng."
+            "Hàm <code>skip(50000)</code> của MongoDB là thuật toán O(N): nó bắt buộc con trỏ B-tree phải duyệt qua từng bản ghi từ đầu bảng rồi mới bỏ qua, gây tốn I/O đĩa khủng khiếp. Chúng tôi thay thế toàn bộ bằng <strong>Keyset Cursor Pagination (con trỏ tìm kiếm O(1))</strong> dựa trên chỉ mục kép <code>{createdAt: -1, _id: -1}</code>: câu query chỉ cần tìm <code>createdAt &lt; lastSeenCreatedAt</code>. Con trỏ nhảy thẳng tới đúng vị trí bản ghi kế tiếp trên cây B-tree trong <strong>1.62ms phẳng</strong>, bất kể người dùng đang xem trang thứ nhất hay trang thứ một triệu trên bảng 25.4 triệu dòng."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> skip(N) là O(N) quét lại từ đầu bảng mất 5.4s ở trang sâu. Đổi sang Keyset pagination dùng _id &lt; lastSeenId tìm kiếm O(1) chỉ mất 1.62ms trên bảng 25.4M dòng.
@@ -5601,7 +5599,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Phí lưu container (D&D) tự động tăng thêm một ngày phạt (khoảng $250/container) ngay khi đồng hồ điểm 00:00:00 giờ cảng địa phương. Nếu chủ hàng bấm quét mã lúc 23:59:50 với số tiền cũ, nhưng thanh toán bị duyệt chậm qua 00:00:01, số tiền trả sẽ bị thiếu so với tiền phạt mới trên SAP, khiến lệnh giao hàng bị từ chối. Tụi em giải quyết bằng <strong>Rate Lock với Redis TTL</strong>: khi phiên thanh toán được tạo, hệ thống cấp khóa bảo lưu mức phí trong 15 phút. Khi gạch nợ SAP, hệ thống truyền cờ bảo lưu phiên (Slippage Tolerance Flag) để SAP chấp thuận số tiền đã khóa."
+            "Phí lưu container (D&D) tự động tăng thêm một ngày phạt (khoảng $250/container) ngay khi đồng hồ điểm 00:00:00 giờ cảng địa phương. Nếu chủ hàng bấm quét mã lúc 23:59:50 với số tiền cũ, nhưng thanh toán bị duyệt chậm qua 00:00:01, số tiền trả sẽ bị thiếu so với tiền phạt mới trên SAP, khiến lệnh giao hàng bị từ chối. Chúng tôi giải quyết bằng <strong>Rate Lock với Redis TTL</strong>: khi phiên thanh toán được tạo, hệ thống cấp khóa bảo lưu mức phí trong 15 phút. Khi gạch nợ SAP, hệ thống truyền cờ bảo lưu phiên (Slippage Tolerance Flag) để SAP chấp thuận số tiền đã khóa."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> Nửa đêm 00:00 tiền phạt lưu bãi tự tăng thêm $250. Dùng Redis Rate Lock giữ nguyên giá trong 15 phút, truyền cờ bảo lưu vào SAP để gạch nợ đúng số tiền khách đã chuyển.
@@ -5641,7 +5639,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Tại sao hệ thống chỉ cần 2 collection mà không cần hàng chục bảng như các app thanh toán khác? Tụi em áp dụng <strong>Nguyên lý Máy quẹt thẻ POS cầm tay</strong>: hệ thống này không phải ngân hàng và không phải ERP. Toàn bộ hồ sơ khách hàng, công nợ hóa đơn và sổ cái kế toán đã nằm 100% trên SAP S/4HANA rồi. Hãy tưởng tượng hệ thống giống như chiếc máy quẹt thẻ POS ngoài cổng cảng: nó chỉ cần biết tiền hóa đơn là bao nhiêu (<code>purchase_orders</code> / Ý định thanh toán) và kết quả quẹt thẻ thành công hay chưa (<code>payment_transactions</code> / Lượt thanh toán). Khách trả xong, máy đưa biên lai cho SAP gạch nợ. Tách riêng 2 bảng giúp khách thử quét QR nhiều lần mà không làm phình đơn hàng, đạt tốc độ truy vấn dưới 2ms không cần JOIN bảng phức tạp, và triệt tiêu hoàn toàn rủi ro bị lệch dữ liệu so với SAP."
+            "Tại sao hệ thống chỉ cần 2 collection mà không cần hàng chục bảng như các app thanh toán khác? Chúng tôi áp dụng <strong>Nguyên lý Máy quẹt thẻ POS cầm tay</strong>: hệ thống này không phải ngân hàng và không phải ERP. Toàn bộ hồ sơ khách hàng, công nợ hóa đơn và sổ cái kế toán đã nằm 100% trên SAP S/4HANA rồi. Hãy tưởng tượng hệ thống giống như chiếc máy quẹt thẻ POS ngoài cổng cảng: nó chỉ cần biết tiền hóa đơn là bao nhiêu (<code>purchase_orders</code> / Ý định thanh toán) và kết quả quẹt thẻ thành công hay chưa (<code>payment_transactions</code> / Lượt thanh toán). Khách trả xong, máy đưa biên lai cho SAP gạch nợ. Tách riêng 2 bảng giúp khách thử quét QR nhiều lần mà không làm phình đơn hàng, đạt tốc độ truy vấn dưới 2ms không cần JOIN bảng phức tạp, và triệt tiêu hoàn toàn rủi ro bị lệch dữ liệu so với SAP."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> Nguyên lý Máy quẹt thẻ POS cầm tay: SAP là Kế toán trưởng & Ngân hàng tối cao (SSOT). MongoDB chỉ lưu Tờ hóa đơn (purchase_orders) và Kết quả quẹt (payment_transactions), đạt tốc độ O(1) < 2ms và không bao giờ lệch dữ liệu với SAP.
@@ -5681,7 +5679,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Tụi em áp dụng <strong>Strategy Pattern kết hợp Factory Pattern dựa trên Registry</strong>. Mỗi quốc gia (vd: Việt Nam, Thái Lan, Trung Quốc) là một module độc lập triển khai chung một interface chuẩn: <code>PaymentRailStrategy</code> và <code>TaxParsingStrategy</code>. Khi có request gửi tới, hệ thống đọc mã nước từ header và nạp đúng class chiến lược từ In-Memory Registry. Thêm một nước mới chỉ cần thêm một file cấu hình và module chiến lược mới mà không bao giờ phải sửa hay đụng chạm vào code của các nước đang chạy ổn định."
+            "Chúng tôi áp dụng <strong>Strategy Pattern kết hợp Factory Pattern dựa trên Registry</strong>. Mỗi quốc gia (vd: Việt Nam, Thái Lan, Trung Quốc) là một module độc lập triển khai chung một interface chuẩn: <code>PaymentRailStrategy</code> và <code>TaxParsingStrategy</code>. Khi có request gửi tới, hệ thống đọc mã nước từ header và nạp đúng class chiến lược từ In-Memory Registry. Thêm một nước mới chỉ cần thêm một file cấu hình và module chiến lược mới mà không bao giờ phải sửa hay đụng chạm vào code của các nước đang chạy ổn định."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> Không dùng IF-ELSE rối rắm. Dùng Strategy Pattern kết hợp Dynamic Registry: mỗi nước là một module độc lập, thêm nước mới không ảnh hưởng code cũ.
@@ -5752,7 +5750,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "We apply the <strong>Maritime Bulkhead Pattern</strong> to our database connection pools. Just as a container ship partitions its hull into watertight compartments to prevent sinking, we split our MongoDB connection pool into isolated compartments: <strong>35 dedicated slots for live port checkout and bank webhooks</strong>, 10 slots for heavy finance Excel reports, and 5 slots for background sync jobs. Even if finance queries 10 million audit rows, it saturates only its 10 slots, live QR checkout at port gates never experiences connection starvation."
+            "We split our MongoDB connection pool into separate traffic lanes, like separating fast customer checkout from heavy office reports. We dedicate <strong>35 connections to live payments and bank webhooks</strong>, 10 to finance Excel reports, and 5 to background sync jobs. Even if finance exports millions of rows and uses up all 10 report connections, live customer checkouts at the port keep running at full speed."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> Maritime Bulkhead Pattern: partition connection pools so heavy month-end finance Excel exports are quarantined to 10 slots, leaving customer checkout 100% fast in 35 dedicated slots.
@@ -5761,7 +5759,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Tụi em áp dụng mô hình <strong>Vách ngăn khoang tàu (Watertight Bulkhead)</strong> ở cả tầng ứng dụng lẫn tầng database connection pool. Pool kết nối được chia cứng: 35 slot dành riêng cho thanh toán và webhook, 10 slot cho xuất báo cáo Excel, và 5 slot cho admin. Cho dù phòng kế toán có bấm xuất file Excel hàng triệu dòng làm quá tải 10 slot của họ, các câu query báo cáo sẽ tự động xếp hàng chờ (queue) chứ <strong>tuyệt đối không bao giờ được cướp 35 slot thanh toán của khách ngoài cảng</strong>."
+            "Chúng tôi tách pool kết nối database thành các làn riêng biệt: 35 kết nối cho thanh toán và webhook ngân hàng, 10 kết nối cho kế toán xuất Excel, và 5 cho tác vụ hệ thống. Dù kế toán xuất file nặng làm đầy cả 10 kết nối của họ thì luồng báo cáo vẫn tự chờ chứ <strong>không bao giờ làm nghẽn 35 kết nối thanh toán của khách ngoài cảng</strong>."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> Chia vách ngăn Bulkhead connection pool: 35 slot cho thanh toán, 10 slot cho xuất Excel. Kế toán tải file nặng chỉ nghẽn ở 10 slot của họ, khách ngoài cảng vẫn thanh toán bình thường.
@@ -5801,7 +5799,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Phép toán số thực (floating point) chuẩn IEEE 754 trong JavaScript có sai số tích lũy: ví dụ <code>0.1 + 0.2 !== 0.3</code>. Đối với các lô hàng container trị giá hàng triệu USD, việc làm tròn lên thông thường (round-half-up) sẽ tích lũy sai số hàng trăm USD sau hàng nghìn giao dịch, làm lệch sổ cái kiểm toán SAP. Tụi em bắt buộc dùng thuật toán <strong>Banker's Rounding (làm tròn chẵn - round-half-to-even)</strong> trên thư viện số học BigNumber, xử lý tiền tệ dưới dạng số nguyên nhỏ nhất (cents/đồng) để khớp chính xác 100% với sổ cái kế toán của SAP."
+            "Phép toán số thực (floating point) chuẩn IEEE 754 trong JavaScript có sai số tích lũy: ví dụ <code>0.1 + 0.2 !== 0.3</code>. Đối với các lô hàng container trị giá hàng triệu USD, việc làm tròn lên thông thường (round-half-up) sẽ tích lũy sai số hàng trăm USD sau hàng nghìn giao dịch, làm lệch sổ cái kiểm toán SAP. Chúng tôi bắt buộc dùng thuật toán <strong>Banker's Rounding (làm tròn chẵn - round-half-to-even)</strong> trên thư viện số học BigNumber, xử lý tiền tệ dưới dạng số nguyên nhỏ nhất (cents/đồng) để khớp chính xác 100% với sổ cái kế toán của SAP."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> Số thực trong JS bị sai số lũy kế. Dùng Banker's rounding (làm tròn chẵn) và tính toán trên số nguyên cent để khớp chính xác 100% với sổ kế toán của SAP.
@@ -5881,7 +5879,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Tụi em áp dụng nguyên lý <strong>Mở rộng và Thu hẹp (Expand and Contract Pattern)</strong>: Không bao giờ xóa hay đổi tên cột ngay lập tức. Bước 1 (Expand): Thêm trường mới, cập nhật code để ghi đồng thời vào cả trường cũ lẫn trường mới. Bước 2: Chạy script nền di chuyển dữ liệu cũ sang trường mới. Bước 3: Chuyển code sang chỉ đọc trường mới. Bước 4 (Contract): Xóa trường cũ sau một chu kỳ phát hành an toàn. Kết hợp với <strong>ArgoCD Sync Waves</strong>, ứng dụng luôn tương thích ngược hoàn toàn giữa các phiên bản Pod cũ và mới."
+            "Chúng tôi áp dụng nguyên lý <strong>Mở rộng và Thu hẹp (Expand and Contract Pattern)</strong>: Không bao giờ xóa hay đổi tên cột ngay lập tức. Bước 1 (Expand): Thêm trường mới, cập nhật code để ghi đồng thời vào cả trường cũ lẫn trường mới. Bước 2: Chạy script nền di chuyển dữ liệu cũ sang trường mới. Bước 3: Chuyển code sang chỉ đọc trường mới. Bước 4 (Contract): Xóa trường cũ sau một chu kỳ phát hành an toàn. Kết hợp với <strong>ArgoCD Sync Waves</strong>, ứng dụng luôn tương thích ngược hoàn toàn giữa các phiên bản Pod cũ và mới."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> Áp dụng Expand and Contract: Thêm trường mới ghi song song, migrate dữ liệu cũ ngầm, chuyển code đọc trường mới rồi mới xóa trường cũ. Không bao giờ gây downtime.
@@ -5921,7 +5919,7 @@ flowchart TD
         <div class="lang-vi">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Câu trả lời mẫu (Nói khi phỏng vấn):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Tụi em áp dụng nguyên tắc <strong>Zero Blind Trust trong AI FinOps</strong>: Kết quả của AI không bao giờ được phép ghi trực tiếp vào SAP. Thay vào đó, nó phải đi qua một <strong>Bộ kiểm tra số học chuẩn xác (Exact Math Validation)</strong> kiểm tra 3 điều kiện: Mã số thuế trên hóa đơn phải khớp 100% với mã số thuế chủ hàng trong SAP; Tỷ lệ thuế nhân với tiền gốc phải khớp chính xác với tiền thuế; và Tổng tiền thuế cộng tiền chuyển khoản phải bằng đúng giá trị hóa đơn. Toàn bộ ảnh gốc, tọa độ bounding box trích xuất và log băm HMAC được lưu trữ bất biến phục vụ kiểm toán tài chính."
+            "Chúng tôi áp dụng nguyên tắc <strong>Zero Blind Trust trong AI FinOps</strong>: Kết quả của AI không bao giờ được phép ghi trực tiếp vào SAP. Thay vào đó, nó phải đi qua một <strong>Bộ kiểm tra số học chuẩn xác (Exact Math Validation)</strong> kiểm tra 3 điều kiện: Mã số thuế trên hóa đơn phải khớp 100% với mã số thuế chủ hàng trong SAP; Tỷ lệ thuế nhân với tiền gốc phải khớp chính xác với tiền thuế; và Tổng tiền thuế cộng tiền chuyển khoản phải bằng đúng giá trị hóa đơn. Toàn bộ ảnh gốc, tọa độ bounding box trích xuất và log băm HMAC được lưu trữ bất biến phục vụ kiểm toán tài chính."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Bản chất cốt lõi:</strong> AI không được ghi thẳng vào SAP. Phải đi qua Engine toán học kiểm tra: Đúng mã số thuế + Đúng phép nhân thuế + Khớp tổng tiền. Lưu vết HMAC bất biến cho kiểm toán.
@@ -5960,10 +5958,10 @@ flowchart TD
               In short, we turned a 2-day manual paperwork headache into a clean, 60-second digital checkout."
             </div>
             <div class="spoken-text lang-vi">
-              "Tóm lại, hệ thống của tụi em đứng vững trên 3 điểm mấu chốt:<br><br>
-              <strong>Thứ nhất là Hiệu quả kinh doanh thực tế</strong>: Thay vì trả phí 2.8% cho các cổng quốc tế, tụi em kết nối thẳng vào ngân hàng nội địa 14 nước, tiết kiệm 25 triệu USD mỗi năm và tiền về tài khoản trong vài giây để hàng không bị kẹt ở cảng.<br><br>
+              "Tóm lại, hệ thống của chúng tôi đứng vững trên 3 điểm mấu chốt:<br><br>
+              <strong>Thứ nhất là Hiệu quả kinh doanh thực tế</strong>: Thay vì trả phí 2.8% cho các cổng quốc tế, chúng tôi kết nối thẳng vào ngân hàng nội địa 14 nước, tiết kiệm 25 triệu USD mỗi năm và tiền về tài khoản trong vài giây để hàng không bị kẹt ở cảng.<br><br>
               <strong>Thứ hai là Tốc độ xử lý vững chắc</strong>: Dùng Go thay Node.js để giải mã chữ ký và khóa Redis, giúp xử lý webhook chỉ trong <strong>4.2ms</strong> và chặn đứng hoàn toàn việc thanh toán trùng.<br><br>
-              <strong>Thứ ba là Ứng dụng AI thông minh</strong>: Không lạm dụng AI đắt đỏ, tụi em dùng C++ làm sạch ảnh, lưu prompt trên RAM và tìm kiếm vector để đọc hóa đơn thuế trong <strong>258ms</strong> với độ chính xác 98.4%.<br><br>
+              <strong>Thứ ba là Ứng dụng AI thông minh</strong>: Không lạm dụng AI đắt đỏ, chúng tôi dùng C++ làm sạch ảnh, lưu prompt trên RAM và tìm kiếm vector để đọc hóa đơn thuế trong <strong>258ms</strong> với độ chính xác 98.4%.<br><br>
               Nhờ đó, quy trình từ chỗ mất 2 ngày làm giấy tờ thủ công nay chỉ mất chưa đầy 60 giây hoàn toàn tự động."
             </div>
           </div>
