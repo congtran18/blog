@@ -5219,7 +5219,7 @@
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">2. Web React dùng chung, APISIX thu gọn JWT &amp; Cookie bảo mật</div>
-              <p class="seamless-para leading-relaxed">Here is how it works when someone uses it. Customers open one shared React site that changes rules by country settings, look up unpaid SAP bills, and group dozens into one payment. Behind the site on Google Cloud GKE, Apache APISIX keeps routing rules in etcd memory so we update routes without restarting servers.</p>
+              <p class="seamless-para leading-relaxed">Customers open one shared React site that changes rules by country settings, look up unpaid SAP bills, and group dozens into one payment. Behind the site on Google Cloud GKE, Apache APISIX keeps routing rules in etcd memory so we update routes without restarting servers.</p>
               <p class="seamless-para leading-relaxed">When users log in with Okta, that token is over four kilobytes, which kept breaking internal headers. So APISIX swaps it once at the gate for a small 400-byte internal token holding just needed rights, and backend services verify it right in RAM without calling Okta again. In the browser, we use HttpOnly cookies instead of localStorage so scripts can't steal logins, plus rotating Redis refresh keys with a 15-second Wi-Fi grace buffer.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2.5">
