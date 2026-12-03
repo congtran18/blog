@@ -1150,43 +1150,43 @@ tr:hover td {
                                 <div id="page-seamless-body" style="display: flex; flex-direction: column; gap: 1rem; font-size: 1.02rem; line-height: 1.75; color: #0f172a;">
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #7c3aed;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.35rem;">1. Fixing TimescaleDB Slowdowns Across 50 Apps With Go &amp; ClickHouse</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">"Our Data Engine started because of a major slowdown in our analytics for about fifty mobile apps sending over four million Firebase events a day. In the old setup, raw GA4 events sat in TimescaleDB as huge JSON blobs. Nearly 90 percent of disk space went to repeating the same field names over and over.</p>
-            <p class="page-seamless-para" style="margin: 0;">Rows grew past three kilobytes each, so counting daily users took seconds, and 18 out of 53 Metabase charts timed out past 20 seconds. Running Spark, Kafka, and Airflow was way too heavy for our small team. Instead, we built a simple three-layer Go and ClickHouse pipeline: raw BigQuery tables, structured ClickHouse event tables, and fast user daily summary tables.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">"Our Data Engine started because of a major slowdown in our analytics for about fifty mobile apps sending over four million Firebase events a day. Back then, raw GA4 events sat in TimescaleDB as huge JSON blobs. Nearly 90 percent of disk space went to repeating the same field names over and over.</p>
+            <p class="page-seamless-para" style="margin: 0;">Each row grew over three kilobytes, so counting daily users took seconds, and 18 out of 53 Metabase charts timed out past 20 seconds. Running Spark, Kafka, and Airflow was way too heavy for our small team. So instead, we built a simple three-layer Go and ClickHouse setup: raw BigQuery tables, clean ClickHouse event tables, and fast daily summary tables.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. Clean BigQuery Reading &amp; Stopping Duplicate Mobile Events Early</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. Clean BigQuery Reading &amp; Stopping Duplicate Events Early</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">First, our Go extractor pulls finished daily tables and today's live streaming tables from BigQuery. Each app uses its own Google service account and reads only the columns we actually need.</p>
-            <p class="page-seamless-para" style="margin: 0;">Live Firebase tables often send duplicate events when phones retry on bad networks, and unpacking nested arrays in BigQuery gets expensive fast. So we put a SQL QUALIFY filter straight into our BigQuery extract query across five fields: timestamp, event name, user ID, session ID, and session number. That clears duplicates inside BigQuery without running a second query.</p>
+            <p class="page-seamless-para" style="margin: 0;">Live Firebase tables often send duplicate events when phones retry on bad Wi-Fi, and unpacking nested lists in BigQuery runs up costs fast. So we put a SQL QUALIFY filter straight into our BigQuery read query across five fields: timestamp, event name, user ID, session ID, and session number. That removes duplicates inside BigQuery in one pass without running a second query.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #059669;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.35rem;">3. Reusing 50k Go Memory Buffers &amp; Stopping ClickHouse Timeouts</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Inside our Go sync worker, keeping memory flat kept daily syncs steady. Limiting how many apps sync at once, workers read 50,000 rows at a time into one reusable memory buffer instead of allocating fresh memory millions of times. That avoids Go memory cleanup pauses.</p>
-            <p class="page-seamless-para" style="margin: 0;">Early on, busy days often crashed with ClickHouse Code 209 timeouts. Why? Because workers opened a ClickHouse write stream too early while still downloading slow pages from BigQuery over the network. Once we separated reading from writing, loading all 50,000 rows into Go RAM first and flushing locally to ClickHouse in milliseconds, those timeouts stopped completely.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Inside our Go sync worker, keeping memory flat kept daily jobs stable. While limiting how many apps sync at once, workers read 50,000 rows at a time into one reusable memory buffer instead of creating fresh objects millions of times. That avoids Go memory cleanup pauses.</p>
+            <p class="page-seamless-para" style="margin: 0;">Early on, busy days often crashed with ClickHouse Code 209 timeouts. Workers were opening a ClickHouse write connection too early while still downloading slow pages from BigQuery over the internet. Once we separated reading from writing, downloading all 50,000 rows into Go RAM first and flushing locally to ClickHouse in milliseconds, those timeouts stopped completely.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d97706;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.35rem;">4. Unpacking JSON Into ClickHouse Columns (40x Smaller Storage)</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Next, we redesigned how ClickHouse stores every row through Column Shredding. We broke giant JSON blobs into flat columns plus four typed Map columns for extra text, ints, floats, and decimals. Repeated strings like country and OS shrink down with LowCardinality codes.</p>
-            <p class="page-seamless-para" style="margin: 0;">We also skipped null flags by defaulting numbers to zero and dates to 1970-01-01, computed frequent screen fields on insert with Materialized columns, and sorted ReplacingMergeTree by app, date, event name, and user ID. Grouping each user's events together on disk shrank rows nearly 40 times down to around 76 bytes. Dashboard load times dropped from 20-second timeouts down to around 50 to 70 milliseconds.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Next, we redesigned how ClickHouse stores every row through Column Shredding. Instead of saving giant JSON blobs, we unpacked core fields into flat columns plus four typed Map columns for extra text, ints, floats, and decimals. Repeated strings like country and OS shrink down using LowCardinality short codes.</p>
+            <p class="page-seamless-para" style="margin: 0;">We also skipped empty null flags by defaulting numbers to zero and dates to 1970-01-01, calculated common screen fields on insert with Materialized columns, and sorted ReplacingMergeTree by app, date, event name, and user ID. Keeping each user's events grouped together on disk shrank rows nearly 40 times down to around 76 bytes. Dashboard load times dropped from 20-second timeouts down to around 50 to 70 milliseconds.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0891b2;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.35rem;">5. Pre-Swap Checks &amp; 15ms Table Swaps Without Locks</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">When loading daily batches, we never want live Metabase charts locking up or reading half-written runs. Every sync loads into a temporary staging table named after its job ID so parallel jobs stay isolated. Before updating live data, our validation verifies row counts and columns against BigQuery, and records empty days cleanly so workers don't loop on them.</p>
-            <p class="page-seamless-para" style="margin: 0;">After checks pass, ClickHouse swaps the finished day into production in about 15 milliseconds using ALTER TABLE REPLACE PARTITION. Only after that full swap finishes can optional delete rules clean up old BigQuery tables.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">When loading daily data, we never want live Metabase charts freezing up or reading half-written runs. Every sync loads into a temporary staging table named after its job ID so parallel syncs stay separate. Before updating live data, our validation checks row counts and columns against BigQuery, and saves empty days cleanly so workers don't keep retrying them.</p>
+            <p class="page-seamless-para" style="margin: 0;">Once those checks pass, ClickHouse swaps the finished day into live tables in about 15 milliseconds using ALTER TABLE REPLACE PARTITION. Only after the full swap finishes can optional cleanup rules delete old BigQuery tables.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #4f46e5;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.35rem;">6. Postgres Sync State &amp; The 'Swap First, Mark Later' Rule</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">ClickHouse is built for fast reporting, not tracking job locks row by row, so sync progress lives in Postgres. It tracks each app and day across running, hot, success, and failed states so one bad day never blocks newer dates.</p>
-            <p class="page-seamless-para" style="margin: 0;">We also follow a simple 'Swap First, Mark Later' rule: ClickHouse finishes swapping the day first, and only then does Postgres mark success. If a pod restarts halfway through, the next run simply repeats the overwrite cleanly without breaking live charts.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">ClickHouse is built for fast charts, not tracking job locks row by row, so sync progress lives in Postgres. It tracks each app and day through running, hot, success, and failed states so one bad day never blocks newer dates.</p>
+            <p class="page-seamless-para" style="margin: 0;">We follow one simple rule called 'Swap First, Mark Later': ClickHouse finishes swapping the day first, and only then does Postgres mark success. If a pod restarts halfway through, the next run simply overwrites the day safely without breaking live charts.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #dc2626;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #dc2626; text-transform: uppercase; margin-bottom: 0.35rem;">7. Catching Late Google Updates &amp; Fast Summary Tables</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Google Analytics also had two quirks we had to handle. Google silently updates offline mobile counts up to three days late. Our worker checks BigQuery table modification timestamps across the last three days for free and only re-syncs days that changed.</p>
-            <p class="page-seamless-para" style="margin: 0;">We also avoided ClickHouse Materialized Views for summary tables because they trigger on inserts and double-count whenever an older day gets replaced. Instead, post-swap jobs rebuild our user daily summary table via REPLACE PARTITION. That cuts scans over 100 times, keeping 90-day retention charts under 40 milliseconds.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Google Analytics also had two quirks we had to handle. Google often adjusts offline mobile counts up to three days late. So our worker checks BigQuery table update timestamps over the past three days for free and only re-syncs days that changed.</p>
+            <p class="page-seamless-para" style="margin: 0;">We also avoided ClickHouse Materialized Views for summary tables because they fire on inserts and double-count whenever an older day gets replaced. Instead, post-swap jobs rebuild our daily user summary table via REPLACE PARTITION. That cuts scans over 100 times, keeping 90-day retention charts under 40 milliseconds.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0f766e; text-transform: uppercase; margin-bottom: 0.35rem;">8. Midnight Sessions, Honest Funnel Times &amp; A/B Test Revenue</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Reporting math had two tricky edge cases too. When someone opens an app at 23:55 and buys past midnight at 00:15, landing today's live table automatically refreshes yesterday's session flows so cross-midnight journeys stay connected. And for conversion funnel times, subtracting two overall averages can give impossible negative numbers. So we measure each user's time between steps first, then find the middle value using ClickHouse quantileExact.</p>
-            <p class="page-seamless-para" style="margin: 0;">On top of that, our A/B testing engine joins ad spend with net app-store revenue after fees, taxes, and refunds, checking p-values and Sample Ratio Mismatch automatically. Product teams went from waiting on timing-out dashboards to fast, trustworthy answers across all fifty apps."</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Reporting math had two tricky edge cases too. When someone opens an app at 23:55 and buys past midnight at 00:15, today's data arrival automatically refreshes yesterday's sessions so midnight visits stay connected. And for conversion funnels, subtracting two averages can give impossible negative times. So we measure each user's time between steps first, then take the median using ClickHouse quantileExact.</p>
+            <p class="page-seamless-para" style="margin: 0;">We also built an A/B testing engine that matches ad spend with real store revenue after fees, taxes, and refunds, checking p-values and Sample Ratio Mismatch so product teams know a win is real across all fifty apps."</p>
           </div>
         </div>
       </div>
@@ -1378,7 +1378,7 @@ tr:hover td {
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">4. Source-Side Deduplication</td>
                   <td style="padding: 0.65rem 0.85rem; color: #64748b;">Ingesting raw duplicates and cleaning in ClickHouse (ReplacingMergeTree) or BigQuery <code>UNNEST</code>.</td>
                   <td style="padding: 0.65rem 0.85rem; font-weight: 600; color: #0f172a;"><strong>Source-Side Scalar QUALIFY</strong>: Window function over 5 native batch fields in BigQuery.</td>
-                  <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-emerald">QUALIFY Window</span> 0.64% duplicates eliminated at source, $0 extra query scan cost.</td>
+                  <td style="padding: 0.65rem 0.85rem;"><span class="badge badge-emerald">QUALIFY Window</span> 0.64% duplicates removed at source, $0 extra query scan cost.</td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">5. Schema Normalization</td>
@@ -1890,7 +1890,7 @@ QUALIFY ROW_NUMBER() OVER (
 
         <ul style="color: #334155; font-size: 0.88rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
           <li><strong>Zero Unnest Overhead:</strong> All five fields are top-level scalar columns. We scan <strong>zero extra bytes</strong> on BigQuery, keeping scan query billing at the absolute minimum.</li>
-          <li><strong>Source-Side Guarantee:</strong> 0.64% duplicate rows are eliminated before data crosses the WAN network, saving transmission bandwidth and storage.</li>
+          <li><strong>Source-Side Guarantee:</strong> 0.64% duplicate rows are removed before data crosses the WAN network, saving transmission bandwidth and storage.</li>
           <li><strong>Mathematical Precision:</strong> Two genuinely distinct events would have to share the exact same user, event name, microsecond timestamp, bundle sequence, and index to be wrongly collapsed, a statistical impossibility.</li>
         </ul>
 
@@ -1925,7 +1925,7 @@ QUALIFY ROW_NUMBER() OVER (
           02. Go Fast Data Receiver Engine &amp; Decoupled 50,000-Row Zero-Allocation Memory Buffer
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          Streaming millions of rows across cloud providers is fraught with network variability. Here is how our Go runtime completely eliminated server receive timeouts and Garbage Collection pauses:
+          Streaming millions of rows across cloud providers is fraught with network variability. Here is how our Go runtime completely removed server receive timeouts and Garbage Collection pauses:
         </p>
 
         <!-- Diagram Decoupled Buffer -->
@@ -2480,7 +2480,7 @@ SETTINGS index_granularity = 8192;
             <p><strong>Situation:</strong> On multi-million row days, our Go loader frequently aborted with ClickHouse error Code 209. The root cause was that the code kept an insert batch open while reading chunks from BigQuery over the internet. A slow read window left the insert connection idle past ClickHouse's receive timeout, killing 4-hour ingestion jobs.</p>
             <p><strong>Task:</strong> Decouple the cloud read pace from the local database insert clock to guarantee 100% completion.</p>
             <p><strong>Action:</strong> I re-architected the loader to accumulate a full <strong>50,000-row batch in Go memory</strong> before touching ClickHouse. Once full, the batch opens and transmits locally in milliseconds, then immediately closes.</p>
-            <p><strong>Result:</strong> Completely eliminated Code 209 timeouts across all applications. Network stalls on BigQuery no longer affect database insert connections.</p>
+            <p><strong>Result:</strong> Completely removed Code 209 timeouts across all applications. Network stalls on BigQuery no longer affect database insert connections.</p>
           </div>
         </div>
 
@@ -2596,7 +2596,7 @@ SETTINGS index_granularity = 8192;
                   "Storing raw JSON blobs forces the database to repeat every field name string on every single row. In our v1 system, the <code>raw jsonb</code> column accounted for <strong>88% of our entire disk storage</strong> (2,690 bytes out of 3,024 bytes per row).
                 </p>
                 <p>
-                  <strong>Column Shredding</strong> decomposes the JSON into typed columns and four typed Maps: <code>params_str</code>, <code>params_int</code>, <code>params_float</code>, and <code>user_props_str</code>. This eliminated field name duplication, <strong>cut storage by 39.6 times</strong>, and turned expensive JSON array unnesting into single-column lookups."
+                  <strong>Column Shredding</strong> decomposes the JSON into typed columns and four typed Maps: <code>params_str</code>, <code>params_int</code>, <code>params_float</code>, and <code>user_props_str</code>. This removed field name duplication, <strong>cut storage by 39.6 times</strong>, and turned expensive JSON array unnesting into single-column lookups."
                 </p>
               </div>
             </div>

@@ -1147,43 +1147,43 @@ tr:hover td {
                                 <div id="page-seamless-body" style="display: flex; flex-direction: column; gap: 1rem; font-size: 1.02rem; line-height: 1.75; color: #0f172a;">
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #7c3aed;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.35rem;">1. 100k Auto-Calls in Japan &amp; How a Campaign Runs</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">"At 4SCAMPAIGN, I helped build an outbound calling and dynamic IVR phone platform for business clients in Japan. Companies use it for scheduled payment reminders, appointment checks, and surveys, making over 100,000 automated calls during daytime business hours.</p>
-            <p class="page-seamless-para" style="margin: 0;">When a client starts a campaign, our backend saves it to MongoDB and puts a job on RabbitMQ. Dialer workers pull 500 phone numbers at a time, check Redis Lua speed caps, and trigger Twilio calls. When someone picks up, Twilio plays JSON voice menus asking for consent and keypad choices while webhooks update call status. Live feeds refresh supervisor screens via Redis Pub/Sub, Python workers total hourly stats and move audio to S3 Glacier, and finance runs carrier billing checks at the end.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">"At 4SCAMPAIGN, I helped build an automated calling and phone-menu platform for companies in Japan. Businesses use it for payment reminders, appointment checks, and surveys, making over 100,000 automated calls during work hours.</p>
+            <p class="page-seamless-para" style="margin: 0;">When a client starts a campaign, we save it to MongoDB and put jobs onto RabbitMQ. Dialer workers pull 500 numbers at a time, check our Redis speed cap, and place calls through Twilio. When someone picks up, Twilio plays voice menus asking for consent and keypad presses while webhooks update call status. Live updates refresh manager screens over Redis Pub/Sub, Python workers total hourly stats and move recordings to S3 Glacier, and finance matches phone bills at the end.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. AWS ALB Direct Pod Routing &amp; Keeping Live Screens Smooth</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">On AWS EKS, traffic hits an AWS Application Load Balancer that talks straight to Kubernetes pod IPs instead of taking extra NodePort hops. Behind it, NGINX Ingress checks JWT tokens via our Auth JWKS endpoint, strips outside headers, and passes a trusted X-User-Context header with company ID and user roles.</p>
-            <p class="page-seamless-para" style="margin: 0;">Early on, pushing every single call update straight to AngularJS supervisor dashboards during 100k-call waves made browsers lag and freeze. So we grouped Redis Pub/Sub WebSocket updates into half-second batches, which kept live screens smooth.</p>
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. AWS ALB Direct Routing &amp; Keeping Live Screens Smooth</div>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">On AWS EKS, traffic hits an AWS Load Balancer that goes straight to Kubernetes pod IPs instead of jumping through extra NodePort hops. Behind it, NGINX checks login tokens via our Auth JWKS endpoint, strips outside headers, and attaches a trusted X-User-Context header with company ID and role.</p>
+            <p class="page-seamless-para" style="margin: 0;">Early on, pushing every single call update straight to AngularJS manager screens during 100k-call waves made browsers lag and freeze. So we grouped Redis Pub/Sub updates into half-second batches, which kept live screens smooth.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #e11d48;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.35rem;">3. Surviving 10,000+ Webhooks/Sec &amp; Out-of-Order Callbacks</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">In production, Twilio callbacks gave us two tough problems. During big campaign bursts, Twilio sent over 10,000 callbacks per second. Writing each one straight into MongoDB pushed response times past five seconds and triggered Twilio retry floods. So we stripped the Node.js intake gateway down to three fast steps: check Twilio's HMAC stamp, drop the raw event onto RabbitMQ, and answer 200 OK under 10 milliseconds.</p>
-            <p class="page-seamless-para" style="margin: 0;">The second bug came from carrier network delays delivering an old ringing event right after completed had already arrived. To stop that, workers grab a Redis Redlock on CallSid and only accept forward status transitions. That keeps late messages from rolling back finished calls or skewing billing minutes.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">In production, Twilio callbacks caused two big problems. During big call bursts, Twilio sent over 10,000 callbacks per second. Writing each one straight into MongoDB slowed response times past five seconds and made Twilio retry over and over. So we stripped our Node.js intake API down to three fast steps: check Twilio's HMAC stamp, drop the raw event onto RabbitMQ, and reply 200 OK under 10 milliseconds.</p>
+            <p class="page-seamless-para" style="margin: 0;">The second bug came from carrier network delays sending an old ringing event right after completed had already arrived. To fix that, workers lock each call ID in Redis and ignore old status messages going backwards. That keeps late alerts from messing up finished calls or billing minutes.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #059669;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.35rem;">4. Self-Hosted RabbitMQ, 100 Calls/Sec Speed Cap &amp; Smart Retries</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">When dialing 100,000 numbers in Japan, phone carriers enforce a hard cap of 100 calls per second. If our 50 worker pods cross that limit even briefly, they can suspend the client's account. So we ran self-hosted RabbitMQ on EKS to keep queue costs steady and added a shared Redis Lua Token Bucket limiter. Before any pod calls Twilio, it grabs a slot from Redis, and if the line is full, the job waits in the queue.</p>
-            <p class="page-seamless-para" style="margin: 0;">When a call fails because a line is busy, retrying right away just burns CPU. Instead, RabbitMQ sends it through a three-step Dead Letter Exchange: wait 10 seconds, then wait 60 seconds with random jitter so retries spread out, and send stubborn failures to a manual review queue. An Opossum Circuit Breaker also pauses calls if a carrier goes down.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">In Japan, phone carriers enforce a hard cap of 100 calls per second. If our 50 worker pods cross that limit even briefly, carriers can shut down a client's account. So we ran self-hosted RabbitMQ on EKS to keep queue costs steady and added a shared speed limit in Redis with a Lua script. Before dialing a number, every pod checks Redis for a free slot, and if the line is full, the job just waits.</p>
+            <p class="page-seamless-para" style="margin: 0;">When a line is busy, retrying right away just wastes CPU. Instead, RabbitMQ sends busy calls through three wait lanes: wait 10 seconds, then wait 60 seconds with small random offsets so retries spread out, and move repeated failures to a manual check queue. An Opossum Circuit Breaker also pauses calls if a carrier goes down.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d97706;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.35rem;">5. Splitting Node Calling From Python Analytics via gRPC (-30%)</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">We kept live calling and heavy reporting in separate languages so analytics never slow down active phone calls. Node.js handles live Twilio traffic and callbacks, while FastAPI and Python workers crunch hourly metrics. Moving internal calls between Node and Python onto binary Protobuf over HTTP/2 gRPC instead of text REST APIs cut internal latency by about 30 percent.</p>
-            <p class="page-seamless-para" style="margin: 0;">In MongoDB Atlas, tuning each pod's connection pool kept sockets from running out at peak load. Using fast primary writes for live logs and multi-node confirmed writes for billing checkpoints gave us both speed and accounting safety.</p>
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.35rem;">5. Splitting Calling From Reports via gRPC (-30%)</div>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">We kept live calling and heavy reporting in separate languages so analytics never slow down active phone calls. Node.js handles live Twilio traffic and callbacks, while FastAPI and Python workers calculate hourly totals. Moving internal calls between Node and Python onto Protobuf over gRPC instead of JSON REST cut internal delay by about 30 percent.</p>
+            <p class="page-seamless-para" style="margin: 0;">In MongoDB Atlas, keeping each pod's connection pool small stopped database sockets from running out at peak load. We used fast writes for live call logs and safe multi-server writes for billing records so money counts stayed accurate.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e;">
             <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0f766e; text-transform: uppercase; margin-bottom: 0.35rem;">6. Scaling Off Queue Size (KEDA) &amp; 30s Graceful Shutdown</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Standard Kubernetes CPU scaling reacts too slowly when 50,000 queued calls hit at nine in the morning. So we connected KEDA directly to RabbitMQ queue depth. Once waiting jobs pass 1,000, worker pods jump from five up to 50 within seconds, then scale back down once waves finish.</p>
-            <p class="page-seamless-para" style="margin: 0;">During deployments, we added a 30-second graceful shutdown hook. When Kubernetes signals a stop, pods immediately stop pulling new numbers from RabbitMQ and wait up to 30 seconds so active phone conversations finish instead of cutting callers off mid-sentence.</p>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Regular Kubernetes CPU scaling moves too slowly when 50,000 queued calls drop at nine in the morning. So we hooked KEDA straight to RabbitMQ queue depth. Once waiting jobs pass 1,000, worker pods jump from five up to 50 in seconds, then scale right back down when the wave clears.</p>
+            <p class="page-seamless-para" style="margin: 0;">During deployments, we added a 30-second graceful shutdown hook. When Kubernetes stops a pod, it right away stops picking up new numbers from RabbitMQ and waits up to 30 seconds for live phone calls to finish naturally instead of hanging up on people.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0891b2;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.35rem;">7. Live MySQL to MongoDB Migration &amp; Cutting S3 Audio Bills 75%</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">As call logs grew over time, old MySQL tables with millions of past rows started slowing reports down. I built a dual-write setup and a checked backfill into MongoDB Atlas while live campaigns kept running, ending with matching row counts and zero downtime.</p>
-            <p class="page-seamless-para" style="margin: 0;">Japanese regulations also require saving call audio for three years, pushing monthly S3 bills up across 50,000+ recordings. Because almost every playback happens within the first 14 days, we added an S3 Lifecycle rule moving 30-day audio into S3 Glacier Flexible Retrieval. That cut ongoing storage costs by 75 percent while keeping audit files ready.</p>
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.35rem;">7. Live MySQL to MongoDB Move &amp; Cutting S3 Audio Bills 75%</div>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">As call logs piled up, old MySQL tables with millions of rows slowed reports down. So I wrote to both MySQL and MongoDB Atlas at once and copied old rows in the background while live calls kept running, verifying matching row counts with zero downtime.</p>
+            <p class="page-seamless-para" style="margin: 0;">Japanese rules also require keeping call audio for three years, pushing monthly S3 bills up across 50,000+ recordings. Because almost every playback happens in the first 14 days, we added an S3 Lifecycle rule moving 30-day audio into S3 Glacier Flexible Retrieval. That cut ongoing storage costs by 75 percent while keeping audit files ready.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #334155;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.35rem;">8. Istio Security, Datadog Tracing &amp; Keyless CI/CD</div>
-            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">For security and reliability, pod-to-pod calls run inside Istio with mutual TLS and Kubernetes access rules, spread across three AWS availability zones.</p>
-            <p class="page-seamless-para" style="margin: 0;">OpenTelemetry passes company context and trace IDs across every gRPC call straight into logs and Datadog APM. That lets engineers trace slow requests across NGINX, MongoDB locks, or memory spikes in minutes. Shipments go out through GitHub Actions with keyless AWS OIDC after passing Trivy, SonarCloud, and Gitleaks scans."</p>
+            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.35rem;">8. Istio Encryption, Datadog Tracing &amp; Keyless CI/CD</div>
+            <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Inside the cluster, services talk over Istio with encryption turned on, and pods stay spread across three AWS data centers so one outage won't stop calls.</p>
+            <p class="page-seamless-para" style="margin: 0;">OpenTelemetry sends company IDs and trace IDs across every gRPC call straight into logs and Datadog APM, helping engineers trace slow calls across NGINX, MongoDB locks, or memory spikes in minutes. Deploys run through GitHub Actions using keyless AWS OIDC after passing Trivy, SonarCloud, and Gitleaks scans."</p>
           </div>
         </div>
       </div>
@@ -1484,7 +1484,7 @@ tr:hover td {
             </div>
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #059669;">
               <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">7. Randomized Retry Timing (Giãn cách thời gian thử lại để không làm sập server)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Randomized retry intervals eliminate thundering herd spikes against downstream APIs.</div>
+              <div style="font-size: 0.8rem; color: #64748b;">Randomized retry intervals remove thundering herd spikes against downstream APIs.</div>
             </div>
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #7c3aed;">
               <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">8. Automatic Safety Fuse on Partner Errors (Cầu chì tự ngắt khi đối tác lỗi)</div>
@@ -1683,7 +1683,7 @@ tr:hover td {
  │     ├── `/webhooks/twilio/*`  ──► Webhook Ingestion Service Pods (Port 3001)                                 │
  │     ├── `/ws/telemetry`       ──► Telemetry Service Pods (HTTP 101 WebSocket Upgrade)                       │
  │     └── `/api/v1/campaigns`   ──► Campaign &amp; Scenario Service Pods (Port 3000)                                │
- │  • Header Sanitization: Strips 100% of untrusted external `X-User-*` headers to eliminate injection risks. │
+ │  • Header Sanitization: Strips 100% of untrusted external `X-User-*` headers to remove injection risks. │
  │  • Context Injection: Validates JWT and injects `X-User-Context` (Base64 JSON: userId, tenantId, roles).     │
  │  • Leaky Bucket Rate Limiting: Enforces `limit_req_zone` per tenant IP to guard expensive admin endpoints.   │
  │  • Gzip / Brotli Compression: Compresses JSON responses and caches AngularJS frontend assets.              │
@@ -1858,7 +1858,7 @@ tr:hover td {
               When Twilio fires a webhook, our <strong>Node.js Ingestion Gateway</strong> verifies the HMAC signature and pushes the raw event into RabbitMQ in <strong>under 10 milliseconds</strong>, returning 200 OK immediately.
             </p>
             <p>
-              Downstream, when calls finish, our <strong>Python Analytics Engine</strong> calculates metrics like Answer-Seizure Ratio. To connect Node.js and Python, we used <strong>gRPC over HTTP/2</strong> with Protobuf binary serialization. This eliminated JSON parsing overhead and <strong>reduced inter-service communication latency by 30%</strong>."
+              Downstream, when calls finish, our <strong>Python Analytics Engine</strong> calculates metrics like Answer-Seizure Ratio. To connect Node.js and Python, we used <strong>gRPC over HTTP/2</strong> with Protobuf binary serialization. This removed JSON parsing overhead and <strong>reduced inter-service communication latency by 30%</strong>."
             </p>
           </div>
         </div>
@@ -2122,7 +2122,7 @@ tr:hover td {
               🛡️ Secretless CI/CD &amp; DevSecOps
             </h4>
             <p style="font-size: 0.85rem; color: #475569; line-height: 1.6;">
-              GitHub Actions deploys via <strong>AWS IAM OIDC Workload Identity</strong>, eliminating permanent static AWS keys. Automated scanning with <strong>Trivy</strong> (containers), <strong>SonarCloud</strong> (SAST), and <strong>Gitleaks</strong> blocks vulnerable pull requests.
+              GitHub Actions deploys via <strong>AWS IAM OIDC Workload Identity</strong>, removing permanent static AWS keys. Automated scanning with <strong>Trivy</strong> (containers), <strong>SonarCloud</strong> (SAST), and <strong>Gitleaks</strong> blocks vulnerable pull requests.
             </p>
           </div>
 
@@ -2315,7 +2315,7 @@ tr:hover td {
           </div>
           <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
             <p><strong>Situation:</strong> During a nationwide financial notification campaign, Twilio delivered over 10,000 status callbacks per second. Our initial gateway attempted to update call records directly in MongoDB, causing disk write queues to spike and webhook response latency to climb past 5 seconds. Twilio interpreted this as a server failure and triggered aggressive retries, threatening a complete gateway collapse.</p>
-            <p><strong>Task:</strong> I was tasked with decoupling webhook ingestion from database persistence to bring response times under 50ms and eliminate retry storms.</p>
+            <p><strong>Task:</strong> I was tasked with decoupling webhook ingestion from database persistence to bring response times under 50ms and remove retry storms.</p>
             <p><strong>Action:</strong> I re-architected the ingestion layer into a lightweight Node.js gateway that only verifies the HMAC signature, serializes the raw event to a RabbitMQ queue, and returns <code>200 OK</code> immediately. I pushed all database persistence downstream to decoupled worker pods.</p>
             <p><strong>Result:</strong> Webhook response times dropped from <strong>5,000ms to under 8ms</strong>. Twilio retries dropped to zero, and the system ingested 100% of callback events with zero dropped calls.</p>
           </div>
@@ -2506,7 +2506,7 @@ tr:hover td {
                   "Node.js has a single-threaded event loop that excels at non-blocking I/O, but heavy statistical calculations (like Answer-Seizure Ratio and campaign cost matrices) block the loop.
                 </p>
                 <p>
-                  We offloaded data science and analytics to <strong>Python FastAPI</strong>. To bridge Node.js and Python, we used <strong>gRPC over HTTP/2 with Protobuf binary serialization</strong> instead of JSON REST. This eliminated JSON text parsing overhead and <strong>reduced inter-service communication latency by 30%</strong>."
+                  We offloaded data science and analytics to <strong>Python FastAPI</strong>. To bridge Node.js and Python, we used <strong>gRPC over HTTP/2 with Protobuf binary serialization</strong> instead of JSON REST. This removed JSON text parsing overhead and <strong>reduced inter-service communication latency by 30%</strong>."
                 </p>
               </div>
             </div>
@@ -2533,7 +2533,7 @@ tr:hover td {
                 </p>
                 <p>
                   We solved this with two mechanisms:
-                  1. <strong>Redis Redlock:</strong> Workers acquire a distributed lock on <code>lock:call:${CallSid}</code> before processing, eliminating concurrent race conditions.
+                  1. <strong>Redis Redlock:</strong> Workers acquire a distributed lock on <code>lock:call:${CallSid}</code> before processing, removing concurrent race conditions.
                   2. <strong>Monotonic State Machine:</strong> Call states only transition forward: <code>initiated ➔ ringing ➔ in-progress ➔ completed</code>. If an <code>in-progress</code> event arrives after the call is already marked <code>completed</code>, the state machine recognizes the regression and safely ignores it."
                 </p>
               </div>
@@ -2696,7 +2696,7 @@ tr:hover td {
                   "Plain exponential backoff (e.g. 2s, 4s, 8s) spaces retries, but if 1,000 calls fail at the same moment, all 1,000 retry simultaneously at the 2-second mark, hammering the recovering downstream service.
                 </p>
                 <p>
-                  <strong>Full Jitter</strong> applies a random multiplier: <code>random(0, min(Max, Base * 2^attempt))</code>. This completely smooths out the retry wave across the entire time window, eliminating traffic spikes."
+                  <strong>Full Jitter</strong> applies a random multiplier: <code>random(0, min(Max, Base * 2^attempt))</code>. This completely smooths out the retry wave across the entire time window, removing traffic spikes."
                 </p>
               </div>
             </div>
@@ -2923,7 +2923,7 @@ tr:hover td {
                   "In traditional Kubernetes NodePort routing, the load balancer sends traffic to a worker node's high port, and <code>kube-proxy</code> uses iptables to forward the packet to another node where the pod actually runs, introducing double hops.
                 </p>
                 <p>
-                  With <strong>AWS VPC CNI and ALB Pod IP targeting</strong>, every pod gets a real IP from the AWS VPC subnet. The ALB routes traffic directly to the pod's IP, eliminating iptables overhead and shaving <strong>2 to 5 milliseconds off every status webhook</strong>."
+                  With <strong>AWS VPC CNI and ALB Pod IP targeting</strong>, every pod gets a real IP from the AWS VPC subnet. The ALB routes traffic directly to the pod's IP, removing iptables overhead and shaving <strong>2 to 5 milliseconds off every status webhook</strong>."
                 </p>
               </div>
             </div>
