@@ -143,7 +143,7 @@
     <div class="hidden sm:block bg-slate-900 text-white px-3 sm:px-6 lg:px-8 py-2 border-b border-slate-800">
       <div class="w-full max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 overflow-x-auto">
         <div class="flex items-center gap-2 text-xs font-extrabold text-indigo-300 uppercase tracking-wider">
-          <span>🚀 Hệ Sinh Thái Luyện Phỏng Vấn Senior — Trần Văn Thanh Công:</span>
+          <span>🚀 Hệ Sinh Thái Luyện Phỏng Vấn Senior, Trần Văn Thanh Công:</span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <a href="interview_pitch_guide.html" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-extrabold shadow-xs flex items-center gap-1.5 ring-2 ring-indigo-400/50">
@@ -418,7 +418,7 @@
             Currently at <span class="keyword">One Tech Stop</span>, I build core backend services for our global container shipping and payment platform across 14 countries.
           </p>
           <p class="leading-relaxed">
-            My day-to-day focus is on keeping financial transactions fast, reliable, and completely consistent &mdash; handling large-value bank settlements with zero double-charging.
+            My day-to-day focus is on keeping financial transactions fast, reliable, and completely consistent, handling large-value bank settlements with zero double-charging.
           </p>
           <p class="leading-relaxed">
             On the tech side, I work heavily with <span class="keyword">Go, Node.js, ClickHouse, and Postgres</span>, with a strong focus on high-throughput pipelines and cloud architecture.
@@ -440,10 +440,10 @@
             Currently at <span class="keyword">One Tech Stop</span>, I work on our core payment and clearing platform serving 14 countries. My primary focus is making sure financial transactions remain fast, reliable, and strictly consistent under heavy load.
           </p>
           <p class="leading-relaxed">
-            In my daily work, I spend a lot of time digging into performance bottlenecks &mdash; optimizing database queries, tuning connection pools, and building resilient event-driven architectures in Go and Node.js.
+            In my daily work, I spend a lot of time digging into performance bottlenecks, optimizing database queries, tuning connection pools, and building resilient event-driven architectures in Go and Node.js.
           </p>
           <p class="leading-relaxed">
-            On the tooling side, I actively use modern AI workflows in my development cycle &mdash; using copilots to quickly map unfamiliar codebases, and automating end-to-end regression tests to catch race conditions before they hit production.
+            On the tooling side, I actively use modern AI workflows in my development cycle, using copilots to quickly map unfamiliar codebases, and automating end-to-end regression tests to catch race conditions before they hit production.
           </p>
           <p class="leading-relaxed">
             I also hold an <span class="keyword">AWS Certified Solutions Architect</span> credential.
@@ -623,7 +623,7 @@
             Instead of paying heavy card-processor fees on large business invoices, we connected directly to local partner banks like HSBC and PromptPay, saving millions of dollars a year.
           </p>
           <p class="leading-relaxed">
-            I built a fast Go service to verify bank alerts and set safety locks in Redis in around four milliseconds, used Gemini AI to read uploaded tax receipts automatically, and wired Temporal into SAP so containers clear the port in under a minute with zero duplicate payments."
+            I built a fast Go service to verify bank alerts and set safety locks in Redis in around four milliseconds, used Gemini AI to read uploaded tax receipts automatically, and wired Temporal into SAP so containers clear the port in about a minute with zero duplicate payments."
           </p>
         </div>
 
@@ -645,13 +645,13 @@
             <strong>2. Fast Go Alert Receiver:</strong> Right after bank maintenance windows, thousands of payment alerts arrive at once. Because Node.js was getting bogged down verifying bank signatures, I built a lightweight Go service that checks signatures in parallel and locks Redis in around four milliseconds, stopping retry storms and duplicate charges.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>3. Automated AI Tax Reading:</strong> Buyers across Asia hold back a small percentage for local taxes and upload scanned tax slips. We used OpenCV image cleanup plus Gemini Flash with cached country tax rules to read receipts in around a quarter of a second—automating almost 99 percent of orders while keeping human spot-checks for audit safety.
+            <strong>3. Automated AI Tax Reading:</strong> Buyers across Asia hold back a small percentage for local taxes and upload scanned tax slips. We used OpenCV image cleanup plus Gemini Flash with cached country tax rules to read receipts in around a quarter of a second, automating almost 99 percent of orders while keeping human spot-checks for audit safety.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
             <strong>4. Fixing Database Contention Under Load:</strong> During month-end closing, MongoDB CPU spiked past 90 percent because background Excel exports were using up database read slots. Capping per-pod connection pools to 15 and moving reports onto secondary replicas cooled CPU back to healthy levels and brought query speed down to a few milliseconds without upgrading hardware.
           </p>
           <p class="leading-relaxed font-semibold text-indigo-600 dark:text-indigo-400">
-            Altogether, we cut container release from two or three days down to under a minute across 14 countries."
+            Altogether, we brought container release down from two or three days to about a minute across 14 countries."
           </p>
         </div>
 
@@ -690,7 +690,7 @@
               Phần 2B: Dự án tâm đắc thứ 2 (High-Concurrency &amp; Event-Driven)
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-              4SCAMPAIGN — Automated Outbound Call &amp; IVR Platform (Thị trường Nhật Bản)
+              4SCAMPAIGN, Automated Outbound Call &amp; IVR Platform (Thị trường Nhật Bản)
             </h2>
           </div>
 
@@ -743,13 +743,13 @@
                 <!-- FULL VERSION -->
         <div id="proudest2-content-full" class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 space-y-5">
           <p class="leading-relaxed">
-            "A second project I'm really proud of is 4SCAMPAIGN, an automated outbound calling and voice-menu platform built for business clients in Japan.
+            "Another system I helped build is 4SCAMPAIGN, an automated outbound calling and phone-menu platform for business clients in Japan.
           </p>
           <p class="leading-relaxed">
-            Corporate clients needed to reach up to a hundred thousand customers within short windows for payment reminders, appointment confirmations, and surveys—and respond live when people pressed numbers on their keypad. The main risk with dialing at that scale is that pushing too many calls at once gets blocked by carriers and drives up costs.
+            Corporate clients needed to reach up to a hundred thousand customers within short windows for payment reminders, appointment confirmations, and surveys, and respond live when people pressed numbers on their keypad. The main risk with dialing at that scale is that pushing too many calls at once gets blocked by carriers and drives up costs.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-amber-400">
-            <strong>1. Paced Queues &amp; Safe Call Tracking:</strong> We built a paced dialing queue using RabbitMQ, BullMQ, and a shared Redis speed limit so calls go out smoothly within carrier caps, while tracking every callback—ringing, answered, busy, or keypad press—safely without duplicate state bugs.
+            <strong>1. Paced Queues &amp; Safe Call Tracking:</strong> We built a paced dialing queue using RabbitMQ, BullMQ, and a shared Redis speed limit so calls go out smoothly within carrier caps, while tracking every callback, ringing, answered, busy, or keypad press, safely without duplicate state bugs.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-amber-400">
             <strong>2. Splitting Calling &amp; Live Reporting via gRPC:</strong> So live dashboards wouldn't slow down active calls, Node.js handles the real-time phone flow while Python FastAPI computes campaign metrics, talking over gRPC instead of plain JSON requests to cut service delay by about 30 percent.
@@ -830,7 +830,7 @@
             Because every row repeated the same text field names, storage grew fast and dashboards routinely timed out after twenty seconds.
           </p>
           <p class="leading-relaxed text-slate-700 dark:text-slate-300 text-sm">
-            So we moved analytics into ClickHouse, unpacked those JSON blobs into typed columns and lightweight maps, and built a Go sync worker that buffers fifty-thousand-row batches in memory before writing locally—avoiding network timeouts completely.
+            So we moved analytics into ClickHouse, unpacked those JSON blobs into typed columns and lightweight maps, and built a Go sync worker that buffers fifty-thousand-row batches in memory before writing locally, avoiding network timeouts completely.
           </p>
           <p class="leading-relaxed text-slate-700 dark:text-slate-300 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
             That shrank storage nearly forty times down to a few dozen bytes per row and brought dashboard queries under seventy milliseconds."
@@ -1441,13 +1441,13 @@
             Here is my structured 30-60-90 day roadmap:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>First 30 Days — Learn & Absorb:</strong> My priority is understanding your system architecture, domain models, CI/CD pipelines, and coding standards. I will set up my local environment quickly and shadow on-call engineers. I plan to ship small bug fixes to production within my first two weeks.
+            <strong>First 30 Days: Learn & Absorb:</strong> My priority is understanding your system architecture, domain models, CI/CD pipelines, and coding standards. I will set up my local environment quickly and shadow on-call engineers. I plan to ship small bug fixes to production within my first two weeks.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>30 to 60 Days — Execute & Own:</strong> I will take full ownership of core backend feature tickets. I will identify performance bottlenecks and improve test coverage in critical paths. I will also collaborate closely with PMs and QA for zero-defect releases.
+            <strong>30 to 60 Days: Execute & Own:</strong> I will take full ownership of core backend feature tickets. I will identify performance bottlenecks and improve test coverage in critical paths. I will also collaborate closely with PMs and QA for zero-defect releases.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>60 to 90 Days — Scale & Multiply:</strong> By the third month, I will look beyond individual tickets. I will propose architectural improvements to boost system resilience. I will also share AI best practices and mentor junior teammates to lift overall velocity."
+            <strong>60 to 90 Days: Scale & Multiply:</strong> By the third month, I will look beyond individual tickets. I will propose architectural improvements to boost system resilience. I will also share AI best practices and mentor junior teammates to lift overall velocity."
           </p>
         </div>
 
@@ -1734,15 +1734,15 @@
         <div id="sd1-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>I'd design it around three guarantees: <span class="keyword">idempotency</span>, <span class="keyword">distributed locking</span>, and an <span class="keyword">async workflow engine</span>.</p>
-            <p>Every payment request carries a unique <strong>idempotency key</strong>. The API layer checks Redis first — if that key already exists, we return the cached result immediately without touching the database. No duplicates.</p>
+            <p>Every payment request carries a unique <strong>idempotency key</strong>. The API layer checks Redis first, if that key already exists, we return the cached result immediately without touching the database. No duplicates.</p>
             <p>For the actual charge, we use <span class="keyword">optimistic locking</span> on the account balance row. We only commit if the version number hasn't changed. If two requests race, only one wins; the other retries cleanly.</p>
-            <p>Long-running steps — like calling a payment gateway, updating ledgers, and sending notifications — run as a <span class="keyword">Temporal workflow</span>. Each step is retryable and resumable, so a server crash mid-payment doesn't leave money in an unknown state.</p>
+            <p>Long-running steps, like calling a payment gateway, updating ledgers, and sending notifications, run as a <span class="keyword">Temporal workflow</span>. Each step is retryable and resumable, so a server crash mid-payment doesn't leave money in an unknown state.</p>
           </div>
         </div>
 
         <div id="sd1-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-rose-700 dark:text-rose-400 uppercase text-xs tracking-wide">Layer 1 — API Gateway: Idempotency</h3>
+            <h3 class="font-bold text-rose-700 dark:text-rose-400 uppercase text-xs tracking-wide">Layer 1: API Gateway: Idempotency</h3>
             <p>Every payment request from the client includes a <span class="keyword">unique idempotency key</span> (typically a UUID generated client-side). Before doing anything, the API checks Redis: <em>Has this key been processed?</em></p>
             <ul class="list-disc list-inside space-y-1 pl-2">
               <li>If <strong>yes</strong>: return the cached response immediately. The client gets a consistent result even on retry.</li>
@@ -1751,16 +1751,16 @@
             <p>This eliminates the vast majority of duplicate-charge scenarios caused by client retries or network timeouts.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Layer 2 — Database: Optimistic Locking</h3>
+            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Layer 2: Database: Optimistic Locking</h3>
             <p>For the account balance update, I use <span class="keyword">optimistic locking</span> with a version column in PostgreSQL:</p>
             <p class="font-mono text-xs bg-slate-200 dark:bg-slate-800 rounded p-2">UPDATE accounts SET balance = balance - amount, version = version + 1 WHERE id = ? AND version = ?</p>
-            <p>If two concurrent requests race, one sees 0 rows affected — meaning another transaction already updated that row — and retries. This avoids the performance cost of row-level pessimistic locks while still being race-condition safe.</p>
+            <p>If two concurrent requests race, one sees 0 rows affected, meaning another transaction already updated that row, and retries. This avoids the performance cost of row-level pessimistic locks while still being race-condition safe.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Layer 3 — Workflow Engine: Temporal</h3>
-            <p>Payment isn't a single DB write — it's a multi-step saga: debit account → call payment gateway → credit receiver account → update ledger → send notification. Any of these steps can fail.</p>
+            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Layer 3: Workflow Engine: Temporal</h3>
+            <p>Payment isn't a single DB write, it's a multi-step saga: debit account → call payment gateway → credit receiver account → update ledger → send notification. Any of these steps can fail.</p>
             <p>I orchestrate this as a <span class="keyword">Temporal workflow</span>. Each activity is retryable with backoff. If the server crashes mid-payment, Temporal replays the workflow from the last successful checkpoint. The customer never ends up in a "money deducted but payment not confirmed" state.</p>
-            <p>This is exactly the pattern I used in the ONE E-Payment project — and it's what let us handle millions of transactions with near-zero inconsistency incidents.</p>
+            <p>This is exactly the pattern I used in the ONE E-Payment project, and it's what let us handle millions of transactions with near-zero inconsistency incidents.</p>
           </div>
         </div>
       </div>
@@ -1792,7 +1792,7 @@
         <div id="sd2-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-amber-700 dark:text-amber-400 uppercase text-xs tracking-wide">Algorithm Choice: Sliding Window Counter</h3>
-            <p>There are 4 common algorithms — fixed window, sliding window log, sliding window counter, and token bucket. I typically choose <span class="keyword">sliding window counter</span> for production because it's accurate, memory-efficient, and easy to reason about.</p>
+            <p>There are 4 common algorithms, fixed window, sliding window log, sliding window counter, and token bucket. I typically choose <span class="keyword">sliding window counter</span> for production because it's accurate, memory-efficient, and easy to reason about.</p>
             <p>Fixed window has a well-known edge case: a user can send 2x the allowed requests by timing requests at the window boundary. Sliding window eliminates that without needing to store every individual timestamp.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
@@ -1803,13 +1803,13 @@
               <li>Count remaining requests</li>
               <li>Add the current timestamp if under the limit, or return 429</li>
             </ol>
-            <p>Because Redis executes Lua scripts atomically, there's no race condition — even with 50 API servers all hitting Redis at the same time.</p>
+            <p>Because Redis executes Lua scripts atomically, there's no race condition, even with 50 API servers all hitting Redis at the same time.</p>
             <p>Response headers include <code class="text-xs bg-slate-200 dark:bg-slate-700 px-1 rounded">X-RateLimit-Remaining</code> and <code class="text-xs bg-slate-200 dark:bg-slate-700 px-1 rounded">Retry-After</code> so clients can back off gracefully instead of hammering the API.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Optimization: Local Token Bucket Cache</h3>
             <p>Under heavy load, hitting Redis on every single request adds latency. The optimization: each API server maintains a <span class="keyword">local token bucket</span> in memory with a small quota (say 10% of the global limit). Only when the local bucket is exhausted do we call Redis to "refill" it.</p>
-            <p>This means most requests are handled in microseconds locally. Redis only gets called when a user is approaching their actual limit — reducing Redis traffic by 70-80% under normal load while keeping enforcement accurate where it matters.</p>
+            <p>This means most requests are handled in microseconds locally. Redis only gets called when a user is approaching their actual limit, reducing Redis traffic by 70-80% under normal load while keeping enforcement accurate where it matters.</p>
           </div>
         </div>
       </div>
@@ -1831,10 +1831,10 @@
 
         <div id="sd3-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <p>I cache data when it's read far more often than it's written — like user profiles, config, or product catalog. I avoid caching anything that must always be real-time accurate, like account balances.</p>
+            <p>I cache data when it's read far more often than it's written, like user profiles, config, or product catalog. I avoid caching anything that must always be real-time accurate, like account balances.</p>
             <p>I always start with <span class="keyword">Cache-Aside</span>. We read from cache first, fall back to DB on miss, and write back to cache. Simple and battle-tested.</p>
             <p>For high-write scenarios, the main risk is <span class="keyword">stale data</span>. My solution: <em>short TTLs plus event-driven invalidation.</em> When data changes, publish an event to a message queue. Cache consumers receive it and evict the key immediately. Short TTL is the safety net if the event gets lost.</p>
-            <p>I also watch out for <span class="keyword">cache stampede</span> — a thundering herd when a popular key expires. I prevent this with a mutex lock and probabilistic early expiry.</p>
+            <p>I also watch out for <span class="keyword">cache stampede</span>, a thundering herd when a popular key expires. I prevent this with a mutex lock and probabilistic early expiry.</p>
           </div>
         </div>
 
@@ -1847,7 +1847,7 @@
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Cache-Aside + Write-Through Pattern</h3>
             <p><span class="keyword">Cache-Aside</span> is my default: on read, check cache → miss → query DB → populate cache. Simple, lazy, works everywhere.</p>
-            <p>For write-heavy but still cacheable data, I layer on <span class="keyword">Write-Through</span>: every write goes to both cache and DB atomically. This keeps cache always fresh but doubles write latency. I use it selectively — not globally.</p>
+            <p>For write-heavy but still cacheable data, I layer on <span class="keyword">Write-Through</span>: every write goes to both cache and DB atomically. This keeps cache always fresh but doubles write latency. I use it selectively, not globally.</p>
             <p>For very heavy writes, <span class="keyword">Write-Behind</span> reduces database load dramatically. We write to cache first, then flush asynchronously to the database. However, this adds risk if the cache crashes before flushing, so I only use it with Redis persistence enabled.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
@@ -1858,8 +1858,8 @@
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-violet-700 dark:text-violet-400 uppercase text-xs tracking-wide">Preventing Cache Stampede</h3>
-            <p>When a popular key expires, hundreds of requests can hit the database at the same time before anyone updates the cache — the <span class="keyword">thundering herd</span> problem.</p>
-            <p>Two solutions I use together: First, a <span class="keyword">mutex lock</span> — only one request regenerates the cache; the rest wait. Second, <span class="keyword">probabilistic early expiry</span> — slightly before the TTL hits zero, start refreshing the cache proactively, so the key never actually expires under load.</p>
+            <p>When a popular key expires, hundreds of requests can hit the database at the same time before anyone updates the cache, the <span class="keyword">thundering herd</span> problem.</p>
+            <p>Two solutions I use together: First, a <span class="keyword">mutex lock</span>, only one request regenerates the cache; the rest wait. Second, <span class="keyword">probabilistic early expiry</span>, slightly before the TTL hits zero, start refreshing the cache proactively, so the key never actually expires under load.</p>
           </div>
         </div>
       </div>
@@ -1882,8 +1882,8 @@
         <div id="sd4-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>I always go in order: <em>optimize first, then scale.</em> Scaling a poorly-optimized database just means paying more for the same problems.</p>
-            <p>Step 1: <span class="keyword">Query optimization</span> — add indexes, rewrite N+1 queries, use EXPLAIN ANALYZE to find slow plans. This is usually where 80% of the gains come from.</p>
-            <p>Step 2: <span class="keyword">Read replicas</span> — route SELECT queries to replicas, keeping writes on the primary. This alone often removes the read pressure entirely.</p>
+            <p>Step 1: <span class="keyword">Query optimization</span>, add indexes, rewrite N+1 queries, use EXPLAIN ANALYZE to find slow plans. This is usually where 80% of the gains come from.</p>
+            <p>Step 2: <span class="keyword">Read replicas</span>, route SELECT queries to replicas, keeping writes on the primary. This alone often removes the read pressure entirely.</p>
             <p>Step 3: <span class="keyword">Connection pooling</span> with PgBouncer. PostgreSQL has a per-connection overhead. Pooling 1000 app connections into 50 DB connections dramatically cuts memory and CPU load.</p>
             <p>If you've done all that and still need more, <em>then</em> you talk about partitioning and sharding.</p>
           </div>
@@ -1891,19 +1891,19 @@
 
         <div id="sd4-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Phase 1 — Optimize Before You Scale</h3>
+            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Phase 1: Optimize Before You Scale</h3>
             <p>First thing I do is run <code class="text-xs bg-slate-200 dark:bg-slate-700 px-1 rounded">EXPLAIN ANALYZE</code> on the slowest queries. Missing indexes and N+1 query patterns are responsible for the majority of DB bottlenecks. I've seen a single compound index cut a query from 3 seconds to 8 milliseconds.</p>
             <p>I also review table bloat (dead tuples from heavy UPDATEs), vacuum settings, and make sure <span class="keyword">connection pooling</span> via PgBouncer is in place. Each Postgres connection consumes 5-10MB of RAM. Without pooling, 500 app instances will open 500 connections and bring the DB to its knees before any query runs.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Phase 2 — Read Replicas and CQRS</h3>
-            <p>Most applications are read-heavy — 80/20 rule. Adding <span class="keyword">read replicas</span> routes all SELECT traffic off the primary. The primary only handles writes.</p>
+            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Phase 2: Read Replicas and CQRS</h3>
+            <p>Most applications are read-heavy, 80/20 rule. Adding <span class="keyword">read replicas</span> routes all SELECT traffic off the primary. The primary only handles writes.</p>
             <p>I pair this with a lightweight <span class="keyword">CQRS pattern</span>. The command side writes directly to the primary database. The query side reads from replicas or a denormalized cache for complex dashboards. This separation keeps writes fast and reads scalable independently.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-violet-700 dark:text-violet-400 uppercase text-xs tracking-wide">Phase 3 — Partitioning, then Sharding (Last Resort)</h3>
-            <p><span class="keyword">Table partitioning</span> (range or list) is usually the next step when a single table grows too large. Partitioning by date is ideal for time-series data — old partitions can be archived, queries on recent data become much faster because they only scan the active partition.</p>
-            <p><span class="keyword">Horizontal sharding</span> — splitting rows across multiple database instances — is the nuclear option. It solves write-throughput limits that replicas can't fix. But it makes cross-shard joins, distributed transactions, and schema migrations much harder. I only recommend it after partitioning isn't enough and the business genuinely needs it.</p>
+            <h3 class="font-bold text-violet-700 dark:text-violet-400 uppercase text-xs tracking-wide">Phase 3: Partitioning, then Sharding (Last Resort)</h3>
+            <p><span class="keyword">Table partitioning</span> (range or list) is usually the next step when a single table grows too large. Partitioning by date is ideal for time-series data, old partitions can be archived, queries on recent data become much faster because they only scan the active partition.</p>
+            <p><span class="keyword">Horizontal sharding</span>, splitting rows across multiple database instances, is the nuclear option. It solves write-throughput limits that replicas can't fix. But it makes cross-shard joins, distributed transactions, and schema migrations much harder. I only recommend it after partitioning isn't enough and the business genuinely needs it.</p>
           </div>
         </div>
       </div>
@@ -1913,7 +1913,7 @@
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-300">Q5 &bull; Scalability</span>
         </div>
-        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you design a backend system that can scale horizontally from day one — without rewriting it later?"</h2>
+        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you design a backend system that can scale horizontally from day one, without rewriting it later?"</h2>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 text-xs font-bold">
             <button id="sd5-btn-quick" onclick="toggleSectionVersion('sd5','quick')" class="px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition">&#9889; Bản Rút Gọn ~45s</button>
@@ -1926,28 +1926,28 @@
         <div id="sd5-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>Three principles I always start with: <span class="keyword">stateless services</span>, <span class="keyword">async messaging</span>, and <span class="keyword">smart load balancing</span>.</p>
-            <p>Stateless first: every API server must hold zero in-memory session state. Sessions live in Redis, files go to S3. That way, any server can handle any request — adding more servers is just spinning up new instances behind the load balancer.</p>
-            <p>For workloads that can't be instant, I use an async message queue — like SQS or Kafka. The API responds immediately with a job ID; workers scale independently to consume the queue. The API layer and the processing layer scale at their own pace.</p>
+            <p>Stateless first: every API server must hold zero in-memory session state. Sessions live in Redis, files go to S3. That way, any server can handle any request, adding more servers is just spinning up new instances behind the load balancer.</p>
+            <p>For workloads that can't be instant, I use an async message queue, like SQS or Kafka. The API responds immediately with a job ID; workers scale independently to consume the queue. The API layer and the processing layer scale at their own pace.</p>
             <p>I design for <span class="keyword">auto-scaling</span> from day one using CPU usage and queue depth metrics. The system scales automatically during traffic spikes, preventing outages.</p>
           </div>
         </div>
 
         <div id="sd5-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-violet-700 dark:text-violet-400 uppercase text-xs tracking-wide">Rule 1 — Make Every Service Stateless</h3>
-            <p>The single biggest scaling blocker is <span class="keyword">server-side state</span>. If a server stores a user's session in memory, that user is "stuck" to that server. Add a second server and you need sticky sessions — which defeats the point.</p>
+            <h3 class="font-bold text-violet-700 dark:text-violet-400 uppercase text-xs tracking-wide">Rule 1, Make Every Service Stateless</h3>
+            <p>The single biggest scaling blocker is <span class="keyword">server-side state</span>. If a server stores a user's session in memory, that user is "stuck" to that server. Add a second server and you need sticky sessions, which defeats the point.</p>
             <p>Solution: push all state out. Sessions go to <span class="keyword">Redis</span>. User-uploaded files go to <span class="keyword">S3</span>. Shared config goes to a config service. Now every server is identical and interchangeable. Scaling out is just launching more copies.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Rule 2 — Decouple with Async Messaging</h3>
-            <p>Synchronous chains are scaling bottlenecks. If Service A calls Service B calls Service C, and C is slow, A gets slow too — no matter how many A replicas you spin up.</p>
-            <p>The fix: break the chain with a <span class="keyword">message queue</span> (SQS, Kafka, or RabbitMQ). Service A publishes an event and returns immediately. Workers pick up events from the queue and process at their own pace. API throughput and processing throughput scale independently — each with its own auto-scaling group.</p>
+            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Rule 2, Decouple with Async Messaging</h3>
+            <p>Synchronous chains are scaling bottlenecks. If Service A calls Service B calls Service C, and C is slow, A gets slow too, no matter how many A replicas you spin up.</p>
+            <p>The fix: break the chain with a <span class="keyword">message queue</span> (SQS, Kafka, or RabbitMQ). Service A publishes an event and returns immediately. Workers pick up events from the queue and process at their own pace. API throughput and processing throughput scale independently, each with its own auto-scaling group.</p>
             <p>This also creates natural <span class="keyword">backpressure</span>: if processing falls behind, the queue grows, which auto-scales workers. If the queue drains, workers scale down. No manual intervention needed.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Rule 3 — Build for Auto-Scaling, Not Manual Scaling</h3>
+            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Rule 3, Build for Auto-Scaling, Not Manual Scaling</h3>
             <p>I configure <span class="keyword">AWS Auto Scaling Groups</span> with two trigger metrics: CPU usage above 70% triggers scale-out; queue depth above 1,000 messages triggers worker scale-out. Scaling in happens conservatively with a cooldown window to avoid oscillation.</p>
-            <p>I also put a <span class="keyword">CDN</span> (CloudFront) in front of any static content and cacheable API responses. For a typical app, 40-60% of traffic is for static assets — serve those from edge and your origin servers never see them.</p>
+            <p>I also put a <span class="keyword">CDN</span> (CloudFront) in front of any static content and cacheable API responses. For a typical app, 40-60% of traffic is for static assets, serve those from edge and your origin servers never see them.</p>
             <p>The result: the system handles 10x traffic spikes automatically, not reactively. Capacity grows before the user feels any slowness.</p>
           </div>
         </div>
@@ -1958,7 +1958,7 @@
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300">Q6 &bull; Fault Tolerance</span>
         </div>
-        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you build a system that stays up when things go wrong — a dependency is down, a service crashes, traffic spikes unexpectedly?"</h2>
+        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you build a system that stays up when things go wrong, a dependency is down, a service crashes, traffic spikes unexpectedly?"</h2>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 text-xs font-bold">
             <button id="sd6-btn-quick" onclick="toggleSectionVersion('sd6','quick')" class="px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition">&#9889; Bản Rút Gọn ~45s</button>
@@ -1971,39 +1971,39 @@
         <div id="sd6-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>My fault-tolerance toolkit has four layers: <span class="keyword">Circuit Breaker</span>, <span class="keyword">Retry with backoff</span>, <span class="keyword">Graceful Degradation</span>, and <span class="keyword">Health checks with auto-recovery</span>.</p>
-            <p>Circuit Breaker is the most important one. If a downstream service starts failing, I open the circuit — stop sending requests immediately — and return a fallback response. Without it, your service queues up thousands of waiting requests, exhausts its thread pool, and goes down too. One failing dependency becomes a full system outage.</p>
-            <p>Retry with exponential backoff handles transient network blips and short timeouts. I always add <span class="keyword">jitter</span>—a random delay. This prevents 1,000 instances from retrying at the exact same second.</p>
-            <p>And graceful degradation means the core feature still works even when non-critical parts are down. Show stale data, hide the recommendation widget, disable a non-essential feature — but never crash the whole page.</p>
+            <p>Circuit Breaker is the most important one. If a downstream service starts failing, I open the circuit, stop sending requests immediately, and return a fallback response. Without it, your service queues up thousands of waiting requests, exhausts its thread pool, and goes down too. One failing dependency becomes a full system outage.</p>
+            <p>Retry with exponential backoff handles transient network blips and short timeouts. I always add <span class="keyword">jitter</span>, a random delay. This prevents 1,000 instances from retrying at the exact same second.</p>
+            <p>And graceful degradation means the core feature still works even when non-critical parts are down. Show stale data, hide the recommendation widget, disable a non-essential feature, but never crash the whole page.</p>
           </div>
         </div>
 
         <div id="sd6-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-red-700 dark:text-red-400 uppercase text-xs tracking-wide">Pattern 1 — Circuit Breaker: Stop the Bleed</h3>
+            <h3 class="font-bold text-red-700 dark:text-red-400 uppercase text-xs tracking-wide">Pattern 1, Circuit Breaker: Stop the Bleed</h3>
             <p>The <span class="keyword">Circuit Breaker pattern</span> (popularized by Netflix Hystrix, now standard in Resilience4j and similar libraries) has three states:</p>
             <ul class="list-disc list-inside space-y-1 pl-2">
               <li><strong>Closed</strong>: normal, requests flow through</li>
-              <li><strong>Open</strong>: failure rate exceeded threshold — stop all requests, return fallback immediately</li>
+              <li><strong>Open</strong>: failure rate exceeded threshold, stop all requests, return fallback immediately</li>
               <li><strong>Half-Open</strong>: after a cooldown, allow one probe request. If it succeeds, close the circuit. If not, stay open.</li>
             </ul>
             <p>This prevents <span class="keyword">cascading failures</span>: one slow service causing thread pool exhaustion that takes down your entire API layer. In production, I configure circuit breakers on every external call: payment gateways, notification services, third-party APIs.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-orange-700 dark:text-orange-400 uppercase text-xs tracking-wide">Pattern 2 — Retry with Exponential Backoff + Jitter</h3>
-            <p>Transient failures — a brief network blip, a DB connection timeout — are normal in distributed systems. <span class="keyword">Retry with exponential backoff</span> handles them: wait 1s, then 2s, then 4s, then 8s before giving up.</p>
-            <p>The critical addition is <span class="keyword">jitter</span> — add random noise to each retry delay. Without jitter, all 1,000 retrying instances hit the recovering service at exactly the same second, creating a retry storm that re-kills the service. With jitter, they spread out organically.</p>
+            <h3 class="font-bold text-orange-700 dark:text-orange-400 uppercase text-xs tracking-wide">Pattern 2, Retry with Exponential Backoff + Jitter</h3>
+            <p>Transient failures, a brief network blip, a DB connection timeout, are normal in distributed systems. <span class="keyword">Retry with exponential backoff</span> handles them: wait 1s, then 2s, then 4s, then 8s before giving up.</p>
+            <p>The critical addition is <span class="keyword">jitter</span>, add random noise to each retry delay. Without jitter, all 1,000 retrying instances hit the recovering service at exactly the same second, creating a retry storm that re-kills the service. With jitter, they spread out organically.</p>
             <p>I also set a <strong>max retry count</strong> and make sure the operation is <span class="keyword">idempotent</span> before enabling retries. Retrying a non-idempotent operation (like charging a card) without idempotency keys is dangerous.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Pattern 3 — Graceful Degradation and Fallbacks</h3>
+            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Pattern 3, Graceful Degradation and Fallbacks</h3>
             <p><span class="keyword">Graceful degradation</span> means the system delivers partial functionality rather than failing completely when a component is down.</p>
             <p>Practical examples from my experience: if the recommendation engine is down, show a static "popular items" list from cache. If the notification service is down, log the notification for later delivery rather than blocking the checkout flow. If the analytics service is slow, skip it and record the event to a queue asynchronously.</p>
             <p>The key mindset: separate <strong>critical path</strong> (what the user absolutely needs to complete their action) from <strong>non-critical enrichment</strong> (what's nice to have). Only the critical path needs to be synchronous and blocking.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Pattern 4 — Health Checks, Readiness, and Auto-Recovery</h3>
+            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Pattern 4, Health Checks, Readiness, and Auto-Recovery</h3>
             <p>Every service exposes a <code class="text-xs bg-slate-200 dark:bg-slate-700 px-1 rounded">/health</code> endpoint that checks DB connectivity, Redis connectivity, and queue depth. The load balancer polls this every 10 seconds. If a node fails two consecutive checks, it's removed from rotation automatically.</p>
-            <p>I also distinguish <span class="keyword">liveness</span> (is the process alive?) from <span class="keyword">readiness</span> (is it ready to serve traffic?). During startup or DB migration, a service can be live but not ready — the load balancer should skip it until it's fully initialized. This prevents "deployment flaps" where half-started instances receive traffic they can't handle.</p>
+            <p>I also distinguish <span class="keyword">liveness</span> (is the process alive?) from <span class="keyword">readiness</span> (is it ready to serve traffic?). During startup or DB migration, a service can be live but not ready, the load balancer should skip it until it's fully initialized. This prevents "deployment flaps" where half-started instances receive traffic they can't handle.</p>
           </div>
         </div>
       </div>
@@ -2026,34 +2026,34 @@
         <div id="sd7-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>I start with <span class="keyword">AWS Cost Explorer</span> and sort by service. EC2, RDS, and data transfer are usually the top cost drivers. Then I look for obvious waste first.</p>
-            <p>The classic wins: <span class="keyword">right-size over-provisioned instances</span> — most teams provision for peak and forget to scale down. Switch stable, predictable workloads from On-Demand to <span class="keyword">Reserved Instances or Savings Plans</span> — that alone saves 30-60%.</p>
-            <p>For batch jobs and non-critical workers, use <span class="keyword">Spot Instances</span> — same compute at 70-90% discount. For data transfer costs, push static assets to <span class="keyword">CloudFront CDN</span> — edge delivery is far cheaper than origin bandwidth.</p>
+            <p>The classic wins: <span class="keyword">right-size over-provisioned instances</span>, most teams provision for peak and forget to scale down. Switch stable, predictable workloads from On-Demand to <span class="keyword">Reserved Instances or Savings Plans</span>, that alone saves 30-60%.</p>
+            <p>For batch jobs and non-critical workers, use <span class="keyword">Spot Instances</span>, same compute at 70-90% discount. For data transfer costs, push static assets to <span class="keyword">CloudFront CDN</span>, edge delivery is far cheaper than origin bandwidth.</p>
             <p>Finally, set up <span class="keyword">S3 lifecycle policies</span> to move older data to Glacier. Also clean up unused resources: orphaned EBS volumes, old snapshots, and idle load balancers add up quickly.</p>
           </div>
         </div>
 
         <div id="sd7-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-teal-700 dark:text-teal-400 uppercase text-xs tracking-wide">Step 1 — Visibility: Find Where the Money Goes</h3>
-            <p>Before cutting anything, I get clarity. I use <span class="keyword">AWS Cost Explorer</span> with tag-based filtering to see costs by service, by environment (prod vs dev/staging), and by team. Most teams discover that dev/staging environments cost 30-40% of production — and run 24/7 even when no one is using them.</p>
+            <h3 class="font-bold text-teal-700 dark:text-teal-400 uppercase text-xs tracking-wide">Step 1, Visibility: Find Where the Money Goes</h3>
+            <p>Before cutting anything, I get clarity. I use <span class="keyword">AWS Cost Explorer</span> with tag-based filtering to see costs by service, by environment (prod vs dev/staging), and by team. Most teams discover that dev/staging environments cost 30-40% of production, and run 24/7 even when no one is using them.</p>
             <p>Quick win: <strong>schedule dev environments to shut down overnight and on weekends.</strong> That's an instant 60% saving on non-prod compute with zero performance impact on production.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Step 2 — Right-Size and Commit for Savings</h3>
+            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Step 2, Right-Size and Commit for Savings</h3>
             <p><span class="keyword">Right-sizing</span> means matching instance size to actual usage. AWS Compute Optimizer analyzes CloudWatch metrics and recommends smaller instance types when CPU or memory usage is consistently low. Teams often over-provision by 2x "just to be safe" and never revisit it.</p>
-            <p>For stable, predictable workloads — like your primary API servers and RDS database — switch from On-Demand to <span class="keyword">1-year Reserved Instances or Compute Savings Plans</span>. This typically cuts those line items by 30-40% with no change to the architecture.</p>
-            <p>For batch processing, background workers, and ML training jobs that can tolerate interruption: <span class="keyword">Spot Instances</span> run identical hardware at 70-90% discount. I always design these workloads to be interruptible and resumable — which on AWS with Temporal or SQS is straightforward.</p>
+            <p>For stable, predictable workloads, like your primary API servers and RDS database, switch from On-Demand to <span class="keyword">1-year Reserved Instances or Compute Savings Plans</span>. This typically cuts those line items by 30-40% with no change to the architecture.</p>
+            <p>For batch processing, background workers, and ML training jobs that can tolerate interruption: <span class="keyword">Spot Instances</span> run identical hardware at 70-90% discount. I always design these workloads to be interruptible and resumable, which on AWS with Temporal or SQS is straightforward.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Step 3 — Cut Data Transfer and Storage Waste</h3>
+            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Step 3, Cut Data Transfer and Storage Waste</h3>
             <p><span class="keyword">Data transfer costs</span> are a major cloud expense. Traffic from EC2 to the internet is billed per gigabyte. Putting <span class="keyword">CloudFront CDN</span> in front of your API serves traffic from AWS edge locations. Data transfer from CloudFront costs a fraction of EC2 outbound, cutting bandwidth costs by 50 to 70%.</p>
             <p>For <span class="keyword">S3 storage</span>, set lifecycle rules to tier data automatically. Recent files stay in S3 Standard. Files older than 30 days move to S3-IA, and files older than 90 days archive to Glacier. This cuts storage costs by 60 to 80% with zero data loss.</p>
             <p>And audit zombie resources regularly: orphaned <span class="keyword">EBS volumes</span> from deleted EC2 instances, old AMI snapshots, idle NAT Gateways, and forgotten load balancers. In a team that's been building for 2+ years, these can easily add up to hundreds of dollars per month for nothing.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-violet-700 dark:text-violet-400 uppercase text-xs tracking-wide">Step 4 — Build a Cost Culture, Not Just a Cost Sprint</h3>
+            <h3 class="font-bold text-violet-700 dark:text-violet-400 uppercase text-xs tracking-wide">Step 4, Build a Cost Culture, Not Just a Cost Sprint</h3>
             <p>One-time cleanups always regress. The sustainable fix is building cost awareness into engineering. First, tag every cloud resource with its team and service. Second, set <span class="keyword">AWS Budget Alerts</span> so engineers see when thresholds are crossed. Finally, conduct monthly FinOps reviews where cost spikes are treated as bugs.</p>
-            <p>I've seen teams cut AWS bills by 40% in 3 months purely through visibility, right-sizing, and scheduling — before touching any architecture. Architecture-level changes like moving to Lambda or splitting databases come later, when the quick wins are exhausted.</p>
+            <p>I've seen teams cut AWS bills by 40% in 3 months purely through visibility, right-sizing, and scheduling, before touching any architecture. Architecture-level changes like moving to Lambda or splitting databases come later, when the quick wins are exhausted.</p>
           </div>
         </div>
       </div>
@@ -2063,7 +2063,7 @@
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300">Q8 &bull; Real-Time System</span>
         </div>
-        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Design a notification system that delivers real-time alerts to millions of users across push, email, and in-app channels — reliably, at scale."</h2>
+        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Design a notification system that delivers real-time alerts to millions of users across push, email, and in-app channels, reliably, at scale."</h2>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 text-xs font-bold">
             <button id="sd8-btn-quick" onclick="toggleSectionVersion('sd8','quick')" class="px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition">&#9889; Bản Rút Gọn ~45s</button>
@@ -2076,7 +2076,7 @@
         <div id="sd8-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>I separate the system into three layers. First, a <span class="keyword">producer layer</span> publishes events. Second, a <span class="keyword">fan-out worker layer</span> routes messages. Finally, a <span class="keyword">delivery layer</span> integrates with providers like FCM, SendGrid, and WebSockets.</p>
-            <p>When something happens — a payment completes, a friend sends a message — the originating service publishes one event to Kafka. Fan-out workers consume that event and figure out: who needs to be notified? Through which channel? Right now, or can it wait?</p>
+            <p>When something happens, a payment completes, a friend sends a message, the originating service publishes one event to Kafka. Fan-out workers consume that event and figure out: who needs to be notified? Through which channel? Right now, or can it wait?</p>
             <p>In-app real-time alerts go through <span class="keyword">WebSocket</span> connections or <span class="keyword">Server-Sent Events</span>. Push notifications go through FCM/APNs. Email goes through SendGrid or SES, batched and rate-limited to stay within provider limits.</p>
             <p>All delivery attempts are logged. Failed deliveries retry with backoff. Users who are offline get their notifications queued and delivered when they reconnect.</p>
           </div>
@@ -2084,25 +2084,25 @@
 
         <div id="sd8-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-pink-700 dark:text-pink-400 uppercase text-xs tracking-wide">Layer 1 — Event Producer: Decouple Everything</h3>
+            <h3 class="font-bold text-pink-700 dark:text-pink-400 uppercase text-xs tracking-wide">Layer 1: Event Producer: Decouple Everything</h3>
             <p>The origin service (payment, chat, social) should not know or care about notifications. It publishes a single domain event: <code class="text-xs bg-slate-200 dark:bg-slate-700 px-1 rounded">payment.completed</code>, <code class="text-xs bg-slate-200 dark:bg-slate-700 px-1 rounded">message.received</code>. That's it.</p>
             <p><span class="keyword">Kafka</span> is the backbone here. It handles millions of events per second and retains them for replay. Multiple consumer groups read independently for notifications, analytics, and audit logs.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Layer 2 — Fan-Out Workers: Route and Prioritize</h3>
-            <p>Fan-out workers consume events from Kafka and apply user preferences and business rules: is this user subscribed to this notification type? What channels are enabled — push, email, in-app? Is this high-priority (payment failure) or low-priority (weekly digest)?</p>
-            <p>High-priority notifications go to a dedicated high-priority queue — processed by dedicated workers with no competition from bulk email blasts. <span class="keyword">Priority queues</span> ensure a payment failure alert is never delayed because a marketing campaign is consuming all worker capacity.</p>
+            <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Layer 2: Fan-Out Workers: Route and Prioritize</h3>
+            <p>Fan-out workers consume events from Kafka and apply user preferences and business rules: is this user subscribed to this notification type? What channels are enabled, push, email, in-app? Is this high-priority (payment failure) or low-priority (weekly digest)?</p>
+            <p>High-priority notifications go to a dedicated high-priority queue, processed by dedicated workers with no competition from bulk email blasts. <span class="keyword">Priority queues</span> ensure a payment failure alert is never delayed because a marketing campaign is consuming all worker capacity.</p>
             <p>Fan-out workers also handle <span class="keyword">deduplication</span>. If one event matches multiple rules, workers consolidate them into one message instead of sending multiple pings in a row.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Layer 3 — Delivery: Channel-Specific Handlers</h3>
+            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Layer 3: Delivery: Channel-Specific Handlers</h3>
             <p><strong>In-app real-time:</strong> Users maintain a persistent <span class="keyword">WebSocket</span> connection to a notification gateway (or Server-Sent Events for simpler use cases). When a notification arrives, the gateway looks up which server holds that user's connection and pushes it directly. For users who are offline, notifications are stored in a DB and synced when they reconnect.</p>
-            <p><strong>Push notifications:</strong> Routed to <span class="keyword">FCM</span> (Android) or <span class="keyword">APNs</span> (iOS) via a provider wrapper. I always store the delivery receipt — delivered, failed, opened — and retry on failure with exponential backoff. Tokens expire; the system must handle token refresh gracefully.</p>
+            <p><strong>Push notifications:</strong> Routed to <span class="keyword">FCM</span> (Android) or <span class="keyword">APNs</span> (iOS) via a provider wrapper. I always store the delivery receipt, delivered, failed, opened, and retry on failure with exponential backoff. Tokens expire; the system must handle token refresh gracefully.</p>
             <p><strong>Email:</strong> Sent through <span class="keyword">AWS SES or SendGrid</span>, rate-limited to respect provider sending limits and avoid spam flags. Bulk emails (weekly digests) are batched and scheduled during off-peak hours to minimize cost and maximize deliverability.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-violet-700 dark:text-violet-400 uppercase text-xs tracking-wide">Reliability: Delivery Guarantees and Observability</h3>
-            <p>Every notification is written to a <span class="keyword">delivery log</span> before dispatch — status: pending. On success: delivered. On failure after max retries: dead-letter queue for manual review. This gives full auditability: for any notification, I can tell you exactly when it was generated, when it was sent, and whether the device confirmed receipt.</p>
+            <p>Every notification is written to a <span class="keyword">delivery log</span> before dispatch, status: pending. On success: delivered. On failure after max retries: dead-letter queue for manual review. This gives full auditability: for any notification, I can tell you exactly when it was generated, when it was sent, and whether the device confirmed receipt.</p>
             <p>I also expose metrics: delivery success rate per channel, p99 delivery latency, dead-letter queue depth. Alerts fire if any channel's success rate drops below 95%. This is the first signal that a provider has issues, triggering an automated failover to a backup vendor.</p>
           </div>
         </div>
@@ -2131,7 +2131,7 @@
         </div>
         <div id="cf1-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <p>At ONE E-Payment, the team wanted to use <span class="keyword">MongoDB</span> for our transaction ledger because it was already in our stack. I disagreed — transaction ledgers need strong ACID guarantees, and MongoDB at the time made multi-document atomicity painful to get right.</p>
+            <p>At ONE E-Payment, the team wanted to use <span class="keyword">MongoDB</span> for our transaction ledger because it was already in our stack. I disagreed, transaction ledgers need strong ACID guarantees, and MongoDB at the time made multi-document atomicity painful to get right.</p>
             <p>Instead of just saying "that's wrong," I prepared a short technical memo. It showed a side-by-side comparison of MongoDB versus PostgreSQL for ACID compliance. I also included a quick POC demonstrating edge cases and future maintenance costs.</p>
             <p>The team discussed it, asked good questions, and we aligned on PostgreSQL. It was not about winning an argument. It was about solving the right problem with the right tool. The ledger ran flawlessly from day one.</p>
             <p>My rule: <em>strong opinions, loosely held.</em> Raise it clearly, back it with evidence, then commit fully to whatever the team decides.</p>
@@ -2151,7 +2151,7 @@
             <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Outcome &amp; What I Learned</h3>
             <p>The team discussed it thoroughly. The Tech Lead asked good follow-up questions, and we landed on a hybrid: <span class="keyword">PostgreSQL</span> for the ledger (ACID-critical), MongoDB for user activity logs (write-heavy, eventual consistency acceptable). Best of both worlds for our actual use cases.</p>
             <p>The ledger ran in production for over a year with zero data inconsistency incidents. That result validated the decision.</p>
-            <p>What I took away: <strong>disagreement is a gift when you deliver it well.</strong> The key is separating the idea from the ego — make it about the best outcome for the team, not about being right. And once the decision is made, commit to it fully even if it wasn't exactly what you proposed.</p>
+            <p>What I took away: <strong>disagreement is a gift when you deliver it well.</strong> The key is separating the idea from the ego, make it about the best outcome for the team, not about being right. And once the decision is made, commit to it fully even if it wasn't exactly what you proposed.</p>
           </div>
         </div>
       </div>
@@ -2161,7 +2161,7 @@
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300">CF2 &bull; Feedback Culture</span>
         </div>
-        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you handle feedback — both receiving critical feedback and giving difficult feedback to a teammate?"</h2>
+        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you handle feedback, both receiving critical feedback and giving difficult feedback to a teammate?"</h2>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 text-xs font-bold">
             <button id="cf2-btn-quick" onclick="toggleSectionVersion('cf2','quick')" class="px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition">&#9889; Bản Rút Gọn ~45s</button>
@@ -2180,7 +2180,7 @@
         <div id="cf2-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-amber-700 dark:text-amber-400 uppercase text-xs tracking-wide">Receiving Critical Feedback</h3>
-            <p>I think the natural human reaction to criticism is to get defensive. I've had to actively train myself out of that. My mental reframe: <strong>feedback is data.</strong> Someone is giving me their honest observation of my work — that's valuable, even if it stings in the moment.</p>
+            <p>I think the natural human reaction to criticism is to get defensive. I've had to actively train myself out of that. My mental reframe: <strong>feedback is data.</strong> Someone is giving me their honest observation of my work, that's valuable, even if it stings in the moment.</p>
             <p>My process is simple: listen fully without interrupting, then ask for a specific example. This helps me understand their exact observation. It also signals that I take their feedback seriously.</p>
             <p>Then I act on it and close the loop. If a Tech Lead notes that my PRs are too large, I take action immediately. I split my next PRs into smaller chunks and explicitly reference their feedback in the PR description. That closes the loop. The reviewer sees their feedback in action, building mutual trust for future collaboration.</p>
           </div>
@@ -2189,7 +2189,7 @@
             <p>My framework is: <span class="keyword">Situation → Behavior → Impact → Question.</span></p>
             <p>Instead of saying <em>"Your code is bad,"</em> I use a constructive framework: <em>"In yesterday's payment review, the retry logic lacks an idempotency check. If the client retries, we risk charging users twice. Adding an idempotency key here would fix it cleanly. Want to pair on this approach?"</em></p>
             <p>This framework keeps the feedback factual and specific, makes the impact clear without being dramatic, and ends with a collaborative offer rather than a verdict. The person leaves the conversation with a concrete next step, not just bruised confidence.</p>
-            <p>I also always give difficult feedback privately, never in code review comments visible to the whole team. Public criticism — even when technically correct — damages trust and makes people defensive. A private conversation achieves the same result and preserves the relationship.</p>
+            <p>I also always give difficult feedback privately, never in code review comments visible to the whole team. Public criticism, even when technically correct, damages trust and makes people defensive. A private conversation achieves the same result and preserves the relationship.</p>
           </div>
         </div>
       </div>
@@ -2210,7 +2210,7 @@
         </div>
         <div id="cf3-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <p>We had a production incident — our MongoDB WiredTiger cache was consuming 90% of server memory, causing periodic query timeouts. It wasn't my service, but the team that owned it was swamped with a release, and users were feeling the slowness.</p>
+            <p>We had a production incident, our MongoDB WiredTiger cache was consuming 90% of server memory, causing periodic query timeouts. It wasn't my service, but the team that owned it was swamped with a release, and users were feeling the slowness.</p>
             <p>I reproduced the issue in staging and traced it to an unindexed aggregation pipeline. Within 4 hours, I pushed a hotfix: adding a compound index and rewriting the pipeline. Query latency returned to normal immediately.</p>
             <p>Why did I do it? Because I could see the problem and had the skills to fix it. In a small team, <em>"that's not my job"</em> is how good engineers become passengers instead of drivers. I'd rather move the team forward than wait for the right person to have time.</p>
           </div>
@@ -2219,12 +2219,12 @@
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">The Situation</h3>
             <p>During a high-traffic period at ONE E-Payment, our transaction query service started throwing periodic timeouts. Monitoring showed the <span class="keyword">MongoDB WiredTiger cache</span> was at 90%+ capacity. It was evicting hot data pages faster than it could reload them. As a result, queries that normally ran in 20 milliseconds spiked to over 8 seconds.</p>
-            <p>The service owner was deep in a critical release and couldn't context-switch. My manager mentioned it in standup as "something to watch." I felt that was too passive — users were already experiencing it.</p>
+            <p>The service owner was deep in a critical release and couldn't context-switch. My manager mentioned it in standup as "something to watch." I felt that was too passive, users were already experiencing it.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">What I Did</h3>
             <p>I blocked off my afternoon and reproduced the issue in staging using a traffic replay script. I ran MongoDB <code class="text-xs bg-slate-200 dark:bg-slate-700 px-1 rounded">db.currentOp()</code> and <code class="text-xs bg-slate-200 dark:bg-slate-700 px-1 rounded">explain("executionStats")</code> on the slow queries. I quickly found the root cause: an <span class="keyword">aggregation pipeline</span> matching on an unindexed date range. It was running a full collection scan every 5 minutes across 50 million documents.</p>
-            <p>Fix: added a <span class="keyword">compound index</span> on (date, status) and rewrote the pipeline's first stage to use <code>$match</code> before <code>$group</code> so the index could be used. Tested in staging — memory usage dropped from 90% to 35%. Deployed to production via the service owner's repo (with their approval), with a clear commit message and runbook update.</p>
+            <p>Fix: added a <span class="keyword">compound index</span> on (date, status) and rewrote the pipeline's first stage to use <code>$match</code> before <code>$group</code> so the index could be used. Tested in staging, memory usage dropped from 90% to 35%. Deployed to production via the service owner's repo (with their approval), with a clear commit message and runbook update.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-violet-700 dark:text-violet-400 uppercase text-xs tracking-wide">Why This Matters to Me</h3>
@@ -2250,8 +2250,8 @@
         </div>
         <div id="cf4-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <p>Honestly, reaching Senior level made me realize how much more there is to learn — not less. The scope just changes. Early in your career you learn syntax and frameworks. At Senior, you learn systems thinking, trade-offs, and people dynamics.</p>
-            <p>My approach is to learn from three sources every week. First, <strong>production problems</strong> — every incident or performance issue is a real-world case study. I always do a short post-mortem for myself, even on small issues. Second, <strong>code reviews</strong> — reading how other good engineers solve problems teaches me patterns I wouldn't think of alone. Third, <strong>structured study</strong> — I read one technical paper or deep-dive article per week. Right now I'm studying distributed consensus algorithms and FinOps patterns.</p>
+            <p>Honestly, reaching Senior level made me realize how much more there is to learn, not less. The scope just changes. Early in your career you learn syntax and frameworks. At Senior, you learn systems thinking, trade-offs, and people dynamics.</p>
+            <p>My approach is to learn from three sources every week. First, <strong>production problems</strong>, every incident or performance issue is a real-world case study. I always do a short post-mortem for myself, even on small issues. Second, <strong>code reviews</strong>, reading how other good engineers solve problems teaches me patterns I wouldn't think of alone. Third, <strong>structured study</strong>, I read one technical paper or deep-dive article per week. Right now I'm studying distributed consensus algorithms and FinOps patterns.</p>
             <p>I apply what I learn immediately. If I study a new caching pattern on Monday, I look for a safe place to test it by Friday. Learning that doesn't ship is just trivia.</p>
           </div>
         </div>
@@ -2263,8 +2263,8 @@
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">My Three Learning Sources</h3>
-            <p><strong>1. Production problems as case studies.</strong> Every time something breaks or performs badly, I do a short personal post-mortem — even just 10 minutes of notes. What was the root cause? What assumption failed? What would I do differently? Over a year, these add up to a very grounded understanding of how systems actually fail, not just how they're supposed to work.</p>
-            <p><strong>2. Code reviews as a reading habit.</strong> I review PRs not just to approve them but to understand the decisions made. When a teammate does something clever — or something I'd have done differently — I ask about it. Sometimes I learn a better pattern. Sometimes explaining my approach helps them improve. Either way, it's a multiplayer learning environment.</p>
+            <p><strong>1. Production problems as case studies.</strong> Every time something breaks or performs badly, I do a short personal post-mortem, even just 10 minutes of notes. What was the root cause? What assumption failed? What would I do differently? Over a year, these add up to a very grounded understanding of how systems actually fail, not just how they're supposed to work.</p>
+            <p><strong>2. Code reviews as a reading habit.</strong> I review PRs not just to approve them but to understand the decisions made. When a teammate does something clever, or something I'd have done differently, I ask about it. Sometimes I learn a better pattern. Sometimes explaining my approach helps them improve. Either way, it's a multiplayer learning environment.</p>
             <p><strong>3. Structured weekly study.</strong> I commit to one deep technical read each week. I study engineering posts from companies like Stripe, Netflix, and Cloudflare, or talks from QCon. I summarize key takeaways in my personal notes and look for practical applications in our system.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
@@ -2292,15 +2292,15 @@
         <div id="cf5-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>I do my best work in a team where <strong>trust and transparency are the default.</strong> It means raising problems in standup without fear of blame. It means making technical decisions with data rather than seniority. Most importantly, it means shipping great software matters more than looking busy.</p>
-            <p>Three things matter most to me in engineering culture: First, <span class="keyword">psychological safety</span>—admitting mistakes openly helps teams learn quickly. Second, <span class="keyword">high standards with strong support</span>—caring about code quality while helping teammates grow. Third, <span class="keyword">autonomy with accountability</span>—owning problems end-to-end rather than just executing tickets.</p>
-            <p>What I bring to culture: I show up prepared, communicate proactively, and take personal ownership of outcomes—not the credit.</p>
+            <p>Three things matter most to me in engineering culture: First, <span class="keyword">psychological safety</span>, admitting mistakes openly helps teams learn quickly. Second, <span class="keyword">high standards with strong support</span>, caring about code quality while helping teammates grow. Third, <span class="keyword">autonomy with accountability</span>, owning problems end-to-end rather than just executing tickets.</p>
+            <p>What I bring to culture: I show up prepared, communicate proactively, and take personal ownership of outcomes, not the credit.</p>
           </div>
         </div>
         <div id="cf5-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-rose-700 dark:text-rose-400 uppercase text-xs tracking-wide">What I Mean by Great Culture</h3>
             <p>I want to avoid generic answers here. Every team claims a "great culture," so let me share what I specifically value.</p>
-            <p><strong>Psychological safety:</strong> Can people say "I broke something" without a blame conversation following? Can someone say "I think we're building the wrong thing" in a sprint review without getting shut down? In psychologically safe teams, mistakes become learning events. In teams without it, mistakes get hidden — and hidden mistakes become production disasters.</p>
+            <p><strong>Psychological safety:</strong> Can people say "I broke something" without a blame conversation following? Can someone say "I think we're building the wrong thing" in a sprint review without getting shut down? In psychologically safe teams, mistakes become learning events. In teams without it, mistakes get hidden, and hidden mistakes become production disasters.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">High Standards + High Support</h3>
@@ -2308,11 +2308,11 @@
 <p class="leading-relaxed">
   Crucially, high standards must pair with genuine mutual support: pair programming, knowledge sharing, and time to build things right.
 </p>
-            <p>I've worked in both types of teams. The difference in output quality — and in how much I enjoyed the work — was dramatic.</p>
+            <p>I've worked in both types of teams. The difference in output quality, and in how much I enjoyed the work, was dramatic.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
-            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Autonomy with Accountability — and What I Bring</h3>
-            <p>I do my best work when I'm trusted to own a feature from design to deployment — not just pick up tasks from a board. <span class="keyword">Autonomy with accountability</span> means: the team trusts me to figure out the how, but I'm completely accountable for the outcome. That's the environment where I take the most initiative, go the extra mile, and produce the work I'm proudest of.</p>
+            <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Autonomy with Accountability, and What I Bring</h3>
+            <p>I do my best work when I'm trusted to own a feature from design to deployment, not just pick up tasks from a board. <span class="keyword">Autonomy with accountability</span> means: the team trusts me to figure out the how, but I'm completely accountable for the outcome. That's the environment where I take the most initiative, go the extra mile, and do my best work.</p>
             <p>Here is what I actively contribute: I communicate proactively, surfacing blockers early with proposed solutions.</p>
 <p class="leading-relaxed">
   I care about outcomes rather than personal credit. When incidents occur, I focus on fixing root causes and preventing repeats, never assigning blame.
@@ -2366,7 +2366,7 @@
           </div>
           <div class="bg-amber-50/60 dark:bg-amber-950/20 rounded-xl p-4 border border-amber-200 dark:border-amber-900/50 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             <strong>🇻🇳 Dịch nghĩa &amp; Chiến thuật:</strong><br>
-            • <strong>Điểm mạnh:</strong> Kết hợp giữa tư duy giải quyết vấn đề tận gốc (Root-cause ownership — tối ưu DB từ 4.2s xuống 8.4ms, xử lý 100k cuộc gọi không rớt dữ liệu) và khả năng ứng dụng AI (Cursor, Claude, MCP) để x3 tốc độ làm việc, mang lại chất lượng đầu ra cao nhất.<br>
+            • <strong>Điểm mạnh:</strong> Kết hợp giữa tư duy giải quyết vấn đề tận gốc (Root-cause ownership, tối ưu DB từ 4.2s xuống 8.4ms, xử lý 100k cuộc gọi không rớt dữ liệu) và khả năng ứng dụng AI (Cursor, Claude, MCP) để x3 tốc độ làm việc, mang lại chất lượng đầu ra cao nhất.<br>
             • <strong>Điểm yếu (Khéo léo &amp; Đã khắc phục):</strong> Trước đây khi gấp thường hay "ôm việc tự làm" vì nghĩ tự code nhanh hơn giải thích cho Junior, hoặc đôi khi hơi cầu toàn kỹ thuật. Hiện tại đã khắc phục bằng cách dùng AI tạo nhanh tài liệu spec/checklist trong 15 phút để giao việc &amp; mentor Junior hiệu quả, đồng thời luôn bám sát Business ROI cùng PO để không bị over-engineering.
           </div>
         </div>
@@ -2397,7 +2397,7 @@
         <div id="fu1-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>We never rely on a single webhook. I designed a <span class="keyword">three-layer safety net</span> so we never lose a single payment.</p>
-            <p>First is the <span class="keyword">Fast-Path Webhook</span>, clearing 99% of payments in under a minute.</p>
+            <p>First is the <span class="keyword">Fast-Path Webhook</span>, clearing about 99 percent of payments right away.</p>
 <p class="leading-relaxed">
   Second, if a payment stays pending over 3 minutes, a background worker triggers an <span class="keyword">Active Bank Inquiry API</span>. It pulls the latest status directly from HSBC.
 </p>
@@ -2441,15 +2441,15 @@
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p><span class="keyword">Kafka and RabbitMQ</span> are great for moving data from A to B, but they are <span class="keyword">stateless pipes</span>. They don't track which step a multi-stage payment is currently on.</p>
             <p>Our payment flow spans 6 critical steps. We verify bank payments, validate tax documents with AI, clear SAP invoices, and release cargo containers. If failures occur, we trigger compensating refunds automatically.</p>
-            <p>If we used plain queues, we would have to build our own database state tables, retry timers, and dead-letter recovery logic. <span class="keyword">Temporal.io</span> gives us <span class="keyword">durable state orchestration</span> out of the box—every step, timer, and rollback is tracked in one place with full visibility.</p>
+            <p>If we used plain queues, we would have to build our own database state tables, retry timers, and dead-letter recovery logic. <span class="keyword">Temporal.io</span> gives us <span class="keyword">durable state orchestration</span> out of the box, every step, timer, and rollback is tracked in one place with full visibility.</p>
           </div>
         </div>
 
         <div id="fu2-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Choreography (Queues) vs. Orchestration (Temporal)</h3>
-            <p>I actually use both—RabbitMQ for simple async tasks, and <span class="keyword">Temporal.io</span> for complex multi-step business sagas. Here is why plain queues weren't enough for ONE E-Payment:</p>
-            <p><strong>1. Avoiding "Queue Spaghetti".</strong> We operate across 12+ countries with localized tax and clearing steps. Plain message queues would require 10 separate topics and dead-letter queues. When a payment gets stuck at step 4, debugging across 5 services becomes a nightmare.</p>
+            <p>I actually use both, RabbitMQ for simple async tasks, and <span class="keyword">Temporal.io</span> for complex multi-step business sagas. Here is why plain queues weren't enough for ONE E-Payment:</p>
+            <p><strong>1. Avoiding "Queue Spaghetti".</strong> We operate across 12+ countries with localized tax and clearing steps. Plain message queues would require 10 separate topics and dead-letter queues. When a payment gets stuck at step 4, debugging across 5 services gets very messy.</p>
             <p><strong>2. Built-in Saga Rollbacks &amp; Long Timers:</strong> Some workflows wait hours for human accounting approvals or compensating refunds. Temporal lets us write that entire workflow as clean, sequential code while managing retries and recovery under the hood.</p>
           </div>
         </div>
@@ -2460,7 +2460,7 @@
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300">FU3 &bull; 4SCAMPAIGN: Xử lý 100,000 cuộc gọi &amp; Loạn thứ tự Webhook</span>
         </div>
-        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"In 4SCAMPAIGN, when running 100,000 concurrent calls, what happens if Twilio sends status webhooks out of order—for example, the 'Call Completed' event arrives before the 'Keypad Pressed' event?"</h2>
+        <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"In 4SCAMPAIGN, when running 100,000 concurrent calls, what happens if Twilio sends status webhooks out of order, for example, the 'Call Completed' event arrives before the 'Keypad Pressed' event?"</h2>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 text-xs font-bold">
             <button id="fu3-btn-quick" onclick="toggleSectionVersion('fu3','quick')" class="px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-700 transition">&#9889; Bản Rút Gọn ~45s</button>
@@ -2573,7 +2573,7 @@
 
             <div class="space-y-1">
               <p class="font-bold text-indigo-700 dark:text-indigo-400 text-xs uppercase tracking-wide">1. Product Vision & 12-Month Horizon</p>
-              <p class="leading-relaxed pl-3 border-l-2 border-indigo-400 italic">"Looking at the <span class="keyword">12-month roadmap</span>, what is the biggest business milestone that engineering needs to unlock?"</p>
+              <p class="leading-relaxed pl-3 border-l-2 border-indigo-400 italic">"Looking at the <span class="keyword">12-month roadmap</span>, what is the biggest business milestone that engineering needs to deliver?"</p>
             </div>
 
             <div class="space-y-1">
@@ -2620,7 +2620,7 @@
         <div id="sl1-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>"With my experience in <span class="keyword">high-concurrency systems</span> and cloud optimization, I target between <span class="keyword">[X to Y]</span> per month.</p>
-            <p>However, I always evaluate the <span class="keyword">total compensation package</span>—including performance bonuses, 13th-month salary, healthcare, and long-term growth opportunities. So I am definitely open to discussing a number that makes sense within your company's compensation structure. Could you share the budget range you have in mind for this role?"</p>
+            <p>However, I always evaluate the <span class="keyword">total compensation package</span>, including performance bonuses, 13th-month salary, healthcare, and long-term growth opportunities. So I am definitely open to discussing a number that makes sense within your company's compensation structure. Could you share the budget range you have in mind for this role?"</p>
           </div>
         </div>
       </div>
@@ -2711,7 +2711,7 @@
               <button onclick="playSpeechText('Just to make sure we are on the same page, are you asking about how we handle high write traffic, or how we recover from a node failure?')" class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-200 text-xs font-bold cursor-pointer">🔊 Nghe</button>
             </div>
             <p class="text-sm font-semibold text-slate-900 dark:text-white">
-              "Just to make sure we are on the same page—are you asking more about [A], or how we handle [B]?"
+              "Just to make sure we are on the same page, are you asking more about [A], or how we handle [B]?"
             </p>
             <p class="text-xs text-slate-500 dark:text-slate-400">🇻🇳 Thể hiện tư duy làm rõ requirement chuẩn Senior trước khi bắt tay vào giải quyết.</p>
           </div>
@@ -2756,10 +2756,10 @@
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">7. Kết thúc câu trả lời &amp; Hướng họ hỏi vào phần mình giỏi</span>
-              <button onclick="playSpeechText('That is the high-level flow. Would you like me to dive deeper into the database schema or the retry logic?')" class="px-2.5 py-1 rounded-lg bg-teal-100 dark:bg-teal-900 text-teal-700 dark:text-teal-200 text-xs font-bold cursor-pointer">🔊 Nghe</button>
+              <button onclick="playSpeechText('That is the high-level flow. Would you like me to walk through the database schema or the retry logic next?')" class="px-2.5 py-1 rounded-lg bg-teal-100 dark:bg-teal-900 text-teal-700 dark:text-teal-200 text-xs font-bold cursor-pointer">🔊 Nghe</button>
             </div>
             <p class="text-sm font-semibold text-slate-900 dark:text-white">
-              "That is the high-level overview. Would you like me to dive deeper into the database schema or the retry logic?"
+              "That is the high-level overview. Would you like me to walk through the database schema or the retry logic next?"
             </p>
             <p class="text-xs text-slate-500 dark:text-slate-400">🇻🇳 Đòn tâm lý cực hay: Hướng người phỏng vấn hỏi xoáy vào đúng phần bạn giỏi nhất!</p>
           </div>
@@ -2783,7 +2783,7 @@
               <button onclick="playSpeechText('Sorry, let me rephrase that to be more accurate. What I meant to say is that we use Redis for locking, not for permanent storage.')" class="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-200 text-xs font-bold cursor-pointer">🔊 Nghe</button>
             </div>
             <p class="text-sm font-semibold text-slate-900 dark:text-white">
-              "Sorry, let me rephrase that to be more accurate—what I meant to say is..."
+              "Sorry, let me rephrase that to be more accurate, what I meant to say is..."
             </p>
             <p class="text-xs text-slate-500 dark:text-slate-400">🇻🇳 Khi lỡ nói sai ngữ pháp hoặc nhầm ý, dùng câu này để lấy lại bình tĩnh và nói lại mượt mà.</p>
           </div>
@@ -2795,7 +2795,7 @@
               <button onclick="playSpeechText('You made a really good point. If traffic grows ten times, that single queue could become a bottleneck, so we would partition it by customer ID.')" class="px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-200 text-xs font-bold cursor-pointer">🔊 Nghe</button>
             </div>
             <p class="text-sm font-semibold text-slate-900 dark:text-white">
-              "You made a really good point. If traffic grows 10x, that could become a bottleneck—so I would solve it by..."
+              "You made a really good point. If traffic grows 10x, that could become a bottleneck, so I would solve it by..."
             </p>
             <p class="text-xs text-slate-500 dark:text-slate-400">🇻🇳 Không cãi cố! Khen câu hỏi của họ rồi đưa ra phương án nâng cấp ngay lập tức.</p>
           </div>
@@ -3054,7 +3054,7 @@
 
             <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2">
               <div class="space-y-1">
-                <div class="font-bold text-sm text-slate-900 dark:text-white">21. Spot on! / Exactly! <span class="text-xs font-normal text-amber-600 dark:text-amber-400">(Chuẩn xác luôn! — khi đồng tình với người hỏi)</span></div>
+                <div class="font-bold text-sm text-slate-900 dark:text-white">21. Spot on! / Exactly! <span class="text-xs font-normal text-amber-600 dark:text-amber-400">(Chuẩn xác luôn!, khi đồng tình với người hỏi)</span></div>
                 <p class="text-xs text-slate-600 dark:text-slate-300 italic">"<strong>Spot on!</strong> That was the exact reason why we moved away from polling."</p>
               </div>
               <button onclick="playSpeechText('Spot on! That was the exact reason why we moved away from polling.')" class="px-2 py-1 rounded bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-200 text-xs font-bold shrink-0 cursor-pointer">🔊</button>
@@ -3576,7 +3576,7 @@
             "This is a classic question. It explains why our Node.js backend in 4SCAMPAIGN handled 100,000 concurrent calls smoothly.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>1. Single Thread + Libuv Event Loop:</strong> JavaScript code executes on a single main thread. However, 95% of backend work is I/O-bound—waiting for database queries, Redis caches, or telephony webhooks.
+            <strong>1. Single Thread + Libuv Event Loop:</strong> JavaScript code executes on a single main thread. However, 95% of backend work is I/O-bound, waiting for database queries, Redis caches, or telephony webhooks.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
             Node.js delegates all socket polling and file operations to the operating system kernel via epoll on Linux or kqueue on macOS.
@@ -3865,7 +3865,7 @@
         <!-- FULL VERSION -->
         <div id="extra2-content-full" class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
 <p class="leading-relaxed">
-            "I view this through the lens of team resilience. As a Senior Engineer, I make sure the team never has a <span class="keyword">single point of failure</span>—especially myself.
+            "I view this through the lens of team resilience. As a Senior Engineer, I make sure the team never has a <span class="keyword">single point of failure</span>, especially myself.
           </p>
           <p class="leading-relaxed">
             Before going on vacation, I always prepare thoroughly. I wrap up open pull requests and write a concise <span class="keyword">handover note on Slack and Jira</span>. I also pair with a backup buddy on ongoing tasks and edge cases. Most potential questions are resolved before I step out the door.
@@ -3966,7 +3966,7 @@
               NHÓM 1: RANH GIỚI CÔNG VIỆC & SỰ CỐ ĐÊM (WORK BOUNDARIES) &bull; Câu 4
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-              4. "What is your preferred work setup—Remote, Hybrid, or Onsite—and how do you stay productive?"
+              4. "What is your preferred work setup: Remote, Hybrid, or Onsite, and how do you stay productive?"
             </h2>
           </div>
 
@@ -4013,7 +4013,7 @@
             At the same time, I genuinely value in-person connection.
           </p>
           <p class="leading-relaxed">
-            On office days, I focus on collaborative tasks—like whiteboarding system designs, mentoring junior engineers, and having lunch with colleagues.
+            On office days, I focus on collaborative tasks, like whiteboarding system designs, mentoring junior engineers, and having lunch with colleagues.
           </p>
           <p class="leading-relaxed">
             That combination gives me the best of both worlds: deep engineering output and strong team camaraderie."
@@ -4022,7 +4022,7 @@
 
         <!-- VIETNAMESE EXPLANATION & SENIOR STRATEGY -->
         <div class="bg-amber-50/60 dark:bg-amber-950/20 rounded-xl p-4 sm:p-5 border border-amber-200 dark:border-amber-900/50 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-1.5">
-          <div><strong>🇻🇳 Dịch nghĩa câu hỏi:</strong> "Hình thức làm việc ưa thích của bạn là gì — Remote, Hybrid hay Onsite hoàn toàn — và bạn duy trì năng suất thế nào?"</div>
+          <div><strong>🇻🇳 Dịch nghĩa câu hỏi:</strong> "Hình thức làm việc ưa thích của bạn là gì, Remote, Hybrid hay Onsite hoàn toàn, và bạn duy trì năng suất thế nào?"</div>
           <div><strong>🎯 Điểm mấu chốt &amp; Phong thái Senior:</strong> Cho thấy khả năng thích nghi cao với mọi mô hình. Nhấn mạnh kỹ năng làm việc từ xa chuẩn Senior: Tự giác cao (self-discipline), giao tiếp bất đồng bộ qua văn bản (async communication, RFCs, PR descriptions), và tận dụng ngày lên văn phòng để brainstorming / gắn kết con người.</div>
         </div>
       </div>
@@ -4161,7 +4161,7 @@
             Today, my family provides a solid emotional foundation that allows me to pursue my career with high focus and long-term commitment.
           </p>
           <p class="leading-relaxed">
-            The values my parents taught me—honesty, careful listening, and never cutting corners—guide my architectural decisions and teamwork every day."
+            The values my parents taught me, honesty, careful listening, and never cutting corners, guide my architectural decisions and teamwork every day."
           </p>
         </div>
 
@@ -4306,7 +4306,7 @@
               NHÓM 2: GIA ĐÌNH & XUẤT THÂN CÁ NHÂN (PERSONAL & FAMILY) &bull; Câu 9
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-              9. "Outside of software development, what is one personal achievement you are most proud of?"
+              9. "Outside of software development, what is one personal milestone outside work you feel good about?"
             </h2>
           </div>
 
@@ -4338,7 +4338,7 @@
         <!-- FULL VERSION -->
         <div id="extra9-content-full" class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
 <p class="leading-relaxed">
-            "Outside of coding, the personal achievement I am most proud of is mastering personal discipline through <span class="keyword">endurance running and fitness</span>.
+            "Outside of coding, one habit that really helped me build discipline is <span class="keyword">endurance running and fitness</span>.
           </p>
           <p class="leading-relaxed">
             A few years ago, I realized sitting before a laptop 10 hours daily was draining my physical stamina.
@@ -4471,7 +4471,7 @@
             First, I love physical activities like <span class="keyword">running outdoors or cycling</span>. Sweating and exercising clears out all the accumulated cognitive fatigue from deep coding sessions during the week.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Second, I am a big fan of <span class="keyword">specialty coffee</span>. I enjoy the mindful ritual of grinding fresh beans, measuring water temperature, and doing manual pourovers. It requires precision and patience—much like good engineering.
+            Second, I am a big fan of <span class="keyword">specialty coffee</span>. I enjoy the mindful ritual of grinding fresh beans, measuring water temperature, and doing manual pourovers. It requires precision and patience, much like good engineering.
           </p>
           <p class="leading-relaxed">
             I spend quiet time reading tech books, listening to podcasts, or sharing meals with friends. That intentional break prevents burnout and keeps my Monday enthusiasm high."
@@ -4755,13 +4755,13 @@
             80% of my study focuses on computer science fundamentals: Linux memory management, database storage engines, and distributed consensus. Understanding fundamentals deeply makes learning new tools take days, not months.
           </p>
           <p class="leading-relaxed">
-            The remaining 20% is dedicated to modern technology shifts—especially <span class="keyword">AI engineering and Cloud FinOps</span>.
+            The remaining 20% is dedicated to modern technology shifts, especially <span class="keyword">AI engineering and Cloud FinOps</span>.
           </p>
           <p class="leading-relaxed">
             I read high-quality sources like Martin Fowler's architecture essays, the AWS Architecture Blog, and ByteByteGo.
           </p>
           <p class="leading-relaxed">
-            When a compelling technology emerges—like Vector Databases or Gemini APIs—I build a working proof-of-concept on GitHub. This lets me understand real trade-offs, latency, and costs before proposing it in production."
+            When a compelling technology emerges, like Vector Databases or Gemini APIs, I build a working proof-of-concept on GitHub. This lets me understand real trade-offs, latency, and costs before proposing it in production."
           </p>
         </div>
 
@@ -4894,7 +4894,7 @@
         <!-- FULL VERSION -->
         <div id="extra17-content-full" class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
 <p class="leading-relaxed">
-            "In any professional engineering organization, you will encounter diverse personalities—some people are blunt and direct, while others are quiet and reflective. Early in my career, I realized that personality clashes usually stem from differing communication styles rather than bad intentions.
+            "In any professional engineering organization, you will encounter diverse personalities, some people are blunt and direct, while others are quiet and reflective. Early in my career, I realized that personality clashes usually stem from differing communication styles rather than bad intentions.
           </p>
           <p class="leading-relaxed">
             When I work with someone whose style is very different from mine, I follow three steps:
@@ -5254,7 +5254,7 @@
           </div>
 
           <div class="pt-2 flex justify-between items-center border-t border-slate-100 dark:border-slate-800 text-xs">
-            <span class="text-slate-500 dark:text-slate-400">💡 Đang ở chế độ thuyết trình liền mạch — mọi phần đã ghép trọn thành 1 bài nói thống nhất.</span>
+            <span class="text-slate-500 dark:text-slate-400">💡 Đang ở chế độ thuyết trình liền mạch, mọi phần đã ghép trọn thành 1 bài nói thống nhất.</span>
             <button onclick="switchProjectViewMode('epay', 'cards')" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold transition cursor-pointer">
               📑 Quay lại từng phần chi tiết
             </button>
@@ -5285,7 +5285,7 @@
               <span>🐢</span> Trước Khi Có Hệ Thống (Nỗi Đau Cũ)
             </div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              • <strong>Đơn hàng khổng lồ:</strong> Mỗi hóa đơn tàu biển trị giá từ <strong>$10,000 đến $500,000</strong>. Nếu dùng cổng thẻ trung gian (như Stripe) mất tới ~2.9% phí — cực kỳ đắt đỏ.<br>
+              • <strong>Đơn hàng khổng lồ:</strong> Mỗi hóa đơn tàu biển trị giá từ <strong>$10,000 đến $500,000</strong>. Nếu dùng cổng thẻ trung gian (như Stripe) mất tới ~2.9% phí, cực kỳ đắt đỏ.<br>
               • <strong>Chờ kiểm tra tay 2–3 ngày:</strong> Khách chuyển khoản xong phải gửi email ảnh biên lai thuế. Kế toán ngồi soi mắt và gõ tay vào phần mềm kế toán SAP.<br>
               • <strong>Xe kẹt ngoài cảng:</strong> Trong lúc chờ duyệt giấy tờ, container nằm chết tại bãi cảng, xe tải chờ bên ngoài và khách bị phạt tiền lưu bãi hàng nghìn USD mỗi ngày.
             </p>
@@ -5295,7 +5295,7 @@
               <span>⚡</span> Mục Đích Hệ Thống Mới (Giải Pháp Tự Động &lt; 60 Giây)
             </div>
             <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-              • <strong>1. Nối thẳng ngân hàng — Tiết kiệm hàng triệu USD/năm:</strong> Bỏ qua bên trung gian đắt đỏ, tạo mã QR nối thẳng vào HSBC, VietQR, PromptPay để tiền về tài khoản ngay trong ngày.<br>
+              • <strong>1. Nối thẳng ngân hàng, Tiết kiệm hàng triệu USD/năm:</strong> Bỏ qua bên trung gian đắt đỏ, tạo mã QR nối thẳng vào HSBC, VietQR, PromptPay để tiền về tài khoản ngay trong ngày.<br>
               • <strong>2. Tự động hoàn toàn trong chưa đầy 60 giây:</strong> Từ lúc khách bấm nút <strong>[Pay Now]</strong> tới lúc AI đọc xong tờ thuế, gạch nợ trên SAP và gửi vé QR cho tài xế chạy xe ra khỏi cảng chỉ mất <strong>dưới 1 phút</strong>.
             </p>
           </div>
@@ -5372,29 +5372,29 @@
             "At Ocean Network Express, I helped build our global online payment platform across 14 countries. Because our customers are shipping and logistics companies paying very large business invoices for full cargo shipments, our payment flow couldn't work like a simple retail checkout.
           </p>
           <p class="leading-relaxed">
-            Before we rebuilt it, customers sent manual bank wires offline, saved PDF tax receipts, and emailed them to our finance team. Accountants then had to match bank lines and enter data into our accounting software by hand, taking two to three days—while cargo stayed held at the port racking up extra storage fees.
+            Before we rebuilt it, customers sent manual bank wires offline, saved PDF tax receipts, and emailed them to our finance team. Accountants then had to match bank lines and enter data into our accounting software by hand, taking two to three days: while cargo stayed held at the port racking up extra storage fees.
           </p>
           <p class="leading-relaxed">
-            So our goal was simple: let customers pay safely online in a couple of clicks, cut down heavy transaction fees, and release containers at the port in under a minute. Here is how the flow works across four main parts:
+            So we rebuilt the checkout so customers can pay online in a few clicks, cut down transaction fees, and get containers released in about a minute instead of waiting days. Here is how the flow works across four main parts:
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
             First, customers log into our web portal, look up their shipment number, bundle the bills they want to pay, and pay through direct bank links like HSBC, VietQR, and PromptPay. Skipping standard card middlemen saved the company millions of dollars a year and got cash into our bank account the same day. Behind the portal, Apache APISIX checks login passes right in memory in a fraction of a millisecond so traffic stays smooth.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            Second, when money arrives, the bank sends a payment alert to our servers. We built a lean Go service that checks the bank's security stamp, snaps a shared lock in Redis across all bundled invoices so nothing can ever be paid twice, and responds OK in around four milliseconds—backed by background checks and a nightly bank-statement match in case an alert ever drops.
+            Second, when money arrives, the bank sends a payment alert to our servers. We built a lean Go service that checks the bank's security stamp, snaps a shared lock in Redis across all bundled invoices so nothing can ever be paid twice, and responds OK in around four milliseconds, backed by background checks and a nightly bank-statement match in case an alert ever drops.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
             Third, because buyers across Asia hold back a small percentage for local taxes and upload receipt photos, we added an AI reader using Gemini Flash. After a quick image cleanup, Gemini reads those messy scans in about a quarter of a second and checks the math against the bill, clearing nearly 99 percent automatically while keeping a small random audit sample for human review. Temporal coordinates the whole flow safely so even weekend SAP maintenance pauses never lose an order.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-sky-400">
-            Fourth, once SAP marks the bills paid—staying our single official accounting record—we immediately send a digital QR gate pass to the seaport system and the truck driver's phone, releasing the container in under a minute."
+            Fourth, once SAP marks the bills paid, staying our single official accounting record, we immediately send a digital QR gate pass to the seaport system and the truck driver's phone, releasing the container in about a minute."
           </p>
         </div>
 
         <!-- Quick Version (Charismatic Senior PO 45s Hook, Simple English) -->
                 <div id="epay0-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2.5 font-medium">
           <p class="leading-relaxed">
-            • <strong>Problem &amp; Goal:</strong> At Ocean Network Express across 14 countries, shipping customers used to pay big business bills by offline bank transfer and email tax PDFs, taking 2–3 days of manual work while containers sat at the port. We rebuilt it to clear online in under a minute while avoiding heavy card fees.
+            • <strong>Problem &amp; Goal:</strong> At Ocean Network Express across 14 countries, shipping customers used to pay big business bills by offline bank transfer and email tax PDFs, taking 2–3 days of manual work while containers sat at the port. We rebuilt it to clear online in about a minute while avoiding heavy card fees.
           </p>
           <p class="leading-relaxed">
             • <strong>1. Direct Bank Links:</strong> Customers scan a QR linked directly to HSBC, VietQR, or PromptPay behind Apache APISIX, saving millions in fees every year.
@@ -5406,7 +5406,7 @@
             • <strong>3. AI Tax Check &amp; Safe Steps:</strong> Gemini AI reads uploaded tax photos in ~258 milliseconds for nearly 99% of orders, while Temporal tracks every step safely.
           </p>
           <p class="leading-relaxed">
-            • <strong>4. SAP &amp; Port Release:</strong> We mark bills paid in SAP and send a digital QR pass to the truck driver's phone so the container leaves in under a minute.
+            • <strong>4. SAP &amp; Port Release:</strong> We mark bills paid in SAP and send a digital QR pass to the truck driver's phone so the container leaves in about a minute.
           </p>
         </div>
 
@@ -5565,7 +5565,7 @@
             Second, we built a fast Go service to verify bank alerts and lock Redis in around four milliseconds, alongside a Gemini AI reader that checks messy tax receipts in roughly a quarter of a second.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            And third, we used Temporal to track updates cleanly into SAP and send digital QR gate passes to the port—shrinking container release from a couple of days down to under a minute."
+            And third, we used Temporal to track updates cleanly into SAP and send digital QR gate passes to the port, shrinking container release from a couple of days down to about a minute."
           </p>
         </div>
 
@@ -5573,7 +5573,7 @@
                         <div id="epay1-content-quick" class="hidden p-5 rounded-2xl bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed space-y-2 font-medium">
           <p class="leading-relaxed">• <strong>Scale:</strong> Handling large business shipping bills across 14 countries and 1.8M+ containers annually.</p>
           <p class="leading-relaxed">• <strong>Fee Savings:</strong> Direct local bank integrations saved millions a year compared to standard card processors.</p>
-          <p class="leading-relaxed">• <strong>Speed:</strong> ~4ms bank alert verification, ~258ms AI tax reading (nearly 99% automatic), and under-60s container release.</p>
+          <p class="leading-relaxed">• <strong>Speed:</strong> ~4ms bank alert verification, ~258ms AI tax reading (nearly 99% automatic), and about-a-minute container release.</p>
           <p class="leading-relaxed">• <strong>Reliability:</strong> Layered Redis locks, backup bank checks, and Temporal workflows ensured zero duplicate charges.</p>
         </div>
 
@@ -5710,7 +5710,7 @@
             Fourth, MongoDB enforces unique keys on invoice number and payment attempt so the database itself rejects duplicates.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            Fifth, whenever banks send duplicate alerts, our receiver checks prior transaction history and safely ignores repeats—giving us zero duplicate charges across millions of orders.
+            Fifth, whenever banks send duplicate alerts, our receiver checks prior transaction history and safely ignores repeats, giving us zero duplicate charges across millions of orders.
           </p>
         </div>
 
@@ -6097,7 +6097,7 @@
             It reverses the accounting entry in SAP, refunds the customer money, and alerts our team.
           </p>
           <p class="leading-relaxed">
-            Automating container deposit tracking in SAP releases the electronic Delivery Order in under 60 seconds, down from two days.
+            Automating container deposit tracking in SAP releases the electronic Delivery Order in about a minute, down from two days.
           </p>
         </div>
 
@@ -6107,7 +6107,7 @@
           <p class="leading-relaxed">• <strong>Temporal Workflows:</strong> Guarantees transaction completion even if pods restart or networks fail.</p>
           <p class="leading-relaxed">• <strong>Auto Rollback:</strong> Reverses SAP entries and refunds money automatically if port release fails.</p>
           <p class="leading-relaxed">• <strong>Deposit Split:</strong> Automatically manages container deposits through SAP BRIM integration.</p>
-          <p class="leading-relaxed">• <strong>Fast Release:</strong> Container gate release drops from 48 hours to under 60 seconds.</p>
+          <p class="leading-relaxed">• <strong>Fast Release:</strong> Container gate release drops from 48 hours to about a minute.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -6238,7 +6238,7 @@
             <strong>1. Solve the fee problem directly:</strong> Instead of taking the easy shortcut with high-fee card gateways, connecting straight to local partner banks like HSBC Omni let us land cash the same day and save millions every year.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>2. Keep fast payment intake separate from slow accounting systems:</strong> Having a small Go service handle bank spikes in around four milliseconds while Temporal manages SAP updates safely in the background meant port gates still lift in under a minute.
+            <strong>2. Keep fast payment intake separate from slow accounting systems:</strong> Having a small Go service handle bank spikes in around four milliseconds while Temporal manages SAP updates safely in the background meant port gates still lift in about a minute.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
             <strong>3. Use AI where it fits, with real human checks behind it:</strong> Cleaning receipt scans and caching country tax templates let Gemini Flash verify almost all receipts in roughly a quarter of a second, while random 5 percent accountant spot-checks kept our audits clean.
@@ -6254,7 +6254,7 @@
           <p class="leading-relaxed">• <strong>Database Stability:</strong> Sized pools per pod (15 sockets), healthy CPU (~32%), and cursor pagination.</p>
           <p class="leading-relaxed">• <strong>Bank Links:</strong> Direct partner banks saved millions a year, backed by layered duplicate locks.</p>
           <p class="leading-relaxed">• <strong>Practical AI:</strong> ~258ms Gemini Flash tax checks (nearly 99% automatic) with 5% human audit reviews.</p>
-          <p class="leading-relaxed">• <strong>Port Speed:</strong> Cut container release from 2–3 days of paper checking down to under a minute.</p>
+          <p class="leading-relaxed">• <strong>Port Speed:</strong> Cut container release from 2–3 days of paper checking down to about a minute.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-2">
@@ -6484,7 +6484,7 @@
             For static content like lessons and drawing packs, editors publish signed snapshots from one central CMS to R2, and tiny per-app Go reading services serve all mobile reads directly out of memory with zero database hits.
           </p>
           <p class="leading-relaxed">
-            For live features like AI chat and coins, every request grabs a quick duplicate-tap lock in Redis, holds coins temporarily first, filters unsafe prompts, streams the reply, and takes coins only on success—refunding immediately if anything fails.
+            For live features like AI chat and coins, every request grabs a quick duplicate-tap lock in Redis, holds coins temporarily first, filters unsafe prompts, streams the reply, and takes coins only on success, refunding immediately if anything fails.
           </p>
           <p class="leading-relaxed">
             Underneath, each service uses its own Postgres database with row-level App ID isolation, automated nightly backups to R2, analytics flowing into ClickHouse, and automated Kubernetes rollouts."

@@ -910,7 +910,7 @@ tr:hover td { background: #f8fafc; }
           <span class="lang-vi">Kiến trúc App Studio: Giải thích dễ hiểu, dễ nhớ để đi phỏng vấn</span>
         </h1>
         <p class="hero-subtitle">
-          <span class="lang-en">How we run 10+ AI and content mobile apps on one shared platform. Built with Go, PostgreSQL, Redis, Cloudflare R2, and Kubernetes — explained in everyday words so you can pitch it clearly in any interview.</span>
+          <span class="lang-en">How we run 10+ AI and content mobile apps on one shared platform. Built with Go, PostgreSQL, Redis, Cloudflare R2, and Kubernetes, explained in everyday words so you can pitch it clearly in any interview.</span>
           <span class="lang-vi">Cách một bộ khung Backend duy nhất nuôi sống hơn 10 app mobile AI và giải trí (AR Drawing, Speak English, Tarot, Wallpaper...). Viết hoàn toàn bằng từ ngữ thông dụng, ví von đời thường để bạn đọc 1 lần là nhớ ngay và nói trôi chảy khi phỏng vấn.</span>
         </p>
         <div class="hero-stats-grid">
@@ -1064,7 +1064,7 @@ tr:hover td { background: #f8fafc; }
           <div class="ps-card solution">
             <div class="ps-title">🎯 <span class="lang-vi">Mục tiêu #1 &amp; #2: Ra app nhanh + Đọc siêu tốc</span><span class="lang-en">Goals #1 &amp; #2: Fast App Launch + Zero-Lag Reads</span></div>
             <ul class="lang-vi">
-              <li><strong>Ra app mới chỉ trong vài giờ:</strong> Không phải code lại Đăng nhập, Ví tiền, Chat AI hay CMS cho từng app — chỉ cần thêm cấu hình là dùng ngay.</li>
+              <li><strong>Ra app mới chỉ trong vài giờ:</strong> Không phải code lại Đăng nhập, Ví tiền, Chat AI hay CMS cho từng app, chỉ cần thêm cấu hình là dùng ngay.</li>
               <li><strong>Chịu tải cực lớn:</strong> Nội dung tĩnh (ảnh, bài học, lá bài) xuất sẵn ra file rồi nạp vào RAM, 0 chạm Database khi user mở app.</li>
             </ul>
             <ul class="lang-en">
@@ -1301,20 +1301,20 @@ tr:hover td { background: #f8fafc; }
 
         <div class="problem-solution-grid">
           <div class="ps-card problem">
-            <div class="ps-title">❌ <span class="lang-vi">Cách làm cũ (v1 — Mở app nào code riêng app đó)</span><span class="lang-en">Old Way (v1 — One Backend Per App)</span></div>
+            <div class="ps-title">❌ <span class="lang-vi">Cách làm cũ (v1, Mở app nào code riêng app đó)</span><span class="lang-en">Old Way (v1, One Backend Per App)</span></div>
             <ul class="lang-vi">
               <li>Ra 1 app mới lại phải copy nguyên bộ code Login, CMS, Mua hàng, Database mới ➔ tốn vài tuần mới ra mắt nổi.</li>
               <li>App đọc nội dung chọc thẳng vào Database của CMS ➔ user đông là lag hoặc nghẽn cả trang của Admin.</li>
               <li>Tên miền lẫn lộn cả API cho mobile lẫn trang web cho nhân viên nội bộ.</li>
             </ul>
             <ul class="lang-en">
-              <li>Launching a new app meant cloning login, CMS, billing, and databases every time — taking weeks.</li>
+              <li>Launching a new app meant cloning login, CMS, billing, and databases every time, taking weeks.</li>
               <li>Mobile apps read content straight from the CMS database, slowing down editors during traffic spikes.</li>
               <li>Mobile APIs and internal staff consoles lived on the same domain, making access control messy.</li>
             </ul>
           </div>
           <div class="ps-card solution">
-            <div class="ps-title">✅ <span class="lang-vi">Cách làm mới (v2 — Lắp ghép như Lego)</span><span class="lang-en">New Way (v2 — Plug-and-Play Platform)</span></div>
+            <div class="ps-title">✅ <span class="lang-vi">Cách làm mới (v2, Lắp ghép như Lego)</span><span class="lang-en">New Way (v2, Plug-and-Play Platform)</span></div>
             <ul class="lang-vi">
               <li>Mở app mới chỉ cần khai báo 1 file cấu hình ngắn (<code>app_id</code>, tên gói iOS/Android, file YAML chat) là chạy ngay trong ngày.</li>
               <li>Tách hẳn đường đọc tĩnh (file JSON trong RAM) khỏi đường sửa bài (CMS Postgres).</li>
@@ -1398,7 +1398,7 @@ tr:hover td { background: #f8fafc; }
               <tr>
                 <td><strong>Admin Consoles (3 Web)</strong><br><code>identity / credit / cms</code></td>
                 <td>🖥️ <span class="lang-vi">Bàn điều khiển nội bộ</span><span class="lang-en">Staff Dashboards</span></td>
-                <td><span class="lang-vi">Web cho CSKH, PO và Dev tra mã hỗ trợ user, reset user test, kiểm tra ví/giao dịch và nhập nội dung — đăng nhập 1 lần qua Keycloak.</span><span class="lang-en">Internal portals for support, PMs, and devs to look up users, inspect coins, and manage content behind Keycloak SSO.</span></td>
+                <td><span class="lang-vi">Web cho CSKH, PO và Dev tra mã hỗ trợ user, reset user test, kiểm tra ví/giao dịch và nhập nội dung, đăng nhập 1 lần qua Keycloak.</span><span class="lang-en">Internal portals for support, PMs, and devs to look up users, inspect coins, and manage content behind Keycloak SSO.</span></td>
               </tr>
               <tr>
                 <td><strong><code>firebase-analytics-etl</code><br>+ <code>go-bi</code> + <code>VTMonet</code></strong></td>
@@ -1494,7 +1494,7 @@ tr:hover td { background: #f8fafc; }
               <strong>Kiểm tra thẻ tại chỗ (Offline Verify):</strong> Identity phát danh sách khóa công khai (<code>JWKS</code>) lên file tĩnh Cloudflare R2 (Prod) hoặc endpoint nội bộ (Dev). Nhờ đó Chat, Credit, User Data <strong>tự kiểm tra thẻ ngay trong RAM</strong> mà không bao giờ phải gọi hỏi lại Identity. Identity có sập 1 phút thì khách đang chat vẫn chạy mượt!
             </p>
             <p class="lang-en">
-              <strong>Verify locally without extra calls:</strong> Identity publishes its public keys (<code>JWKS</code>) to Cloudflare R2 on Prod. Credit, Chat, and Cloud Save cache those keys in RAM and check user tokens locally — zero network hop back to Identity.
+              <strong>Verify locally without extra calls:</strong> Identity publishes its public keys (<code>JWKS</code>) to Cloudflare R2 on Prod. Credit, Chat, and Cloud Save cache those keys in RAM and check user tokens locally, zero network hop back to Identity.
             </p>
           </div>
         </div>
@@ -1507,7 +1507,7 @@ tr:hover td { background: #f8fafc; }
           </div>
           <div class="flow-step">
             <span class="flow-step-badge">Điểm 2</span>
-            <div class="flow-step-content lang-vi"><strong>Chống app giả mạo (Device Trust):</strong> Tùy môi trường Dev (chế độ <code>monitor</code> — cho qua để test máy ảo) hoặc Prod (chế độ siết chặt), Identity kiểm tra giấy chứng nhận thật từ Google Play Integrity / Android Key Attestation / Apple App Attest.</div>
+            <div class="flow-step-content lang-vi"><strong>Chống app giả mạo (Device Trust):</strong> Tùy môi trường Dev (chế độ <code>monitor</code>, cho qua để test máy ảo) hoặc Prod (chế độ siết chặt), Identity kiểm tra giấy chứng nhận thật từ Google Play Integrity / Android Key Attestation / Apple App Attest.</div>
             <div class="flow-step-content lang-en"><strong>Fake-app protection:</strong> Dev runs in <code>monitor</code> mode so emulators and test builds work freely; Prod enforces Google Play Integrity and Apple App Attest checks.</div>
           </div>
           <div class="flow-step">
@@ -1543,12 +1543,12 @@ tr:hover td { background: #f8fafc; }
           <div class="diagram-body">
             <pre class="mermaid">
 flowchart TB
-    subgraph WP["WRITE PATH (Editors & AI Import Only — Isolated from Users)"]
+    subgraph WP["WRITE PATH (Editors & AI Import Only, Isolated from Users)"]
         direction LR
         Admin["👩‍💻 Editors & AI Import\n(Web CMS + Import API)"] --> CMS["🏭 CMS Core & Workers\n(Save DB + Sign Release)"] --> R2[("☁️ Cloudflare R2\nStatic JSON & Media")]
     end
 
-    subgraph RP["READ PATH (Millions of Mobile Users — Zero DB Hits)"]
+    subgraph RP["READ PATH (Millions of Mobile Users, Zero DB Hits)"]
         direction LR
         R2Read[("☁️ Cloudflare R2")] -->|"Load into RAM"| GW["⚡ Content Gateway\n(64–128MB RAM per App)"] -->|"Instant Reply"| App["📱 Mobile App"]
     end
@@ -1583,7 +1583,7 @@ flowchart TB
             <div class="ps-title">💣 <span class="lang-vi">Bài toán khó về tiền ảo</span><span class="lang-en">Why Coins Are Tricky</span></div>
             <ul class="lang-vi">
               <li>Khách mua gói IAP trên Apple/Google có thể bị làm giả hóa đơn hoặc hoàn tiền (refund).</li>
-              <li>Khách bấm tạo ảnh AI / chat AI mà bị mất mạng giữa chừng — nếu trừ xu trước thì oan khách, trừ sau thì khách spam cùng lúc 5 tab để xài chùa!</li>
+              <li>Khách bấm tạo ảnh AI / chat AI mà bị mất mạng giữa chừng, nếu trừ xu trước thì oan khách, trừ sau thì khách spam cùng lúc 5 tab để xài chùa!</li>
               <li>Apple/Google dễ khóa IP nếu nhiều app dùng chung 1 IP server bắn xác thực liên tục.</li>
             </ul>
             <ul class="lang-en">
@@ -1651,7 +1651,7 @@ flowchart TB
               <tr>
                 <td><strong>Lọc nội dung an toàn<br>(Apple Guideline 1.2)</strong></td>
                 <td>
-                  <span class="lang-vi">Chạy kiểm duyệt đầu vào/đầu ra qua OpenAI Moderation + có sẵn API <code>/report</code> tin nhắn vi phạm — điều kiện bắt buộc để app AI được duyệt lên App Store.</span>
+                  <span class="lang-vi">Chạy kiểm duyệt đầu vào/đầu ra qua OpenAI Moderation + có sẵn API <code>/report</code> tin nhắn vi phạm, điều kiện bắt buộc để app AI được duyệt lên App Store.</span>
                   <span class="lang-en">Screens prompts and AI replies via Moderation APIs and exposes a message <code>/report</code> endpoint required by App Store Guideline 1.2.</span>
                 </td>
               </tr>
@@ -1942,7 +1942,7 @@ sequenceDiagram
           <div class="qa-answer" style="display:none;">
             <p class="lang-vi">Vì lượng người mở app xem hình nền hay lá bài gấp hàng nghìn lần lượng Admin bấm sửa bài. Nếu cho mobile chọc thẳng vào Database thì lúc cao điểm Database sẽ nghẽn và làm sập cả trang Admin. Tụi em cho CMS đóng gói sẵn bài thành file JSON trên Cloudflare R2, rồi mỗi app có 1 Gateway nạp file đó lên RAM để trả về ngay với 0 lượt chạm Database.</p>
             <p class="lang-en">Mobile read traffic is thousands of times higher than editor writes. Reading straight from the CMS database would overload it during peaks. Instead, our CMS exports static JSON snapshots to Cloudflare R2, and tiny Go gateways serve them straight from RAM with zero database queries.</p>
-            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Separate writes from reads — publish to R2, serve from RAM."</div>
+            <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Separate writes from reads, publish to R2, serve from RAM."</div>
           </div>
         </div>
 
@@ -1985,7 +1985,7 @@ sequenceDiagram
           </div>
           <div class="qa-answer" style="display:none;">
             <p class="lang-vi">Không ạ, nếu gọi thế Identity sẽ thành nút thắt cổ chai. Identity chỉ phát hành bộ khóa công khai (JWKS) ra file tĩnh trên Cloudflare R2 (hoặc endpoint nội bộ), còn Chat, Credit và Cloud Save tự tải về cache trong RAM để kiểm tra chữ ký token ngay tại chỗ.</p>
-            <p class="lang-en">No — that would make Identity a single bottleneck. Identity publishes its public verification keys (JWKS) to Cloudflare R2, and downstream services cache them in RAM so every token check happens offline in microseconds.</p>
+            <p class="lang-en">No, that would make Identity a single bottleneck. Identity publishes its public verification keys (JWKS) to Cloudflare R2, and downstream services cache them in RAM so every token check happens offline in microseconds.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Offline JWT check via cached JWKS on R2."</div>
           </div>
         </div>
@@ -2050,8 +2050,8 @@ sequenceDiagram
             <span class="qa-toggle-icon">▼</span>
           </div>
           <div class="qa-answer" style="display:none;">
-            <p class="lang-vi">Ví dụ app Tarot: App có 2 phần — 78 lá bài tĩnh đi qua Gateway không tốn xu AI, còn phần hỏi đáp đi qua <code>chat-api</code> miễn phí (<code>hold_credit: false</code>). Team AI Tarot chỉ trả API riêng (khác chuẩn OpenAI của Speak English) và có app muốn nhận 1 cục JSON không stream. Em viết 1 adapter riêng kích hoạt đúng cho cấu hình <code>tarot_info_chat</code>, thêm tùy chọn trả thẳng JSON hoặc stream, và đặt timeout riêng 60 giây trong file YAML của Tarot. Toàn bộ app đang chạy như Speak English không bị sửa 1 dòng logic nào.</p>
-            <p class="lang-en">For AI Tarot, static card data stays on Content Gateway, while chat routes through <code>chat-api</code> as free turns (<code>hold_credit: false</code>). Because its AI backend used a custom format and mobile wanted both one-shot JSON and streaming options, I isolated a dedicated adapter and 60s timeout purely inside Tarot's YAML config — zero impact on other live apps.</p>
+            <p class="lang-vi">Ví dụ app Tarot: App có 2 phần, 78 lá bài tĩnh đi qua Gateway không tốn xu AI, còn phần hỏi đáp đi qua <code>chat-api</code> miễn phí (<code>hold_credit: false</code>). Team AI Tarot chỉ trả API riêng (khác chuẩn OpenAI của Speak English) và có app muốn nhận 1 cục JSON không stream. Em viết 1 adapter riêng kích hoạt đúng cho cấu hình <code>tarot_info_chat</code>, thêm tùy chọn trả thẳng JSON hoặc stream, và đặt timeout riêng 60 giây trong file YAML của Tarot. Toàn bộ app đang chạy như Speak English không bị sửa 1 dòng logic nào.</p>
+            <p class="lang-en">For AI Tarot, static card data stays on Content Gateway, while chat routes through <code>chat-api</code> as free turns (<code>hold_credit: false</code>). Because its AI backend used a custom format and mobile wanted both one-shot JSON and streaming options, I isolated a dedicated adapter and 60s timeout purely inside Tarot's YAML config, zero impact on other live apps.</p>
             <div class="qa-anchor"><strong>Mẹo nhớ (1 cụm):</strong> "Config-driven adapter + zero side-effects on existing tenants."</div>
           </div>
         </div>

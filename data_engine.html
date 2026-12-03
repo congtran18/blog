@@ -1318,7 +1318,7 @@ tr:hover td {
               "So, this project actually started from a painful bottleneck we had. We were managing analytics for about 50 mobile apps, handling tens of millions of events daily. The original setup just dumped raw JSON blobs straight into Postgres.
             </p>
             <p>
-              Obviously, that didn't scale. Our dashboards were taking 20-plus seconds to load, and our storage bills were crazy high — mostly just storing repeated JSON keys over and over.
+              Obviously, that didn't scale. Our dashboards were taking 20-plus seconds to load, and our storage bills were crazy high, mostly just storing repeated JSON keys over and over.
             </p>
             <p>
               So I redesigned the pipeline: we migrated to ClickHouse, shredded those JSON blobs into typed columns and maps, and built a custom Go ingestion worker to pull data from BigQuery in 50k-row batches.
@@ -1327,7 +1327,7 @@ tr:hover td {
               It ended up cutting our storage by almost <strong>40x</strong>, and brought query times down to <strong>under 70 milliseconds</strong>.
             </p>
             <p style="font-weight: 600; color: #0284c7;">
-              I can dive deeper into how the Go worker handles network timeouts, or how we designed the ClickHouse tables — which part would you like to hear first?"
+              I can also walk through how the Go worker handles network timeouts, or how we designed the ClickHouse tables, which part would you like to hear first?"
             </p>
           </div>
         </div>
@@ -1891,13 +1891,13 @@ QUALIFY ROW_NUMBER() OVER (
         <ul style="color: #334155; font-size: 0.88rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
           <li><strong>Zero Unnest Overhead:</strong> All five fields are top-level scalar columns. We scan <strong>zero extra bytes</strong> on BigQuery, keeping scan query billing at the absolute minimum.</li>
           <li><strong>Source-Side Guarantee:</strong> 0.64% duplicate rows are eliminated before data crosses the WAN network, saving transmission bandwidth and storage.</li>
-          <li><strong>Mathematical Precision:</strong> Two genuinely distinct events would have to share the exact same user, event name, microsecond timestamp, bundle sequence, and index to be wrongly collapsed &mdash; a statistical impossibility.</li>
+          <li><strong>Mathematical Precision:</strong> Two genuinely distinct events would have to share the exact same user, event name, microsecond timestamp, bundle sequence, and index to be wrongly collapsed, a statistical impossibility.</li>
         </ul>
 
         <!-- 🎙️ Spoken Script for Section 1 -->
         <div class="spoken-script">
           <div class="spoken-header">
-            <span>🎙️ Spoken Script &mdash; Explaining Extraction in Interviews</span>
+            <span>🎙️ Spoken Script, Explaining Extraction in Interviews</span>
           </div>
           <div class="spoken-content">
             <p>
@@ -2027,11 +2027,11 @@ for row := range bigqueryRows {
         <!-- 🎙️ Spoken Script for Section 2 -->
         <div class="spoken-script">
           <div class="spoken-header">
-            <span>🎙️ Spoken Script &mdash; Explaining Decoupled Buffering &amp; GC in Interviews</span>
+            <span>🎙️ Spoken Script, Explaining Decoupled Buffering &amp; GC in Interviews</span>
           </div>
           <div class="spoken-content">
             <p>
-              "When we first launched, we ran into ClickHouse error 209 — connection receive timeouts — on heavy traffic days.
+              "When we first launched, we ran into ClickHouse error 209, connection receive timeouts, on heavy traffic days.
             </p>
             <p>
               The culprit was that our code kept an open insert batch to ClickHouse while streaming data from BigQuery over the WAN. If BigQuery stuttered for a few seconds, ClickHouse gave up and killed the connection, crashing the entire load.
@@ -2073,7 +2073,7 @@ for row := range bigqueryRows {
           <div class="after-card">
             <div class="after-title">✅ V2 ARCHITECTURE: CLICKHOUSE COLUMN SHREDDING</div>
             <ul class="after-list">
-              <li><strong>76.3 bytes / row</strong> total storage footprint &mdash; <strong>39.6x reduction</strong>!</li>
+              <li><strong>76.3 bytes / row</strong> total storage footprint, <strong>39.6x reduction</strong>!</li>
               <li>Shredded into typed scalar columns and <strong>4 typed ClickHouse Maps</strong>: <code>params_str</code>, <code>params_int</code>, <code>params_float</code>, <code>user_props_str</code>.</li>
               <li>Zero repeated schema keys on disk; 4.8x native columnar compression.</li>
               <li><strong>All dashboard cards resolve in 45ms &ndash; 71ms</strong>; zero query timeouts.</li>
@@ -2191,20 +2191,20 @@ SETTINGS index_granularity = 8192;
         <!-- 🎙️ Spoken Script for Section 3 -->
         <div class="spoken-script">
           <div class="spoken-header">
-            <span>🎙️ Spoken Script &mdash; Explaining Column Shredding in Interviews</span>
+            <span>🎙️ Spoken Script, Explaining Column Shredding in Interviews</span>
           </div>
           <div class="spoken-content">
             <p>
               "The biggest win on this project came from getting rid of raw JSON.
             </p>
             <p>
-              In our v1 database, we were storing the full event as a JSONB blob in Postgres. When we analyzed disk usage, 88% of our storage was literally just repeated string keys — things like 'event_name' and 'event_timestamp' written millions of times.
+              In our v1 database, we were storing the full event as a JSONB blob in Postgres. When we analyzed disk usage, 88% of our storage was literally just repeated string keys, things like 'event_name' and 'event_timestamp' written millions of times.
             </p>
             <p>
               So we shredded every event: core fields became typed columns, and dynamic parameters went into four typed ClickHouse Maps for strings, ints, and floats.
             </p>
             <p>
-              That alone shrunk our storage by nearly 40x — from 3,000 bytes down to 76 bytes per row — and dropped dashboard queries from 20-second timeouts to around 45 to 70 milliseconds."
+              That alone shrunk our storage by nearly 40x, from 3,000 bytes down to 76 bytes per row, and dropped dashboard queries from 20-second timeouts to around 45 to 70 milliseconds."
             </p>
           </div>
         </div>
@@ -2222,7 +2222,7 @@ SETTINGS index_granularity = 8192;
           04. The Atomic Load Path: Staging Table, Quality Gates &amp; O(1) REPLACE PARTITION
         </h2>
         <p style="color: #475569; margin-bottom: 1.25rem;">
-          In high-volume analytics, long-lived transactions are an operational nightmare. Here is how we achieved <strong>zero-downtime, lock-free ingestion</strong> with Exactly-Once Semantics (EOS):
+          In high-volume analytics, long-running write transactions are a major headache. Here is how we achieved <strong>zero-downtime, lock-free ingestion</strong> with Exactly-Once Semantics (EOS):
         </p>
 
         <!-- 4-Step Load Path Box -->
@@ -2249,7 +2249,7 @@ SETTINGS index_granularity = 8192;
               <div>
                 <strong style="color: #0f172a;">Pre-Swap Quality Gate Assertion:</strong> For finalised daily tables, compare written count vs BigQuery reported count:
                 <code style="display: block; font-family: var(--font-mono); font-size: 0.8rem; background: #fef2f2; color: #991b1b; padding: 0.35rem 0.6rem; border-radius: 4px; margin-top: 0.25rem;">if stagingWrittenRows != bigQueryTotalRows { dropStaging(); return ErrDataMismatch; }</code>
-                If mismatched, the staging partition is dropped immediately &mdash; corrupt data <strong>NEVER touches production</strong>.
+                If mismatched, the staging partition is dropped immediately, corrupt data <strong>NEVER touches production</strong>.
               </div>
             </div>
             <div style="display: flex; gap: 1rem; align-items: flex-start;">
@@ -2266,7 +2266,7 @@ SETTINGS index_granularity = 8192;
         <!-- 🎙️ Spoken Script for Section 4 -->
         <div class="spoken-script">
           <div class="spoken-header">
-            <span>🎙️ Spoken Script &mdash; Explaining Atomic Swaps &amp; Quality Gates in Interviews</span>
+            <span>🎙️ Spoken Script, Explaining Atomic Swaps &amp; Quality Gates in Interviews</span>
           </div>
           <div class="spoken-content">
             <p>
@@ -2433,7 +2433,7 @@ SETTINGS index_granularity = 8192;
 
         <ul style="color: #334155; font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
           <li><strong>Per-Day State Granularity:</strong> One row per <code>(app_id, event_date)</code> tracks lifecycle: <code>running ➔ hot ➔ success ➔ failed</code>. A failed day never blocks subsequent days; the next cycle retries it cleanly.</li>
-          <li><strong>The 'Swap First, Mark Later' Rule:</strong> We execute the ClickHouse <code>REPLACE PARTITION</code> first, and only once it succeeds do we record <code>success</code> in Postgres. If the worker crashes between the swap and the mark, the worst-case scenario is a redundant re-load next cycle &mdash; which is 100% safe because the swap is idempotent. Marking first would risk reporting incomplete data as final.</li>
+          <li><strong>The 'Swap First, Mark Later' Rule:</strong> We execute the ClickHouse <code>REPLACE PARTITION</code> first, and only once it succeeds do we record <code>success</code> in Postgres. If the worker crashes between the swap and the mark, the worst-case scenario is a redundant re-load next cycle, which is 100% safe because the swap is idempotent. Marking first would risk reporting incomplete data as final.</li>
         </ul>
       </section>
 
@@ -3100,7 +3100,7 @@ SETTINGS index_granularity = 8192;
                 <p>
                   <strong>1. Why NOT Apache Spark? (Compute Pushdown &amp; C++ Vectorisation):</strong>
                   <br>
-                  Our volume is 4M to 50M rows per day per tenant (billions per year). Spark is designed for multi-node distributed MapReduce across petabytes where data exceeds single-node capacity. For our scale, we pushed deduplication down to <strong>BigQuery's serverless engine</strong> via <code>QUALIFY ROW_NUMBER() = 1</code> ($0 extra scan cost), and loaded into <strong>ClickHouse's C++ SIMD vectorised engine</strong>, which aggregates 100M+ rows/second on a single server &mdash; 5x to 10x faster than Spark JVM overhead without paying for idle EMR/Databricks clusters.
+                  Our volume is 4M to 50M rows per day per tenant (billions per year). Spark is designed for multi-node distributed MapReduce across petabytes where data exceeds single-node capacity. For our scale, we pushed deduplication down to <strong>BigQuery's serverless engine</strong> via <code>QUALIFY ROW_NUMBER() = 1</code> ($0 extra scan cost), and loaded into <strong>ClickHouse's C++ SIMD vectorised engine</strong>, which aggregates 100M+ rows/second on a single server, 5x to 10x faster than Spark JVM overhead without paying for idle EMR/Databricks clusters.
                 </p>
                 <p>
                   <strong>2. Why NOT Apache Kafka? (Avoiding the Double-Hop Anti-Pattern):</strong>
@@ -3140,14 +3140,14 @@ SETTINGS index_granularity = 8192;
 
         <div class="spoken-script">
           <div class="spoken-header">
-            <span>🎙️ Spoken Script &mdash; 5-Pillar Data Architecture Closing</span>
+            <span>🎙️ Spoken Script, 5-Pillar Data Architecture Closing</span>
           </div>
           <div class="spoken-content">
             <p>
-              "To wrap up, what I'm most proud of with this project isn't just the raw numbers — it's how reliable and low-maintenance the system turned out to be.
+              "To wrap up, the biggest win on this project isn't just the speed numbers, it's how reliable and low-maintenance the pipeline turned out to be.
             </p>
             <p>
-              By making three pragmatic decisions — <strong>shredding JSON into typed columns</strong>, <strong>keeping the ingestion path lock-free with atomic partition swaps</strong>, and <strong>decoupling our network buffers in Go</strong> — we turned a system that was constantly timing out and burning cash into one that runs silently, scales easily, and delivers sub-100ms dashboards for our product team every single day.
+              Because we made three practical choices: <strong>shredding JSON into typed columns</strong>, <strong>keeping the ingestion path lock-free with atomic partition swaps</strong>, and <strong>decoupling our network buffers in Go</strong>, we turned a system that was constantly timing out and burning cash into one that runs silently, scales easily, and delivers sub-100ms dashboards for our product team every single day.
             </p>
             <p>
               That's the kind of practical, production-first engineering mindset I try to bring to every system I build."

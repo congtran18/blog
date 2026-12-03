@@ -865,7 +865,7 @@ tr:hover td {
           <span class="lang-vi">Kiến trúc Nền tảng E-Payment & AI FinOps Toàn cầu (ONE)</span>
         </h1>
         <p class="hero-subtitle">
-          <span class="lang-en">Plain-English System Blueprint: Direct bank connections (VietQR, PromptPay, HSBC), a fast 4.2ms Go payment receiver, 258ms AI tax receipt reading, and reliable step-by-step workflows that mark bills paid in SAP and release port containers in under 60 seconds.</span>
+          <span class="lang-en">Plain-English System Blueprint: Direct bank connections (VietQR, PromptPay, HSBC), a fast 4.2ms Go payment receiver, 258ms AI tax receipt reading, and reliable step-by-step workflows that mark bills paid in SAP and release port containers in about a minute.</span>
           <span class="lang-vi">Bản thiết kế kiến trúc chuẩn Staff/Principal: Kết nối ngân hàng nội địa trực tiếp (VietQR, PromptPay, BOC), Go Webhook Broker xử lý 4.2ms, AI FinOps trích xuất thuế 258ms, và Temporal Saga gạch nợ SAP S/4HANA để nhả lệnh e-D/O lấy container dưới 60 giây.</span>
         </p>
         <div class="hero-stats-grid">
@@ -1019,7 +1019,7 @@ tr:hover td {
         <!-- CORE PROJECT IDENTITY & ELEVATOR PITCH -->
         <div class="mental-anchor-box" style="margin-bottom: 1.25rem;">
           <span class="lang-en">
-            🎯 <strong>The Business Context (Why We Built This):</strong> In ocean shipping across 14 countries, customers pay large business invoices rather than small retail carts. Under the old offline process, customers wired money manually and emailed PDF tax receipts, leaving accountants two to three days of hand checks while cargo waited at port gates. Our goal was to connect customers directly to local partner banks—saving millions of dollars a year in card fees—and automate the whole flow down to under a minute.
+            🎯 <strong>The Business Context (Why We Built This):</strong> In ocean shipping across 14 countries, customers pay large business invoices rather than small retail carts. Under the old offline process, customers wired money manually and emailed PDF tax receipts, leaving accountants two to three days of hand checks while cargo waited at port gates. Our goal was to connect customers directly to local partner banks, saving millions of dollars a year in card fees, and automate the whole flow down to about a minute.
           </span>
           <span class="lang-vi">
             🎯 <strong>Bối cảnh thực tế &amp; Mục tiêu dự án:</strong> Ở mảng vận tải biển trên 14 quốc gia, khách thanh toán các hóa đơn doanh nghiệp giá trị lớn chứ không phải giỏ hàng nhỏ. Quy trình cũ phải chuyển khoản tay rồi gửi ảnh biên lai thuế cho kế toán kiểm tra 2–3 ngày khiến container nằm chờ ở cảng. Hệ thống mới nối thẳng vào ngân hàng nội địa (tiết kiệm hàng triệu USD phí mỗi năm) và tự động hóa từ lúc thanh toán đến khi mở cổng cảng trong chưa đầy 60 giây.
@@ -1036,7 +1036,7 @@ tr:hover td {
             <strong>1. Pay Direct to Partner Banks:</strong> Customers bundle shipping bills on our web portal. Apache APISIX checks login passes in fast memory (0.02ms) and shows a QR code linked straight to HSBC, VietQR, or PromptPay, skipping pricey card processors.<br>
             <strong>2. Fast Alert Handling &amp; Duplicate Protection:</strong> When cash arrives, our Go service checks the bank's signature, snaps a shared lock in Redis across the bundled invoices, and answers OK in ~4.2ms so traffic bursts never cause double clearing.<br>
             <strong>3. AI Tax Cleanup &amp; Step Tracking:</strong> Customers upload local tax slip photos; after quick image cleanup, Gemini Flash extracts the numbers in ~258ms (~98.4% automatic) while Temporal coordinates each step safely even across SAP maintenance windows.<br>
-            <strong>4. SAP Clearing &amp; Port Release:</strong> SAP stays the single official book for accounting; once bills clear there, we push a digital QR gate pass straight to the seaport and truck driver's phone in under 60 seconds.
+            <strong>4. SAP Clearing &amp; Port Release:</strong> SAP stays the single official book for accounting; once bills clear there, we push a digital QR gate pass straight to the seaport and truck driver's phone in about a minute.
           </div>
           <div class="lang-vi" style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
             <strong>1. Thanh toán thẳng tới ngân hàng:</strong> Khách chọn gộp hóa đơn trên Web Portal. APISIX kiểm tra thẻ ngay trong RAM (0.02ms) rồi hiện mã QR nối thẳng HSBC, VietQR hay PromptPay, bỏ qua phí cổng thẻ đắt đỏ.<br>
@@ -1047,10 +1047,10 @@ tr:hover td {
         </div>
 
         <p class="lang-en">
-          When an interviewer hands you a marker and says, <em>"Walk me through the whole platform on a whiteboard in 2 minutes,"</em> don't drown them in boxes. Paint the flow as <strong>4 clean, independent building blocks</strong>—where money moves smoothly downward and a hiccup at the port never breaks the front door:
+          When an interviewer hands you a marker and says, <em>"Walk me through the whole platform on a whiteboard in 2 minutes,"</em> don't drown them in boxes. Paint the flow as <strong>4 clean, independent building blocks</strong>, where money moves smoothly downward and a hiccup at the port never breaks the front door:
         </p>
         <p class="lang-vi">
-          Khi người phỏng vấn đưa bạn cây bút và hỏi: <em>"Hãy vẽ toàn cảnh hệ thống lên bảng trắng và thuyết trình trong 2 phút?"</em>. Đừng vẽ rối rắm — hãy chia thành đúng <strong>4 khối độc lập đi thẳng một chiều</strong>, khối sau có sự cố cũng không bao giờ làm sập cửa trước:
+          Khi người phỏng vấn đưa bạn cây bút và hỏi: <em>"Hãy vẽ toàn cảnh hệ thống lên bảng trắng và thuyết trình trong 2 phút?"</em>. Đừng vẽ rối rắm, hãy chia thành đúng <strong>4 khối độc lập đi thẳng một chiều</strong>, khối sau có sự cố cũng không bao giờ làm sập cửa trước:
         </p>
 
         <!-- FIGURE 1: 4-BLOCK SYSTEM TOPOLOGY -->
@@ -1155,17 +1155,17 @@ Physical Cargo & Container Released in < 60s! (Instant e-D/O QR)"]
           </div>
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
-              "Think of our platform as four clean building blocks that turn a bank click into a lifted port gate in under 60 seconds:<br><br>
+              "Think of our platform as four clean building blocks that turn a bank click into a opened port gate right away:<br><br>
               <strong>Block 1 is our Front Door</strong>, powered by Apache APISIX. It checks who the customer is right in memory in <strong>0.02 milliseconds</strong> and routes requests cleanly without ever dropping live users.<br><br>
               <strong>Block 2 is our Fast Payment Receiver</strong> built in Go. The second a bank like HSBC or VietQR pings us that cash has landed, Go checks the bank's stamp in <strong>4.2 milliseconds</strong> and snaps a Redis safety lock so no order is ever paid twice.<br><br>
-              <strong>Block 3 is our Smart AI &amp; Step Tracker</strong>. Gemini AI reads messy tax photos in <strong>258 milliseconds</strong>—automating 98.4 percent of manual checks—while Temporal safely guides every step across 14 countries.<br><br>
-              <strong>Finally, Block 4 connects straight to business reality:</strong> we mark the bill paid inside SAP and text a digital QR gate pass to the truck driver's phone, releasing the container in <strong>under 60 seconds total</strong>."
+              <strong>Block 3 is our Smart AI &amp; Step Tracker</strong>. Gemini AI reads messy tax photos in <strong>258 milliseconds</strong>, automating 98.4 percent of manual checks, while Temporal safely guides every step across 14 countries.<br><br>
+              <strong>Finally, Block 4 connects straight to business reality:</strong> we mark the bill paid inside SAP and text a digital QR gate pass to the truck driver's phone, releasing the container in <strong>about a minute total</strong>."
             </div>
             <div class="spoken-text lang-vi">
               "Hãy hình dung hệ thống gồm đúng 4 khối rõ ràng biến một cú bấm trả tiền thành lệnh mở barie cảng trong chưa đầy 60 giây:<br><br>
               <strong>Khối 1 là Cửa Trước (Edge Gateway)</strong> dùng Apache APISIX: kiểm tra vé khách hàng ngay trong RAM chỉ mất <strong>0.02ms</strong> và tự đổi đường đi mà không bao giờ làm rớt kết nối đang chạy.<br><br>
               <strong>Khối 2 là Trạm Đón Tiền Siêu Tốc</strong> viết bằng Go: ngay giây phút ngân hàng báo tiền về, Go xác thực chữ ký trong <strong>4.2ms</strong> và đóng khóa an toàn trên Redis để không bao giờ xảy ra trả trùng.<br><br>
-              <strong>Khối 3 là Bộ Đọc Thuế AI &amp; Bộ Theo Dõi Bước</strong>: AI Gemini đọc ảnh biên lai thuế trong <strong>258ms</strong> — thay 98.4% việc soi tay của kế toán — còn Temporal giữ nhịp từng bước an toàn trên 14 quốc gia.<br><br>
+              <strong>Khối 3 là Bộ Đọc Thuế AI &amp; Bộ Theo Dõi Bước</strong>: AI Gemini đọc ảnh biên lai thuế trong <strong>258ms</strong>, thay 98.4% việc soi tay của kế toán, còn Temporal giữ nhịp từng bước an toàn trên 14 quốc gia.<br><br>
               <strong>Và Khối 4 chạm thẳng tới hiện trường cảng biển:</strong> tự động đánh dấu đã trả trên SAP và gửi vé QR cho tài xế kéo container rời cảng trong <strong>dưới 60 giây</strong>."
             </div>
           </div>
@@ -1200,7 +1200,7 @@ Physical Cargo & Container Released in < 60s! (Instant e-D/O QR)"]
           <p class="lang-en" style="margin-bottom: 0.75rem; line-height: 1.6; color: var(--text-secondary);">
             <strong>• Origin (Where it starts):</strong> A freight forwarder or cargo owner sitting in their office desktop, selecting their consignment Bill of Lading (B/L) on our <strong>E-Payment Web Portal</strong> and clicking <strong>[Pay Now]</strong>.<br>
             <strong>• Destination (Where it ends):</strong> A container truck driver at the seaport gate (Cat Lai, Hai Phong, Laem Chabang) receiving a digital QR barcode on their phone, scanning it at the port barrier gate, and having the gantry crane load the <strong>30-ton physical container onto their truck</strong>.<br>
-            <strong>• Total Processing Time:</strong> <strong>Under 60 seconds</strong> end-to-end (completely replacing the previous 1 to 2 days of manual bank paper receipts, physical counter stamps, and expensive demurrage penalties).
+            <strong>• Total Processing Time:</strong> <strong>About 1 minute</strong> end-to-end (completely replacing the previous 1 to 2 days of manual bank paper receipts, physical counter stamps, and expensive demurrage penalties).
           </p>
           <p class="lang-vi" style="margin-bottom: 0.75rem; line-height: 1.6; color: var(--text-secondary);">
             <strong>• Điểm xuất phát (Bắt đầu từ đâu):</strong> Nhân viên công ty giao nhận (Forwarder) hoặc chủ hàng ngồi tại văn phòng, mở <strong>Giao diện Web E-Payment Portal</strong>, chọn số vận đơn (Bill of Lading) chứa các container cần lấy và bấm nút <strong>[Thanh toán ngay]</strong>.<br>
@@ -1419,14 +1419,14 @@ sequenceDiagram
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
               "If an interviewer asks: <em>'Walk me through the exact transaction flow from when a customer clicks Pay to when the container leaves the port?'</em>, here is how you pitch it cleanly in 90 seconds:<br><br>
-              'The transaction travels across <strong>6 clear legs</strong> in under 60 seconds:<br><br>
+              'The transaction travels across <strong>6 clear legs</strong> in about a minute:<br><br>
               First, the forwarder opens our <strong>Web Portal</strong> and clicks [Pay Now]. The request hits our <strong>APISIX Gateway</strong>, which checks their security token in memory in <strong>0.02ms</strong>.<br><br>
               Second, APISIX calls domestic bank rails to generate a <strong>Dynamic QR code</strong>. The customer scans it with their mobile banking app, transferring funds directly into our corporate bank account in 3 seconds.<br><br>
               Third, the bank fires a webhook. Our compiled <strong>Go Broker</strong> verifies the cryptographic signature in 0.8ms, locks all invoice IDs on <strong>Redis</strong> to completely prevent double payment, and sends a 200 OK back to the bank in exactly <strong>4.2ms</strong> before handing off to Temporal.<br><br>
               Fourth, <strong>Temporal</strong> takes command as our workflow orchestrator. If the customer attached scanned tax documents, our <strong>AI FinOps pipeline</strong> cleans the image with OpenCV in 18ms and extracts tax lines using Gemini Flash in <strong>258ms</strong>.<br><br>
               Fifth, Temporal calls <strong>SAP S/4HANA</strong> via RFC to clear the accounts receivable debt on the general ledger and receives an official accounting document number.<br><br>
               Finally, Temporal signals the <strong>Port Terminal System (TOS)</strong> to generate an Electronic Delivery Order (e-D/O), and our notification service texts the QR release pass to the truck driver's phone. The driver scans it at the gate barrier, the crane loads the container, and the truck rolls out.<br><br>
-              And if the port system fails, Temporal automatically executes a 5-step Saga rollback—refunding customer funds and reversing the SAP entry in under 3 minutes.'"
+              And if the port system fails, Temporal automatically executes a 5-step Saga rollback, refunding customer funds and reversing the SAP entry in under 3 minutes.'"
             </div>
             <div class="spoken-text lang-vi">
               "Khi người phỏng vấn hỏi: <em>'Hãy giải thích luồng đi của hệ thống từ lúc khách bấm nút đến lúc xe lấy được container ra khỏi cảng?'</em>, bạn hãy tự tin trình bày gãy gọn trong 90 giây như sau:<br><br>
@@ -1594,7 +1594,7 @@ sequenceDiagram
                     <span class="lang-vi">Gửi lệnh xác nhận đã trả tiền sang hệ thống máy tính của cảng biển để phát hành Lệnh giao hàng điện tử (e-D/O).</span>
                   </td>
                   <td>
-                    <span class="lang-en">Direct terminal integration allows truck drivers to pick up multi-ton physical containers in under 60 seconds without visiting port counters.</span>
+                    <span class="lang-en">Direct terminal integration allows truck drivers to pick up multi-ton physical containers in about a minute without visiting port counters.</span>
                     <span class="lang-vi">Kết nối thẳng vào cảng biển giúp tài xế kéo container ra khỏi cảng chỉ sau 60 giây mà không cần ghé quầy giấy tờ.</span>
                   </td>
                 </tr>
@@ -1648,7 +1648,7 @@ sequenceDiagram
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>⚙️ What Role Does It Play?</strong><br>
-                  • <strong>Ticket Checking (Authentication):</strong> When a customer clicks Pay on the website, APISIX inspects their login token (JWT) directly inside shared RAM in just <strong>0.02 milliseconds</strong>—thousands of times faster than asking an external identity server.<br>
+                  • <strong>Ticket Checking (Authentication):</strong> When a customer clicks Pay on the website, APISIX inspects their login token (JWT) directly inside shared RAM in just <strong>0.02 milliseconds</strong>, thousands of times faster than asking an external identity server.<br>
                   • <strong>Traffic Guiding (Routing):</strong> It directs payment requests to payment servers, and report queries to reporting servers.<br>
                   • <strong>Stopping Bad Actors (DDoS & Rate Limiting):</strong> If a bot tries to spam 10,000 requests per second, APISIX blocks it immediately right at the gate.
                 </p>
@@ -1808,7 +1808,7 @@ sequenceDiagram
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Why Do We Need It? What Happens Without It?</strong><br>
-                  • <em>Without the Redis lock:</em> Two concurrent threads would process the same invoice simultaneously, calling SAP twice and <strong>charging the customer twice for the same container</strong>! This is the worst nightmare in financial systems.<br>
+                  • <em>Without the Redis lock:</em> Two concurrent threads would process the same invoice simultaneously, calling SAP twice and <strong>charging the customer twice for the same container</strong>! That kind of double charge is a huge problem in financial systems.<br>
                   • Redis stores keys in RAM, locking in just <strong>0.3 milliseconds</strong> without slow SQL database row locks.
                 </p>
                 <div style="background: rgba(217, 119, 6, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid var(--accent-amber);">
@@ -2020,7 +2020,7 @@ sequenceDiagram
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Why Only 2 Collections While Other Payment Apps Have 40+ Tables?</strong><br>
                   • Consumer apps like Stripe or MoMo need 40+ tables because they act as both the wallet and the bank (managing KYC, wallet balances, reward points, merchant accounts, and ledgers).<br>
-                  • Our platform is NOT the bank and NOT the ERP—SAP already owns all master data. Keeping only 2 collections gives us sub-2ms query speed, requires zero complex SQL joins, and completely eliminates any risk of data drifting out of sync with SAP.
+                  • Our platform is NOT the bank and NOT the ERP, SAP already owns all master data. Keeping only 2 collections gives us sub-2ms query speed, requires zero complex SQL joins, and completely eliminates any risk of data drifting out of sync with SAP.
                 </p>
                 <div style="background: rgba(16, 185, 129, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid #10b981;">
                   🎙️ <strong>Interview Pitch (Basic English):</strong> "MongoDB is our Handheld POS Card Machine. Because SAP owns all master data, we only need 2 collections (the Bill and the Swipe Log), giving us sub-2ms speed with zero data drift."
@@ -2039,7 +2039,7 @@ sequenceDiagram
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Vì sao MoMo, Stripe cần 40 bảng mà dự án này chỉ cần 2 bảng?</strong><br>
                   • MoMo, Stripe có hàng chục bảng vì họ vừa là ví vừa là ngân hàng (quản lý ví tiền, voucher, tài khoản người bán,...).<br>
-                  • Dự án này không phải ngân hàng và không phải kế toán—mọi thông tin đã nằm trong SAP rồi! Giữ đúng 2 bảng giúp hệ thống đạt tốc độ **dưới 2 mili-giây**, không cần SQL JOIN, và **không bao giờ lo bị lệch dữ liệu so với SAP**.
+                  • Dự án này không phải ngân hàng và không phải kế toán, mọi thông tin đã nằm trong SAP rồi! Giữ đúng 2 bảng giúp hệ thống đạt tốc độ **dưới 2 mili-giây**, không cần SQL JOIN, và **không bao giờ lo bị lệch dữ liệu so với SAP**.
                 </p>
                 <div style="background: rgba(16, 185, 129, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid #10b981;">
                   🎙️ <strong>Câu chốt phỏng vấn:</strong> "MongoDB là máy quẹt POS cầm tay: vì SAP đã giữ hết dữ liệu gốc, tụi em chỉ cần 2 bảng (Hóa đơn & Nhật ký quẹt thẻ), đạt tốc độ dưới 2ms và không bao giờ lệch số liệu với SAP."
@@ -2071,11 +2071,11 @@ sequenceDiagram
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>❓ Why Do We Need It? What Happens Without It?</strong><br>
-                  • <em>Without direct port integration:</em> Truck drivers must drive to physical shipping line offices, wait in long counter lines for paper stamps, and hand paper orders to port guards—taking 1 to 2 days while expensive container storage fees pile up.<br>
-                  • Direct TOS integration lets truck drivers pick up 30-ton containers in **under 60 seconds** without touching paper.
+                  • <em>Without direct port integration:</em> Truck drivers must drive to physical shipping line offices, wait in long counter lines for paper stamps, and hand paper orders to port guards, taking 1 to 2 days while expensive container storage fees pile up.<br>
+                  • Direct TOS integration lets truck drivers pick up 30-ton containers in about a minute without touching paper.
                 </p>
                 <div style="background: rgba(2, 132, 199, 0.05); padding: 0.6rem 0.8rem; border-radius: 6px; font-style: italic; border-left: 3px solid #0284c7;">
-                  🎙️ <strong>Interview Pitch (Basic English):</strong> "Port TOS is our Crane & Gate Master. Connecting directly to the port lets truck drivers pick up 30-ton containers in under 60 seconds without touching a single piece of paper."
+                  🎙️ <strong>Interview Pitch (Basic English):</strong> "Port TOS is our Crane & Gate Master. Connecting directly to the port lets truck drivers pick up 30-ton containers in about a minute without touching a single piece of paper."
                 </div>
               </div>
               <div class="lang-vi">
@@ -2289,7 +2289,7 @@ sequenceDiagram
                     <tr>
                       <td><strong>Cargo Release Time</strong><br><small>Thời gian nhả container</small></td>
                       <td>1 to 2 days (24–48 hours)</td>
-                      <td><strong>Under 60 seconds (&lt; 60s)</strong></td>
+                      <td><strong>About 1 minute (&lt; 60s)</strong></td>
                       <td><strong>2,800x faster</strong> (Instant gate-out pass on phone)</td>
                     </tr>
                     <tr>
@@ -2398,7 +2398,7 @@ sequenceDiagram
                   Interviewers frequently ask: <em>"Why can't you just install an off-the-shelf payment gateway like Stripe or ShopeePay?"</em>. The fundamental architectural differences are:
                 </p>
                 <p style="margin-bottom: 0.6rem;">
-                  <strong>1. No Wallet Balances (Zero Stored Funds):</strong> Consumer wallets manage user KYC profiles, stored cash balances, linked cards, and merchant accounts across 40+ database tables. Our platform stores zero wallet balances—money transfers directly into ONE's corporate bank accounts in seconds.
+                  <strong>1. No Wallet Balances (Zero Stored Funds):</strong> Consumer wallets manage user KYC profiles, stored cash balances, linked cards, and merchant accounts across 40+ database tables. Our platform stores zero wallet balances, money transfers directly into ONE's corporate bank accounts in seconds.
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   <strong>2. The Handheld POS Principle (Only 2 Collections):</strong> SAP S/4HANA is the company's Chief Accountant and master ledger (SSOT). Our MongoDB only acts like a handheld card swipe machine outside the port gate: it only stores the Bill (<code>purchase_orders</code>) and the Swipe Result (<code>payment_transactions</code>). This gives us $O(1)$ sub-2ms speed, zero SQL joins, and zero data drift against SAP.
@@ -2573,7 +2573,7 @@ sequenceDiagram
             <div style="font-size: 0.92rem; line-height: 1.65; color: var(--text-secondary);">
               <div class="lang-en">
                 <p style="margin-bottom: 0.6rem;">
-                  The architecture enforces strict verification at every hop—data is never blindly trusted between services:
+                  The architecture enforces strict verification at every hop, data is never blindly trusted between services:
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   • <strong>Layer 1 (Edge Gateway):</strong> Validates user JWT tokens against in-memory public keys in 0.02ms, enforces IP rate limits, and strips malicious payload headers.<br>
@@ -2586,7 +2586,7 @@ sequenceDiagram
               </div>
               <div class="lang-vi">
                 <p style="margin-bottom: 0.6rem;">
-                  Hệ thống thiết lập hàng rào phòng thủ nhiều lớp—không bao giờ tin tưởng mù quáng dữ liệu giữa các dịch vụ:
+                  Hệ thống thiết lập hàng rào phòng thủ nhiều lớp, không bao giờ tin tưởng mù quáng dữ liệu giữa các dịch vụ:
                 </p>
                 <p style="margin-bottom: 0.6rem;">
                   • <strong>Tầng 1 (Gateway):</strong> Kiểm tra vé JWT token trong RAM (0.02ms), lọc IP và chặn request rác.<br>
@@ -2667,7 +2667,7 @@ sequenceDiagram
                 <div style="background: rgba(2, 132, 199, 0.05); padding: 1rem 1.25rem; border-radius: 6px; font-style: italic; border-left: 3px solid #0284c7;">
                   "Our platform is the real-time bridge connecting three distinct worlds: <strong>Domestic Digital Banks ➔ Enterprise SAP ERP ➔ Physical Seaport Terminal Cranes</strong>.<br><br>
                   We solved the high-ticket maritime payment bottleneck by connecting directly to local bank rails across 14 countries, saving <strong>$25 million USD annually</strong> in transaction fees with instant 3-second cash settlement.<br><br>
-                  With our <strong>4.2ms Go Broker</strong>, <strong>0.3ms Redis Mutex Lock</strong>, <strong>258ms AI FinOps pipeline</strong>, and <strong>Temporal Durable Execution</strong>, we compressed a 2-day manual paper trail down to <strong>under 60 seconds end-to-end</strong>, empowering truck drivers to pick up multi-ton physical containers at the port gate in under a minute!"
+                  With our <strong>4.2ms Go Broker</strong>, <strong>0.3ms Redis Mutex Lock</strong>, <strong>258ms AI FinOps pipeline</strong>, and <strong>Temporal Durable Execution</strong>, we compressed a 2-day manual paper trail down to <strong>about a minute end-to-end</strong>, empowering truck drivers to pick up multi-ton physical containers at the port gate in about a minute!"
                 </div>
               </div>
               <div class="lang-vi">
@@ -3046,7 +3046,7 @@ sequenceDiagram
               <span class="lang-vi">6. Khóa cứng sổ sách tài chính không ai có thể sửa hoặc xóa</span>
             </div>
             <div style="font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary);">
-              <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>📜 Everyday Analogy:</strong> Carving words into wet cement or solid stone. Once it dries, nobody—not even the building owner—can change or erase a single letter.</p>
+              <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>📜 Everyday Analogy:</strong> Carving words into wet cement or solid stone. Once it dries, nobody, not even the building owner, can change or erase a single letter.</p>
               <p class="lang-vi" style="margin: 0 0 0.4rem 0;"><strong>📜 Ẩn dụ đời thường:</strong> Khắc chữ lên bia đá hoặc khắc vào xi măng ướt. Một khi xi măng đã khô, không một ai (kể cả chủ nhà) có thể sửa chữa hay tẩy xóa dù chỉ một nét chữ.</p>
               <p class="lang-en" style="margin: 0;"><strong>🎤 Spoken Answer:</strong> <em>"Every financial transaction is written to locked cloud storage. Not even system administrators can delete or modify records for 7 years, guaranteeing 100% audit trust."</em></p>
               <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Mọi nhật ký chuyển tiền đều được khóa cứng trên bộ nhớ đám mây. Kể cả quản trị viên cao nhất cũng không thể sửa hay xóa trong vòng 7 năm để phục vụ thanh tra tài chính."</em></p>
@@ -3228,8 +3228,8 @@ sequenceDiagram
               <span class="lang-vi">19. Tìm kiếm hóa đơn thông minh khi người chuyển tiền gõ sai nội dung</span>
             </div>
             <div style="font-size: 0.85rem; line-height: 1.5; color: var(--text-secondary);">
-              <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>🗺️ Everyday Analogy:</strong> Finding a friend's house in an unfamiliar country: you fly to the capital, take the highway to the district, then ask for the street—instead of knocking on 10 million doors one-by-one!</p>
-              <p class="lang-vi" style="margin: 0 0 0.4rem 0;"><strong>🗺️ Ẩn dụ đời thường:</strong> Đi tìm nhà bạn ở nước ngoài: bạn bay máy bay đến thủ đô, đi cao tốc về huyện rồi mới hỏi ngõ nhỏ—nhanh hơn hàng triệu lần so với việc đi gõ cửa từng ngôi nhà của cả nước!</p>
+              <p class="lang-en" style="margin: 0 0 0.4rem 0;"><strong>🗺️ Everyday Analogy:</strong> Finding a friend's house in an unfamiliar country: you fly to the capital, take the highway to the district, then ask for the street, instead of knocking on 10 million doors one-by-one!</p>
+              <p class="lang-vi" style="margin: 0 0 0.4rem 0;"><strong>🗺️ Ẩn dụ đời thường:</strong> Đi tìm nhà bạn ở nước ngoài: bạn bay máy bay đến thủ đô, đi cao tốc về huyện rồi mới hỏi ngõ nhỏ, nhanh hơn hàng triệu lần so với việc đi gõ cửa từng ngôi nhà của cả nước!</p>
               <p class="lang-en" style="margin: 0;"><strong>🎤 Spoken Answer:</strong> <em>"Customers frequently make typos when writing payment descriptions. Our smart search finds the closest matching invoice in under 15ms so orders clear without delays."</em></p>
               <p class="lang-vi" style="margin: 0;"><strong>🎤 Lời nói phỏng vấn:</strong> <em>"Khách chuyển tiền hay gõ tắt hoặc gõ sai chính tả nội dung. Hệ thống tìm kiếm thông minh tìm ra đúng hóa đơn khớp nhất chỉ trong 15 mili-giây để gạch nợ ngay lập tức."</em></p>
             </div>
@@ -3482,7 +3482,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Event-Driven Fast-Path (&lt; 1s • 99% Normal Path):</strong> As soon as funds hit the bank account, the bank fires a Webhook to APISIX and the Go Broker. The entire sequence of RSA verification, Redis mutex acquisition, SAP clearing, and e-D/O dispatch finishes in under 60 seconds.
+                <strong>Event-Driven Fast-Path (&lt; 1s • 99% Normal Path):</strong> As soon as funds hit the bank account, the bank fires a Webhook to APISIX and the Go Broker. The entire sequence of RSA verification, Redis mutex acquisition, SAP clearing, and e-D/O dispatch finishes in about a minute.
               </span>
               <span class="lang-vi">
                 <strong>Webhook thời gian thực (&lt; 1s • 99% Giao dịch chuẩn):</strong> Ngay khi khách chuyển tiền, ngân hàng bắn webhook. Go Broker xử lý trong 4.2ms, kích hoạt Temporal gạch nợ SAP và cấp e-D/O cho tài xế trong 1 phút.
@@ -3755,7 +3755,7 @@ erDiagram
               First, how much is this bill? We store that checkout snapshot in <code>purchase_orders</code>.<br>
               Second, did this payment scan succeed? We record that as an append-only log in <code>payment_transactions</code>.<br><br>
 
-              The moment money hits the bank, we hand the digital receipt back to our 'Chief Accountant'—SAP—to clear the debt. Having just two collections means zero database joins, blazing 2-millisecond response times during peak port cut-off hours, and zero risk of data drifting out of sync with SAP."
+              The moment money hits the bank, we hand the digital receipt back to our 'Chief Accountant', SAP, to clear the debt. Having just two collections means zero database joins, blazing 2-millisecond response times during peak port cut-off hours, and zero risk of data drifting out of sync with SAP."
             </div>
             <div class="spoken-text lang-vi">
               "Tại sao hệ thống này chỉ cần đúng 2 collection mà không phải hàng chục bảng như Momo hay Stripe?<br><br>
@@ -4201,7 +4201,7 @@ flowchart LR
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Native C++ PyMuPDF & OpenCV Preprocessing (18ms):</strong> Heavy 15MB scanned PDFs are rotated to exactly 0.0°, contrast-enhanced with CLAHE to sharpen faint dot-matrix text and red stamps, and compressed to exactly 280KB—cleanly bound to <strong>4 Gemini vision tiles</strong>.
+                <strong>Native C++ PyMuPDF & OpenCV Preprocessing (18ms):</strong> Heavy 15MB scanned PDFs are rotated to exactly 0.0°, contrast-enhanced with CLAHE to sharpen faint dot-matrix text and red stamps, and compressed to exactly 280KB, cleanly bound to <strong>4 Gemini vision tiles</strong>.
               </span>
               <span class="lang-vi">
                 <strong>C++ PyMuPDF & OpenCV Preprocessing (18ms):</strong> File scan PDF 15MB chất lượng kém được C++ xử lý: xoay thẳng góc nghiêng 0.0°, cân bằng độ tương phản CLAHE để làm rõ chữ in kim mờ và dấu mộc đỏ. Resize ảnh nén xuống đúng 280KB, khớp chính xác <strong>4 vision tiles của Gemini</strong>.
@@ -4667,7 +4667,7 @@ flowchart TD
             <div class="spoken-text lang-en">
               "Why did we choose Temporal instead of message queues or cron jobs? Because this platform coordinates three external worlds that move at completely different speeds: instant commercial banks, enterprise SAP ERPs that have scheduled downtime, and private port terminal systems.<br><br>
 
-              If you use Kafka and database status flags, handling a pod crash in the middle of a transaction turns into an unmaintainable state-machine nightmare with zombie retries. Temporal gives us Durable Execution: our workflow code looks like standard linear code. If a server dies at Step 3, another worker seamlessly resumes from that exact line. If SAP is down for 4 hours, Temporal simply sleeps and retries with exponential backoff without burning CPU.<br><br>
+              If you use Kafka and database status flags, handling a pod crash in the middle of a transaction turns into a state-machine mess that is hard to maintain or clean up. Temporal gives us Durable Execution: our workflow code looks like standard linear code. If a server dies at Step 3, another worker seamlessly resumes from that exact line. If SAP is down for 4 hours, Temporal simply sleeps and retries with exponential backoff without burning CPU.<br><br>
 
               Under the hood, Temporal executes 5 clean steps:<br>
               First, it validates the payment and freezes the invoice balance.<br>
@@ -4676,7 +4676,7 @@ flowchart TD
               Fourth, it calls the port terminal API to generate the digital delivery order.<br>
               Finally, it sends the QR code directly to the truck driver's phone.<br><br>
 
-              And if the port system rejects the release, Temporal automatically runs our Saga compensation in reverse order: it refunds the customer's money, cancels the SAP entry, and revokes the port pass—restoring 100% financial consistency in under 3 minutes."
+              And if the port system rejects the release, Temporal automatically runs our Saga compensation in reverse order: it refunds the customer's money, cancels the SAP entry, and revokes the port pass, restoring 100% financial consistency in under 3 minutes."
             </div>
             <div class="spoken-text lang-vi">
               "Tại sao tụi em chọn Temporal thay vì dùng hàng đợi hay cron job? Vì hệ thống này phải điều phối 3 thế giới hoàn toàn khác nhau: ngân hàng phản hồi tức thì, SAP ERP doanh nghiệp có thể bảo trì nhiều tiếng cuối tuần, và hệ thống cảng biển với đường truyền riêng.<br><br>
@@ -4690,7 +4690,7 @@ flowchart TD
               Bước 4: Gọi hệ thống cảng biển TOS cấp Lệnh giao hàng điện tử e-D/O.<br>
               Bước 5: Bắn mã QR về điện thoại tài xế xe tải để cẩu hàng ra khỏi cổng cảng.<br><br>
 
-              Và nếu bước cấp lệnh ở cảng gặp sự cố không thể giải phóng container, Temporal tự động chạy chuỗi bù trừ Saga theo thứ tự ngược lại: hoàn lại tiền qua ngân hàng cho khách, hủy bút toán trên SAP và thu hồi mã giữ chỗ tại cảng—đưa toàn bộ hệ thống về trạng thái cân bằng trong chưa đầy 3 phút."
+              Và nếu bước cấp lệnh ở cảng gặp sự cố không thể giải phóng container, Temporal tự động chạy chuỗi bù trừ Saga theo thứ tự ngược lại: hoàn lại tiền qua ngân hàng cho khách, hủy bút toán trên SAP và thu hồi mã giữ chỗ tại cảng, đưa toàn bộ hệ thống về trạng thái cân bằng trong chưa đầy 3 phút."
             </div>
           </div>
         </div>
@@ -4879,13 +4879,13 @@ db.payment_transactions.find({
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
               "We keep authentication lightweight and secure:<br><br>
-              Think of an Okta token like a national passport—it proves who you are, but at over 4KB with enterprise group data, it is too heavy to pass between internal services. At our gateway, we swap it for a tiny <strong>400-byte internal token</strong> that only contains the exact permissions needed.<br><br>
+              Think of an Okta token like a national passport. It proves who you are, but at over 4KB with enterprise group data, it is too heavy to pass between internal services. At our gateway, we swap it for a tiny <strong>400-byte internal token</strong> that only contains the exact permissions needed.<br><br>
               We store browser tokens in secure HttpOnly cookies so JavaScript cannot access them, keeping them safe from script attacks.<br><br>
               For releases, ArgoCD sends 5% of traffic to the new version first and automatically rolls back in 2 seconds if error rates rise."
             </div>
             <div class="spoken-text lang-vi">
               "Về bảo mật, tụi em làm rất gọn gàng:<br><br>
-              Token Okta giống như cuốn hộ chiếu—nó chứng minh bạn là ai, nhưng nặng hơn 4KB vì chứa danh sách phòng ban công ty, truyền qua lại giữa các service sẽ rất tốn mạng. Tại Gateway, tụi em đổi nó lấy một <strong>token nội bộ chỉ 400 byte</strong>, gọn nhẹ và chỉ chứa đúng quyền hạn cần thiết.<br><br>
+              Token Okta giống như cuốn hộ chiếu, nó chứng minh bạn là ai, nhưng nặng hơn 4KB vì chứa danh sách phòng ban công ty, truyền qua lại giữa các service sẽ rất tốn mạng. Tại Gateway, tụi em đổi nó lấy một <strong>token nội bộ chỉ 400 byte</strong>, gọn nhẹ và chỉ chứa đúng quyền hạn cần thiết.<br><br>
               Ở trình duyệt, token được cất trong Cookie HttpOnly để mã JavaScript không thể đọc trộm được, tránh rủi ro bị tấn công XSS.<br><br>
               Khi cập nhật phiên bản mới, ArgoCD chuyển 5% lượng khách sang bản mới trước, nếu thấy phát sinh lỗi là tự động quay về bản cũ trong 2 giây."
             </div>
@@ -5024,8 +5024,8 @@ flowchart TD
           </div>
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
-              "We borrowed the bulkhead idea directly from cargo ships, where watertight compartments prevent the whole ship from sinking:<br><br>
-              In our database pools, we split connections into three separate buckets: 35 for customer checkout and bank webhooks, 10 for finance team Excel report downloads, and 5 for admin health checks.<br><br>
+              "Just like keeping separate traffic lanes for fast cars and heavy trucks:<br><br>
+              We split database connections into three separate pools: 35 for customer checkout and bank webhooks, 10 for finance team Excel report downloads, and 5 for admin health checks.<br><br>
               If an accountant downloads a giant report that uses up all 10 finance connections, customer payments in the 35-slot bucket keep running at full speed without missing a beat."
             </div>
             <div class="spoken-text lang-vi">
@@ -5062,7 +5062,7 @@ flowchart TD
         <p class="lang-en"><strong>Situation:</strong> ONE was losing nearly $28M annually in transaction fees to third-party aggregators (2.8% + $0.30 per payment) while experiencing 2-to-3-day settlement delays that stalled cargo release.</p>
         <p class="lang-en"><strong>Task:</strong> Architect a direct domestic payment platform across 14 Asia-Pacific countries that connects to native bank rails (VietQR, PromptPay, BOC NetBank) and settles funds in seconds.</p>
         <p class="lang-en"><strong>Action:</strong> Designed dynamic QR invoice generation with PO reference hashing, sub-5ms Go webhook ingestion, and a 3-tier resiliency safety net (Webhook ➔ Active Inquiry ➔ Nightly Batch MT940 SFTP).</p>
-        <p class="lang-en"><strong>Result:</strong> Cut transaction fees from 2.8% to a flat $0.10, generating <strong>$25M in net annual savings</strong>, getting funds into our bank account instantly, and slashing container pickup time from hours to under 60 seconds.</p>
+        <p class="lang-en"><strong>Result:</strong> Cut transaction fees from 2.8% to a flat $0.10, generating <strong>$25M in net annual savings</strong>, getting funds into our bank account instantly, and slashing container pickup time from hours to about a minute.</p>
 
         <p class="lang-vi"><strong>Situation (Hoàn cảnh):</strong> Hãng tàu ONE mất gần 28 triệu USD mỗi năm tiền phí cổng thanh toán cho các bên thứ ba (2.8% + $0.30/đơn) và tiền bị giam 2–3 ngày khiến hàng bị tắc ở cảng.</p>
         <p class="lang-vi"><strong>Task (Nhiệm vụ):</strong> Thiết kế cổng thanh toán kết nối trực tiếp với mạng ngân hàng nội địa 14 nước (VietQR, PromptPay, BOC NetBank) với chi phí thấp nhất và tiền về tài khoản ngay lập tức.</p>
@@ -5181,7 +5181,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Two-Phase Commit requires holding distributed database locks across external network calls. If SAP goes down for maintenance, 2PC freezes your entire checkout platform. Why Temporal instead of Kafka or cron jobs? Because coordinating 3 external worlds (Banks, SAP, and Port Terminals) with queues and database flags creates a state-machine and cron nightmare with zombie retries when pods crash. Temporal provides Durable Execution: our workflow runs as clean linear code across 5 activities (Validate & Lock ➔ AI Tax Extraction ➔ SAP Clearing ➔ Port TOS Delivery Order ➔ Notify Driver). If a server crashes or SAP sleeps for 4 hours, Temporal resumes from that exact line without state loss, and automatically executes compensating refunds in reverse order if the port rejects cargo."
+            "Two-Phase Commit requires holding distributed database locks across external network calls. If SAP goes down for maintenance, 2PC freezes your entire checkout platform. Why Temporal instead of Kafka or cron jobs? Because coordinating 3 external worlds (Banks, SAP, and Port Terminals) with queues and database flags creates a fragile state-machine mess when pods crash. Temporal provides Durable Execution: our workflow runs as clean linear code across 5 activities (Validate & Lock ➔ AI Tax Extraction ➔ SAP Clearing ➔ Port TOS Delivery Order ➔ Notify Driver). If a server crashes or SAP sleeps for 4 hours, Temporal resumes from that exact line without state loss, and automatically executes compensating refunds in reverse order if the port rejects cargo."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> 2PC locks database rows across WAN networks; if SAP lags, checkout freezes. Temporal Sagas run asynchronously with automated compensating refunds.
@@ -5501,7 +5501,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "The bottleneck was not database query execution—it was <strong>WiredTiger Ticket Contention</strong>. MongoDB's WiredTiger engine has only 128 concurrent read tickets. 30 GKE application pods with default <code>maxPoolSize=100</code> opened 3,000 active connections fighting for those 128 tickets, forcing the Linux kernel into heavy context switching. By reducing <code>maxPoolSize=15</code> per pod (450 total sockets) and offloading dashboards to secondary replicas, <strong>available tickets stayed above 70, CPU cooled to 32%, and latency plummeted from 4,200ms to 6ms</strong>."
+            "The bottleneck was not database query execution, it was <strong>WiredTiger Ticket Contention</strong>. MongoDB's WiredTiger engine has only 128 concurrent read tickets. 30 GKE application pods with default <code>maxPoolSize=100</code> opened 3,000 active connections fighting for those 128 tickets, forcing the Linux kernel into heavy context switching. By reducing <code>maxPoolSize=15</code> per pod (450 total sockets) and offloading dashboards to secondary replicas, <strong>available tickets stayed above 70, CPU cooled to 32%, and latency plummeted from 4,200ms to 6ms</strong>."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> When upstream Kafka or Sagas fail, exponential backoff retries without blocking. Dead Letter Queues (DLQ) quarantine poison pills so they never block the queue.
@@ -5741,7 +5741,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "We apply the <strong>Maritime Bulkhead Pattern</strong> to our database connection pools. Just as a container ship partitions its hull into watertight compartments to prevent sinking, we split our MongoDB connection pool into isolated compartments: <strong>35 dedicated slots for live port checkout and bank webhooks</strong>, 10 slots for heavy finance Excel reports, and 5 slots for background sync jobs. Even if finance queries 10 million audit rows, it saturates only its 10 slots—live QR checkout at port gates never experiences connection starvation."
+            "We apply the <strong>Maritime Bulkhead Pattern</strong> to our database connection pools. Just as a container ship partitions its hull into watertight compartments to prevent sinking, we split our MongoDB connection pool into isolated compartments: <strong>35 dedicated slots for live port checkout and bank webhooks</strong>, 10 slots for heavy finance Excel reports, and 5 slots for background sync jobs. Even if finance queries 10 million audit rows, it saturates only its 10 slots, live QR checkout at port gates never experiences connection starvation."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> Maritime Bulkhead Pattern: partition connection pools so heavy month-end finance Excel exports are quarantined to 10 slots, leaving customer checkout 100% fast in 35 dedicated slots.
