@@ -1186,7 +1186,7 @@ Physical Cargo & Container Released in < 60s! (Instant e-D/O QR)"]
           <span class="lang-en">
             🧠 <strong>Core Mental Anchor (Interview Formula):</strong> Remember the 4 horizontal layers: 
             <strong>1. Edge (APISIX 0.02ms) ➔ 2. Ingest (Go Broker 4.2ms + Redis Lock) ➔ 3. Process (Temporal + AI FinOps 258ms) ➔ 4. Settle (SAP FI-AR + Port TOS &lt; 60s)</strong>. 
-            Later failures never block incoming payments; clear boundaries ensure a failure in one service never brings down the rest of the system.
+            Backend delays never block incoming payments; clear boundaries ensure a failure in one service never brings down the rest of the system.
           </span>
           <span class="lang-vi">
             🧠 <strong>Mẹo ghi nhớ 4 khối (Mental Anchor):</strong><br>
@@ -3521,7 +3521,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Nightly Batch SFTP Daily matching (23:00 GMT+7 • 0.1% Syntax Edge Cases):</strong> At 23:00 every night, servers pull bank MT940 / CAMT.053 statement files via secure SFTP. Automatic daily matching matches bank reference numbers against MongoDB, resolving any edge-case payments with zero manual human effort.
+                <strong>Nightly Batch SFTP Daily matching (23:00 GMT+7 • 0.1% Syntax Edge Cases):</strong> At 23:00 every night, servers pull bank MT940 / CAMT.053 statement files via secure SFTP. Automatic matching checks bank reference numbers against MongoDB, resolving any edge-case payments with zero manual human effort.
               </span>
               <span class="lang-vi">
                 <strong>Đối soát sao kê đêm (Nightly Batch MT940 SFTP • 0.1% Giao dịch sai cú pháp):</strong> 23:00 mỗi đêm, server tự động kéo file sao kê ngân hàng MT940 qua SFTP. Khớp số tham chiếu giữa sổ phụ ngân hàng và database, tự động đối soát và phát hiện các giao dịch chuyển tiền thừa thiếu để xử lý dứt điểm.
@@ -3666,7 +3666,7 @@ flowchart TD
                   <span class="lang-vi">Nguy cơ lệch số liệu</span>
                 </td>
                 <td>
-                  <span class="lang-en">Constant risk of data drift between internal wallet ledgers and external bank settlements; requires massive daily matching teams.</span>
+                  <span class="lang-en">Constant risk of data drift between internal wallet ledgers and external bank settlements; requires huge finance teams doing manual checks.</span>
                   <span class="lang-vi">Nguy cơ lệch số liệu thường trực giữa số dư ví trong app và tiền thật ngoài ngân hàng; tốn đội ngũ đối soát khổng lồ.</span>
                 </td>
                 <td>
@@ -3942,7 +3942,7 @@ flowchart TD
               <!-- SUBSECTION: ACTIVE FALLBACK POLLING FOR DROPPED HSBC WEBHOOKS -->
         <div class="subsection-title" style="margin-top: 2rem;">
           <span>🔄</span>
-          <span class="lang-en">THE COMPLETE SAFETY NET: 2-TIER POLLING &amp; Daily matching FOR HSBC</span>
+          <span class="lang-en">THE COMPLETE SAFETY NET: 2-TIER POLLING &amp; BANK MATCHING FOR HSBC</span>
           <span class="lang-vi">HỆ THỐNG PHAO CỨU SINH TOÀN DIỆN: CƠ CHẾ 2 TẦNG POLLING &amp; ĐỐI SOÁT CHO HSBC</span>
         </div>
 
@@ -3968,7 +3968,7 @@ flowchart TD
         <!-- FIGURE: 2-TIER POLLING ARCHITECTURE -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>⚡ FIGURE: 2-TIER HSBC Daily matching ARCHITECTURE (IN-FLIGHT RESCUE VS. EOD BATCH)</span>
+            <span>⚡ FIGURE: 2-TIER HSBC BANK MATCHING FLOW (IN-FLIGHT RESCUE VS. EOD BATCH)</span>
             <button class="copy-btn">Copy Diagram</button>
           </div>
           <div class="diagram-body">
@@ -4081,7 +4081,7 @@ flowchart TD
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.5rem 0.75rem; font-weight: 600; color: var(--text-primary);"><span class="lang-en">Parallel traffic Protection</span><span class="lang-vi">Bảo vệ tranh chấp</span></td>
                     <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Redis Mutex Lock (<code>MSETNX</code>) vs. late webhook</span><span class="lang-vi">Khóa Redis Mutex (<code>MSETNX</code>) chặn webhook đến muộn</span></td>
-                    <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Duplicate-safe MongoDB ledger daily matching key</span><span class="lang-vi">Khóa duplicate-safe đối soát sổ cái trên MongoDB</span></td>
+                    <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Duplicate-safe MongoDB ledger matching key</span><span class="lang-vi">Khóa duplicate-safe đối soát sổ cái trên MongoDB</span></td>
                   </tr>
                   <tr>
                     <td style="padding: 0.5rem 0.75rem; font-weight: 600; color: var(--text-primary);"><span class="lang-en">Later Action</span><span class="lang-vi">Hành động kích hoạt</span></td>
@@ -4451,11 +4451,11 @@ flowchart LR
         <!-- SUBSECTION: THE 5 FORWARD STEPS & THE 5 COMPENSATING STEPS -->
         <div class="subsection-title">
           <span>🔄</span>
-          <span class="lang-en">THE COMPLETE TEMPORAL WORKFLOW: 5 FORWARD STEPS & 5 Undo STEPS</span>
+          <span class="lang-en">THE COMPLETE TEMPORAL WORKFLOW: 5 FORWARD STEPS & 5 ROLLBACK STEPS</span>
           <span class="lang-vi">CHI TIẾT WORKFLOW TEMPORAL: 5 BƯỚC LUỒNG THUẬN & 5 BƯỚC BÙ TRỪ KHI LỖI</span>
         </div>
         <p class="lang-en">
-          Every payment follows a strictly coordinated 5-step lifecycle. Below is the breakdown of the <strong>Forward Path (Sub-60-second Cargo Release)</strong> and the <strong>Undo Path (Automated Refund on Failure)</strong>:
+          Every payment follows a strictly coordinated 5-step lifecycle. Below is the breakdown of the <strong>Forward Path (Sub-60-second Cargo Release)</strong> and the <strong>Rollback Path (Automatic Refund on Failure)</strong>:
         </p>
         <p class="lang-vi">
           Mỗi giao dịch trong Temporal đều trải qua 5 bước hoạt động (Activities) được điều phối chặt chẽ. Dưới đây là chi tiết <strong>Luồng Thuận (Nhả hàng trong 60 giây)</strong> và <strong>Luồng Nghịch (Tự động hoàn tiền khi gặp sự cố)</strong>:
@@ -4464,7 +4464,7 @@ flowchart LR
         <!-- FIGURE 7: SAGA WORKFLOW DIAGRAM -->
         <div class="diagram-container">
           <div class="diagram-header">
-            <span>🛡️ FIGURE 7: TEMPORAL 5-STEP FORWARD RELEASE & Undo SAGA FLOW</span>
+            <span>🛡️ FIGURE 7: TEMPORAL 5-STEP FORWARD RELEASE & ROLLBACK FLOW</span>
             <button class="copy-btn">Copy Diagram</button>
           </div>
           <div class="diagram-body">
@@ -4577,8 +4577,8 @@ flowchart TD
         <!-- 5 COMPENSATING STEPS BREAKDOWN -->
         <div class="subsection-title" style="margin-top: 1.5rem;">
           <span>🛡️</span>
-          <span class="lang-en">5-Step Undo Rollback (The Failure Recovery Path)</span>
-          <span class="lang-vi">5 Bước Luồng Bù Trừ: Tự động hoàn tiền khi gặp sự cố (Undo Saga)</span>
+          <span class="lang-en">5-Step Auto-Rollback (What Happens on Failure)</span>
+          <span class="lang-vi">5 Bước Luồng Bù Trừ: Tự động hoàn tiền tự động khi gặp sự cố (Auto-Rollback)</span>
         </div>
 
         <div class="flow-breakdown-card">
@@ -4787,7 +4787,7 @@ flowchart TD
               <span class="lang-vi">❌ Quá tải hàng đợi vé trong MongoDB (128 vé)</span>
             </div>
             <p class="lang-en">
-              During load tests simulating 5,000 concurrent forwarders, MongoDB Atlas latency exploded from 12ms to <strong>4,800ms</strong>. CPU utilization was under 35%, yet queries timed out. Root cause: MongoDB's WiredTiger engine has a hard limit of <strong>128 concurrent read tickets and 128 concurrent write tickets</strong>. 30 application pods with default <code>maxPoolSize=100</code> created 3,000 connections competing for only 128 tickets, causing incoming queries to stall and pile up in queue.
+              During load tests simulating 5,000 concurrent forwarders, MongoDB Atlas latency exploded from 12ms to <strong>4,800ms</strong>. CPU usage was under 35%, yet queries timed out. Root cause: MongoDB's WiredTiger engine has a hard limit of <strong>128 concurrent read tickets and 128 concurrent write tickets</strong>. 30 application pods with default <code>maxPoolSize=100</code> created 3,000 connections competing for only 128 tickets, causing incoming queries to stall and pile up in queue.
             </p>
             <p class="lang-vi">
               Khi chạy load test 5,000 người dùng đồng thời, độ trễ MongoDB Atlas bất ngờ vọt từ 12ms lên <strong>4,800ms</strong>. CPU server MongoDB mới dùng có 35% mà các câu query đã bị timeout. Nguyên nhân: Engine WiredTiger chỉ có <strong>128 vé đọc và 128 vé ghi</strong> đồng thời trong RAM. 30 Pod backend để cấu hình mặc định <code>maxPoolSize=100</code>, tạo ra 3,000 kết nối TCP lao vào đòi vé, gây giẫm đạp và nghẽn luồng nghiêm trọng.
@@ -4825,7 +4825,7 @@ db.payment_transactions.find({
           </div>
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
-              "With MongoDB, opening more connections does not mean more throughput. WiredTiger can only process 128 read and 128 write operations concurrently in memory. When we ran 30 pods with pool size 100, 3,000 connections flooded the database, exhausting those internal tickets and making queries wait in line for nearly 5 seconds. By lowering each pod's pool size to 15, active queries stayed well under the limit, lines disappeared, and query times dropped to a steady <strong>8ms flat</strong>."
+              "With MongoDB, opening more connections does not mean more throughput. WiredTiger can only process 128 read and 128 write operations concurrently in memory. When we ran 30 pods with pool size 100, 3,000 connections flooded the database, using up all those internal tickets and making queries wait in line for nearly 5 seconds. By lowering each pod's pool size to 15, active queries stayed well under the limit, lines disappeared, and query times dropped to a steady <strong>8ms flat</strong>."
             </div>
             <div class="spoken-text lang-vi">
               "Với MongoDB, mở càng nhiều kết nối không có nghĩa là chạy càng nhanh. Engine WiredTiger chỉ xử lý tối đa 128 lượt đọc và 128 lượt ghi đồng thời trong RAM. Khi chạy 30 Pod với kích thước pool 100, 3,000 kết nối ồ ạt đổ vào làm cạn sạch số vé này, khiến truy vấn phải xếp hàng chờ gần 5 giây. Khi tụi em giảm pool của mỗi Pod xuống còn 15, số truy vấn đồng thời luôn nằm an toàn dưới ngưỡng giới hạn, hàng đợi biến mất và thời gian phản hồi ổn định ở mức <strong>8ms phẳng</strong>."
@@ -5192,10 +5192,10 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "Two-Phase Commit keeps database locks open while calling external systems. So if SAP shuts down for maintenance, our whole checkout freezes. Why Temporal instead of Kafka or cron jobs? Because coordinating 3 external worlds (Banks, SAP, and Port Terminals) with queues and database flags creates a fragile state-machine mess when pods crash. Temporal provides Durable Execution: our workflow runs as clean linear code across 5 activities (Validate & Lock ➔ AI Tax Extraction ➔ SAP Clearing ➔ Port TOS Delivery Order ➔ Notify Driver). If a server crashes or SAP sleeps for 4 hours, Temporal resumes from that exact line without state loss, and automatically executes undo refunds in reverse order if the port rejects cargo."
+            "Two-Phase Commit keeps database locks open while calling external systems. So if SAP shuts down for maintenance, our whole checkout freezes. Why Temporal instead of Kafka or cron jobs? Because coordinating 3 external worlds (Banks, SAP, and Port Terminals) with queues and database flags creates a fragile state-machine mess when pods crash. Temporal provides Durable Execution: our workflow runs as clean linear code across 5 activities (Validate & Lock ➔ AI Tax Extraction ➔ SAP Clearing ➔ Port TOS Delivery Order ➔ Notify Driver). If a server crashes or SAP sleeps for 4 hours, Temporal resumes from that exact line without state loss, and automatically sends automatic refunds in reverse order if the port rejects cargo."
           </div>
           <div class="qa-anchor">
-            🧠 <strong>Mental Anchor:</strong> 2PC locks database rows across WAN networks; if SAP lags, checkout freezes. Temporal Sagas run in the background with automated undo refunds.
+            🧠 <strong>Mental Anchor:</strong> 2PC locks database rows across WAN networks; if SAP lags, checkout freezes. Temporal Sagas run in the background with automatic refunds.
           </div>
         </div>
         <div class="lang-vi">

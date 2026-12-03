@@ -524,7 +524,7 @@
             <div class="p-4 sm:p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-950/60 border border-purple-200/70 dark:border-purple-900/40 space-y-2.5">
               <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 no-speech">2. Dự án 2: Tổng đài gọi tự động &amp; IVR Nhật Bản (4SCAMPAIGN, 100k cuộc gọi)</div>
               <p class="seamless-para leading-relaxed">Second is 4SCAMPAIGN, an automated calling and phone-menu system in Japan running over 100,000 calls a day. During big bursts, Twilio sent over 10,000 callbacks per second, and writing straight to MongoDB caused big retry floods. So we sent AWS ALB traffic straight to pods behind NGINX checks, and stripped the Node.js intake API down to checking HMAC stamps and queuing events onto EKS RabbitMQ in under 10 milliseconds.</p>
-              <p class="seamless-para leading-relaxed">Workers lock each call ID in Redis and ignore old status messages arriving late, while a Redis Lua speed limit keeps 50 pods under 100 calls per second. Three-step RabbitMQ wait lanes replaced tight retry loops, KEDA scales five to 50 pods off queue size, and a 30-second graceful shutdown stops live calls from dropping during updates. Moving Node-to-Python reporting calls onto Protobuf gRPC cut internal delay by 30 percent, alongside Istio encryption, Datadog tracing, a live MySQL-to-MongoDB move, and S3 Glacier rules saving 75 percent on audio storage.</p>
+              <p class="seamless-para leading-relaxed">Workers lock each call ID in Redis with Redlock and ignore old status messages arriving late, while a Redis Lua speed limit keeps 50 pods under 100 calls per second. Three-step RabbitMQ wait lanes replaced tight retry loops, KEDA scales five to 50 pods off queue size, and a 30-second graceful shutdown stops live calls from dropping during updates. Moving Node-to-Python reporting calls onto Protobuf gRPC cut internal delay by 30 percent, alongside Istio encryption, Datadog tracing, a live MySQL-to-MongoDB move, and S3 Glacier rules saving 75 percent on audio storage.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2.5">
               <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3. Dự án 3: Data Engine Firebase sang ClickHouse (50+ apps, nhẹ gần 40x &amp; nhanh &lt;70ms)</div>
@@ -1003,10 +1003,10 @@
             "To solve payment race conditions and double charges on $50,000 freight invoices, I built a two-layer reliability system.
           </p>
           <p class="leading-relaxed">
-            First, an atomic Redis SETNX duplicate safety filter at the edge that rejects duplicate click storms in under 5 milliseconds.
+            First, a fast Redis SETNX lock at the edge that rejects duplicate click storms in under 5 milliseconds.
           </p>
           <p class="leading-relaxed">
-            Second, a Temporal.io Saga workflow that coordinates bank charges and SAP ERP accounting with automatic undo refunds if network timeouts occur.
+            Second, a Temporal.io Saga workflow that coordinates bank charges and SAP ERP accounting with automatic refunds if network timeouts occur.
           </p>
           <p class="leading-relaxed">
             This removed all double-charge errors across hundreds of millions in payment volume."
@@ -1037,7 +1037,7 @@
             <strong>Layer 2: Temporal.io Saga Workflows:</strong> External bank calls and SAP accounting cannot share a single database transaction. I coordinated payments as a Temporal Saga. If a step fails halfway, Temporal automatically retries with backoff or executes automated undo transactions to refund the customer.
           </p>
           <p class="leading-relaxed">
-            As a result, we processed hundreds of millions of dollars with <span class="keyword">zero double-charge incidents</span> and a 99.99% successful daily matching rate."
+            As a result, we processed hundreds of millions of dollars with <span class="keyword">zero double-charge incidents</span> and a 99.99% match accuracy."
           </p>
         </div>
 
@@ -1168,7 +1168,7 @@
             I optimized the pipeline by adding OpenCV image deskewing. Enabling Gemini Flash prompt caching cut token costs by 40%, and Redis Vector Search matched company names to SAP codes in about a millisecond.
           </p>
           <p class="leading-relaxed">
-            This reduced latency from 8 seconds down to under 300 milliseconds and achieved a 98.4% automated daily matching rate in production."
+            This reduced latency from 8 seconds down to under 300 milliseconds and achieved a 98.4% automatic match rate in production."
           </p>
         </div>
 
@@ -2187,7 +2187,7 @@
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Giving Difficult Feedback</h3>
             <p>My framework is: <span class="keyword">Situation → Behavior → Impact → Question.</span></p>
-            <p>Instead of saying <em>"Your code is bad,"</em> I use a constructive framework: <em>"In yesterday's payment review, the retry logic lacks an duplicate safety check. If the client retries, we risk charging users twice. Adding an unique request ID here would fix it cleanly. Want to pair on this approach?"</em></p>
+            <p>Instead of saying <em>"Your code is bad,"</em> I use a constructive framework: <em>"In yesterday's payment review, the retry logic lacks a duplicate-payment check. If the client retries, we risk charging users twice. Adding an unique request ID here would fix it cleanly. Want to pair on this approach?"</em></p>
             <p>This framework keeps the feedback factual and specific, makes the impact clear without being dramatic, and ends with a collaborative offer rather than a verdict. The person leaves the conversation with a concrete next step, not just bruised confidence.</p>
             <p>I also always give difficult feedback privately, never in code review comments visible to the whole team. Public criticism, even when technically correct, damages trust and makes people defensive. A private conversation achieves the same result and preserves the relationship.</p>
           </div>
@@ -2440,7 +2440,7 @@
         <div id="fu2-content-quick" class="hidden">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p><span class="keyword">Kafka and RabbitMQ</span> are great for moving data from A to B, but they are <span class="keyword">stateless pipes</span>. They don't track which step a multi-stage payment is currently on.</p>
-            <p>Our payment flow spans 6 critical steps. We verify bank payments, validate tax documents with AI, clear SAP invoices, and release cargo containers. If failures occur, we trigger undo refunds automatically.</p>
+            <p>Our payment flow spans 6 critical steps. We verify bank payments, validate tax documents with AI, clear SAP invoices, and release cargo containers. If failures occur, we send automatic refunds.</p>
             <p>If we used plain queues, we would have to build our own database state tables, retry timers, and dead-letter recovery logic. <span class="keyword">Temporal.io</span> gives us <span class="keyword">durable state coordination</span> out of the box, every step, timer, and rollback is tracked in one place with full visibility.</p>
           </div>
         </div>
@@ -2450,7 +2450,7 @@
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Choreography (Queues) vs. Coordination (Temporal)</h3>
             <p>I actually use both, RabbitMQ for simple async tasks, and <span class="keyword">Temporal.io</span> for complex multi-step business sagas. Here is why plain queues weren't enough for ONE E-Payment:</p>
             <p><strong>1. Avoiding "Queue Spaghetti".</strong> We operate across 12+ countries with localized tax and clearing steps. Plain message queues would require 10 separate topics and dead-letter queues. When a payment gets stuck at step 4, debugging across 5 services gets very messy.</p>
-            <p><strong>2. Built-in Saga Rollbacks &amp; Long Timers:</strong> Some workflows wait hours for human accounting approvals or undo refunds. Temporal lets us write that entire workflow as clean, sequential code while managing retries and recovery under the hood.</p>
+            <p><strong>2. Built-in Saga Rollbacks &amp; Long Timers:</strong> Some workflows wait hours for human accounting approvals or automatic refunds. Temporal lets us write that entire workflow as clean, sequential code while managing retries and recovery under the hood.</p>
           </div>
         </div>
       </div>
@@ -4396,14 +4396,14 @@
         <!-- QUICK VERSION -->
         <div id="extra10-content-quick" class="hidden bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
 <p class="leading-relaxed">
-            "If I were not an engineer, I would be an <span class="keyword">design designer or teacher</span>. Both careers share my core passions: <span class="keyword">designing enduring structures</span>, and <span class="keyword">explaining complex ideas simply</span> to help others grow."
+            "If I were not an engineer, I would be an <span class="keyword">architect or teacher</span>. Both careers share my core passions: <span class="keyword">designing enduring structures</span>, and <span class="keyword">explaining complex ideas simply</span> to help others grow."
           </p>
         </div>
 
         <!-- FULL VERSION -->
         <div id="extra10-content-full" class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
 <p class="leading-relaxed">
-            "That is a fun question! If software engineering didn't exist, I would have loved to be an <span class="keyword">design designer or structural builder</span>.
+            "That is a fun question! If software engineering didn't exist, I would have loved to be an <span class="keyword">architect or structural engineer</span>.
           </p>
           <p class="leading-relaxed">
             I have always been fascinated by how physical buildings stand up against earthquakes and wind through good foundation design and load-bearing columns.
