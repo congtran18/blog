@@ -1031,15 +1031,107 @@ tr:hover td {
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">I work on a payment system for a big shipping company. It runs in 14 countries.</p>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Here's the problem we fixed. When a ship comes in, the customer has to pay some bills. Only then can a truck take the container. Before, this was slow. The customer sent money from the bank, then emailed us some papers. Then someone in finance checked everything and typed it into SAP. SAP is our accounting system. All of this took two or three days. And the container just sat at the port. Every day it cost the customer more money.</p>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Now it takes about one minute. The customer pays from their bank app. Our system tells SAP that the bill is paid. Then the truck driver gets a pickup code on their phone.</p>
-            <p class="arch-seamless-para lang-en">The system has five parts. The front door. The bank payment. The safety checks. The steps after payment. And the database. I'll go through them one by one.</p>
+            <p class="arch-seamless-para lang-en">The main parts are the front door, the bank payment, the safety checks, the steps after payment, and the database. I'll go through them one by one.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Tôi làm hệ thống thanh toán cho một hãng tàu lớn, chạy ở 14 nước.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Đây là vấn đề tụi tôi đã giải quyết. Khi tàu cập bến, khách phải trả một số hóa đơn. Chỉ khi đó xe mới được chở container đi. Trước đây việc này rất chậm. Khách chuyển tiền từ ngân hàng, rồi gửi email giấy tờ cho mình. Sau đó có người bên tài chính kiểm tra hết và gõ vào SAP. SAP là hệ thống kế toán của công ty. Cả quá trình mất hai ba ngày. Container thì cứ nằm ở cảng, mỗi ngày khách mất thêm tiền.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Giờ chỉ mất khoảng một phút. Khách trả ngay trong app ngân hàng. Hệ thống báo cho SAP là hóa đơn đã trả. Rồi tài xế nhận mã lấy hàng trên điện thoại.</p>
-            <p class="arch-seamless-para lang-vi">Hệ thống có năm phần: cửa trước, thanh toán ngân hàng, các lớp an toàn, các bước sau thanh toán, và database. Tôi sẽ đi qua từng phần.</p>
+            <p class="arch-seamless-para lang-vi">Các phần chính là cửa trước, thanh toán ngân hàng, các lớp an toàn, các bước sau thanh toán, và database. Tôi sẽ đi qua từng phần.</p>
           </div>
 
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #6366f1;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #6366f1; text-transform: uppercase; margin-bottom: 0.4rem;">2. Who Uses It, and What It Does</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Let me give you the big picture first. Our customers are shipping agents. They pay many bills for many containers. On our website, they type in one shipment number, and they see all the unpaid bills. Then they pay many of them at once.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Other people use the system too. Finance people in our company check the money and run reports. Truck drivers get the pickup code. And the port staff let the container out.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Each country is a bit different. It has its own banks, its own money, and its own port. So the rules change in every country. But we keep one website, and the country rules are just settings.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Behind the website, the system does six jobs. It takes the payment. It makes sure we never take the money twice. It reads the tax paper. It tells SAP. It asks the port to release the container. And it sends the pickup code to the driver.</p>
+            <p class="arch-seamless-para lang-en">Around those jobs, we have safety nets. They cover lost messages, a bank that's down, and the midnight price change. I'll explain the jobs first, then the safety nets.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Để tôi nói bức tranh lớn trước. Khách của tụi tôi là các đại lý vận tải. Họ trả nhiều hóa đơn cho nhiều container. Trên website, họ gõ một mã lô hàng và thấy hết các hóa đơn chưa trả. Rồi họ trả nhiều hóa đơn cùng một lúc.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Những người khác cũng dùng hệ thống. Bên tài chính trong công ty kiểm tra tiền và chạy báo cáo. Tài xế nhận mã lấy hàng. Và nhân viên cảng cho container ra.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Mỗi nước khác nhau một chút. Có ngân hàng riêng, tiền riêng và cảng riêng. Nên luật thay đổi theo từng nước. Nhưng tụi tôi giữ một website, và luật của mỗi nước chỉ là các thiết lập.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Phía sau website, hệ thống làm sáu việc. Nhận tiền. Đảm bảo không bao giờ lấy tiền hai lần. Đọc giấy thuế. Báo cho SAP. Xin cảng cho container ra. Và gửi mã lấy hàng cho tài xế.</p>
+            <p class="arch-seamless-para lang-vi">Xung quanh các việc đó, tụi tôi có các lớp bảo vệ. Chúng lo cho tin nhắn bị mất, ngân hàng bị sập, và việc đổi giá lúc nửa đêm. Tôi sẽ giải thích các việc trước, rồi tới các lớp bảo vệ.</p>
+          </div>
+
+          <details class="no-speech" id="feature-map" style="border: 1px solid var(--border-subtle); border-radius: 0.75rem; background: var(--bg-surface);">
+            <summary style="cursor: pointer; padding: 0.9rem 1.2rem; font-weight: 800; color: var(--text-primary);">
+              🧩 <span class="lang-en">Feature by feature (open when someone asks "what does it do?")</span><span class="lang-vi">Từng tính năng một (mở ra khi bị hỏi "hệ thống làm được gì?")</span>
+            </summary>
+            <div style="padding: 0.25rem 1.2rem 1.1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem 1.5rem;">
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">1. One website, many countries</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Customers use one website in every country. Each country has its own bank, money and port. We keep those rules as settings, so adding a country doesn't mean writing a new site.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Khách dùng một website ở mọi nước. Mỗi nước có ngân hàng, tiền và cảng riêng. Tụi tôi giữ các luật đó như thiết lập, nên thêm một nước không có nghĩa là viết lại website.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">2. Pay many bills at once</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">A shipping agent often has many bills for many containers. They pick the ones they want and pay them in one go. We treat them as one order, so one payment clears all of them.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Một đại lý thường có nhiều hóa đơn cho nhiều container. Họ chọn các hóa đơn muốn trả và trả một lần. Mình coi đó là một đơn, nên một lần trả sẽ gạch hết.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">3. Pay with a QR code</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">The customer gets a QR code with the exact amount and an order number. They scan it in their bank app. The order number helps us match the money to the right bills.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Khách nhận một mã QR có đúng số tiền và một mã đơn. Họ quét trong app ngân hàng. Mã đơn giúp mình ghép tiền với đúng hóa đơn.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">4. No double payment</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">We lock the bills for a short time, and the database has a rule against the same payment twice. So two clicks, or the same bank message twice, never take the money twice.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Mình khóa các hóa đơn trong một lúc, và database có luật không cho cùng một khoản hai lần. Nên bấm hai lần hay ngân hàng gửi tin hai lần cũng không lấy tiền hai lần.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">5. Lost message backup</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">If the bank's message doesn't arrive, we ask the bank ourselves. And every night we match the bank statement with our records. So a lost message doesn't mean a lost payment.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Nếu tin của ngân hàng không đến, mình tự hỏi ngân hàng. Và mỗi đêm mình đối chiếu sao kê với sổ của mình. Nên mất tin không có nghĩa là mất khoản trả.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">6. Midnight price freeze</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Port fees can go up at midnight. When the customer starts to pay, we keep the amount the same for a short time. So someone who pays just before midnight doesn't end up short.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Phí cảng có thể tăng lúc nửa đêm. Khi khách bắt đầu trả, mình giữ nguyên số tiền trong một lúc. Nên ai trả sát nửa đêm cũng không bị thiếu tiền.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">7. Tax paper reading</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">An AI model reads the tax paper, and we check the math. If something looks wrong, a person checks it. The AI helps, but it never has the last word.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Một mô hình AI đọc giấy thuế, và mình kiểm tra phép tính. Nếu có gì lạ, có người xem. AI giúp, nhưng không bao giờ có tiếng nói cuối cùng.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">8. SAP stays the boss</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">SAP is the official record of who owes what. We never change a balance ourselves. We only tell SAP the money arrived, and SAP clears the bill. So our database stays small.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">SAP là sổ chính thức về ai nợ bao nhiêu. Mình không bao giờ tự sửa số dư. Mình chỉ báo SAP là tiền đã về, và SAP gạch nợ. Nên database của mình nhỏ.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">9. Steps and refunds</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">After payment, a list of steps runs in order. If a server stops or SAP is offline, it waits and continues. If the port says no at the end, it undoes the steps and refunds the customer.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Sau thanh toán, một chuỗi bước chạy theo thứ tự. Nếu server dừng hoặc SAP tắt, nó chờ rồi chạy tiếp. Nếu cuối cùng cảng nói không, nó hoàn tác và hoàn tiền cho khách.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">10. Pickup code for the driver</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">When the port agrees, the driver gets a pickup code on their phone, by Zalo or SMS. If one way fails, we try the other. The driver shows the code at the gate.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Khi cảng đồng ý, tài xế nhận mã lấy hàng trên điện thoại, qua Zalo hoặc SMS. Nếu một cách lỗi thì thử cách kia. Tài xế đưa mã ở cổng.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">11. A bank that's down</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">If one bank starts to fail, we stop calling it for a while. The problem stays in one place. The other banks and countries keep working.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Nếu một ngân hàng bắt đầu lỗi, mình ngừng gọi nó một lúc. Vấn đề chỉ ở một chỗ. Các ngân hàng và nước khác vẫn chạy.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">12. Finance reports</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Finance people run big reports and Excel exports. We send them to a separate copy of the data. So a big report never slows down a customer who is paying.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Bên tài chính chạy báo cáo lớn và xuất Excel. Mình chuyển chúng sang một bản sao dữ liệu riêng. Nên báo cáo lớn không làm chậm khách đang trả tiền.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">13. Audit record</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">We keep a record of every step of a payment. If someone changes the record, we can see it. That helps when auditors ask questions.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Mình lưu lại từng bước của một khoản thanh toán. Nếu ai sửa bản ghi, mình thấy được. Điều đó giúp khi kiểm toán đặt câu hỏi.</p>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">14. Login, secrets and safe releases</div>
+                <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Login goes through Okta, and the tokens stay in secure cookies. Passwords and keys live in a safe place called Vault, not in the code. New versions go to a small group first, and we roll back if something looks wrong.</p>
+                <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Đăng nhập qua Okta, và token nằm trong cookie an toàn. Mật khẩu và khóa nằm ở nơi an toàn tên Vault, không nằm trong code. Phiên bản mới đi tới một nhóm nhỏ trước, và mình quay lại nếu có gì lạ.</p>
+              </div>
+            </div>
+          </details>
+
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #4f46e5;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.4rem;">2. The Front Door</div>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.4rem;">3. The Front Door</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Every request comes in through one front door. It's a tool called APISIX. It checks who you are, then sends you to the right place. We like it because we can change the rules without turning anything off.</p>
             <p class="arch-seamless-para lang-en">For login, the company uses Okta. The login token from Okta was too big for our services. So at the front door, we swap it for a small one. The small one only says what you're allowed to do.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Mọi yêu cầu đi vào qua một cửa trước. Đó là công cụ tên APISIX. Nó kiểm tra bạn là ai, rồi chuyển bạn đến đúng chỗ. Tụi tôi thích nó vì đổi luật được mà không phải tắt gì cả.</p>
@@ -1047,7 +1139,7 @@ tr:hover td {
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #059669;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.4rem;">3. Paying From the Bank</div>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.4rem;">4. Paying From the Bank</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">We don't use credit cards. Card companies take a percent of every payment. These bills are big, so that's a lot of money. They can also keep the money for days.</p>
             <p class="arch-seamless-para lang-en">So we connect to the banks directly. One of them is HSBC. In Vietnam and Thailand, we use QR codes from the local banks. The customer scans the code in their bank app. The money goes from bank to bank, and we get it the same day.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Tụi tôi không dùng thẻ tín dụng. Công ty thẻ lấy một phần trăm của mỗi giao dịch. Hóa đơn của mình lớn, nên đó là rất nhiều tiền. Họ còn có thể giữ tiền vài ngày.</p>
@@ -1055,7 +1147,7 @@ tr:hover td {
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #d97706;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.4rem;">4. The Bank's Message</div>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.4rem;">5. The Bank's Message</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">When the money arrives, the bank sends us a message. It says, "This payment is done." Sometimes we get a lot of these at the same time.</p>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Our first version used Node.js. It got slow when too many messages came at once. Then the banks sent the messages again, and that made it worse.</p>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">So I built a small new service in Go. It does only three things. It checks the message is real. It saves it. And it answers fast. All the slow work happens later. After that, the problem was gone.</p>
@@ -1067,15 +1159,25 @@ tr:hover td {
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #7c3aed;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.4rem;">5. No Double Payments</div>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.4rem;">6. No Double Payments</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Sometimes a person clicks Pay two times. Sometimes the bank sends the same message two times. We can't take the money twice.</p>
             <p class="arch-seamless-para lang-en">So we have two safety checks. First, we put a lock on the bills for a short time. We use Redis for that. If someone clicks again, they have to wait. Second, the database has a rule. It doesn't allow the same payment twice. So even if Redis fails, the database still protects us.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Đôi khi một người bấm Trả tiền hai lần. Đôi khi ngân hàng gửi cùng một tin hai lần. Mình không thể lấy tiền hai lần.</p>
             <p class="arch-seamless-para lang-vi">Nên tụi tôi có hai lớp an toàn. Một, khóa các hóa đơn trong một thời gian ngắn. Tụi tôi dùng Redis cho việc đó. Nếu ai bấm lại thì phải chờ. Hai, database có một luật. Nó không cho cùng một khoản trả hai lần. Nên dù Redis hỏng, database vẫn bảo vệ mình.</p>
           </div>
 
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #ea580c;">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #ea580c; text-transform: uppercase; margin-bottom: 0.4rem;">7. The Safety Nets</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">First, lost messages. Sometimes the bank's message never arrives. So if we hear nothing after a while, we ask the bank directly. And every night, we match the bank's statement with our own records. This way, no payment gets lost.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Second, the midnight price change. At midnight, the port fees can go up. A customer might start paying at two minutes to twelve. So we keep the amount the same for a short time while they pay. They never pay the wrong amount.</p>
+            <p class="arch-seamless-para lang-en">Third, a bank that's down. If one bank starts to fail, we stop calling it for a while. That way, the problem stays in one place. The other banks and the other countries keep working.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Một, tin nhắn bị mất. Đôi khi tin của ngân hàng không bao giờ đến. Nên nếu một lúc sau vẫn không nghe gì, mình hỏi thẳng ngân hàng. Và mỗi đêm, mình đối chiếu sao kê của ngân hàng với sổ của mình. Nhờ vậy không khoản nào bị lạc.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Hai, việc đổi giá lúc nửa đêm. Đến nửa đêm, phí cảng có thể tăng. Một khách có thể bắt đầu trả lúc mười một giờ năm mươi tám. Nên mình giữ nguyên số tiền trong một khoảng ngắn khi họ đang trả. Họ không bao giờ trả sai số tiền.</p>
+            <p class="arch-seamless-para lang-vi">Ba, ngân hàng bị sập. Nếu một ngân hàng bắt đầu lỗi, mình ngừng gọi nó một lúc. Như vậy vấn đề chỉ nằm ở một chỗ. Các ngân hàng khác và các nước khác vẫn chạy bình thường.</p>
+          </div>
+
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0891b2;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.4rem;">6. The Steps After Payment</div>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.4rem;">8. The Steps After Payment</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">After payment, there are more steps. We read the tax paper, if there is one. We tell SAP the bill is paid. We ask the port to release the container. And we send the pickup code to the driver.</p>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Any step can fail. For example, SAP is sometimes offline for a few hours at the weekend. So we use a tool called Temporal to run these steps. You write the steps in order. If a server stops, Temporal remembers where it was, and continues from there. If SAP is offline, it waits.</p>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">And if the port says no at the end, it goes back. It undoes the steps and gives the money back to the customer.</p>
@@ -1087,7 +1189,7 @@ tr:hover td {
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #e11d48;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.4rem;">7. Reading Tax Papers</div>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.4rem;">9. Reading Tax Papers</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">In some countries, the customer keeps part of the payment for tax. They send us a photo or a PDF of the tax paper. Before, accountants read every one by hand.</p>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Now we do it in three steps. First, we make the picture clean and straight. Second, an AI model reads the text. It finds the tax number, the company name, and the amount. Third, we check the math. If the numbers don't match, a person looks at it.</p>
             <p class="arch-seamless-para lang-en">Most papers pass by themselves. Finance still checks some of them. The AI doesn't make the final decision. The math check does.</p>
@@ -1097,7 +1199,7 @@ tr:hover td {
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #be185d;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #be185d; text-transform: uppercase; margin-bottom: 0.4rem;">8. The Database Problem</div>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #be185d; text-transform: uppercase; margin-bottom: 0.4rem;">10. The Database Problem</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">This one taught me a lot. Before the end of the month, we tested with many users. Normally the database answers very fast. But this time it took several seconds. The strange part was that the CPU was fine.</p>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Then we looked at the connections. We had many app servers, and each one could open about a hundred connections. So thousands of connections hit MongoDB at the same time. But the database can only work on a few requests at once. The rest had to wait in line.</p>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">I changed each server to about fifteen connections. It sounds wrong, but it worked. The line was gone and the database was fast again. So more connections doesn't mean more speed.</p>
@@ -1109,11 +1211,11 @@ tr:hover td {
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #334155;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.4rem;">9. The Whole System, Short</div>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.4rem;">11. The Whole System, Short</div>
             <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Let me say it again, short. The customer pays from their bank. The front door checks who they are. Our Go service catches the bank's message. Locks make sure we never take the money twice. Then Temporal runs the steps: the tax paper, SAP, and the port. At the end, the driver gets a pickup code.</p>
-            <p class="arch-seamless-para lang-en">SAP is always the official record. And there's one main rule. If something slow breaks at the back, it must not stop money coming in at the front.</p>
+            <p class="arch-seamless-para lang-en">The safety nets cover lost messages, the midnight price change, and a bank that's down. SAP is always the official record. And there's one main rule. If something slow breaks at the back, it must not stop money coming in at the front.</p>
             <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Để tôi nói lại, ngắn gọn. Khách trả từ ngân hàng của họ. Cửa trước kiểm tra họ là ai. Service Go của tụi tôi đón tin nhắn của ngân hàng. Khóa đảm bảo mình không bao giờ lấy tiền hai lần. Rồi Temporal chạy các bước: giấy thuế, SAP và cảng. Cuối cùng, tài xế nhận mã lấy hàng.</p>
-            <p class="arch-seamless-para lang-vi">SAP luôn là sổ sách chính thức. Và có một nguyên tắc chính. Nếu thứ gì chậm bị hỏng ở phía sau, nó không được chặn tiền đang vào ở phía trước.</p>
+            <p class="arch-seamless-para lang-vi">Các lớp bảo vệ lo cho tin nhắn bị mất, việc đổi giá lúc nửa đêm, và ngân hàng bị sập. SAP luôn là sổ sách chính thức. Và có một nguyên tắc chính. Nếu thứ gì chậm bị hỏng ở phía sau, nó không được chặn tiền đang vào ở phía trước.</p>
           </div>
         </div>
       </div>
