@@ -521,18 +521,18 @@
                                         <div id="proudest-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2.5">
               <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1. Dự án 1: Cổng thanh toán &amp; giải phóng hàng cảng (ONE, 14 nước)</div>
-              <p class="seamless-para leading-relaxed">"If I pick three projects that best show how I solve business and scaling problems, the first is the online payment platform at Ocean Network Express across 14 countries, moving nearly two million containers a year. Before we built it, customers wired money at the bank and emailed tax PDFs to finance, leaving containers stuck at the port for two or three days paying daily fees. We skipped pricey card middlemen and connected straight to local banks like HSBC, VietQR, PromptPay, Bank of China, PayCargo, and Khipu. Signed QR codes, virtual accounts, and whole-cent math let cash land the same day and saved tens of millions a year.</p>
-              <p class="seamless-para leading-relaxed">Customers use one React website for all 14 countries, driven by config files. Behind it on Google Cloud, Apache APISIX swaps big four-kilobyte Okta tokens for tiny 400-byte passes paired with HttpOnly cookies. I moved bank webhook alerts into a fast Go service pushing to RabbitMQ in milliseconds, backed by five safety checks with shared Redis locks. In Asia, C++ OpenCV cleans crooked tax photos, cached Gemini Flash reads them in a quarter of a second, and Redis Vector Search matches them to our SAP system with five-percent human checks. Temporal handles four to 24-hour SAP maintenance windows, while lowering MongoDB pod pools to 15 plus Keyset Cursors over 25M rows cut container release from days down to about a minute.</p>
+              <p class="seamless-para leading-relaxed">"If I pick three projects that best show how I solve business and scaling problems, the first is the online payment platform at Ocean Network Express. We run it across 14 countries and move nearly two million containers a year. Before we built it, customers wired money at the bank and emailed tax PDFs to finance. Containers stayed stuck at the port for two or three days paying daily fees. So we skipped pricey card middlemen and connected straight to local banks like HSBC, VietQR, PromptPay, Bank of China, PayCargo, and Khipu. Signed QR codes, virtual accounts, and whole-cent math let cash land the same day and saved tens of millions a year.</p>
+              <p class="seamless-para leading-relaxed">Customers use one React website for all 14 countries, driven by config files. Behind it on Google Cloud, Apache APISIX swaps big four-kilobyte Okta tokens for tiny 400-byte passes paired with HttpOnly cookies. I moved bank webhook alerts into a fast Go service pushing to RabbitMQ in milliseconds, backed by five safety checks with shared Redis locks. In Asia, C++ OpenCV cleans crooked tax photos, cached Gemini Flash reads them in a quarter second, and Redis Vector Search matches them to our SAP system with five-percent human checks. Temporal handles four to 24-hour SAP maintenance windows smoothly. Lowering MongoDB pod pools to 15 plus Keyset Cursors over 25M rows cut container release from days down to about a minute.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-purple-50/40 dark:bg-slate-950/60 border border-purple-200/70 dark:border-purple-900/40 space-y-2.5">
               <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 no-speech">2. Dự án 2: Tổng đài gọi tự động Nhật Bản (4SCAMPAIGN, 100k cuộc gọi)</div>
-              <p class="seamless-para leading-relaxed">Second is 4SCAMPAIGN, an automated calling and phone-menu system in Japan running over 100,000 calls a day. During big bursts, Twilio sent over 10,000 callbacks per second, and writing straight to MongoDB caused big retry floods. So we sent AWS traffic straight to pods behind NGINX checks, and stripped the Node.js intake API down to checking security signatures and queuing events onto RabbitMQ in under 10 milliseconds.</p>
-              <p class="seamless-para leading-relaxed">Workers grab a Redis Redlock on each call ID and ignore old status messages arriving late, while a Redis Lua speed limit keeps 50 pods under 100 calls per second. Three-step RabbitMQ wait lanes replaced tight retry loops, KEDA scales five to 50 pods off queue size, and a 30-second graceful shutdown stops live calls from dropping during updates. Moving Node-to-Python reporting calls onto binary Protobuf over gRPC cut internal delay by 30 percent, alongside Istio encryption, Datadog monitoring, a live MySQL-to-MongoDB move, and S3 Glacier rules saving 75 percent on audio storage.</p>
+              <p class="seamless-para leading-relaxed">Second is 4SCAMPAIGN, an automated calling and phone-menu system in Japan running over 100,000 calls a day. During big bursts, Twilio sent over 10,000 callbacks per second, and writing straight to MongoDB caused retry floods. So we sent AWS traffic straight to pods behind NGINX checks. We kept our Node.js intake API down to checking security signatures and queuing events onto RabbitMQ in under 10 milliseconds.</p>
+              <p class="seamless-para leading-relaxed">Workers lock each call ID in Redis with Redlock and ignore old status messages arriving late. A Redis Lua speed limit keeps 50 pods under 100 calls per second. Three-step wait lanes replaced tight retry loops, and KEDA scales five to 50 pods off queue size. A 30-second graceful shutdown stops live calls from dropping during updates. Moving Node-to-Python reporting calls onto binary Protobuf over gRPC cut delay by 30 percent, alongside Istio encryption, Datadog monitoring, a live MySQL-to-MongoDB move, and S3 Glacier saving 75 percent on storage.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2.5">
               <div class="proudest-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3. Dự án 3: Data Engine Firebase sang ClickHouse (50+ apps, nhẹ gần 40x &amp; nhanh &lt;70ms)</div>
-              <p class="seamless-para leading-relaxed">Third is our three-layer Go and ClickHouse Data Engine syncing over four million daily Firebase events across fifty mobile apps from BigQuery without heavy Spark or Kafka servers. Back then, saving raw JSON blobs in TimescaleDB blew each row past three kilobytes and timed out 18 of 53 Metabase charts past 20 seconds.</p>
-              <p class="seamless-para leading-relaxed">We fixed that starting at BigQuery with SQL QUALIFY duplicate filtering. In Go workers, reusing 50,000-row RAM buffers separated downloads from local ClickHouse writes, which stopped connection timeouts. Unpacking JSON into flat columns, four typed Maps, and short lookup codes shrank rows nearly 40 times to about 76 bytes. With 15ms zero-lock day swaps backed by Postgres tracking, three-day late Google checks, 100x smaller daily summary tables, and clean midnight plus median funnel math, dashboards dropped from timeouts down to around 50 milliseconds."</p>
+              <p class="seamless-para leading-relaxed">Third is our three-layer Go and ClickHouse Data Engine syncing over four million daily Firebase events across fifty apps from BigQuery without heavy Spark or Kafka clusters. Back then, saving raw JSON blobs in TimescaleDB blew each row past three kilobytes and timed out 18 of 53 Metabase charts past 20 seconds.</p>
+              <p class="seamless-para leading-relaxed">We fixed that starting at BigQuery with SQL QUALIFY duplicate filtering. In Go workers, reusing 50,000-row RAM buffers separated downloads from local ClickHouse writes and stopped connection timeouts. Unpacking JSON into flat columns, four Maps, and short lookup codes shrank rows nearly 40 times to about 76 bytes. With 15ms zero-lock day swaps tracked in Postgres, three-day late Google checks, and 100x smaller daily summary tables, plus clean midnight and median funnel math, dashboards dropped from timeouts down to around 50 milliseconds."</p>
             </div>
           </div>
 
@@ -938,7 +938,7 @@
             The team's immediate reaction was to scale up expensive database hardware.
           </p>
           <p class="leading-relaxed">
-            However, I checked our metrics first: actual write throughput was only around 400 operations per second. Hardware was not the slowdown.
+            Still, I checked our metrics first: actual write throughput was only around 400 operations per second. Hardware was not the slowdown.
           </p>
           <p class="leading-relaxed">
             I inspected MongoDB WiredTiger engine statistics and uncovered the true root cause:
@@ -1428,7 +1428,7 @@
             Between 30 and 60 days, I take full ownership of core backend features, speed up slow queries, and improve test coverage.
           </p>
           <p class="leading-relaxed">
-            By 90 days, I propose system scalability fixes and share those Claude and NotebookLM workflows so the whole team moves faster together."
+            By 90 days, I propose system scaling improvements and share those Claude and NotebookLM workflows so the whole team moves faster together."
           </p>
         </div>
 
@@ -1444,7 +1444,7 @@
             <strong>First 30 Days: Learn Code &amp; Business Fast With AI:</strong> My top priority is understanding your system, business rules, and deployment workflow quickly and accurately. I use <span class="keyword">Claude</span> to analyze the codebase and turn complex logic into clear visual diagrams, and load design docs and Jira specs into <span class="keyword">NotebookLM</span> to summarize the big picture. That helps me adapt quickly, deliver useful work early, and ship small bug fixes to production within two weeks.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
-            <strong>30 to 60 Days: Execute &amp; Own:</strong> I will take full ownership of core backend feature tickets. I will identify performance slowdowns and improve test coverage in critical paths. I will also collaborate closely with PMs and QA for clean releases.
+            <strong>30 to 60 Days: Execute &amp; Own:</strong> I will take full ownership of core backend feature tickets. I will identify performance slowdowns and improve test coverage in critical paths. I will also work closely with PMs and QA for clean releases.
           </p>
           <p class="leading-relaxed pl-3 border-l-2 border-indigo-400">
             <strong>60 to 90 Days: Scale &amp; Help the Team:</strong> By the third month, I will look beyond individual tickets. I will propose design improvements to boost system reliability, mentor junior teammates, and share our Claude and NotebookLM onboarding setup so new engineers adapt faster."
@@ -1848,7 +1848,7 @@
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Cache-Aside + Write-Through Pattern</h3>
             <p><span class="keyword">Cache-Aside</span> is my default: on read, check cache → miss → query DB → populate cache. Simple, lazy, works everywhere.</p>
             <p>For write-heavy but still cacheable data, I layer on <span class="keyword">Write-Through</span>: every write goes to both cache and DB atomically. This keeps cache always fresh but doubles write latency. I use it selectively, not globally.</p>
-            <p>For very heavy writes, <span class="keyword">Write-Behind</span> reduces database load sharply. We write to cache first, then flush in the background to the database. However, this adds risk if the cache crashes before flushing, so I only use it with Redis persistence enabled.</p>
+            <p>For very heavy writes, <span class="keyword">Write-Behind</span> reduces database load sharply. We write to cache first, then flush in the background to the database. Still, this adds risk if the cache crashes before flushing, so I only use it with Redis persistence enabled.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-emerald-700 dark:text-emerald-400 uppercase text-xs tracking-wide">Handling Inconsistency: Event-Driven Invalidation</h3>
@@ -2091,7 +2091,7 @@
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">Layer 2: Fan-Out Workers: Route and Prioritize</h3>
             <p>Fan-out workers consume events from Kafka and apply user preferences and business rules: is this user subscribed to this notification type? What channels are enabled, push, email, in-app? Is this high-priority (payment failure) or low-priority (weekly digest)?</p>
-            <p>High-priority notifications go to a dedicated high-priority queue, processed by dedicated workers with no competition from bulk email blasts. <span class="keyword">Priority queues</span> ensure a payment failure alert is never delayed because a marketing campaign is consuming all worker capacity.</p>
+            <p>High-priority notifications go to a dedicated high-priority queue, processed by dedicated workers with no competition from bulk email blasts. <span class="keyword">Priority queues</span> make sure a payment failure alert is never delayed because a marketing campaign is consuming all worker capacity.</p>
             <p>Fan-out workers also handle <span class="keyword">deduplication</span>. If one event matches multiple rules, workers consolidate them into one message instead of sending multiple pings in a row.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
@@ -2412,7 +2412,7 @@
             <p>In enterprise fintech, networks fail all the time, so we never trust webhooks alone. I built a <span class="keyword">three-tier recovery architecture</span>:</p>
             <p><strong>Tier 1 (Fast-Path Webhook).</strong> In 99% of cases, our Go receiver receives HSBC webhooks in 4 milliseconds. It triggers the Temporal workflow immediately.</p>
             <p><strong>Tier 2 (Active Inquiry Fallback).</strong> When a checkout session is created, we start a timer. If no bank webhook arrives within <span class="keyword">3 minutes</span>, our worker calls the bank's <span class="keyword">Order Inquiry API</span>. If the bank confirms payment, we trigger the exact same Temporal workflow using the same unique request ID.</p>
-            <p><strong>Tier 3 (Nightly MT940 / CAMT.053 Daily matching):</strong> Every night, banks send an official electronic bank statement file to our SAP server. This acts as the ultimate financial audit to ensure 100% ledger accuracy.</p>
+            <p><strong>Tier 3 (Nightly MT940 / CAMT.053 Daily matching):</strong> Every night, banks send an official electronic bank statement file to our SAP server. This acts as the ultimate financial audit to make sure 100% ledger accuracy.</p>
           </div>
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <h3 class="font-bold text-indigo-700 dark:text-indigo-400 uppercase text-xs tracking-wide">2. Surviving a 12-Hour SAP S/4HANA Outage</h3>
@@ -2620,7 +2620,7 @@
         <div id="sl1-content-full" class="space-y-4">
           <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 border border-slate-100 dark:border-slate-800 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300 space-y-3">
             <p>"With my experience in <span class="keyword">high-traffic systems</span> and cloud optimization, I target between <span class="keyword">[X to Y]</span> per month.</p>
-            <p>However, I always evaluate the <span class="keyword">total compensation package</span>, including performance bonuses, 13th-month salary, healthcare, and long-term growth opportunities. So I am definitely open to discussing a number that makes sense within your company's compensation structure. Could you share the budget range you have in mind for this role?"</p>
+            <p>Still, I always evaluate the <span class="keyword">total compensation package</span>, including performance bonuses, 13th-month salary, healthcare, and long-term growth opportunities. So I am definitely open to discussing a number that makes sense within your company's compensation structure. Could you share the budget range you have in mind for this role?"</p>
           </div>
         </div>
       </div>
@@ -3348,7 +3348,7 @@
             In staging with 50,000 records, the query ran in under 10 milliseconds.
           </p>
           <p class="leading-relaxed">
-            However, when deployed to production with over 5 million records, a missing compound index triggered a full collection scan (COLLSCAN).
+            Still, when deployed to production with over 5 million records, a missing compound index triggered a full collection scan (COLLSCAN).
           </p>
           <p class="leading-relaxed">
             Database CPU spiked to 98%, and API response times jumped from 20 milliseconds to 4 seconds.
@@ -3456,7 +3456,7 @@
               SEC3 &bull; Chiến lược Testing, Code Quality &amp; Zero-Downtime CI/CD
             </span>
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-1">
-              3. "How do you ensure code quality, testing, and safe zero-downtime deployments?"
+              3. "How do you make sure code quality, testing, and safe zero-downtime deployments?"
             </h2>
           </div>
 
@@ -3790,7 +3790,7 @@
             "For a true <span class="keyword">P0 critical outage</span>, I step in within 15 minutes. System uptime and reliability always come first.
           </p>
           <p class="leading-relaxed">
-            However, for non-urgent P2 or P3 alerts, I believe in healthy boundaries and handle them during normal business hours.
+            Still, for non-urgent P2 or P3 alerts, I believe in healthy boundaries and handle them during normal business hours.
           </p>
           <p class="leading-relaxed">
             As a Senior Engineer, my real goal is <span class="keyword">preventative reliability</span>. I automate alert thresholds and add circuit breakers so systems self-heal and nobody gets woken up at 2 AM."
@@ -3871,7 +3871,7 @@
             Before going on vacation, I always prepare thoroughly. I wrap up open pull requests and write a concise <span class="keyword">handover note on Slack and Jira</span>. I also pair with a backup buddy on ongoing tasks and edge cases. Most potential questions are resolved before I step out the door.
           </p>
           <p class="leading-relaxed">
-            However, in reality, unexpected things can happen.
+            Still, in reality, unexpected things can happen.
           </p>
           <p class="leading-relaxed">
             If a teammate asks a quick question that takes 60 seconds to answer, I reply gladly. Unblocking teammates quickly is part of healthy collaboration.
@@ -3926,7 +3926,7 @@
             That is part of ownership.
           </p>
           <p class="leading-relaxed">
-            However, I believe that <span class="keyword">chronic overtime is a red flag</span> for poor estimation or missing automation.
+            Still, I believe that <span class="keyword">chronic overtime is a red flag</span> for poor estimation or missing automation.
           </p>
           <p class="leading-relaxed">
             My goal is to build automated CI/CD pipelines and realistic sprint scopes so that releases are routine and stress-free."
@@ -4409,7 +4409,7 @@
             I have always been fascinated by how physical buildings stand up against earthquakes and wind through good foundation design and load-bearing columns.
           </p>
           <p class="leading-relaxed">
-            Backend system design is like digital architecture: you design data pipelines, calculate parallel traffic, establish redundancy, and ensure failover mechanisms.
+            Backend system design is like digital architecture: you design data pipelines, calculate parallel traffic, establish redundancy, and make sure failover mechanisms.
           </p>
           <p class="leading-relaxed">
             Designing systems that support thousands gives me the same satisfaction as building physical structures that stand reliably for years.
@@ -4530,7 +4530,7 @@
         <!-- FULL VERSION -->
         <div id="extra12-content-full" class="bg-slate-50 dark:bg-slate-950 rounded-xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800">
 <p class="leading-relaxed">
-            "High-stakes backend roles come with natural pressure, especially when handling production money or large-scale telecommunications. Over my 4+ years of engineering, I have developed a structured framework to stay calm and prevent burnout.
+            "High-traffic backend systems always bring pressure, especially when live money or high-volume calling is on the line. Over four years, I built a simple routine to stay calm and prevent burnout.
           </p>
           <p class="leading-relaxed">
             First is <span class="keyword">cognitive triage</span>.
@@ -5214,42 +5214,42 @@
                                         <div id="epay-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1. Bối cảnh 14 nước &amp; 3 bước nhả container tại cảng</div>
-              <p class="seamless-para leading-relaxed">"I worked on the online payment system at Ocean Network Express across 14 countries, moving nearly two million containers a year. When a ship arrives, logistics companies pay big freight bills for each shipment covering sea freight, port fees, container deposits, and late storage fees.</p>
-              <p class="seamless-para leading-relaxed">Before a truck can pick up a container, three things have to be ready: customs clearance, paid shipping bills, and a digital pickup pass. Before we built this, customers wired money at the bank by hand, saved tax PDFs, and emailed finance staff, who took two or three days typing bank updates into the SAP accounting system while containers racked up port fees. So we moved payments online, connected straight to local banks, and got containers released in about a minute instead of days.</p>
+              <p class="seamless-para leading-relaxed">"I worked on the online payment system at Ocean Network Express across 14 countries, moving nearly two million containers a year. When a ship arrives, logistics companies pay large freight bills covering ocean freight, port fees, container deposits, and late storage fees.</p>
+              <p class="seamless-para leading-relaxed">Before a truck can pick up a container, three things must be ready: customs clearance, paid shipping bills, and a digital pickup pass. Before we built this platform, customers wired money at the bank by hand, saved tax PDFs, and emailed finance staff. Accountants then took two or three days typing bank updates into the SAP accounting system while containers racked up port fees. So we moved payments online, connected straight to local banks, and got containers released in about a minute instead of days.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">2. Web React dùng chung, APISIX thu gọn vé đăng nhập &amp; Cookie bảo mật</div>
-              <p class="seamless-para leading-relaxed">Customers use one React website for all 14 countries, where each country loads its own rules and screens from config so we only maintain one site. Behind the website on Google Cloud, Apache APISIX keeps routing rules in memory with etcd so we can update traffic routes anytime without restarting servers.</p>
-              <p class="seamless-para leading-relaxed">Early on, Okta login tokens over four kilobytes became too large for internal web headers and broke API calls. So APISIX swaps that big token once at the door for a tiny 400-byte token with just needed port permissions, and backend services check it in memory without calling Okta again. In the browser, we keep logins in HttpOnly cookies instead of localStorage so scripts can't steal them, while Redis keeps old keys alive for 15 extra seconds so brief Wi-Fi drops won't kick anyone out.</p>
+              <p class="seamless-para leading-relaxed">Customers use one React website for all 14 countries. Each country loads its own rules and screens from config so we only maintain one site. Customers look up unpaid SAP bills and group dozens into one payment. Behind the website on Google Cloud, Apache APISIX stores routes in memory with etcd so we can update rules anytime without restarting servers.</p>
+              <p class="seamless-para leading-relaxed">Early on, Okta login tokens over four kilobytes became too big for internal web headers and broke API calls. So APISIX swaps that big token once at the door for a tiny 400-byte token with only needed permissions. Backend services verify it in memory without calling Okta again. In the browser, we keep logins in HttpOnly cookies instead of localStorage so scripts can't steal them. Redis also keeps old keys alive for 15 extra seconds so brief Wi-Fi drops won't kick anyone out.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3. Nối thẳng ngân hàng 14 nước &amp; tính tiền bằng xu nguyên</div>
-              <p class="seamless-para leading-relaxed">Card companies take a huge cut on big shipping bills and hold cash for weeks. So we skipped them and connected straight to local banks in all 14 countries: HSBC and VietQR in Vietnam, PromptPay in Thailand, Bank of China, PayCargo in the US, and Khipu in Chile. Signed QR codes and virtual accounts match transfers to open bills on their own.</p>
-              <p class="seamless-para leading-relaxed">Cash lands in our bank account the same day, saving tens of millions of dollars a year in card fees. We also convert every fee and currency change into whole cents first instead of normal decimals, keeping accounting numbers right to the penny.</p>
+              <p class="seamless-para leading-relaxed">Card companies charge high fees on large shipping bills and hold cash for weeks. So we skipped them and connected straight to local banks in all 14 countries: HSBC and VietQR in Vietnam, PromptPay in Thailand, Bank of China, PayCargo in the US, and Khipu in Chile. Signed QR codes and virtual accounts match bank transfers to open bills automatically.</p>
+              <p class="seamless-para leading-relaxed">Cash lands in our bank account the same day, saving tens of millions of dollars a year in card fees. We also convert every fee and currency exchange into whole cents first instead of decimals, keeping accounting right to the penny.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 dark:bg-slate-950/60 border border-amber-200/70 dark:border-amber-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">4. Service Go đón bão Webhook, Khóa Redis 5 lớp &amp; Đối soát</div>
-              <p class="seamless-para leading-relaxed">As soon as a customer pays on their phone, the bank sends us a webhook alert. Right after weekend maintenance, thousands of alerts hit in one second and used to freeze our Node.js API while checking signatures. So I moved intake into a small Go service that checks signatures across CPU cores, drops events onto RabbitMQ, and sends back an HTTP 200 OK response in a few milliseconds without waiting on any database.</p>
-              <p class="seamless-para leading-relaxed">We also put five safety checks in place so parallel browser tabs before midnight deadlines can't pay twice. We lock the Pay button on click, lock all chosen bills together in Redis in one single step, sign payment links, block duplicates in MongoDB, and ignore repeat alerts. Nightly background jobs and daily bank statements catch any edge cases.</p>
+              <p class="seamless-para leading-relaxed">Right after a customer pays on their phone, the bank sends us a webhook alert. After weekend maintenance, thousands of alerts hit in one second and used to freeze our Node.js API during signature checks. So I moved intake into a small Go service. It checks signatures across CPU cores, drops events onto RabbitMQ, and sends back HTTP 200 OK in a few milliseconds without waiting on any DB.</p>
+              <p class="seamless-para leading-relaxed">We also put five safety checks in place so parallel browser tabs before midnight deadlines can't pay twice. We disable the Pay button on click, lock all chosen bills together in Redis in one step, sign payment links, block duplicates in MongoDB, and ignore repeat alerts. Nightly background jobs and daily bank statements catch any edge cases.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/40 dark:bg-slate-950/60 border border-violet-200/70 dark:border-violet-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">5. AI đọc biên lai thuế nhanh &amp; kiểm tra kiểm toán</div>
-              <p class="seamless-para leading-relaxed">In Asian countries like Thailand, China, and Indonesia, buyers hold back local tax and upload photos of tax slips. Sending big crooked phone photos straight to AI was slow and pricey, so C++ OpenCV straightens photos and trims empty edges first.</p>
-              <p class="seamless-para leading-relaxed">Next, Gemini Flash reads the tax ID, company name, and tax amount in about a quarter of a second using cached country rules. Redis Vector Search matches misspelled company names back to our SAP system records and checks the math. Almost 99 percent clear on their own, while finance checks a random five percent for financial audits.</p>
+              <p class="seamless-para leading-relaxed">In Asia like Thailand, China, and Indonesia, buyers hold back local tax and upload photos of tax slips. Sending big crooked phone photos straight to AI was slow and expensive, so C++ OpenCV straightens photos and trims empty edges first.</p>
+              <p class="seamless-para leading-relaxed">Next, Gemini Flash reads the tax ID, company name, and tax amount in about a quarter second using cached country rules. Redis Vector Search matches misspelled names back to our SAP system records and checks the math. Almost 99 percent clear on their own, while finance checks a random five percent for financial audits.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-cyan-50/40 dark:bg-slate-950/60 border border-cyan-200/70 dark:border-cyan-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300 no-speech">6. Temporal chịu lỗi 24h SAP, ranh giới 2 bảng &amp; Nhả cảng</div>
-              <p class="seamless-para leading-relaxed">Once payment and tax match, Temporal handles the rest of the steps across all 14 countries without holding database locks. Even when the SAP system shuts down for four to 24 hours on weekends, Temporal pauses on a timer and picks back up when the SAP system comes back online. If the port system rejects the release after our SAP system clears, Temporal reverses the SAP payment entry and sends a refund.</p>
+              <p class="seamless-para leading-relaxed">Once payment and tax match, Temporal handles the rest of the steps across all 14 countries without holding database locks. Even when the SAP system shuts down for four to 24 hours on weekends, Temporal pauses on a timer and picks back up when SAP comes back online. If the port system rejects release after SAP clears, Temporal reverses the SAP entry and sends a refund.</p>
               <p class="seamless-para leading-relaxed">We keep the SAP system as our official accounting book for bills and deposits. MongoDB stays small like a checkout register with just two tables: payment orders and payment transactions. Once the SAP system marks the bill paid, we push a digital pickup pass to the port and driver, cutting days of waiting down to about a minute.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/30 dark:bg-slate-950/60 border border-rose-200/70 dark:border-rose-900/40 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 no-speech">7. Gỡ kẹt 128 khe MongoDB &amp; Keyset Cursor trên 25M dòng</div>
-              <p class="seamless-para leading-relaxed">During a 5,000-user load test, MongoDB reads slowed from 12 milliseconds to nearly five seconds even though CPU looked fine. Checking stats showed 30 backend pods holding 3,000 connections open at once, all stuck waiting behind MongoDB's limit of 128 read and 128 write slots.</p>
-              <p class="seamless-para leading-relaxed">Lowering each pod's connection pool from 100 connections down to 15 dropped total connections to 450, cleared the line, and brought reads back under 10 milliseconds. Across 25 million old logs, switching slow row skipping to Keyset Cursor paging on date and ID also brought lookups down from five seconds to under 10 milliseconds.</p>
+              <p class="seamless-para leading-relaxed">During a 5,000-user load test, MongoDB reads slowed from 12 milliseconds to nearly five seconds even though CPU looked fine. Checking engine stats showed 30 backend pods holding 3,000 connections open at once. All of them were stuck waiting behind MongoDB's limit of 128 read and 128 write slots.</p>
+              <p class="seamless-para leading-relaxed">Lowering each pod's pool from 100 connections down to 15 dropped total connections to 450. That cleared the line and brought reads back under 10 milliseconds. Across 25 million old logs, switching slow row skipping to Keyset Cursor paging on date and ID brought lookups down from five seconds to under 10 milliseconds.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-100/70 dark:bg-slate-900/80 border border-slate-300/70 dark:border-slate-700 space-y-2.5">
               <div class="epay-vi-cue text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 no-speech">8. Tách làn DB, Circuit Breaker &amp; ArgoCD GitOps</div>
-              <p class="seamless-para leading-relaxed">When heavy finance exports and live port payments run together, each pod splits its database connections so Excel exports hit backup read servers. We never call external bank APIs inside open DB locks. We wrap partner banks with Circuit Breakers, store keys in Vault, and ship updates through ArgoCD during work hours without interrupting anyone."</p>
+              <p class="seamless-para leading-relaxed">When heavy finance exports and live port payments run together, each pod splits its database connections so Excel exports hit backup read servers. We never call bank APIs inside open database locks. We wrap bank calls with Circuit Breakers, store keys in Vault, and ship updates through ArgoCD during work hours without interrupting users."</p>
             </div>
           </div>
 
@@ -6360,39 +6360,39 @@
                                         <div id="appstudio-seamless-script" class="space-y-4 text-slate-800 dark:text-slate-100 text-sm sm:text-base leading-relaxed font-medium">
             <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/40 dark:bg-slate-950/60 border border-sky-200/70 dark:border-sky-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300 no-speech">1. Từ v1 copy-paste lên nền tảng v2 Varmeta Fuel (10+ App Mobile)</div>
-              <p class="seamless-para leading-relaxed">"At Var-Meta, our small Go team built and ran more than ten mobile apps, like AI Tarot, AR Drawing, English speaking tutors, DrawCat, PrankSound, and Wallpaper apps. Under our old v1 setup, every new app meant copying login code, coin wallets, push alerts, and a brand new CMS Postgres database. That took weeks each time, and busy app traffic easily overloaded the admin database.</p>
-              <p class="seamless-para leading-relaxed">We still keep older v1 APIs like AR Drawing running on Dev for old app versions, while putting everything new onto Varmeta Fuel v2. Now launching a new app usually takes about a day: we just add config entries for our Identity and Gateway services, plus an AI settings file.</p>
+              <p class="seamless-para leading-relaxed">"At Var-Meta, our small Go team built and ran more than ten mobile apps, like AI Tarot, AR Drawing, English speaking tutors, DrawCat, PrankSound, and Wallpaper apps. Under our old v1 setup, every new app meant copying login code, coin wallets, push alerts, and a new CMS Postgres database. That took weeks each time, and busy app traffic easily overloaded the admin database.</p>
+              <p class="seamless-para leading-relaxed">We still keep older v1 APIs like AR Drawing running on Dev for old app versions, while putting everything new onto Varmeta Fuel v2. Now launching a new app usually takes about a day: we add config entries for Identity and Gateway services plus an AI settings file.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 no-speech">2. Cửa vào không đổi URL, Khóa riêng theo điện thoại &amp; Kiểm tra offline</div>
-              <p class="seamless-para leading-relaxed">Traffic comes into AWS k3s through Nginx on Dev or Traefik on Prod with country tagging. It returns 404 on internal admin paths, sends mobile apps to gw-fuel, and keeps staff admin tools on fuel behind Keycloak SSO. One strict rule here is never changing the mobile URL path at the proxy. Each phone signs that exact URL with a security key locked inside that phone, so even if someone steals a token, it won't work on another phone.</p>
-              <p class="seamless-para leading-relaxed">Login rules stay simple too: Content Gateways use an API Key, while Chat, Coins, and Cloud Save need a user login token plus that phone signature. Identity checks Google Play Integrity and Apple app safety on Prod, makes support codes, and hands out short passes that Go services check right in RAM using public security keys stored on Cloudflare R2.</p>
+              <p class="seamless-para leading-relaxed">Traffic enters AWS k3s through Nginx on Dev or Traefik on Prod with country tagging. It returns 404 on internal admin paths, sends mobile apps to gw-fuel, and keeps staff admin tools on fuel behind Keycloak SSO. One strict rule here is never changing the mobile URL path at the proxy. Each phone signs that exact URL with a security key locked inside the phone, so stolen tokens won't work on another phone.</p>
+              <p class="seamless-para leading-relaxed">API access rules stay simple too: Content Gateways check an API Key, while Chat, Coins, and Cloud Save need a user login token plus that phone signature. Our Identity service checks Google Play Integrity and Apple app safety on Prod, makes support codes, and hands out short passes. Go services check those passes right in RAM using public security keys stored on Cloudflare R2.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/40 dark:bg-slate-950/60 border border-emerald-200/70 dark:border-emerald-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 no-speech">3. Tách soạn bài khỏi hàng triệu lượt đọc từ RAM</div>
-              <p class="seamless-para leading-relaxed">With content like drawing templates, tarot cards, wallpapers, and English lessons, we kept editing and reading completely separate so heavy traffic never slows editors down. Editors and bulk AI tools save items in CMS v2 through six review steps, then export JSON files and images onto Cloudflare R2.</p>
+              <p class="seamless-para leading-relaxed">With content like drawing templates, tarot cards, wallpapers, and English lessons, we kept editing separate from app reads so heavy traffic never slows editors down. Editors and bulk AI tools save items in CMS v2 through six review steps, then export JSON files and images onto Cloudflare R2.</p>
               <p class="seamless-para leading-relaxed">To serve apps, eleven small Go Content Gateways, six live in Prod and eleven on Dev, load those JSON files into RAM at startup and refresh when versions update. Millions of reads serve straight from memory instead of hitting Postgres.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-violet-50/40 dark:bg-slate-950/60 border border-violet-200/70 dark:border-violet-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300 no-speech">4. Chat AI, Đặt cọc xu 2 bước &amp; Proxy Apple/Google riêng từng app</div>
-              <p class="seamless-para leading-relaxed">When users chat with AI or spend coins, fairness and store safety come first. Go Chat API checks a short Redis cooldown and duplicate-tap lock so shaky Wi-Fi never charges repeat taps twice. It screens prompts for Apple safety and reads per-app settings files to stream words live or return plain JSON replies.</p>
-              <p class="seamless-para leading-relaxed">When a chat feature costs coins, the Chat API calls our Credit wallet service in two clear steps: holding coins before calling AI, finishing the charge only after saving the reply in Postgres, and refunding right away on error. Credit also runs AR Sketch jobs, handles AppsFlyer hooks, and checks Apple and Google receipts through separate per-app proxies so limits on one app never block others.</p>
+              <p class="seamless-para leading-relaxed">When users chat with AI or spend coins, fairness and store safety come first. Go Chat API checks a short Redis cooldown and double-tap lock so shaky Wi-Fi never charges repeat taps twice. It screens prompts for Apple safety and reads per-app settings files to stream words live or return plain JSON.</p>
+              <p class="seamless-para leading-relaxed">When a feature costs coins, our Chat API calls the Credit wallet service in two clear steps. First, Credit holds coins before calling AI, finishes the charge after saving the reply in Postgres, and refunds right away on error. Credit also runs AR Sketch jobs and handles AppsFlyer hooks. It checks Apple and Google receipts through separate per-app proxies so limits on one app never block others.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-cyan-50/40 dark:bg-slate-950/60 border border-cyan-200/70 dark:border-cyan-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300 no-speech">5. Thông báo theo múi giờ &amp; Cloud Save khóa phiên bản qua R2</div>
-              <p class="seamless-para leading-relaxed">We also built shared services for push alerts and cloud saves. Our Go Notification service sends pushes matched to local time zones, Redis night quiet hours, and daily limits. User Data saves drawings, favorites, and scores with version numbers so playing offline on a tablet and phone stops old data from wiping newer progress. Photos and audio upload straight to Cloudflare R2 folders using short-lived upload links instead of passing through Go RAM.</p>
+              <p class="seamless-para leading-relaxed">We also built shared services for push alerts and cloud saves. Our Go Notification service sends pushes matched to local time zones, Redis night quiet hours, and daily limits. User Data saves drawings, favorites, and scores with version numbers so playing offline on a tablet and phone won't wipe newer progress. Photos and audio upload straight to Cloudflare R2 folders using short upload links instead of passing through Go RAM.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-teal-50/40 dark:bg-slate-950/60 border border-teal-200/70 dark:border-teal-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 no-speech">6. Gộp/Xóa tài khoản đa dịch vụ &amp; Dev vs Prod</div>
-              <p class="seamless-para leading-relaxed">You can see how those services work together when someone buys a new phone. When a guest signs in with Apple or Google on a second phone, our Identity service checks our Credit wallet service first so paid coins stay safe. Then it tells our Credit, Chat, and User Data services to combine everything under one account, or remove DB rows and R2 files together when deleting an account. Dev leaves checks open for simulators, while Prod locks down country checks, live Apple and Google safety checks, public R2 security keys, and gradual rollouts.</p>
+              <p class="seamless-para leading-relaxed">You can see how those services work together when someone buys a new phone. When a guest signs in with Apple or Google there, Identity checks our Credit wallet service first so paid coins stay safe. Then it tells our Credit, Chat, and User Data services to merge everything under one account, or remove DB rows and R2 files when deleting an account. Dev leaves checks open for simulators, while Prod locks down country checks, Apple/Google checks, public R2 keys, and gradual rollouts.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/40 dark:bg-slate-950/60 border border-amber-200/70 dark:border-amber-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 no-speech">7. Khóa dòng Postgres theo App ID &amp; 5 vai trò Cloudflare R2</div>
-              <p class="seamless-para leading-relaxed">Each service owns its own Postgres and Redis instances. Inside Postgres, we separate accounts that change tables from locked runtime accounts so Row-Level Security keeps every row separated by App ID. Inside Kubernetes, pods check short passes behind network firewalls. Cloudflare R2 handles five daily jobs: content packs, user uploads, public keys, remote configs, and 2:30 AM backups.</p>
+              <p class="seamless-para leading-relaxed">Each service owns separate Postgres and Redis instances. Inside Postgres, we separate admin accounts that update schemas from locked runtime accounts so Row-Level Security keeps every row separated by App ID. Inside Kubernetes, pods check short passes behind network firewalls. Cloudflare R2 handles five daily jobs: content packs, user uploads, public keys, remote configs, and 2:30 AM backups.</p>
             </div>
             <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/30 dark:bg-slate-950/60 border border-rose-200/70 dark:border-rose-900/40 space-y-2.5">
               <div class="appstudio-vi-cue text-[11px] font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 no-speech">8. ClickHouse BI, HashiCorp Vault Versioned &amp; GitLab sang ArgoCD</div>
-              <p class="seamless-para leading-relaxed">App events also flow into ClickHouse for clear retention and margin reports across every app. When we update an AI key, we create a new version in HashiCorp Vault instead of overwriting the live one, so ExternalSecret and Stakater Reloader reload pods within a minute. GitLab builds Docker images into Harbor while keeping Dev and Prod ArgoCD targets separate."</p>
+              <p class="seamless-para leading-relaxed">App events also flow into ClickHouse for retention and margin reports across every app. Updating an AI key always creates a new version in HashiCorp Vault instead of overwriting live keys. That lets ExternalSecret and Stakater Reloader reload pods cleanly within a minute. GitLab builds Docker images into Harbor while keeping Dev and Prod ArgoCD targets separate."</p>
             </div>
           </div>
 
