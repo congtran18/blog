@@ -306,23 +306,80 @@ tr:last-child td { border-bottom: none; }
 }
 #audio-status-toast.hidden { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
 
+/* CHAPTERS BUTTON + DRAWER (tablet and phone) */
+.toc-btn { display: none; }
+.toc-btn {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 60;
+  align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.1rem;
+  font: 500 0.875rem var(--sans); color: var(--paper); background: var(--ink);
+  border: none; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+.toc-btn svg { width: 16px; height: 16px; }
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
-  .sidebar { display: none; }
-  .main-content { padding: 2.25rem 1.5rem 4rem; }
+  .toc-btn { display: inline-flex; }
+  body.toc-open .toc-btn { display: none; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 70;
+    width: min(88vw, 22rem); height: 100vh; height: 100dvh;
+    padding: 1.5rem 1rem 3rem 1.25rem;
+    background: var(--paper); border-right: 1px solid var(--rule-strong);
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  body.toc-open .sidebar { transform: none; visibility: visible; }
+  body.toc-open::after { content: ""; position: fixed; inset: 0; z-index: 65; background: rgba(8, 14, 22, 0.5); }
+  .toc-link { padding: 0.65rem 0.5rem; font-size: 0.9375rem; }
+  .main-content { padding: 2.25rem 1.5rem 5rem; }
 }
 @media (max-width: 720px) {
-  .top-navbar { flex-wrap: wrap; padding: 0.5rem 1rem; }
+  .top-navbar { position: static; flex-direction: column; align-items: stretch; gap: 0.1rem; padding: 0.7rem 1rem 0.35rem; }
   .nav-badge { display: none; }
-  .nav-actions { justify-content: flex-start; }
-  .main-content { padding: 1.75rem 1.1rem 3.5rem; }
+  .nav-actions {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 0.35rem;
+    margin: 0 -1rem; padding: 0.15rem 1rem 0.35rem; scrollbar-width: none;
+  }
+  .nav-actions::-webkit-scrollbar { display: none; }
+  .nav-btn { height: 2.5rem; padding: 0 0.85rem; flex: none; }
+  .main-content { padding: 1.5rem 1.1rem 5.5rem; }
+  .hero-badge + .hero-badge::before { display: none; }
+  .hero-badge-row { gap: 0.2rem 1rem; }
+  .hero-subtitle { font-size: 1.125rem; }
   .glance { grid-template-columns: 1fr; }
+  .glance-row { grid-template-columns: 4.75rem 1fr; }
+  .hero-cta .btn { width: 100%; }
   .problem-solution-grid { grid-template-columns: 1fr; }
   .section-header { grid-template-columns: 1fr; gap: 0.35rem; }
+  section { margin-bottom: 3.5rem; }
+  .mental-anchor-box { font-size: 1.2rem; }
   .flow-step { grid-template-columns: 1fr; gap: 0.2rem; }
-  .qa-answer { padding-left: 0.25rem; }
-  .qa-q-row { grid-template-columns: 2.5rem 1fr; }
-  .pitch-actions .btn { flex: 1 1 auto; }
+  .spoken-content-block { padding: 1rem 1.1rem 1.15rem; }
+  .copy-btn { min-height: 2.25rem; }
+  .qa-header { padding: 0.95rem 0; }
+  .qa-q-row { grid-template-columns: 2.6rem 1fr; }
+  .qa-answer { padding: 0.25rem 0 1.5rem 0; }
+  .qa-answer .say p { font-size: 1.0625rem; }
+  .disclosure > summary { padding: 0.9rem 1rem; }
+  .notes-grid { padding: 0.25rem 1rem 1.25rem; }
+  .pitch-head { margin-bottom: 1.75rem; }
+  .pitch-actions { width: 100%; }
+  .pitch-actions .btn { flex: 1 1 auto; min-height: 2.75rem; }
+  .arch-seamless-para { font-size: 1.125rem !important; line-height: 1.75 !important; }
+  .diagram-body { justify-content: flex-start; padding: 1rem; }
+  .diagram-body pre.mermaid { width: auto; min-width: 540px; }
+  .diagram-body svg { max-width: none !important; }
+  .diagram-header::after { content: none; }
+  /* tables become stacked rows */
+  table, tbody { display: block; min-width: 0; }
+  thead { display: none; }
+  tr { display: block; padding: 0.95rem 0; border-bottom: 1px solid var(--rule); }
+  tr:last-child { border-bottom: none; }
+  td { display: block; width: auto !important; padding: 0.15rem 0; border: none; }
+  td:first-child { margin-bottom: 0.2rem; font: 600 1rem/1.4 var(--sans); }
+  td[data-en]:not(:first-child)::before { content: attr(data-en); display: block; margin-top: 0.4rem; font: 600 0.75rem var(--sans); color: var(--ink-3); }
+  body[data-lang="vi"] td[data-vi]:not(:first-child)::before { content: attr(data-vi); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -350,10 +407,11 @@ tr:last-child td { border-bottom: none; }
       <a href="index.html" class="nav-btn"><span class="lang-en">Portal</span><span class="lang-vi">Trang chủ</span></a>
     </div>
   </header>
+  <button type="button" class="toc-btn" id="toc-toggle" aria-controls="toc-drawer" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="lang-en">Chapters</span><span class="lang-vi">Mục lục</span></button>
 
   <div class="app-container">
     <!-- Sidebar Navigation -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="toc-drawer">
       <div class="sidebar-section-title">
         <span class="lang-en">Navigation Chapters</span>
         <span class="lang-vi">Mục Lục Chương</span>
@@ -913,23 +971,23 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Shipping agents (freight forwarders)</span><span class="lang-vi">Đại lý vận tải (forwarder)</span></td>
-                <td><span class="lang-en">Pick the bills and pay many of them at once. They clear lots of containers every day.</span><span class="lang-vi">Chọn hóa đơn và trả nhiều hóa đơn cùng lúc. Họ làm thủ tục cho rất nhiều container mỗi ngày.</span></td>
+                <td data-en="What they do in the system" data-vi="Họ làm gì trong hệ thống"><span class="lang-en">Pick the bills and pay many of them at once. They clear lots of containers every day.</span><span class="lang-vi">Chọn hóa đơn và trả nhiều hóa đơn cùng lúc. Họ làm thủ tục cho rất nhiều container mỗi ngày.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Cargo owners (shippers)</span><span class="lang-vi">Chủ hàng (shipper)</span></td>
-                <td><span class="lang-en">Need their goods to reach the factory on time, so they want the container out fast.</span><span class="lang-vi">Cần hàng tới nhà máy đúng hẹn, nên muốn container ra nhanh.</span></td>
+                <td data-en="What they do in the system" data-vi="Họ làm gì trong hệ thống"><span class="lang-en">Need their goods to reach the factory on time, so they want the container out fast.</span><span class="lang-vi">Cần hàng tới nhà máy đúng hẹn, nên muốn container ra nhanh.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Finance team</span><span class="lang-vi">Bên tài chính</span></td>
-                <td><span class="lang-en">Checks the money, matches bank statements, and runs reports.</span><span class="lang-vi">Kiểm tra tiền, đối chiếu sao kê ngân hàng và chạy báo cáo.</span></td>
+                <td data-en="What they do in the system" data-vi="Họ làm gì trong hệ thống"><span class="lang-en">Checks the money, matches bank statements, and runs reports.</span><span class="lang-vi">Kiểm tra tiền, đối chiếu sao kê ngân hàng và chạy báo cáo.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Truck drivers</span><span class="lang-vi">Tài xế</span></td>
-                <td><span class="lang-en">Get the pickup code and show it at the gate.</span><span class="lang-vi">Nhận mã lấy hàng và đưa ở cổng.</span></td>
+                <td data-en="What they do in the system" data-vi="Họ làm gì trong hệ thống"><span class="lang-en">Get the pickup code and show it at the gate.</span><span class="lang-vi">Nhận mã lấy hàng và đưa ở cổng.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Port staff</span><span class="lang-vi">Nhân viên cảng</span></td>
-                <td><span class="lang-en">Let the container out when the pass is valid.</span><span class="lang-vi">Cho container ra khi vé hợp lệ.</span></td>
+                <td data-en="What they do in the system" data-vi="Họ làm gì trong hệ thống"><span class="lang-en">Let the container out when the pass is valid.</span><span class="lang-vi">Cho container ra khi vé hợp lệ.</span></td>
               </tr>
             </tbody>
           </table>
@@ -1008,28 +1066,28 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Getting the container out</span><span class="lang-vi">Lấy container ra</span></td>
-                <td><span class="lang-en">One to two days of paper and stamps.</span><span class="lang-vi">Một đến hai ngày giấy tờ và đóng dấu.</span></td>
-                <td><span class="lang-en">About a minute, with a code on the phone.</span><span class="lang-vi">Khoảng một phút, với mã trên điện thoại.</span></td>
+                <td data-en="Before" data-vi="Trước đây"><span class="lang-en">One to two days of paper and stamps.</span><span class="lang-vi">Một đến hai ngày giấy tờ và đóng dấu.</span></td>
+                <td data-en="Now" data-vi="Bây giờ"><span class="lang-en">About a minute, with a code on the phone.</span><span class="lang-vi">Khoảng một phút, với mã trên điện thoại.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Payment fees</span><span class="lang-vi">Phí thanh toán</span></td>
-                <td><span class="lang-en">A percent of every payment.</span><span class="lang-vi">Một phần trăm của mỗi khoản trả.</span></td>
-                <td><span class="lang-en">A small fee for each payment.</span><span class="lang-vi">Một khoản phí nhỏ cho mỗi khoản trả.</span></td>
+                <td data-en="Before" data-vi="Trước đây"><span class="lang-en">A percent of every payment.</span><span class="lang-vi">Một phần trăm của mỗi khoản trả.</span></td>
+                <td data-en="Now" data-vi="Bây giờ"><span class="lang-en">A small fee for each payment.</span><span class="lang-vi">Một khoản phí nhỏ cho mỗi khoản trả.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">When the money arrives</span><span class="lang-vi">Khi nào tiền về</span></td>
-                <td><span class="lang-en">Held for days by the provider.</span><span class="lang-vi">Bị nhà cung cấp giữ vài ngày.</span></td>
-                <td><span class="lang-en">Usually the same day.</span><span class="lang-vi">Thường là trong ngày.</span></td>
+                <td data-en="Before" data-vi="Trước đây"><span class="lang-en">Held for days by the provider.</span><span class="lang-vi">Bị nhà cung cấp giữ vài ngày.</span></td>
+                <td data-en="Now" data-vi="Bây giờ"><span class="lang-en">Usually the same day.</span><span class="lang-vi">Thường là trong ngày.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Clearing the debt in SAP</span><span class="lang-vi">Gạch nợ trong SAP</span></td>
-                <td><span class="lang-en">Accountants typed it by hand.</span><span class="lang-vi">Kế toán gõ tay.</span></td>
-                <td><span class="lang-en">Mostly automatic.</span><span class="lang-vi">Phần lớn là tự động.</span></td>
+                <td data-en="Before" data-vi="Trước đây"><span class="lang-en">Accountants typed it by hand.</span><span class="lang-vi">Kế toán gõ tay.</span></td>
+                <td data-en="Now" data-vi="Bây giờ"><span class="lang-en">Mostly automatic.</span><span class="lang-vi">Phần lớn là tự động.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Reading the tax paper</span><span class="lang-vi">Đọc giấy thuế</span></td>
-                <td><span class="lang-en">A person read each one, slowly.</span><span class="lang-vi">Một người đọc từng tờ, rất chậm.</span></td>
-                <td><span class="lang-en">The AI reads it, and people only check the odd ones.</span><span class="lang-vi">AI đọc, và con người chỉ kiểm những tờ lạ.</span></td>
+                <td data-en="Before" data-vi="Trước đây"><span class="lang-en">A person read each one, slowly.</span><span class="lang-vi">Một người đọc từng tờ, rất chậm.</span></td>
+                <td data-en="Now" data-vi="Bây giờ"><span class="lang-en">The AI reads it, and people only check the odd ones.</span><span class="lang-vi">AI đọc, và con người chỉ kiểm những tờ lạ.</span></td>
               </tr>
             </tbody>
           </table>
@@ -1102,33 +1160,33 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">The fee</span><span class="lang-vi">Phí</span></td>
-                <td><span class="lang-en">A percent of the amount, so big bills pay a lot.</span><span class="lang-vi">Một phần trăm của số tiền, nên hóa đơn lớn trả nhiều.</span></td>
-                <td><span class="lang-en">Usually a small fee, even for a big bill.</span><span class="lang-vi">Thường là phí nhỏ, kể cả với hóa đơn lớn.</span></td>
+                <td data-en="Card gateway" data-vi="Cổng thẻ"><span class="lang-en">A percent of the amount, so big bills pay a lot.</span><span class="lang-vi">Một phần trăm của số tiền, nên hóa đơn lớn trả nhiều.</span></td>
+                <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">Usually a small fee, even for a big bill.</span><span class="lang-vi">Thường là phí nhỏ, kể cả với hóa đơn lớn.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">When the money arrives</span><span class="lang-vi">Khi nào tiền về</span></td>
-                <td><span class="lang-en">Can be held for days.</span><span class="lang-vi">Có thể bị giữ vài ngày.</span></td>
-                <td><span class="lang-en">Usually the same day.</span><span class="lang-vi">Thường là trong ngày.</span></td>
+                <td data-en="Card gateway" data-vi="Cổng thẻ"><span class="lang-en">Can be held for days.</span><span class="lang-vi">Có thể bị giữ vài ngày.</span></td>
+                <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">Usually the same day.</span><span class="lang-vi">Thường là trong ngày.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">A reserve held back</span><span class="lang-vi">Khoản tiền bị giữ lại</span></td>
-                <td><span class="lang-en">Some providers keep part of your money as a safety reserve for a while.</span><span class="lang-vi">Một số nhà cung cấp giữ một phần tiền của bạn làm quỹ dự phòng một thời gian.</span></td>
-                <td><span class="lang-en">No reserve. The money goes into the company bank account.</span><span class="lang-vi">Không giữ lại. Tiền vào thẳng tài khoản ngân hàng của công ty.</span></td>
+                <td data-en="Card gateway" data-vi="Cổng thẻ"><span class="lang-en">Some providers keep part of your money as a safety reserve for a while.</span><span class="lang-vi">Một số nhà cung cấp giữ một phần tiền của bạn làm quỹ dự phòng một thời gian.</span></td>
+                <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">No reserve. The money goes into the company bank account.</span><span class="lang-vi">Không giữ lại. Tiền vào thẳng tài khoản ngân hàng của công ty.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Currency cost</span><span class="lang-vi">Chi phí đổi tiền</span></td>
-                <td><span class="lang-en">There can be a cost when the money is converted into another currency.</span><span class="lang-vi">Có thể có chi phí khi tiền bị đổi sang tiền khác.</span></td>
-                <td><span class="lang-en">We are paid in the local currency, so there is no conversion step.</span><span class="lang-vi">Mình nhận bằng tiền nội địa, nên không có bước đổi tiền.</span></td>
+                <td data-en="Card gateway" data-vi="Cổng thẻ"><span class="lang-en">There can be a cost when the money is converted into another currency.</span><span class="lang-vi">Có thể có chi phí khi tiền bị đổi sang tiền khác.</span></td>
+                <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">We are paid in the local currency, so there is no conversion step.</span><span class="lang-vi">Mình nhận bằng tiền nội địa, nên không có bước đổi tiền.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Risk at the port</span><span class="lang-vi">Rủi ro ở cảng</span></td>
-                <td><span class="lang-en">A delay of a day or two means daily storage fees for the customer.</span><span class="lang-vi">Chậm một hai ngày nghĩa là khách phải chịu phí lưu bãi mỗi ngày.</span></td>
-                <td><span class="lang-en">Fast clearing means the container can leave quickly.</span><span class="lang-vi">Xác nhận nhanh nghĩa là container ra được nhanh.</span></td>
+                <td data-en="Card gateway" data-vi="Cổng thẻ"><span class="lang-en">A delay of a day or two means daily storage fees for the customer.</span><span class="lang-vi">Chậm một hai ngày nghĩa là khách phải chịu phí lưu bãi mỗi ngày.</span></td>
+                <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">Fast clearing means the container can leave quickly.</span><span class="lang-vi">Xác nhận nhanh nghĩa là container ra được nhanh.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Fit for big bills</span><span class="lang-vi">Hợp với hóa đơn lớn</span></td>
-                <td><span class="lang-en">Not really.</span><span class="lang-vi">Không thật sự.</span></td>
-                <td><span class="lang-en">Yes. That is the normal case here.</span><span class="lang-vi">Có. Đây là trường hợp thường gặp ở đây.</span></td>
+                <td data-en="Card gateway" data-vi="Cổng thẻ"><span class="lang-en">Not really.</span><span class="lang-vi">Không thật sự.</span></td>
+                <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">Yes. That is the normal case here.</span><span class="lang-vi">Có. Đây là trường hợp thường gặp ở đây.</span></td>
               </tr>
             </tbody>
           </table>
@@ -1241,13 +1299,13 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Payment orders (the bill)</span><span class="lang-vi">Đơn thanh toán (hóa đơn)</span></td>
-                <td><span class="lang-en">The list of bills the customer chose to pay, with the amounts we got from SAP.</span><span class="lang-vi">Danh sách hóa đơn khách đã chọn trả, kèm số tiền mình lấy từ SAP.</span></td>
-                <td><span class="lang-en">Can change while the customer is shopping. Locked (read-only) once payment starts.</span><span class="lang-vi">Có thể đổi khi khách đang chọn. Khóa lại (chỉ đọc) khi bắt đầu trả.</span></td>
+                <td data-en="What it is" data-vi="Nó là gì"><span class="lang-en">The list of bills the customer chose to pay, with the amounts we got from SAP.</span><span class="lang-vi">Danh sách hóa đơn khách đã chọn trả, kèm số tiền mình lấy từ SAP.</span></td>
+                <td data-en="Notes" data-vi="Ghi chú"><span class="lang-en">Can change while the customer is shopping. Locked (read-only) once payment starts.</span><span class="lang-vi">Có thể đổi khi khách đang chọn. Khóa lại (chỉ đọc) khi bắt đầu trả.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Payment tries (the receipt)</span><span class="lang-vi">Các lần thử trả (biên lai)</span></td>
-                <td><span class="lang-en">Every attempt to pay, one record each. We only add new records and never change old ones.</span><span class="lang-vi">Mỗi lần thử trả, một bản ghi. Mình chỉ thêm bản ghi mới và không bao giờ sửa bản cũ.</span></td>
-                <td><span class="lang-en">One order can have many tries. Only one can succeed.</span><span class="lang-vi">Một đơn có thể có nhiều lần thử. Chỉ một lần thành công.</span></td>
+                <td data-en="What it is" data-vi="Nó là gì"><span class="lang-en">Every attempt to pay, one record each. We only add new records and never change old ones.</span><span class="lang-vi">Mỗi lần thử trả, một bản ghi. Mình chỉ thêm bản ghi mới và không bao giờ sửa bản cũ.</span></td>
+                <td data-en="Notes" data-vi="Ghi chú"><span class="lang-en">One order can have many tries. Only one can succeed.</span><span class="lang-vi">Một đơn có thể có nhiều lần thử. Chỉ một lần thành công.</span></td>
               </tr>
             </tbody>
           </table>
@@ -1296,23 +1354,23 @@ erDiagram
             <tbody>
               <tr>
                 <td><span class="lang-en">What it is</span><span class="lang-vi">Nó là gì</span></td>
-                <td><span class="lang-en">The bank and the wallet at once. It keeps user profiles, stored balances, linked cards and its own ledger.</span><span class="lang-vi">Vừa là ngân hàng vừa là ví. Nó giữ hồ sơ người dùng, số dư, thẻ liên kết và sổ cái riêng.</span></td>
-                <td><span class="lang-en">A checkout helper. It does not hold anyone's money. The money goes straight into the company bank account.</span><span class="lang-vi">Một công cụ hỗ trợ thanh toán. Nó không giữ tiền của ai. Tiền đi thẳng vào tài khoản ngân hàng của công ty.</span></td>
+                <td data-en="A consumer wallet app" data-vi="Một app ví tiêu dùng"><span class="lang-en">The bank and the wallet at once. It keeps user profiles, stored balances, linked cards and its own ledger.</span><span class="lang-vi">Vừa là ngân hàng vừa là ví. Nó giữ hồ sơ người dùng, số dư, thẻ liên kết và sổ cái riêng.</span></td>
+                <td data-en="Our platform" data-vi="Nền tảng của mình"><span class="lang-en">A checkout helper. It does not hold anyone's money. The money goes straight into the company bank account.</span><span class="lang-vi">Một công cụ hỗ trợ thanh toán. Nó không giữ tiền của ai. Tiền đi thẳng vào tài khoản ngân hàng của công ty.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Who owns the master data</span><span class="lang-vi">Ai giữ dữ liệu gốc</span></td>
-                <td><span class="lang-en">The payment database itself, so it needs many tables.</span><span class="lang-vi">Chính database thanh toán, nên cần nhiều bảng.</span></td>
-                <td><span class="lang-en">SAP owns it. We never copy it.</span><span class="lang-vi">SAP giữ. Mình không sao chép.</span></td>
+                <td data-en="A consumer wallet app" data-vi="Một app ví tiêu dùng"><span class="lang-en">The payment database itself, so it needs many tables.</span><span class="lang-vi">Chính database thanh toán, nên cần nhiều bảng.</span></td>
+                <td data-en="Our platform" data-vi="Nền tảng của mình"><span class="lang-en">SAP owns it. We never copy it.</span><span class="lang-vi">SAP giữ. Mình không sao chép.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Speed</span><span class="lang-vi">Tốc độ</span></td>
-                <td><span class="lang-en">Lots of joins across many tables slows things down at peak time.</span><span class="lang-vi">Nhiều phép nối giữa nhiều bảng làm chậm giờ cao điểm.</span></td>
-                <td><span class="lang-en">Simple lookups on flat documents. Fast, and no joins.</span><span class="lang-vi">Tra cứu đơn giản trên các tài liệu phẳng. Nhanh, và không có phép nối.</span></td>
+                <td data-en="A consumer wallet app" data-vi="Một app ví tiêu dùng"><span class="lang-en">Lots of joins across many tables slows things down at peak time.</span><span class="lang-vi">Nhiều phép nối giữa nhiều bảng làm chậm giờ cao điểm.</span></td>
+                <td data-en="Our platform" data-vi="Nền tảng của mình"><span class="lang-en">Simple lookups on flat documents. Fast, and no joins.</span><span class="lang-vi">Tra cứu đơn giản trên các tài liệu phẳng. Nhanh, và không có phép nối.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Drifting out of sync</span><span class="lang-vi">Bị lệch nhau</span></td>
-                <td><span class="lang-en">A constant risk between the wallet ledger and the banks. Finance teams check by hand.</span><span class="lang-vi">Luôn có rủi ro lệch giữa sổ cái của ví và ngân hàng. Bên tài chính phải kiểm tra tay.</span></td>
-                <td><span class="lang-en">Very little risk. We only hold payments in flight, and SAP stays the truth.</span><span class="lang-vi">Rủi ro rất thấp. Mình chỉ giữ các khoản đang xử lý, và SAP vẫn là sự thật.</span></td>
+                <td data-en="A consumer wallet app" data-vi="Một app ví tiêu dùng"><span class="lang-en">A constant risk between the wallet ledger and the banks. Finance teams check by hand.</span><span class="lang-vi">Luôn có rủi ro lệch giữa sổ cái của ví và ngân hàng. Bên tài chính phải kiểm tra tay.</span></td>
+                <td data-en="Our platform" data-vi="Nền tảng của mình"><span class="lang-en">Very little risk. We only hold payments in flight, and SAP stays the truth.</span><span class="lang-vi">Rủi ro rất thấp. Mình chỉ giữ các khoản đang xử lý, và SAP vẫn là sự thật.</span></td>
               </tr>
             </tbody>
           </table>
@@ -1410,33 +1468,33 @@ erDiagram
             <tbody>
               <tr>
                 <td><span class="lang-en">Vietnam</span><span class="lang-vi">Việt Nam</span></td>
-                <td><span class="lang-en">VietQR</span><span class="lang-vi">VietQR</span></td>
-                <td><span class="lang-en">The currency has no decimals, so amounts are whole numbers. Withholding tax paper is common.</span><span class="lang-vi">Tiền tệ không có số lẻ, nên số tiền là số nguyên. Giấy thuế khấu trừ rất thường gặp.</span></td>
-                <td><span class="lang-en">Cat Lai, Hai Phong</span><span class="lang-vi">Cát Lái, Hải Phòng</span></td>
+                <td data-en="Bank or QR system" data-vi="Ngân hàng hoặc hệ QR"><span class="lang-en">VietQR</span><span class="lang-vi">VietQR</span></td>
+                <td data-en="Money and tax rules" data-vi="Luật tiền và thuế"><span class="lang-en">The currency has no decimals, so amounts are whole numbers. Withholding tax paper is common.</span><span class="lang-vi">Tiền tệ không có số lẻ, nên số tiền là số nguyên. Giấy thuế khấu trừ rất thường gặp.</span></td>
+                <td data-en="Port" data-vi="Cảng"><span class="lang-en">Cat Lai, Hai Phong</span><span class="lang-vi">Cát Lái, Hải Phòng</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Thailand</span><span class="lang-vi">Thái Lan</span></td>
-                <td><span class="lang-en">PromptPay</span><span class="lang-vi">PromptPay</span></td>
-                <td><span class="lang-en">Two decimals. Its own withholding tax rate.</span><span class="lang-vi">Hai số lẻ. Mức thuế khấu trừ riêng.</span></td>
-                <td><span class="lang-en">Laem Chabang</span><span class="lang-vi">Laem Chabang</span></td>
+                <td data-en="Bank or QR system" data-vi="Ngân hàng hoặc hệ QR"><span class="lang-en">PromptPay</span><span class="lang-vi">PromptPay</span></td>
+                <td data-en="Money and tax rules" data-vi="Luật tiền và thuế"><span class="lang-en">Two decimals. Its own withholding tax rate.</span><span class="lang-vi">Hai số lẻ. Mức thuế khấu trừ riêng.</span></td>
+                <td data-en="Port" data-vi="Cảng"><span class="lang-en">Laem Chabang</span><span class="lang-vi">Laem Chabang</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">China</span><span class="lang-vi">Trung Quốc</span></td>
-                <td><span class="lang-en">Bank of China online banking</span><span class="lang-vi">Ngân hàng Bank of China</span></td>
-                <td><span class="lang-en">Its own bank interface and rules.</span><span class="lang-vi">Giao diện và luật ngân hàng riêng.</span></td>
-                <td><span class="lang-en">Local terminals</span><span class="lang-vi">Các bến cảng trong nước</span></td>
+                <td data-en="Bank or QR system" data-vi="Ngân hàng hoặc hệ QR"><span class="lang-en">Bank of China online banking</span><span class="lang-vi">Ngân hàng Bank of China</span></td>
+                <td data-en="Money and tax rules" data-vi="Luật tiền và thuế"><span class="lang-en">Its own bank interface and rules.</span><span class="lang-vi">Giao diện và luật ngân hàng riêng.</span></td>
+                <td data-en="Port" data-vi="Cảng"><span class="lang-en">Local terminals</span><span class="lang-vi">Các bến cảng trong nước</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Singapore</span><span class="lang-vi">Singapore</span></td>
-                <td><span class="lang-en">A corporate transfer system</span><span class="lang-vi">Hệ chuyển khoản doanh nghiệp</span></td>
-                <td><span class="lang-en">Has its own goods and services tax rules.</span><span class="lang-vi">Có luật thuế hàng hóa và dịch vụ riêng.</span></td>
-                <td><span class="lang-en">Local terminals</span><span class="lang-vi">Các bến cảng trong nước</span></td>
+                <td data-en="Bank or QR system" data-vi="Ngân hàng hoặc hệ QR"><span class="lang-en">A corporate transfer system</span><span class="lang-vi">Hệ chuyển khoản doanh nghiệp</span></td>
+                <td data-en="Money and tax rules" data-vi="Luật tiền và thuế"><span class="lang-en">Has its own goods and services tax rules.</span><span class="lang-vi">Có luật thuế hàng hóa và dịch vụ riêng.</span></td>
+                <td data-en="Port" data-vi="Cảng"><span class="lang-en">Local terminals</span><span class="lang-vi">Các bến cảng trong nước</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Malaysia</span><span class="lang-vi">Malaysia</span></td>
-                <td><span class="lang-en">Local bank transfer</span><span class="lang-vi">Chuyển khoản ngân hàng trong nước</span></td>
-                <td><span class="lang-en">Its own rules again.</span><span class="lang-vi">Lại có luật riêng.</span></td>
-                <td><span class="lang-en">Port Klang</span><span class="lang-vi">Port Klang</span></td>
+                <td data-en="Bank or QR system" data-vi="Ngân hàng hoặc hệ QR"><span class="lang-en">Local bank transfer</span><span class="lang-vi">Chuyển khoản ngân hàng trong nước</span></td>
+                <td data-en="Money and tax rules" data-vi="Luật tiền và thuế"><span class="lang-en">Its own rules again.</span><span class="lang-vi">Lại có luật riêng.</span></td>
+                <td data-en="Port" data-vi="Cảng"><span class="lang-en">Port Klang</span><span class="lang-vi">Port Klang</span></td>
               </tr>
             </tbody>
           </table>
@@ -1740,23 +1798,23 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">The bank message never arrives.</span><span class="lang-vi">Tin của ngân hàng không đến.</span></td>
-                <td><span class="lang-en">After a short wait we ask the bank directly. Every night we match the bank statement with our records.</span><span class="lang-vi">Sau một lúc chờ ngắn mình hỏi thẳng ngân hàng. Mỗi đêm mình đối chiếu sao kê với sổ của mình.</span></td>
-                <td><span class="lang-en">A lost message does not become a lost payment.</span><span class="lang-vi">Mất tin không thành mất khoản trả.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">After a short wait we ask the bank directly. Every night we match the bank statement with our records.</span><span class="lang-vi">Sau một lúc chờ ngắn mình hỏi thẳng ngân hàng. Mỗi đêm mình đối chiếu sao kê với sổ của mình.</span></td>
+                <td data-en="Result" data-vi="Kết quả"><span class="lang-en">A lost message does not become a lost payment.</span><span class="lang-vi">Mất tin không thành mất khoản trả.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Port fees go up at midnight.</span><span class="lang-vi">Phí cảng tăng lúc nửa đêm.</span></td>
-                <td><span class="lang-en">When the customer starts to pay, we keep the amount the same for a short time.</span><span class="lang-vi">Khi khách bắt đầu trả, mình giữ nguyên số tiền trong một lúc.</span></td>
-                <td><span class="lang-en">Someone who pays just before midnight does not end up short.</span><span class="lang-vi">Ai trả sát nửa đêm cũng không bị thiếu tiền.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">When the customer starts to pay, we keep the amount the same for a short time.</span><span class="lang-vi">Khi khách bắt đầu trả, mình giữ nguyên số tiền trong một lúc.</span></td>
+                <td data-en="Result" data-vi="Kết quả"><span class="lang-en">Someone who pays just before midnight does not end up short.</span><span class="lang-vi">Ai trả sát nửa đêm cũng không bị thiếu tiền.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">One bank starts to fail.</span><span class="lang-vi">Một ngân hàng bắt đầu lỗi.</span></td>
-                <td><span class="lang-en">We stop calling it for a while, then try one request to see if it is back.</span><span class="lang-vi">Mình ngừng gọi nó một lúc, rồi thử một yêu cầu xem nó đã hoạt động lại chưa.</span></td>
-                <td><span class="lang-en">The problem stays in one place. Other banks and countries keep working.</span><span class="lang-vi">Vấn đề chỉ ở một chỗ. Các ngân hàng và nước khác vẫn chạy.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">We stop calling it for a while, then try one request to see if it is back.</span><span class="lang-vi">Mình ngừng gọi nó một lúc, rồi thử một yêu cầu xem nó đã hoạt động lại chưa.</span></td>
+                <td data-en="Result" data-vi="Kết quả"><span class="lang-en">The problem stays in one place. Other banks and countries keep working.</span><span class="lang-vi">Vấn đề chỉ ở một chỗ. Các ngân hàng và nước khác vẫn chạy.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">SAP is slow or restarting.</span><span class="lang-vi">SAP chậm hoặc đang khởi động lại.</span></td>
-                <td><span class="lang-en">We limit how many calls we make, and we catch up slowly when it comes back.</span><span class="lang-vi">Mình giới hạn số lần gọi, và theo kịp từ từ khi nó trở lại.</span></td>
-                <td><span class="lang-en">We never flood SAP while it is recovering.</span><span class="lang-vi">Mình không bao giờ dồn dập vào SAP khi nó đang hồi phục.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">We limit how many calls we make, and we catch up slowly when it comes back.</span><span class="lang-vi">Mình giới hạn số lần gọi, và theo kịp từ từ khi nó trở lại.</span></td>
+                <td data-en="Result" data-vi="Kết quả"><span class="lang-en">We never flood SAP while it is recovering.</span><span class="lang-vi">Mình không bao giờ dồn dập vào SAP khi nó đang hồi phục.</span></td>
               </tr>
             </tbody>
           </table>
@@ -1777,33 +1835,33 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">The goal</span><span class="lang-vi">Mục tiêu</span></td>
-                <td><span class="lang-en">Let the container out quickly.</span><span class="lang-vi">Cho container ra nhanh.</span></td>
-                <td><span class="lang-en">Close the books and make the audit clean.</span><span class="lang-vi">Chốt sổ và làm kiểm toán sạch.</span></td>
+                <td data-en="Rescue check (during payment)" data-vi="Kiểm tra cứu (trong lúc thanh toán)"><span class="lang-en">Let the container out quickly.</span><span class="lang-vi">Cho container ra nhanh.</span></td>
+                <td data-en="Nightly check (end of day)" data-vi="Kiểm tra ban đêm (cuối ngày)"><span class="lang-en">Close the books and make the audit clean.</span><span class="lang-vi">Chốt sổ và làm kiểm toán sạch.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">When</span><span class="lang-vi">Khi nào</span></td>
-                <td><span class="lang-en">A short wait after payment starts, then a few checks with longer gaps.</span><span class="lang-vi">Chờ ngắn sau khi bắt đầu trả, rồi vài lần kiểm tra với khoảng cách dài dần.</span></td>
-                <td><span class="lang-en">Once a day, at night.</span><span class="lang-vi">Mỗi ngày một lần, vào ban đêm.</span></td>
+                <td data-en="Rescue check (during payment)" data-vi="Kiểm tra cứu (trong lúc thanh toán)"><span class="lang-en">A short wait after payment starts, then a few checks with longer gaps.</span><span class="lang-vi">Chờ ngắn sau khi bắt đầu trả, rồi vài lần kiểm tra với khoảng cách dài dần.</span></td>
+                <td data-en="Nightly check (end of day)" data-vi="Kiểm tra ban đêm (cuối ngày)"><span class="lang-en">Once a day, at night.</span><span class="lang-vi">Mỗi ngày một lần, vào ban đêm.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">How long it runs</span><span class="lang-vi">Chạy bao lâu</span></td>
-                <td><span class="lang-en">Short. It stops when the payment window ends, and then the bills are unlocked.</span><span class="lang-vi">Ngắn. Nó dừng khi hết thời gian thanh toán, và các hóa đơn được mở khóa.</span></td>
-                <td><span class="lang-en">One pass over the whole day.</span><span class="lang-vi">Một lượt cho cả ngày.</span></td>
+                <td data-en="Rescue check (during payment)" data-vi="Kiểm tra cứu (trong lúc thanh toán)"><span class="lang-en">Short. It stops when the payment window ends, and then the bills are unlocked.</span><span class="lang-vi">Ngắn. Nó dừng khi hết thời gian thanh toán, và các hóa đơn được mở khóa.</span></td>
+                <td data-en="Nightly check (end of day)" data-vi="Kiểm tra ban đêm (cuối ngày)"><span class="lang-en">One pass over the whole day.</span><span class="lang-vi">Một lượt cho cả ngày.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">How we ask the bank</span><span class="lang-vi">Hỏi ngân hàng thế nào</span></td>
-                <td><span class="lang-en">A direct question about one payment.</span><span class="lang-vi">Hỏi thẳng về một khoản.</span></td>
-                <td><span class="lang-en">The bank's statement file, with every payment of the day.</span><span class="lang-vi">File sao kê của ngân hàng, gồm mọi khoản của ngày.</span></td>
+                <td data-en="Rescue check (during payment)" data-vi="Kiểm tra cứu (trong lúc thanh toán)"><span class="lang-en">A direct question about one payment.</span><span class="lang-vi">Hỏi thẳng về một khoản.</span></td>
+                <td data-en="Nightly check (end of day)" data-vi="Kiểm tra ban đêm (cuối ngày)"><span class="lang-en">The bank's statement file, with every payment of the day.</span><span class="lang-vi">File sao kê của ngân hàng, gồm mọi khoản của ngày.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">What protects it</span><span class="lang-vi">Cái gì bảo vệ nó</span></td>
-                <td><span class="lang-en">The same short lock, so a late message can't clash with it.</span><span class="lang-vi">Cùng khóa ngắn đó, nên tin đến muộn không đụng nhau với nó.</span></td>
-                <td><span class="lang-en">A unique key in our database, so matching the same line twice does no harm.</span><span class="lang-vi">Một khóa duy nhất trong database, nên đối chiếu cùng một dòng hai lần cũng không sao.</span></td>
+                <td data-en="Rescue check (during payment)" data-vi="Kiểm tra cứu (trong lúc thanh toán)"><span class="lang-en">The same short lock, so a late message can't clash with it.</span><span class="lang-vi">Cùng khóa ngắn đó, nên tin đến muộn không đụng nhau với nó.</span></td>
+                <td data-en="Nightly check (end of day)" data-vi="Kiểm tra ban đêm (cuối ngày)"><span class="lang-en">A unique key in our database, so matching the same line twice does no harm.</span><span class="lang-vi">Một khóa duy nhất trong database, nên đối chiếu cùng một dòng hai lần cũng không sao.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">What it does next</span><span class="lang-vi">Làm gì tiếp</span></td>
-                <td><span class="lang-en">Starts the steps after payment, and the pickup pass goes out.</span><span class="lang-vi">Chạy các bước sau thanh toán, và vé lấy hàng được gửi đi.</span></td>
-                <td><span class="lang-en">Prepares correcting entries for SAP and alerts the team about anything left over.</span><span class="lang-vi">Chuẩn bị bút toán điều chỉnh cho SAP và báo đội về những gì còn sót.</span></td>
+                <td data-en="Rescue check (during payment)" data-vi="Kiểm tra cứu (trong lúc thanh toán)"><span class="lang-en">Starts the steps after payment, and the pickup pass goes out.</span><span class="lang-vi">Chạy các bước sau thanh toán, và vé lấy hàng được gửi đi.</span></td>
+                <td data-en="Nightly check (end of day)" data-vi="Kiểm tra ban đêm (cuối ngày)"><span class="lang-en">Prepares correcting entries for SAP and alerts the team about anything left over.</span><span class="lang-vi">Chuẩn bị bút toán điều chỉnh cho SAP và báo đội về những gì còn sót.</span></td>
               </tr>
             </tbody>
           </table>
@@ -2050,23 +2108,23 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">A server stops halfway</span><span class="lang-vi">Server dừng giữa chừng</span></td>
-                <td><span class="lang-en">Some payments get stuck and need a manual fix.</span><span class="lang-vi">Một số khoản bị kẹt và cần sửa tay.</span></td>
-                <td><span class="lang-en">The work continues from the same step.</span><span class="lang-vi">Công việc chạy tiếp từ đúng bước đó.</span></td>
+                <td data-en="Queues and status flags" data-vi="Hàng đợi và cờ trạng thái"><span class="lang-en">Some payments get stuck and need a manual fix.</span><span class="lang-vi">Một số khoản bị kẹt và cần sửa tay.</span></td>
+                <td data-en="Temporal" data-vi="Temporal"><span class="lang-en">The work continues from the same step.</span><span class="lang-vi">Công việc chạy tiếp từ đúng bước đó.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">SAP is offline</span><span class="lang-vi">SAP đang tắt</span></td>
-                <td><span class="lang-en">Retries pile up and hit SAP when it comes back.</span><span class="lang-vi">Các lần thử lại dồn lại và đập vào SAP khi nó bật lên.</span></td>
-                <td><span class="lang-en">It waits, then continues.</span><span class="lang-vi">Nó chờ rồi chạy tiếp.</span></td>
+                <td data-en="Queues and status flags" data-vi="Hàng đợi và cờ trạng thái"><span class="lang-en">Retries pile up and hit SAP when it comes back.</span><span class="lang-vi">Các lần thử lại dồn lại và đập vào SAP khi nó bật lên.</span></td>
+                <td data-en="Temporal" data-vi="Temporal"><span class="lang-en">It waits, then continues.</span><span class="lang-vi">Nó chờ rồi chạy tiếp.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Undo after a failure</span><span class="lang-vi">Hoàn tác sau khi lỗi</span></td>
-                <td><span class="lang-en">Written by hand for each case.</span><span class="lang-vi">Viết tay cho từng trường hợp.</span></td>
-                <td><span class="lang-en">Written as steps, in one place.</span><span class="lang-vi">Viết thành các bước, ở một chỗ.</span></td>
+                <td data-en="Queues and status flags" data-vi="Hàng đợi và cờ trạng thái"><span class="lang-en">Written by hand for each case.</span><span class="lang-vi">Viết tay cho từng trường hợp.</span></td>
+                <td data-en="Temporal" data-vi="Temporal"><span class="lang-en">Written as steps, in one place.</span><span class="lang-vi">Viết thành các bước, ở một chỗ.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Seeing the whole story</span><span class="lang-vi">Thấy toàn bộ câu chuyện</span></td>
-                <td><span class="lang-en">Spread over many status flags in the database.</span><span class="lang-vi">Rải rác trong nhiều cờ trạng thái ở database.</span></td>
-                <td><span class="lang-en">One workflow, one history.</span><span class="lang-vi">Một quy trình, một lịch sử.</span></td>
+                <td data-en="Queues and status flags" data-vi="Hàng đợi và cờ trạng thái"><span class="lang-en">Spread over many status flags in the database.</span><span class="lang-vi">Rải rác trong nhiều cờ trạng thái ở database.</span></td>
+                <td data-en="Temporal" data-vi="Temporal"><span class="lang-en">One workflow, one history.</span><span class="lang-vi">Một quy trình, một lịch sử.</span></td>
               </tr>
             </tbody>
           </table>
@@ -2306,23 +2364,23 @@ flowchart LR
             <tbody>
               <tr>
                 <td><span class="lang-en">Reading the picture</span><span class="lang-vi">Đọc ảnh</span></td>
-                <td><span class="lang-en">The AI</span><span class="lang-vi">AI</span></td>
-                <td><span class="lang-en">Reading messy text is what it is good at.</span><span class="lang-vi">Đọc chữ lộn xộn là điều nó giỏi.</span></td>
+                <td data-en="Who does it" data-vi="Ai làm"><span class="lang-en">The AI</span><span class="lang-vi">AI</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Reading messy text is what it is good at.</span><span class="lang-vi">Đọc chữ lộn xộn là điều nó giỏi.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Matching the wording</span><span class="lang-vi">Ghép cách gọi</span></td>
-                <td><span class="lang-en">Vector search</span><span class="lang-vi">Vector search</span></td>
-                <td><span class="lang-en">Meaning matters more than exact spelling.</span><span class="lang-vi">Nghĩa quan trọng hơn chính tả chính xác.</span></td>
+                <td data-en="Who does it" data-vi="Ai làm"><span class="lang-en">Vector search</span><span class="lang-vi">Vector search</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Meaning matters more than exact spelling.</span><span class="lang-vi">Nghĩa quan trọng hơn chính tả chính xác.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Checking the numbers</span><span class="lang-vi">Kiểm tra các số</span></td>
-                <td><span class="lang-en">Plain code</span><span class="lang-vi">Code thường</span></td>
-                <td><span class="lang-en">Math must be exact. No guessing.</span><span class="lang-vi">Phép tính phải chính xác. Không đoán.</span></td>
+                <td data-en="Who does it" data-vi="Ai làm"><span class="lang-en">Plain code</span><span class="lang-vi">Code thường</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Math must be exact. No guessing.</span><span class="lang-vi">Phép tính phải chính xác. Không đoán.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">The final call on odd cases</span><span class="lang-vi">Quyết định cuối với ca lạ</span></td>
-                <td><span class="lang-en">A person</span><span class="lang-vi">Con người</span></td>
-                <td><span class="lang-en">Money is at stake, so a human is the last line.</span><span class="lang-vi">Có tiền ở đây, nên con người là lớp cuối.</span></td>
+                <td data-en="Who does it" data-vi="Ai làm"><span class="lang-en">A person</span><span class="lang-vi">Con người</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Money is at stake, so a human is the last line.</span><span class="lang-vi">Có tiền ở đây, nên con người là lớp cuối.</span></td>
               </tr>
             </tbody>
           </table>
@@ -2473,13 +2531,13 @@ flowchart LR
             <tbody>
               <tr>
                 <td><span class="lang-en">Can a page script read it?</span><span class="lang-vi">Script trên trang đọc được không?</span></td>
-                <td><span class="lang-en">Yes. A bad script or a bad library can steal the token.</span><span class="lang-vi">Được. Script xấu hoặc thư viện xấu có thể lấy cắp token.</span></td>
-                <td><span class="lang-en">No. HttpOnly cookies are hidden from scripts.</span><span class="lang-vi">Không. Cookie HttpOnly bị giấu khỏi script.</span></td>
+                <td data-en="Browser storage (localStorage)" data-vi="Bộ nhớ trình duyệt (localStorage)"><span class="lang-en">Yes. A bad script or a bad library can steal the token.</span><span class="lang-vi">Được. Script xấu hoặc thư viện xấu có thể lấy cắp token.</span></td>
+                <td data-en="Secure cookie" data-vi="Cookie an toàn"><span class="lang-en">No. HttpOnly cookies are hidden from scripts.</span><span class="lang-vi">Không. Cookie HttpOnly bị giấu khỏi script.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Do other sites cause trouble?</span><span class="lang-vi">Trang khác có gây rắc rối không?</span></td>
-                <td><span class="lang-en">Not by sending it automatically.</span><span class="lang-vi">Không tự động gửi.</span></td>
-                <td><span class="lang-en">We need SameSite and the extra header to stop forged requests.</span><span class="lang-vi">Cần SameSite và header thêm để chặn yêu cầu giả mạo.</span></td>
+                <td data-en="Browser storage (localStorage)" data-vi="Bộ nhớ trình duyệt (localStorage)"><span class="lang-en">Not by sending it automatically.</span><span class="lang-vi">Không tự động gửi.</span></td>
+                <td data-en="Secure cookie" data-vi="Cookie an toàn"><span class="lang-en">We need SameSite and the extra header to stop forged requests.</span><span class="lang-vi">Cần SameSite và header thêm để chặn yêu cầu giả mạo.</span></td>
               </tr>
             </tbody>
           </table>
@@ -2716,58 +2774,58 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Separate lanes</span><span class="lang-vi">Làn riêng</span></td>
-                <td><span class="lang-en">Checkout, finance reports and admin tools each get their own share of the connections.</span><span class="lang-vi">Thanh toán, báo cáo tài chính và công cụ quản trị mỗi bên có phần kết nối riêng.</span></td>
-                <td><span class="lang-en">A big report must never slow down a customer who is paying.</span><span class="lang-vi">Một báo cáo lớn không bao giờ được làm chậm khách đang trả tiền.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">Checkout, finance reports and admin tools each get their own share of the connections.</span><span class="lang-vi">Thanh toán, báo cáo tài chính và công cụ quản trị mỗi bên có phần kết nối riêng.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">A big report must never slow down a customer who is paying.</span><span class="lang-vi">Một báo cáo lớn không bao giờ được làm chậm khách đang trả tiền.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">A failing bank</span><span class="lang-vi">Một ngân hàng lỗi</span></td>
-                <td><span class="lang-en">We stop calling it for a while, then test with one request.</span><span class="lang-vi">Mình ngừng gọi nó một lúc, rồi thử bằng một yêu cầu.</span></td>
-                <td><span class="lang-en">The problem stays in one place.</span><span class="lang-vi">Vấn đề chỉ ở một chỗ.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">We stop calling it for a while, then test with one request.</span><span class="lang-vi">Mình ngừng gọi nó một lúc, rồi thử bằng một yêu cầu.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">The problem stays in one place.</span><span class="lang-vi">Vấn đề chỉ ở một chỗ.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">One strict rule</span><span class="lang-vi">Một quy tắc chặt</span></td>
-                <td><span class="lang-en">We never call a bank while holding a database lock.</span><span class="lang-vi">Mình không bao giờ gọi ngân hàng khi đang giữ khóa database.</span></td>
-                <td><span class="lang-en">A slow bank must not freeze the database.</span><span class="lang-vi">Một ngân hàng chậm không được làm đơ database.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">We never call a bank while holding a database lock.</span><span class="lang-vi">Mình không bao giờ gọi ngân hàng khi đang giữ khóa database.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">A slow bank must not freeze the database.</span><span class="lang-vi">Một ngân hàng chậm không được làm đơ database.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Stateless services that scale</span><span class="lang-vi">Service không giữ trạng thái và co giãn được</span></td>
-                <td><span class="lang-en">The front door and the message catcher keep no state, so we can add more copies quickly when traffic jumps.</span><span class="lang-vi">Cửa trước và bộ đón tin không giữ trạng thái, nên mình thêm bản sao nhanh khi lưu lượng tăng vọt.</span></td>
-                <td><span class="lang-en">Busy times such as month end should not need a person to react.</span><span class="lang-vi">Những lúc bận như cuối tháng không nên cần người phải xử lý.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">The front door and the message catcher keep no state, so we can add more copies quickly when traffic jumps.</span><span class="lang-vi">Cửa trước và bộ đón tin không giữ trạng thái, nên mình thêm bản sao nhanh khi lưu lượng tăng vọt.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Busy times such as month end should not need a person to react.</span><span class="lang-vi">Những lúc bận như cuối tháng không nên cần người phải xử lý.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Several zones in the cloud</span><span class="lang-vi">Nhiều vùng trong cloud</span></td>
-                <td><span class="lang-en">We run on Google Cloud across more than one zone.</span><span class="lang-vi">Mình chạy trên Google Cloud qua hơn một vùng.</span></td>
-                <td><span class="lang-en">If one data center has a power problem, the others carry the traffic.</span><span class="lang-vi">Nếu một trung tâm dữ liệu mất điện, các trung tâm còn lại gánh lưu lượng.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">We run on Google Cloud across more than one zone.</span><span class="lang-vi">Mình chạy trên Google Cloud qua hơn một vùng.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">If one data center has a power problem, the others carry the traffic.</span><span class="lang-vi">Nếu một trung tâm dữ liệu mất điện, các trung tâm còn lại gánh lưu lượng.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Safe releases</span><span class="lang-vi">Phát hành an toàn</span></td>
-                <td><span class="lang-en">The setup is kept in Git and ArgoCD applies it. A new version goes to a small group first, we watch the error rate, and ArgoCD rolls back by itself if errors go up.</span><span class="lang-vi">Cấu hình được giữ trong Git và ArgoCD áp dụng nó. Phiên bản mới đi tới một nhóm nhỏ trước, mình theo dõi tỉ lệ lỗi, và ArgoCD tự quay lại nếu lỗi tăng.</span></td>
-                <td><span class="lang-en">A bad release should only hurt a few people, and only for a short time.</span><span class="lang-vi">Một bản phát hành xấu chỉ nên ảnh hưởng ít người, và trong thời gian ngắn.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">The setup is kept in Git and ArgoCD applies it. A new version goes to a small group first, we watch the error rate, and ArgoCD rolls back by itself if errors go up.</span><span class="lang-vi">Cấu hình được giữ trong Git và ArgoCD áp dụng nó. Phiên bản mới đi tới một nhóm nhỏ trước, mình theo dõi tỉ lệ lỗi, và ArgoCD tự quay lại nếu lỗi tăng.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">A bad release should only hurt a few people, and only for a short time.</span><span class="lang-vi">Một bản phát hành xấu chỉ nên ảnh hưởng ít người, và trong thời gian ngắn.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Changing the database</span><span class="lang-vi">Đổi database</span></td>
-                <td><span class="lang-en">Expand, then contract. First add the new fields and indexes. Then deploy the new code that writes to both old and new. In a later release, remove the old fields.</span><span class="lang-vi">Mở rộng rồi thu hẹp. Đầu tiên thêm trường và index mới. Rồi phát hành code mới ghi vào cả cũ và mới. Ở bản phát hành sau, bỏ trường cũ.</span></td>
-                <td><span class="lang-en">No downtime while the structure changes.</span><span class="lang-vi">Không bị gián đoạn khi đổi cấu trúc.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">Expand, then contract. First add the new fields and indexes. Then deploy the new code that writes to both old and new. In a later release, remove the old fields.</span><span class="lang-vi">Mở rộng rồi thu hẹp. Đầu tiên thêm trường và index mới. Rồi phát hành code mới ghi vào cả cũ và mới. Ở bản phát hành sau, bỏ trường cũ.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">No downtime while the structure changes.</span><span class="lang-vi">Không bị gián đoạn khi đổi cấu trúc.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Audit trail</span><span class="lang-vi">Nhật ký kiểm toán</span></td>
-                <td><span class="lang-en">Every step of a payment is written as a record that carries a fingerprint of the one before it. If anyone edits an old record, the chain breaks and we can see it. The records go to write-once storage and are kept for years.</span><span class="lang-vi">Mỗi bước của một khoản thanh toán được ghi thành một bản ghi mang dấu vân tay của bản ghi trước nó. Nếu ai sửa bản cũ, chuỗi bị đứt và mình thấy được. Các bản ghi được đưa vào kho ghi một lần và giữ nhiều năm.</span></td>
-                <td><span class="lang-en">Auditors can follow what happened, and nobody can quietly rewrite history.</span><span class="lang-vi">Kiểm toán có thể lần theo chuyện đã xảy ra, và không ai âm thầm viết lại lịch sử được.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">Every step of a payment is written as a record that carries a fingerprint of the one before it. If anyone edits an old record, the chain breaks and we can see it. The records go to write-once storage and are kept for years.</span><span class="lang-vi">Mỗi bước của một khoản thanh toán được ghi thành một bản ghi mang dấu vân tay của bản ghi trước nó. Nếu ai sửa bản cũ, chuỗi bị đứt và mình thấy được. Các bản ghi được đưa vào kho ghi một lần và giữ nhiều năm.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Auditors can follow what happened, and nobody can quietly rewrite history.</span><span class="lang-vi">Kiểm toán có thể lần theo chuyện đã xảy ra, và không ai âm thầm viết lại lịch sử được.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">One tracking ID</span><span class="lang-vi">Một mã theo dõi</span></td>
-                <td><span class="lang-en">Every payment gets one ID that travels through all the services. It is on every log line.</span><span class="lang-vi">Mỗi khoản thanh toán có một mã đi qua tất cả service. Nó nằm trên mọi dòng log.</span></td>
-                <td><span class="lang-en">Like the tag on a suitcase at the airport. When something is slow, we can see which service caused it on one screen.</span><span class="lang-vi">Giống nhãn trên vali ở sân bay. Khi có gì chậm, mình thấy service nào gây ra chỉ trên một màn hình.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">Every payment gets one ID that travels through all the services. It is on every log line.</span><span class="lang-vi">Mỗi khoản thanh toán có một mã đi qua tất cả service. Nó nằm trên mọi dòng log.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Like the tag on a suitcase at the airport. When something is slow, we can see which service caused it on one screen.</span><span class="lang-vi">Giống nhãn trên vali ở sân bay. Khi có gì chậm, mình thấy service nào gây ra chỉ trên một màn hình.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">A side line for bad messages</span><span class="lang-vi">Đường phụ cho tin lỗi</span></td>
-                <td><span class="lang-en">A message that keeps failing is moved to a holding queue, and we alert the engineers.</span><span class="lang-vi">Một tin cứ lỗi mãi được chuyển vào hàng chờ riêng, và mình báo cho kỹ sư.</span></td>
-                <td><span class="lang-en">The main line stays free for normal payments.</span><span class="lang-vi">Đường chính vẫn thông cho các khoản trả bình thường.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">A message that keeps failing is moved to a holding queue, and we alert the engineers.</span><span class="lang-vi">Một tin cứ lỗi mãi được chuyển vào hàng chờ riêng, và mình báo cho kỹ sư.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">The main line stays free for normal payments.</span><span class="lang-vi">Đường chính vẫn thông cho các khoản trả bình thường.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Money in whole cents</span><span class="lang-vi">Tiền tính bằng xu nguyên</span></td>
-                <td><span class="lang-en">We keep money as whole numbers of the smallest unit and use one fixed rounding rule (round half to even), the same one the accounting side uses.</span><span class="lang-vi">Mình giữ tiền dưới dạng số nguyên của đơn vị nhỏ nhất và dùng một quy tắc làm tròn cố định (làm tròn nửa về số chẵn), giống bên kế toán.</span></td>
-                <td><span class="lang-en">Normal decimal numbers can drift by a cent. Across many bills, that becomes an audit problem.</span><span class="lang-vi">Số thập phân thông thường có thể lệch một xu. Qua nhiều hóa đơn, điều đó thành vấn đề kiểm toán.</span></td>
+                <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">We keep money as whole numbers of the smallest unit and use one fixed rounding rule (round half to even), the same one the accounting side uses.</span><span class="lang-vi">Mình giữ tiền dưới dạng số nguyên của đơn vị nhỏ nhất và dùng một quy tắc làm tròn cố định (làm tròn nửa về số chẵn), giống bên kế toán.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Normal decimal numbers can drift by a cent. Across many bills, that becomes an audit problem.</span><span class="lang-vi">Số thập phân thông thường có thể lệch một xu. Qua nhiều hóa đơn, điều đó thành vấn đề kiểm toán.</span></td>
               </tr>
             </tbody>
           </table>
@@ -2783,27 +2841,27 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">1. Front door</span><span class="lang-vi">1. Cửa trước</span></td>
-                <td><span class="lang-en">The login token, how many requests one caller makes, and headers that look dangerous.</span><span class="lang-vi">Token đăng nhập, số yêu cầu của một người gọi, và các header trông nguy hiểm.</span></td>
+                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">The login token, how many requests one caller makes, and headers that look dangerous.</span><span class="lang-vi">Token đăng nhập, số yêu cầu của một người gọi, và các header trông nguy hiểm.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">2. Message catcher</span><span class="lang-vi">2. Bộ đón tin</span></td>
-                <td><span class="lang-en">The bank's signature, checked against its official certificate. This proves the message really came from the bank.</span><span class="lang-vi">Chữ ký của ngân hàng, kiểm với chứng chỉ chính thức. Việc này chứng minh tin thật sự đến từ ngân hàng.</span></td>
+                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">The bank's signature, checked against its official certificate. This proves the message really came from the bank.</span><span class="lang-vi">Chữ ký của ngân hàng, kiểm với chứng chỉ chính thức. Việc này chứng minh tin thật sự đến từ ngân hàng.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">3. Short lock</span><span class="lang-vi">3. Khóa ngắn</span></td>
-                <td><span class="lang-en">Nobody else is paying these bills right now, and this message is not a repeat.</span><span class="lang-vi">Hiện không ai khác đang trả các hóa đơn này, và tin này không phải tin lặp.</span></td>
+                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">Nobody else is paying these bills right now, and this message is not a repeat.</span><span class="lang-vi">Hiện không ai khác đang trả các hóa đơn này, và tin này không phải tin lặp.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">4. AI tax reader</span><span class="lang-vi">4. AI đọc thuế</span></td>
-                <td><span class="lang-en">The math adds up to the cent, and the AI is confident enough about each number.</span><span class="lang-vi">Phép tính khớp tới từng xu, và AI đủ tự tin về từng con số.</span></td>
+                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">The math adds up to the cent, and the AI is confident enough about each number.</span><span class="lang-vi">Phép tính khớp tới từng xu, và AI đủ tự tin về từng con số.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">5. SAP</span><span class="lang-vi">5. SAP</span></td>
-                <td><span class="lang-en">The bill is still open, so it was not already paid some other way.</span><span class="lang-vi">Hóa đơn vẫn còn mở, nên chưa được trả bằng cách khác.</span></td>
+                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">The bill is still open, so it was not already paid some other way.</span><span class="lang-vi">Hóa đơn vẫn còn mở, nên chưa được trả bằng cách khác.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">6. The port</span><span class="lang-vi">6. Cảng</span></td>
-                <td><span class="lang-en">The container number, any customs hold, and the seal number, before the pass is issued.</span><span class="lang-vi">Số container, việc hải quan có giữ hàng không, và số seal, trước khi cấp vé.</span></td>
+                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">The container number, any customs hold, and the seal number, before the pass is issued.</span><span class="lang-vi">Số container, việc hải quan có giữ hàng không, và số seal, trước khi cấp vé.</span></td>
               </tr>
             </tbody>
           </table>
@@ -2820,28 +2878,28 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Paying just before midnight</span><span class="lang-vi">Trả sát nửa đêm</span></td>
-                <td><span class="lang-en">The bank takes a few minutes, and the price could change in between.</span><span class="lang-vi">Ngân hàng mất vài phút, và giá có thể đổi ở giữa.</span></td>
-                <td><span class="lang-en">We keep the amount the same for a short time.</span><span class="lang-vi">Mình giữ nguyên số tiền trong một lúc.</span></td>
+                <td data-en="What happens" data-vi="Chuyện gì xảy ra"><span class="lang-en">The bank takes a few minutes, and the price could change in between.</span><span class="lang-vi">Ngân hàng mất vài phút, và giá có thể đổi ở giữa.</span></td>
+                <td data-en="How we handle it" data-vi="Mình xử lý thế nào"><span class="lang-en">We keep the amount the same for a short time.</span><span class="lang-vi">Mình giữ nguyên số tiền trong một lúc.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">SAP is down for maintenance</span><span class="lang-vi">SAP tắt để bảo trì</span></td>
-                <td><span class="lang-en">Often a few hours, at the weekend.</span><span class="lang-vi">Thường vài tiếng, vào cuối tuần.</span></td>
-                <td><span class="lang-en">The workflow sleeps and tries again with longer pauses.</span><span class="lang-vi">Quy trình ngủ và thử lại với khoảng nghỉ dài dần.</span></td>
+                <td data-en="What happens" data-vi="Chuyện gì xảy ra"><span class="lang-en">Often a few hours, at the weekend.</span><span class="lang-vi">Thường vài tiếng, vào cuối tuần.</span></td>
+                <td data-en="How we handle it" data-vi="Mình xử lý thế nào"><span class="lang-en">The workflow sleeps and tries again with longer pauses.</span><span class="lang-vi">Quy trình ngủ và thử lại với khoảng nghỉ dài dần.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">The port says no</span><span class="lang-vi">Cảng nói không</span></td>
-                <td><span class="lang-en">For example a customs hold. The customer has already paid.</span><span class="lang-vi">Ví dụ hải quan giữ hàng. Khách đã trả tiền rồi.</span></td>
-                <td><span class="lang-en">We undo the steps and refund the customer.</span><span class="lang-vi">Mình hoàn tác các bước và hoàn tiền cho khách.</span></td>
+                <td data-en="What happens" data-vi="Chuyện gì xảy ra"><span class="lang-en">For example a customs hold. The customer has already paid.</span><span class="lang-vi">Ví dụ hải quan giữ hàng. Khách đã trả tiền rồi.</span></td>
+                <td data-en="How we handle it" data-vi="Mình xử lý thế nào"><span class="lang-en">We undo the steps and refund the customer.</span><span class="lang-vi">Mình hoàn tác các bước và hoàn tiền cho khách.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">A blurry tax paper</span><span class="lang-vi">Giấy thuế bị mờ</span></td>
-                <td><span class="lang-en">The AI can't read it with confidence.</span><span class="lang-vi">AI không đọc chắc chắn được.</span></td>
-                <td><span class="lang-en">It goes to a person with the AI's guess highlighted.</span><span class="lang-vi">Nó đến một người, với phần AI đoán được tô sáng.</span></td>
+                <td data-en="What happens" data-vi="Chuyện gì xảy ra"><span class="lang-en">The AI can't read it with confidence.</span><span class="lang-vi">AI không đọc chắc chắn được.</span></td>
+                <td data-en="How we handle it" data-vi="Mình xử lý thế nào"><span class="lang-en">It goes to a person with the AI's guess highlighted.</span><span class="lang-vi">Nó đến một người, với phần AI đoán được tô sáng.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Clicking Pay twice</span><span class="lang-vi">Bấm Pay hai lần</span></td>
-                <td><span class="lang-en">Two tabs, or a bank message that arrives twice.</span><span class="lang-vi">Hai tab, hoặc một tin ngân hàng đến hai lần.</span></td>
-                <td><span class="lang-en">The first one gets the lock. The second is told it is already being paid.</span><span class="lang-vi">Cái đầu lấy được khóa. Cái sau được báo là đang được trả.</span></td>
+                <td data-en="What happens" data-vi="Chuyện gì xảy ra"><span class="lang-en">Two tabs, or a bank message that arrives twice.</span><span class="lang-vi">Hai tab, hoặc một tin ngân hàng đến hai lần.</span></td>
+                <td data-en="How we handle it" data-vi="Mình xử lý thế nào"><span class="lang-en">The first one gets the lock. The second is told it is already being paid.</span><span class="lang-vi">Cái đầu lấy được khóa. Cái sau được báo là đang được trả.</span></td>
               </tr>
             </tbody>
           </table>
@@ -2893,69 +2951,69 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Website (React)<br>The customer counter</span><span class="lang-vi">Website (React)<br>Quầy giao dịch</span></td>
-                <td><span class="lang-en">Where agents look up a shipment, see the unpaid bills, upload tax papers and scan the QR code.</span><span class="lang-vi">Nơi đại lý tra lô hàng, xem hóa đơn chưa trả, tải giấy thuế và quét mã QR.</span></td>
-                <td><span class="lang-en">It is the one place customers see. It also warns them before the midnight price change.</span><span class="lang-vi">Đây là nơi duy nhất khách nhìn thấy. Nó cũng cảnh báo họ trước khi giá đổi lúc nửa đêm.</span></td>
-                <td><span class="lang-en">Customers would have to call or email to pay.</span><span class="lang-vi">Khách phải gọi điện hoặc gửi email để trả.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Where agents look up a shipment, see the unpaid bills, upload tax papers and scan the QR code.</span><span class="lang-vi">Nơi đại lý tra lô hàng, xem hóa đơn chưa trả, tải giấy thuế và quét mã QR.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">It is the one place customers see. It also warns them before the midnight price change.</span><span class="lang-vi">Đây là nơi duy nhất khách nhìn thấy. Nó cũng cảnh báo họ trước khi giá đổi lúc nửa đêm.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">Customers would have to call or email to pay.</span><span class="lang-vi">Khách phải gọi điện hoặc gửi email để trả.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Front door (APISIX)<br>The security guard</span><span class="lang-vi">Cửa trước (APISIX)<br>Bảo vệ</span></td>
-                <td><span class="lang-en">Checks the login, limits requests, strips bad headers, and sends each request to the right service.</span><span class="lang-vi">Kiểm tra đăng nhập, giới hạn yêu cầu, bỏ header xấu và chuyển mỗi yêu cầu đến đúng service.</span></td>
-                <td><span class="lang-en">Our services should spend their time on business work, not on checking IDs.</span><span class="lang-vi">Các service nên dành thời gian cho việc kinh doanh, không phải kiểm tra giấy tờ.</span></td>
-                <td><span class="lang-en">Every attack and every request would hit the inside directly.</span><span class="lang-vi">Mọi cuộc tấn công và mọi yêu cầu sẽ đập thẳng vào bên trong.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Checks the login, limits requests, strips bad headers, and sends each request to the right service.</span><span class="lang-vi">Kiểm tra đăng nhập, giới hạn yêu cầu, bỏ header xấu và chuyển mỗi yêu cầu đến đúng service.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">Our services should spend their time on business work, not on checking IDs.</span><span class="lang-vi">Các service nên dành thời gian cho việc kinh doanh, không phải kiểm tra giấy tờ.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">Every attack and every request would hit the inside directly.</span><span class="lang-vi">Mọi cuộc tấn công và mọi yêu cầu sẽ đập thẳng vào bên trong.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Message catcher (Go)<br>The fast toll booth</span><span class="lang-vi">Bộ đón tin (Go)<br>Trạm thu phí nhanh</span></td>
-                <td><span class="lang-en">Checks the bank's signature, takes the lock, saves the message and answers quickly.</span><span class="lang-vi">Kiểm tra chữ ký của ngân hàng, lấy khóa, lưu tin và trả lời nhanh.</span></td>
-                <td><span class="lang-en">When banks send lots of messages at once, a slow answer makes them send even more.</span><span class="lang-vi">Khi ngân hàng gửi nhiều tin cùng lúc, trả lời chậm làm họ gửi thêm nhiều hơn.</span></td>
-                <td><span class="lang-en">Slow answers, repeated messages, and a jammed queue.</span><span class="lang-vi">Trả lời chậm, tin bị lặp, và hàng đợi nghẽn.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Checks the bank's signature, takes the lock, saves the message and answers quickly.</span><span class="lang-vi">Kiểm tra chữ ký của ngân hàng, lấy khóa, lưu tin và trả lời nhanh.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">When banks send lots of messages at once, a slow answer makes them send even more.</span><span class="lang-vi">Khi ngân hàng gửi nhiều tin cùng lúc, trả lời chậm làm họ gửi thêm nhiều hơn.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">Slow answers, repeated messages, and a jammed queue.</span><span class="lang-vi">Trả lời chậm, tin bị lặp, và hàng đợi nghẽn.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Short lock (Redis)<br>The deadbolt on a door</span><span class="lang-vi">Khóa ngắn (Redis)<br>Chốt cửa</span></td>
-                <td><span class="lang-en">Locks all the bills in an order at once, for a short time.</span><span class="lang-vi">Khóa tất cả hóa đơn trong một đơn cùng lúc, trong thời gian ngắn.</span></td>
-                <td><span class="lang-en">It stops two requests from paying the same bills at the same time. It is fast because it lives in memory.</span><span class="lang-vi">Nó ngăn hai yêu cầu cùng trả các hóa đơn đó cùng lúc. Nó nhanh vì nằm trong bộ nhớ.</span></td>
-                <td><span class="lang-en">Two threads could post to SAP twice for the same container.</span><span class="lang-vi">Hai luồng có thể ghi SAP hai lần cho cùng một container.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Locks all the bills in an order at once, for a short time.</span><span class="lang-vi">Khóa tất cả hóa đơn trong một đơn cùng lúc, trong thời gian ngắn.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">It stops two requests from paying the same bills at the same time. It is fast because it lives in memory.</span><span class="lang-vi">Nó ngăn hai yêu cầu cùng trả các hóa đơn đó cùng lúc. Nó nhanh vì nằm trong bộ nhớ.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">Two threads could post to SAP twice for the same container.</span><span class="lang-vi">Hai luồng có thể ghi SAP hai lần cho cùng một container.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Step runner (Temporal)<br>The conductor with a good memory</span><span class="lang-vi">Bộ chạy bước (Temporal)<br>Nhạc trưởng nhớ giỏi</span></td>
-                <td><span class="lang-en">Runs the steps after payment in order, waits when something is offline, and undoes steps if needed.</span><span class="lang-vi">Chạy các bước sau thanh toán theo thứ tự, chờ khi có gì đó tắt, và hoàn tác nếu cần.</span></td>
-                <td><span class="lang-en">Three outside worlds move at different speeds: banks, SAP and the port.</span><span class="lang-vi">Ba thế giới bên ngoài chạy ở các tốc độ khác nhau: ngân hàng, SAP và cảng.</span></td>
-                <td><span class="lang-en">Stuck payments, retries that flood SAP, and hand-written undo code.</span><span class="lang-vi">Khoản bị kẹt, các lần thử dồn dập vào SAP, và code hoàn tác viết tay.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Runs the steps after payment in order, waits when something is offline, and undoes steps if needed.</span><span class="lang-vi">Chạy các bước sau thanh toán theo thứ tự, chờ khi có gì đó tắt, và hoàn tác nếu cần.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">Three outside worlds move at different speeds: banks, SAP and the port.</span><span class="lang-vi">Ba thế giới bên ngoài chạy ở các tốc độ khác nhau: ngân hàng, SAP và cảng.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">Stuck payments, retries that flood SAP, and hand-written undo code.</span><span class="lang-vi">Khoản bị kẹt, các lần thử dồn dập vào SAP, và code hoàn tác viết tay.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">AI tax reader<br>The clerk who flattens papers</span><span class="lang-vi">AI đọc thuế<br>Nhân viên vuốt phẳng giấy tờ</span></td>
-                <td><span class="lang-en">Cleans the picture, reads it, matches the wording to accounting codes, and checks the math.</span><span class="lang-vi">Làm sạch ảnh, đọc, ghép cách gọi với mã kế toán, và kiểm tra phép tính.</span></td>
-                <td><span class="lang-en">Tax papers are messy and there are lots of them.</span><span class="lang-vi">Giấy thuế lộn xộn và rất nhiều.</span></td>
-                <td><span class="lang-en">People would type every paper by hand, and the container would wait.</span><span class="lang-vi">Con người phải gõ tay từng tờ, và container phải chờ.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Cleans the picture, reads it, matches the wording to accounting codes, and checks the math.</span><span class="lang-vi">Làm sạch ảnh, đọc, ghép cách gọi với mã kế toán, và kiểm tra phép tính.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">Tax papers are messy and there are lots of them.</span><span class="lang-vi">Giấy thuế lộn xộn và rất nhiều.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">People would type every paper by hand, and the container would wait.</span><span class="lang-vi">Con người phải gõ tay từng tờ, và container phải chờ.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Core business API<br>The order desk</span><span class="lang-vi">API nghiệp vụ lõi<br>Bàn nhận đơn</span></td>
-                <td><span class="lang-en">Manages the cart, asks SAP for the balances, and builds the payment request for the bank.</span><span class="lang-vi">Quản lý giỏ hàng, hỏi SAP số dư, và dựng yêu cầu thanh toán cho ngân hàng.</span></td>
-                <td><span class="lang-en">It keeps the checkout logic in one place and checks every input strictly.</span><span class="lang-vi">Nó giữ logic thanh toán ở một chỗ và kiểm tra chặt mọi đầu vào.</span></td>
-                <td><span class="lang-en">Every other service would need to know how checkout works.</span><span class="lang-vi">Mọi service khác sẽ phải biết thanh toán chạy thế nào.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Manages the cart, asks SAP for the balances, and builds the payment request for the bank.</span><span class="lang-vi">Quản lý giỏ hàng, hỏi SAP số dư, và dựng yêu cầu thanh toán cho ngân hàng.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">It keeps the checkout logic in one place and checks every input strictly.</span><span class="lang-vi">Nó giữ logic thanh toán ở một chỗ và kiểm tra chặt mọi đầu vào.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">Every other service would need to know how checkout works.</span><span class="lang-vi">Mọi service khác sẽ phải biết thanh toán chạy thế nào.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Database (MongoDB)<br>The handheld card machine</span><span class="lang-vi">Database (MongoDB)<br>Máy quẹt thẻ cầm tay</span></td>
-                <td><span class="lang-en">Keeps the orders and the payment tries.</span><span class="lang-vi">Giữ các đơn và các lần thử trả.</span></td>
-                <td><span class="lang-en">We only keep what is in flight. SAP owns the rest.</span><span class="lang-vi">Mình chỉ giữ cái đang xử lý. SAP giữ phần còn lại.</span></td>
-                <td><span class="lang-en">We would have to copy SAP and keep it in sync.</span><span class="lang-vi">Mình sẽ phải sao chép SAP và giữ cho khớp.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Keeps the orders and the payment tries.</span><span class="lang-vi">Giữ các đơn và các lần thử trả.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">We only keep what is in flight. SAP owns the rest.</span><span class="lang-vi">Mình chỉ giữ cái đang xử lý. SAP giữ phần còn lại.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">We would have to copy SAP and keep it in sync.</span><span class="lang-vi">Mình sẽ phải sao chép SAP và giữ cho khớp.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">SAP connector<br>The bridge to the chief accountant</span><span class="lang-vi">Cầu nối SAP<br>Cầu tới kế toán trưởng</span></td>
-                <td><span class="lang-en">Turns our payment into an official SAP entry and brings back the document number.</span><span class="lang-vi">Biến khoản trả của mình thành bút toán SAP chính thức và mang về số chứng từ.</span></td>
-                <td><span class="lang-en">It protects SAP with a breaker and a limit on connections.</span><span class="lang-vi">Nó bảo vệ SAP bằng cầu dao và giới hạn kết nối.</span></td>
-                <td><span class="lang-en">SAP could be overloaded, or entries could be posted twice.</span><span class="lang-vi">SAP có thể bị quá tải, hoặc bút toán bị ghi hai lần.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Turns our payment into an official SAP entry and brings back the document number.</span><span class="lang-vi">Biến khoản trả của mình thành bút toán SAP chính thức và mang về số chứng từ.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">It protects SAP with a breaker and a limit on connections.</span><span class="lang-vi">Nó bảo vệ SAP bằng cầu dao và giới hạn kết nối.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">SAP could be overloaded, or entries could be posted twice.</span><span class="lang-vi">SAP có thể bị quá tải, hoặc bút toán bị ghi hai lần.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Port adapter<br>The gate and crane bridge</span><span class="lang-vi">Bộ nối cảng<br>Cầu tới cổng và cẩu</span></td>
-                <td><span class="lang-en">Sends the cleared container details to the port system and gets the pickup pass back.</span><span class="lang-vi">Gửi thông tin container đã xác nhận cho hệ thống cảng và nhận vé lấy hàng về.</span></td>
-                <td><span class="lang-en">A direct link means the driver doesn't need to visit an office for a paper stamp.</span><span class="lang-vi">Kết nối trực tiếp nghĩa là tài xế không cần tới văn phòng xin dấu giấy.</span></td>
-                <td><span class="lang-en">Drivers would queue for paper, and storage fees would add up.</span><span class="lang-vi">Tài xế phải xếp hàng lấy giấy, và phí lưu bãi sẽ cộng dồn.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Sends the cleared container details to the port system and gets the pickup pass back.</span><span class="lang-vi">Gửi thông tin container đã xác nhận cho hệ thống cảng và nhận vé lấy hàng về.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">A direct link means the driver doesn't need to visit an office for a paper stamp.</span><span class="lang-vi">Kết nối trực tiếp nghĩa là tài xế không cần tới văn phòng xin dấu giấy.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">Drivers would queue for paper, and storage fees would add up.</span><span class="lang-vi">Tài xế phải xếp hàng lấy giấy, và phí lưu bãi sẽ cộng dồn.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Notification service<br>The courier</span><span class="lang-vi">Dịch vụ thông báo<br>Người đưa thư</span></td>
-                <td><span class="lang-en">Sends the pickup code to the driver by Zalo or SMS, and the receipt to the shipper by email.</span><span class="lang-vi">Gửi mã lấy hàng cho tài xế qua Zalo hoặc SMS, và biên lai cho chủ hàng qua email.</span></td>
-                <td><span class="lang-en">Drivers are on the road, not at a desk. If one channel fails, another takes over.</span><span class="lang-vi">Tài xế đang trên đường, không ngồi bàn. Nếu một kênh lỗi, kênh khác thay thế.</span></td>
-                <td><span class="lang-en">A driver could get stuck outside the gate with no code.</span><span class="lang-vi">Tài xế có thể bị kẹt ngoài cổng mà không có mã.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Sends the pickup code to the driver by Zalo or SMS, and the receipt to the shipper by email.</span><span class="lang-vi">Gửi mã lấy hàng cho tài xế qua Zalo hoặc SMS, và biên lai cho chủ hàng qua email.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">Drivers are on the road, not at a desk. If one channel fails, another takes over.</span><span class="lang-vi">Tài xế đang trên đường, không ngồi bàn. Nếu một kênh lỗi, kênh khác thay thế.</span></td>
+                <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">A driver could get stuck outside the gate with no code.</span><span class="lang-vi">Tài xế có thể bị kẹt ngoài cổng mà không có mã.</span></td>
               </tr>
             </tbody>
           </table>
@@ -3004,53 +3062,53 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Bank payments</span><span class="lang-vi">Thanh toán</span></td>
-                <td><span class="lang-en">Direct bank rails. Small fees, and the money arrives the same day.</span><span class="lang-vi">Nối thẳng ngân hàng. Phí nhỏ, và tiền về trong ngày.</span></td>
-                <td><span class="lang-en">A card gateway. A percent on big bills, plus money held for days.</span><span class="lang-vi">Cổng thẻ. Một phần trăm trên hóa đơn lớn, cộng tiền bị giữ vài ngày.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">Direct bank rails. Small fees, and the money arrives the same day.</span><span class="lang-vi">Nối thẳng ngân hàng. Phí nhỏ, và tiền về trong ngày.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">A card gateway. A percent on big bills, plus money held for days.</span><span class="lang-vi">Cổng thẻ. Một phần trăm trên hóa đơn lớn, cộng tiền bị giữ vài ngày.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Bank messages</span><span class="lang-vi">Tin ngân hàng</span></td>
-                <td><span class="lang-en">A small Go service that answers fast.</span><span class="lang-vi">Một service Go nhỏ trả lời nhanh.</span></td>
-                <td><span class="lang-en">Keeping it in Node.js. The checks used a lot of CPU, answers got slow, and the banks sent repeats.</span><span class="lang-vi">Giữ nguyên Node.js. Việc kiểm tra dùng nhiều CPU, trả lời chậm, và ngân hàng gửi lặp.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">A small Go service that answers fast.</span><span class="lang-vi">Một service Go nhỏ trả lời nhanh.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">Keeping it in Node.js. The checks used a lot of CPU, answers got slow, and the banks sent repeats.</span><span class="lang-vi">Giữ nguyên Node.js. Việc kiểm tra dùng nhiều CPU, trả lời chậm, và ngân hàng gửi lặp.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">After payment</span><span class="lang-vi">Sau thanh toán</span></td>
-                <td><span class="lang-en">Temporal, with steps and undo.</span><span class="lang-vi">Temporal, với các bước và hoàn tác.</span></td>
-                <td><span class="lang-en">One big transaction across SAP and the port. It would hold locks and freeze when SAP is slow.</span><span class="lang-vi">Một giao dịch lớn qua SAP và cảng. Nó giữ khóa và đơ khi SAP chậm.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">Temporal, with steps and undo.</span><span class="lang-vi">Temporal, với các bước và hoàn tác.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">One big transaction across SAP and the port. It would hold locks and freeze when SAP is slow.</span><span class="lang-vi">Một giao dịch lớn qua SAP và cảng. Nó giữ khóa và đơ khi SAP chậm.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Matching by meaning</span><span class="lang-vi">Ghép theo nghĩa</span></td>
-                <td><span class="lang-en">Vector search kept in memory, because we needed quick answers.</span><span class="lang-vi">Vector search giữ trong bộ nhớ, vì cần trả lời nhanh.</span></td>
-                <td><span class="lang-en">A database search that is fine for reports but slower for each payment. It would add delay to clearing.</span><span class="lang-vi">Tìm kiếm trong database, ổn cho báo cáo nhưng chậm hơn cho mỗi khoản trả. Nó làm chậm thêm việc xác nhận.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">Vector search kept in memory, because we needed quick answers.</span><span class="lang-vi">Vector search giữ trong bộ nhớ, vì cần trả lời nhanh.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">A database search that is fine for reports but slower for each payment. It would add delay to clearing.</span><span class="lang-vi">Tìm kiếm trong database, ổn cho báo cáo nhưng chậm hơn cho mỗi khoản trả. Nó làm chậm thêm việc xác nhận.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Database connections</span><span class="lang-vi">Kết nối database</span></td>
-                <td><span class="lang-en">A small, fixed number per server, so the total stays inside what the database can handle.</span><span class="lang-vi">Một số nhỏ cố định cho mỗi server, để tổng nằm trong khả năng xử lý của database.</span></td>
-                <td><span class="lang-en">The driver default. Thousands of connections waited in line and reads got slow.</span><span class="lang-vi">Mặc định của driver. Hàng nghìn kết nối xếp hàng chờ và việc đọc chậm đi.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">A small, fixed number per server, so the total stays inside what the database can handle.</span><span class="lang-vi">Một số nhỏ cố định cho mỗi server, để tổng nằm trong khả năng xử lý của database.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">The driver default. Thousands of connections waited in line and reads got slow.</span><span class="lang-vi">Mặc định của driver. Hàng nghìn kết nối xếp hàng chờ và việc đọc chậm đi.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Paging through old data</span><span class="lang-vi">Chia trang dữ liệu cũ</span></td>
-                <td><span class="lang-en">Keyset paging, which starts after the last row you saw.</span><span class="lang-vi">Keyset paging, bắt đầu sau dòng cuối bạn đã thấy.</span></td>
-                <td><span class="lang-en">Skipping rows by count. Later pages got slower and slower, and could time out.</span><span class="lang-vi">Bỏ qua dòng theo số đếm. Các trang sau chậm dần, và có thể hết giờ.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">Keyset paging, which starts after the last row you saw.</span><span class="lang-vi">Keyset paging, bắt đầu sau dòng cuối bạn đã thấy.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">Skipping rows by count. Later pages got slower and slower, and could time out.</span><span class="lang-vi">Bỏ qua dòng theo số đếm. Các trang sau chậm dần, và có thể hết giờ.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Where tokens live</span><span class="lang-vi">Token nằm ở đâu</span></td>
-                <td><span class="lang-en">Secure cookies with strict settings.</span><span class="lang-vi">Cookie an toàn với thiết lập chặt.</span></td>
-                <td><span class="lang-en">Browser storage. A bad script or library can read it.</span><span class="lang-vi">Bộ nhớ trình duyệt. Script hoặc thư viện xấu có thể đọc.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">Secure cookies with strict settings.</span><span class="lang-vi">Cookie an toàn với thiết lập chặt.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">Browser storage. A bad script or library can read it.</span><span class="lang-vi">Bộ nhớ trình duyệt. Script hoặc thư viện xấu có thể đọc.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Front door</span><span class="lang-vi">Cửa trước</span></td>
-                <td><span class="lang-en">APISIX, which takes route changes live.</span><span class="lang-vi">APISIX, nhận thay đổi đường đi trực tiếp.</span></td>
-                <td><span class="lang-en">A standard NGINX setup that reloads its workers when servers change, which can drop connections.</span><span class="lang-vi">Cấu hình NGINX tiêu chuẩn reload worker khi server đổi, có thể làm rớt kết nối.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">APISIX, which takes route changes live.</span><span class="lang-vi">APISIX, nhận thay đổi đường đi trực tiếp.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">A standard NGINX setup that reloads its workers when servers change, which can drop connections.</span><span class="lang-vi">Cấu hình NGINX tiêu chuẩn reload worker khi server đổi, có thể làm rớt kết nối.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">AI cost and speed</span><span class="lang-vi">Chi phí và tốc độ AI</span></td>
-                <td><span class="lang-en">Clean pictures and cached instructions, so each call is small, cheap and fast.</span><span class="lang-vi">Ảnh sạch và hướng dẫn được cache, nên mỗi lần gọi nhỏ, rẻ và nhanh.</span></td>
-                <td><span class="lang-en">Sending the full prompt and a raw scan every time. Slower, more expensive, and easy to hit rate limits.</span><span class="lang-vi">Gửi nguyên prompt và bản scan gốc mỗi lần. Chậm hơn, đắt hơn, và dễ chạm giới hạn tốc độ.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">Clean pictures and cached instructions, so each call is small, cheap and fast.</span><span class="lang-vi">Ảnh sạch và hướng dẫn được cache, nên mỗi lần gọi nhỏ, rẻ và nhanh.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">Sending the full prompt and a raw scan every time. Slower, more expensive, and easy to hit rate limits.</span><span class="lang-vi">Gửi nguyên prompt và bản scan gốc mỗi lần. Chậm hơn, đắt hơn, và dễ chạm giới hạn tốc độ.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Money math</span><span class="lang-vi">Tính tiền</span></td>
-                <td><span class="lang-en">Whole cents with one fixed rounding rule, the same as the accounting side.</span><span class="lang-vi">Xu nguyên với một quy tắc làm tròn cố định, giống bên kế toán.</span></td>
-                <td><span class="lang-en">Plain decimal numbers. They can drift by a cent and cause audit problems across many bills.</span><span class="lang-vi">Số thập phân thông thường. Chúng có thể lệch một xu và gây vấn đề kiểm toán qua nhiều hóa đơn.</span></td>
+                <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">Whole cents with one fixed rounding rule, the same as the accounting side.</span><span class="lang-vi">Xu nguyên với một quy tắc làm tròn cố định, giống bên kế toán.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">Plain decimal numbers. They can drift by a cent and cause audit problems across many bills.</span><span class="lang-vi">Số thập phân thông thường. Chúng có thể lệch một xu và gây vấn đề kiểm toán qua nhiều hóa đơn.</span></td>
               </tr>
             </tbody>
           </table>
@@ -4133,67 +4191,67 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Bill of Lading (B/L)</span><span class="lang-vi">Vận đơn</span></td>
-                <td><span class="lang-en">The shipping document for a cargo. We use it to find the bills.</span><span class="lang-vi">Giấy tờ vận chuyển của một lô hàng. Mình dùng nó để tìm các hóa đơn.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">The shipping document for a cargo. We use it to find the bills.</span><span class="lang-vi">Giấy tờ vận chuyển của một lô hàng. Mình dùng nó để tìm các hóa đơn.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Demurrage</span><span class="lang-vi">Phí lưu bãi</span></td>
-                <td><span class="lang-en">A daily fee when a container stays at the port too long.</span><span class="lang-vi">Khoản phí mỗi ngày khi container nằm ở cảng quá lâu.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">A daily fee when a container stays at the port too long.</span><span class="lang-vi">Khoản phí mỗi ngày khi container nằm ở cảng quá lâu.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Pickup pass (e-D/O)</span><span class="lang-vi">Vé lấy hàng điện tử</span></td>
-                <td><span class="lang-en">The digital permission for a truck to take a container.</span><span class="lang-vi">Giấy phép điện tử để xe lấy container.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">The digital permission for a truck to take a container.</span><span class="lang-vi">Giấy phép điện tử để xe lấy container.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">TOS</span><span class="lang-vi">Hệ thống cảng (TOS)</span></td>
-                <td><span class="lang-en">The software a port uses to run its yard, cranes and gates.</span><span class="lang-vi">Phần mềm cảng dùng để vận hành bãi, cẩu và cổng.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">The software a port uses to run its yard, cranes and gates.</span><span class="lang-vi">Phần mềm cảng dùng để vận hành bãi, cẩu và cổng.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Withholding tax (WHT)</span><span class="lang-vi">Thuế khấu trừ</span></td>
-                <td><span class="lang-en">Tax a customer keeps back from a payment and pays to the government.</span><span class="lang-vi">Thuế khách giữ lại từ khoản trả và nộp cho nhà nước.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">Tax a customer keeps back from a payment and pays to the government.</span><span class="lang-vi">Thuế khách giữ lại từ khoản trả và nộp cho nhà nước.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">SAP FI-AR</span><span class="lang-vi">SAP FI-AR</span></td>
-                <td><span class="lang-en">The part of SAP that tracks who owes money (accounts receivable).</span><span class="lang-vi">Phần của SAP theo dõi ai đang nợ tiền (công nợ phải thu).</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">The part of SAP that tracks who owes money (accounts receivable).</span><span class="lang-vi">Phần của SAP theo dõi ai đang nợ tiền (công nợ phải thu).</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Webhook</span><span class="lang-vi">Webhook</span></td>
-                <td><span class="lang-en">A message the bank sends us by itself when something happens.</span><span class="lang-vi">Tin nhắn ngân hàng tự gửi cho mình khi có việc xảy ra.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">A message the bank sends us by itself when something happens.</span><span class="lang-vi">Tin nhắn ngân hàng tự gửi cho mình khi có việc xảy ra.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">MT940 / CAMT</span><span class="lang-vi">MT940 / CAMT</span></td>
-                <td><span class="lang-en">Standard file formats for a bank statement.</span><span class="lang-vi">Các định dạng file chuẩn cho sao kê ngân hàng.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">Standard file formats for a bank statement.</span><span class="lang-vi">Các định dạng file chuẩn cho sao kê ngân hàng.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Idempotent</span><span class="lang-vi">Idempotent (làm nhiều lần như một)</span></td>
-                <td><span class="lang-en">Doing it twice has the same result as doing it once. Important for retries.</span><span class="lang-vi">Làm hai lần cho kết quả giống làm một lần. Quan trọng với việc thử lại.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">Doing it twice has the same result as doing it once. Important for retries.</span><span class="lang-vi">Làm hai lần cho kết quả giống làm một lần. Quan trọng với việc thử lại.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Saga</span><span class="lang-vi">Saga</span></td>
-                <td><span class="lang-en">A series of steps where each step has an undo, used instead of one big transaction.</span><span class="lang-vi">Một chuỗi bước mà mỗi bước có một bước hoàn tác, dùng thay cho một giao dịch lớn.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">A series of steps where each step has an undo, used instead of one big transaction.</span><span class="lang-vi">Một chuỗi bước mà mỗi bước có một bước hoàn tác, dùng thay cho một giao dịch lớn.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Circuit breaker</span><span class="lang-vi">Cầu dao tự ngắt</span></td>
-                <td><span class="lang-en">Stops calls to something that keeps failing, then tests it again later.</span><span class="lang-vi">Ngừng gọi tới thứ cứ lỗi mãi, rồi thử lại sau.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">Stops calls to something that keeps failing, then tests it again later.</span><span class="lang-vi">Ngừng gọi tới thứ cứ lỗi mãi, rồi thử lại sau.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Bulkhead</span><span class="lang-vi">Vách ngăn (bulkhead)</span></td>
-                <td><span class="lang-en">Separate shares of a resource so one heavy user can't use it all.</span><span class="lang-vi">Chia riêng phần của một tài nguyên để một bên dùng nặng không dùng hết.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">Separate shares of a resource so one heavy user can't use it all.</span><span class="lang-vi">Chia riêng phần của một tài nguyên để một bên dùng nặng không dùng hết.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Keyset paging</span><span class="lang-vi">Keyset paging</span></td>
-                <td><span class="lang-en">Each page starts after the last row of the previous page, using an index.</span><span class="lang-vi">Mỗi trang bắt đầu sau dòng cuối của trang trước, dùng index.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">Each page starts after the last row of the previous page, using an index.</span><span class="lang-vi">Mỗi trang bắt đầu sau dòng cuối của trang trước, dùng index.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Vector search</span><span class="lang-vi">Vector search</span></td>
-                <td><span class="lang-en">Finds things by meaning instead of exact words.</span><span class="lang-vi">Tìm theo nghĩa thay vì đúng từ.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">Finds things by meaning instead of exact words.</span><span class="lang-vi">Tìm theo nghĩa thay vì đúng từ.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">mTLS (two-way certificates)</span><span class="lang-vi">mTLS (chứng chỉ hai chiều)</span></td>
-                <td><span class="lang-en">Both sides show a certificate, not just the server.</span><span class="lang-vi">Cả hai bên đều đưa chứng chỉ, không chỉ server.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">Both sides show a certificate, not just the server.</span><span class="lang-vi">Cả hai bên đều đưa chứng chỉ, không chỉ server.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">PKCE</span><span class="lang-vi">PKCE</span></td>
-                <td><span class="lang-en">A one-time secret for each login, so a stolen code is useless.</span><span class="lang-vi">Một bí mật dùng một lần cho mỗi lần đăng nhập, nên mã bị đánh cắp vô dụng.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">A one-time secret for each login, so a stolen code is useless.</span><span class="lang-vi">Một bí mật dùng một lần cho mỗi lần đăng nhập, nên mã bị đánh cắp vô dụng.</span></td>
               </tr>
             </tbody>
           </table>
@@ -4886,6 +4944,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (navToggleBtn) {
     navToggleBtn.addEventListener('click', () => window.toggleArchSeamlessMode());
   }
+
+  // Chapters drawer (tablet and phone)
+  const tocBtn = document.getElementById('toc-toggle');
+  const setToc = open => {
+    document.body.classList.toggle('toc-open', open);
+    if (tocBtn) tocBtn.setAttribute('aria-expanded', String(open));
+  };
+  if (tocBtn) tocBtn.addEventListener('click', () => setToc(true));
+  document.addEventListener('click', e => {
+    if (!document.body.classList.contains('toc-open')) return;
+    if (e.target.closest('.toc-link') || !e.target.closest('.sidebar, .toc-btn')) setToc(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setToc(false); });
 
   initClickToSpeak();
 
