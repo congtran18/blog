@@ -819,7 +819,7 @@ tr:hover td {
         </a>
         <a href="#sec-07" class="toc-link">
           <span class="toc-num">07</span>
-          <span class="lang-en">Database: WiredTiger Parallel traffic</span>
+          <span class="lang-en">Database: WiredTiger Concurrency</span>
           <span class="lang-vi">Tối ưu CSDL: Xử lý 128 Tickets</span>
         </a>
         <a href="#sec-08" class="toc-link">
@@ -910,6 +910,85 @@ tr:hover td {
       </div>
 
 
+      <!-- QUICK TECH NOTES (COLLAPSIBLE) -->
+      <details id="tech-notes" class="no-speech" style="margin-bottom: 1.5rem; border: 1px solid var(--border-subtle); border-radius: 0.9rem; background: var(--bg-surface); box-shadow: var(--shadow-md);">
+        <summary style="cursor: pointer; padding: 0.95rem 1.25rem; font-weight: 800; color: var(--text-primary);">
+          📖 <span class="lang-en">Quick notes on the tech (open if you need a refresher)</span><span class="lang-vi">Chú thích nhanh các công nghệ (mở ra khi cần)</span>
+        </summary>
+        <div style="padding: 0.25rem 1.25rem 1.2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem 1.5rem;">
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">SAP</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">The company's accounting system, basically the official books. It decides who owes what, so we never edit a balance ourselves. We just tell it the money arrived.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Hệ thống kế toán của công ty, coi như sổ sách chính thức. Nó quyết định ai nợ bao nhiêu nên mình không tự sửa số dư, chỉ báo cho nó biết tiền đã về.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">HSBC and the local banks</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">HSBC is a big international bank and one of our partners. We also connected to local systems like VietQR in Vietnam and PromptPay in Thailand, where you pay by scanning a QR code in your banking app. The money goes bank to bank, with no card company in the middle.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">HSBC là ngân hàng quốc tế lớn và là một đối tác của tụi tôi. Ngoài ra còn nối vào hệ thống nội địa như VietQR ở Việt Nam, PromptPay ở Thái Lan, nơi khách quét mã QR trong app ngân hàng. Tiền đi thẳng từ ngân hàng này sang ngân hàng kia, không qua công ty thẻ.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">Webhook</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">A message the bank sends us by itself when something happens, like "this payment arrived". We don't have to keep asking.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Tin nhắn ngân hàng tự gửi cho mình khi có việc xảy ra, ví dụ "khoản thanh toán này đã về". Mình khỏi phải hỏi đi hỏi lại.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">APISIX</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Our front door. Every request hits it first, and it checks who's calling and sends them to the right service. I liked that we could change its rules while it was running, with no restart.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Cửa trước của hệ thống. Mọi request đi qua nó trước, nó kiểm tra ai đang gọi rồi chuyển đúng chỗ. Điều tôi thích là đổi luật khi nó đang chạy mà không cần khởi động lại.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">Okta</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">The login service many companies use, so people sign in once and get into everything. Its tokens were pretty big, so at the front door we swapped them for a small one with only the permissions we needed.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Dịch vụ đăng nhập nhiều công ty dùng, đăng nhập một lần là vào được mọi nơi. Token của nó khá nặng nên ở cửa trước tụi tôi đổi sang token nhỏ chỉ chứa quyền cần thiết.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">Redis</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">A very fast store that keeps data in memory. We used it for small, quick jobs, mostly short locks so two people can't pay the same bill at once.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Kho dữ liệu rất nhanh, giữ dữ liệu trong bộ nhớ. Tụi tôi dùng cho việc nhỏ và gấp, chủ yếu là khóa ngắn để hai người không trả cùng một hóa đơn.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">MongoDB</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">A database that stores data as documents, a bit like JSON, instead of strict tables. We kept our part small on purpose: just the payment order and the payment attempts, since SAP already owns the rest.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Cơ sở dữ liệu lưu dữ liệu dạng tài liệu, hơi giống JSON, thay vì bảng cứng. Phần của tụi tôi cố tình để nhỏ: chỉ đơn thanh toán và các lần thử trả, vì SAP đã giữ phần còn lại.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">Go</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">A programming language that's good at handling lots of connections at once. We used it for the small service that catches the bank's messages.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Ngôn ngữ lập trình giỏi xử lý nhiều kết nối cùng lúc. Tụi tôi dùng cho service nhỏ đón tin nhắn của ngân hàng.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">Temporal</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">A tool for jobs with many steps. You write the steps in order, and if a server crashes or SAP is down, it remembers where it stopped and carries on. We used it for everything after payment: tax check, SAP, then the port.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Công cụ chạy công việc nhiều bước. Mình viết các bước theo thứ tự, nếu server chết hoặc SAP ngừng thì nó nhớ đang dừng ở đâu và chạy tiếp. Tụi tôi dùng cho mọi việc sau thanh toán: kiểm tra thuế, SAP, rồi tới cảng.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">Message queue</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">A waiting line for jobs. One part drops a job in and another picks it up when it's ready, so a slow step doesn't hold up the fast one.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Hàng chờ cho công việc. Một bên bỏ việc vào, bên kia lấy ra khi sẵn sàng, nên bước chậm không làm kẹt bước nhanh.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">Port system and pickup pass</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">The port runs its yard, cranes and gates on its own software. Once the bill is cleared, we ask it for a digital pickup pass. The driver shows it at the gate and the container comes out. It used to be a paper form.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Cảng chạy bãi, cẩu và cổng bằng phần mềm riêng. Khi hóa đơn đã gạch nợ, mình xin nó một vé lấy hàng điện tử. Tài xế đưa vé ở cổng là container được ra. Trước đây đó là giấy.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">Tax slip</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">In some countries the customer keeps part of the payment back as tax and pays it to the government. They send us a slip as proof. That's the paper the AI reads.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Ở một số nước, khách giữ lại một phần tiền làm thuế và nộp cho nhà nước, rồi gửi mình biên lai làm bằng chứng. Đó là tờ giấy mà AI đọc.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">OpenCV, Gemini, vector search</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Three small pieces. OpenCV straightens and cleans up the photo. Gemini, Google's AI model, reads the text. Then a search by meaning, called vector search, matches whatever wording the customer typed to the right accounting code.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Ba mảnh nhỏ. OpenCV xoay thẳng và làm sạch ảnh. Gemini, mô hình AI của Google, đọc chữ. Rồi tìm kiếm theo nghĩa (vector search) ghép cách khách gõ với đúng mã kế toán.</p>
+          </div>
+          <div>
+            <div style="font-weight: 800; font-size: 0.9rem; color: #0284c7; margin-bottom: 0.15rem;">Kubernetes, ArgoCD, Vault</div>
+            <p class="lang-en" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">It all runs on Kubernetes on Google Cloud, which adds or removes copies of our services as traffic changes. ArgoCD ships releases from Git, so what's in Git is what's running. Vault keeps passwords and keys out of the code.</p>
+            <p class="lang-vi" style="font-size: 0.93rem; line-height: 1.6; color: var(--text-secondary); margin: 0;">Tất cả chạy trên Kubernetes ở Google Cloud, nó thêm bớt bản sao service theo lưu lượng. ArgoCD đưa bản phát hành từ Git ra chạy, nên trong Git có gì thì đang chạy cái đó. Vault giữ mật khẩu và khóa ngoài code.</p>
+          </div>
+        </div>
+      </details>
+
       <!-- SEAMLESS FULL A-Z PRESENTATION VIEW (HIDDEN BY DEFAULT) -->
       <div id="arch-presentation-view" style="display: none; background: var(--bg-surface); border: 2px solid #0284c7; border-radius: 1rem; padding: 2rem; box-shadow: var(--shadow-md); margin-bottom: 2.5rem;">
         <div class="no-speech" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle);">
@@ -938,67 +1017,79 @@ tr:hover td {
 
                                 <div id="arch-seamless-body" style="display: flex; flex-direction: column; gap: 1.15rem; font-size: 1.02rem; line-height: 1.75; color: var(--text-primary);">
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0284c7;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">1. What the System Does &amp; Why We Built It</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">"I worked on the online payment system at Ocean Network Express across 14 countries. We handle nearly two million containers a year. When a cargo ship arrives, logistics companies pay large bills covering ocean freight, port fees, container deposits, and late storage charges. Before a truck can take a container out of the port, three things must finish: customs clearance, paid shipping bills, and a digital pickup pass.</p>
-            <p class="arch-seamless-para lang-en">Before we built this platform, customers wired money at the bank by hand. They downloaded tax PDFs and emailed them to our finance team. Then our accountants spent two or three days checking bank statements and typing updates into the SAP system by hand. The whole time, containers just sat at the port charging daily storage fees. So we moved payments online, connected straight to local banks to skip card fees, and got containers released in about a minute instead of waiting days.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">"Tôi làm hệ thống thanh toán online cho hãng tàu Ocean Network Express tại 14 nước, xử lý gần 2 triệu container mỗi năm. Khi tàu cập bến, các công ty giao nhận phải đóng những hóa đơn lớn theo từng lô hàng gồm cước biển, phí cảng, tiền cọc vỏ container và phí lưu bãi. Để xe tải chở container ra khỏi cảng thì phải xong 3 việc: thông quan hải quan, trả đủ tiền cho hãng tàu và có vé lấy hàng điện tử.</p>
-            <p class="arch-seamless-para lang-vi">Trước đây mọi thứ làm tay rất cực. Khách phải ra ngân hàng chuyển khoản, tải PDF thuế rồi gửi email cho kế toán. Kế toán lại mất 2 đến 3 ngày ngồi dò sao kê và gõ tay vào hệ thống SAP, trong lúc container nằm ngoài cảng tốn thêm tiền phạt mỗi ngày. Thế nên chúng tôi đưa hết lên web, nối thẳng ngân hàng để bỏ phí thẻ và giúp nhả container chỉ trong khoảng một phút.</p>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">1. Where We Started</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">I worked on the online payment system at Ocean Network Express. It runs in 14 countries.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">The easiest way to explain it is to start with how it used to work. When a ship arrives, the customer has to pay a few bills before a truck can take the container away. They would send a bank transfer, email us the tax papers, and then someone in finance would check the bank statement and type it into SAP by hand. That could take a couple of days. And the whole time, the container sat at the port, costing the customer money every day.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">So we moved it online. The customer pays from their own banking app. When the money lands, our system marks the bills as paid in SAP, and the truck driver gets a digital pickup pass on their phone. It usually takes about a minute now.</p>
+            <p class="arch-seamless-para lang-en">I worked mostly on the backend side, the bank messages and the database. A few parts were tricky, so let me walk you through them.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Tôi làm hệ thống thanh toán online ở Ocean Network Express, chạy ở 14 nước.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Cách dễ nhất để giải thích là bắt đầu từ cách làm cũ. Khi tàu cập bến, khách phải trả mấy khoản hóa đơn thì xe mới được chở container đi. Họ chuyển khoản, gửi email giấy tờ thuế, rồi bên tài chính dò sao kê và gõ tay vào SAP. Việc đó mất vài ngày, và suốt thời gian đó container nằm ở cảng, mỗi ngày khách mất thêm tiền.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Nên tụi tôi đưa hết lên online. Khách trả ngay trong app ngân hàng của họ. Khi tiền về, hệ thống đánh dấu hóa đơn đã trả trong SAP, và tài xế nhận vé lấy hàng điện tử trên điện thoại. Giờ thường chỉ mất khoảng một phút.</p>
+            <p class="arch-seamless-para lang-vi">Tôi làm chủ yếu phần backend, phần tin nhắn từ ngân hàng và database. Có vài chỗ khó, để tôi kể từng chỗ.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #4f46e5;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.4rem;">2. One React Website, Smaller Login Tokens &amp; Safe Cookies</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Customers use one React website for all 14 countries. Each country loads its own rules and screen layout from config, so our team only maintains one site. Customers enter their shipment number, see all unpaid SAP bills and deposits together, and pay dozens of them in one click.</p>
-            <p class="arch-seamless-para lang-en">Behind the website on Google Cloud, Apache APISIX handles all incoming traffic. It stores routes in memory with etcd, so we can change traffic rules anytime without restarting servers. Early on, Okta login tokens grew past four kilobytes. That made them too big for internal web headers and broke API calls. So APISIX swaps that big token once at the door for a tiny 400-byte token with only the permissions we need. Backend services check it in memory without calling Okta again. In the browser, we save logins in HttpOnly cookies instead of localStorage so scripts can't steal them. When login tokens refresh, Redis keeps the old one alive for 15 extra seconds so brief Wi-Fi drops won't log users out.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Khách hàng vào chung một trang web React cho cả 14 nước. Luật và màn hình từng nước tự đổi theo file cấu hình nên chúng tôi chỉ cần chăm một trang web duy nhất. Khách gõ mã vận đơn là thấy hết hóa đơn SAP và tiền cọc rồi gộp hàng chục hóa đơn trả một lần.</p>
-            <p class="arch-seamless-para lang-vi">Phía sau web trên Google Cloud, Apache APISIX đứng ở cửa trước. Vì nó lưu đường dẫn trong bộ nhớ etcd nên cần đổi luồng mạng lúc nào cũng được, không phải khởi động lại server. Lúc đầu chúng tôi gặp lỗi token đăng nhập của Okta nặng quá 4KB làm tràn kích thước header nội bộ và gây lỗi API. Thế là APISIX đổi ngay một lần ở cửa vào sang token nhỏ chỉ 400 byte chứa đúng quyền cần thiết để các service phía sau kiểm tra thẳng trong RAM. Trên trình duyệt, chúng tôi giữ đăng nhập bằng cookie an toàn HttpOnly thay vì localStorage để chống trộm mã độc, kèm giữ lại khóa cũ 15 giây trên Redis lúc đổi phiên để Wi-Fi chập chờn không làm khách bị văng ra giữa chừng.</p>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.4rem;">2. Paying Straight From the Bank</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Card companies charge a percentage, and on bills this big that adds up fast. They can also hold the money for days while the container waits. So we connected to the banks directly.</p>
+            <p class="arch-seamless-para lang-en">HSBC is one of our partner banks, and in places like Vietnam and Thailand we used the local QR systems, VietQR and PromptPay. The customer scans a code, the money goes bank to bank, and it shows up the same day.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Công ty thẻ thu theo phần trăm, hóa đơn lớn thế này thì cộng lại rất nhiều. Họ còn có thể giữ tiền vài ngày trong lúc container chờ. Nên tụi tôi nối thẳng với ngân hàng.</p>
+            <p class="arch-seamless-para lang-vi">HSBC là một ngân hàng đối tác, còn ở Việt Nam và Thái Lan thì dùng hệ thống QR nội địa là VietQR và PromptPay. Khách quét mã, tiền đi thẳng ngân hàng sang ngân hàng, và về trong ngày.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #059669;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.4rem;">3. Connecting Straight to Local Banks &amp; Exact Money Math</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Card companies charge high fees on large shipping bills and hold cash for weeks. So we skipped them and connected straight to local banks in all 14 countries. We linked up with HSBC and VietQR in Vietnam, PromptPay in Thailand, Bank of China, PayCargo in the US, and Khipu in Chile. Our backend builds a signed QR code for the exact bill amount, and gives each customer a virtual bank account so transfers match bills automatically.</p>
-            <p class="arch-seamless-para lang-en">Because money moves straight through local banks, cash lands in our account the same day. That saved tens of millions of dollars a year in card fees. Early on, normal decimals in code caused small penny rounding bugs during currency changes. So we convert every fee and currency calculation into whole cents first, keeping our accounting right to the penny.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Các cổng thẻ thu phí phần trăm rất cao trên hóa đơn tàu biển mà còn giam tiền nhiều tuần. Nên chúng tôi bỏ qua trung gian và nối thẳng ngân hàng địa phương tại cả 14 nước như HSBC và VietQR ở Việt Nam, PromptPay Thái Lan, Bank of China, PayCargo Mỹ hay Khipu Chile. Hệ thống tự tạo mã QR có chữ ký đúng số tiền và cấp tài khoản ảo để tiền chuyển về là tự khớp hóa đơn.</p>
-            <p class="arch-seamless-para lang-vi">Nhờ đi thẳng ngân hàng nội địa, tiền về tài khoản công ty ngay trong ngày, tiết kiệm hàng chục triệu đô phí thẻ mỗi năm. Lúc đầu tính đổi ngoại tệ bằng số thập phân hay bị lệch từng xu, nên chúng tôi đổi hết sang đơn vị xu nguyên trước khi tính để sổ sách khớp chuẩn từng đồng.</p>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.4rem;">3. Catching the Bank's Message</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">When a customer pays, the bank sends us a message saying the money arrived. After bank maintenance, a lot of those arrive at once. Our first version was in Node.js, and it started to stall during those bursts. Then the banks would resend the messages, which made it worse.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">So I moved just that one job into a small Go service. It checks the message is real, saves it, and answers quickly. Everything slower happens afterwards. That fixed the stalling.</p>
+            <p class="arch-seamless-para lang-en">The downside is one more service to look after. But it is the one spot where speed really matters, so I thought it was fair.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Khi khách trả tiền, ngân hàng gửi cho tụi tôi một tin báo là tiền đã về. Sau đợt bảo trì của ngân hàng thì rất nhiều tin đổ về cùng lúc. Bản đầu viết bằng Node.js bị đơ trong những đợt dồn như vậy. Ngân hàng lại gửi lại tin, làm mọi thứ tệ hơn.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Nên tôi tách đúng việc đó ra một service Go nhỏ. Nó kiểm tra tin có thật không, lưu lại, rồi trả lời nhanh. Mọi việc chậm hơn làm sau. Thế là hết đơ.</p>
+            <p class="arch-seamless-para lang-vi">Cái giá là thêm một service phải chăm. Nhưng đây là chỗ duy nhất tốc độ thật sự quan trọng, nên tôi thấy hợp lý.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #d97706;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.4rem;">4. Fast Go Bank Alerts &amp; Five Safety Checks</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">When a customer pays on their phone, the bank sends us a webhook alert. Right after weekend maintenance, thousands of alerts can hit in one second. Our old Node.js API used to freeze while checking those signatures. So I moved intake into a small Go service. It checks signatures across CPU cores and pushes the event onto RabbitMQ. Then it returns HTTP 200 OK in a few milliseconds without waiting on any database.</p>
-            <p class="arch-seamless-para lang-en">We also built five safety checks so two people clicking Pay before midnight deadlines can't pay twice. We disable the Pay button on click, and lock all chosen bills together in Redis in one step. We also sign payment links against edits, block duplicate keys in MongoDB, and ignore repeat alerts. At night, background jobs re-check pending orders and match daily bank statements so nothing gets missed.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Ngay khi khách bấm trả tiền trên app ngân hàng, phía ngân hàng sẽ gửi webhook báo về. Sau mỗi đợt bảo trì cuối tuần, hàng nghìn tin đổ về cùng một giây khiến API Node.js cũ không kịp kiểm tra chữ ký và bị treo. Tôi liền tách việc nhận tin này ra một service Go nhỏ, chỉ làm việc kiểm tra chữ ký đa luồng, đẩy tin vào RabbitMQ rồi trả OK trong vài mili-giây mà không cần đợi DB.</p>
-            <p class="arch-seamless-para lang-vi">Để chống trả tiền hai lần khi nhiều người bấm cùng lúc trước 12 giờ đêm, chúng tôi chặn 5 lớp: khóa nút bấm trên web, khóa cả cụm hóa đơn cùng lúc trên Redis chỉ trong một lệnh, ký link chống sửa, chặn trùng trên MongoDB và bỏ qua tin báo lặp. Ban đêm hệ thống tự rà lại đơn treo và dò sao kê ngân hàng mỗi đêm để không sót đơn nào.</p>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.4rem;">4. No Double Payments</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">People can click Pay twice, or two people on the same account can click at the same moment. And banks sometimes send the same message twice. So we added a couple of simple safety nets.</p>
+            <p class="arch-seamless-para lang-en">In the app, we put a short lock on those bills in Redis, so the second click gets turned away. And in the database there is a unique rule, so even if Redis has a problem, the same payment can't be saved twice. Neither layer is clever. They just cover for each other.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Người ta có thể bấm Trả tiền hai lần, hoặc hai người cùng tài khoản bấm cùng lúc. Ngân hàng đôi khi cũng gửi cùng một tin hai lần. Nên tụi tôi thêm vài lớp bảo vệ đơn giản.</p>
+            <p class="arch-seamless-para lang-vi">Trong app, tụi tôi khóa ngắn các hóa đơn đó trong Redis, nên lần bấm thứ hai bị từ chối. Còn trong database có một luật không cho trùng, nên dù Redis có vấn đề thì cùng một khoản cũng không lưu được hai lần. Lớp nào cũng không phức tạp, chúng chỉ che cho nhau.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #7c3aed;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.4rem;">5. Cleaning Messy Tax Photos With AI &amp; Human Checks</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">In Asia like Thailand, China, and Indonesia, buyers hold back local tax and upload tax slip photos or PDFs. Sending big crooked scans straight to AI was slow and expensive. So we split it into three steps. First, C++ OpenCV straightens tilted photos and trims empty edges. Next, Gemini Flash reads the tax ID, company name, and amount in about a quarter second. Keeping country tax rules cached in memory saves us from resending long prompts.</p>
-            <p class="arch-seamless-para lang-en">After that, Redis Vector Search matches misspelled names back to our SAP system records and checks the math. Almost 99 percent of valid slips go through on their own. For financial audits, our finance team still checks a random five percent by hand.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Ở các nước châu Á như Thái Lan, Trung Quốc hay Indonesia, khách còn giữ lại một phần thuế và tải ảnh hoặc PDF biên lai lên. Đưa thẳng ảnh chụp nghiêng nặng cho AI rất chậm và tốn tiền nên chúng tôi chia 3 bước. Đầu tiên C++ OpenCV xoay thẳng ảnh và cắt viền thừa, sau đó Gemini Flash đọc mã số thuế, tên công ty với số tiền trong khoảng một phần tư giây nhờ lưu sẵn luật thuế từng nước trên cache.</p>
-            <p class="arch-seamless-para lang-vi">Cuối cùng Redis Vector Search dò tên công ty hay viết tắt về đúng hồ sơ trên hệ thống SAP và kiểm tra lại phép tính. Gần 99 phần trăm biên lai qua tự động, nhưng kế toán vẫn kiểm tra ngẫu nhiên 5 phần trăm để đảm bảo chuẩn kiểm toán.</p>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.4rem;">5. What Happens After Payment</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Paying is only the first step. After that we might read a tax slip, clear the bill in SAP, ask the port to release the container, and notify the driver. Any of those can fail. SAP, for example, goes offline for hours on some weekends.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">We used Temporal for this. You write the steps in order, like normal code, and if a server dies or SAP is down, it waits and carries on from the same place. If the port refuses at the end, say for a customs hold, it undoes the earlier steps and refunds the customer.</p>
+            <p class="arch-seamless-para lang-en">It is a new tool to learn, and the team had to think in terms of steps that can be retried. But it saved us from a lot of timers and status flags.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Trả tiền mới chỉ là bước đầu. Sau đó có thể phải đọc biên lai thuế, gạch nợ trong SAP, xin cảng nhả container, rồi báo tài xế. Bước nào cũng có thể hỏng. Ví dụ SAP có cuối tuần ngừng hoạt động vài tiếng.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Tụi tôi dùng Temporal cho phần này. Mình viết các bước theo thứ tự như code bình thường, nếu server chết hoặc SAP ngừng thì nó chờ rồi chạy tiếp đúng chỗ đó. Nếu cuối cùng cảng từ chối, ví dụ vì hải quan giữ hàng, nó hoàn tác các bước trước và hoàn tiền cho khách.</p>
+            <p class="arch-seamless-para lang-vi">Đó là công cụ mới phải học, và cả đội phải quen nghĩ theo các bước có thể thử lại. Nhưng nó giúp tụi tôi khỏi một đống timer và cờ trạng thái.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0891b2;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.4rem;">6. Keeping Steps Safe With Temporal &amp; Releasing the Container</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Once the payment and tax slip match, Temporal runs the remaining workflow steps across all 14 countries. Whenever our SAP accounting system shuts down for four to 24 hours on weekends, Temporal just waits on a timer. It doesn't tie up server threads, and picks right back up when the SAP system comes back online. If payment and SAP finish fine, yet the port rejects release, Temporal undoes the SAP entry and triggers a refund.</p>
-            <p class="arch-seamless-para lang-en">We kept both systems cleanly separated too. We didn't copy thirty heavy accounting tables from the SAP system. Instead, SAP stays our official accounting book for bills and deposits. MongoDB works like a small checkout register with just two tables: payment orders and payment transactions. Once the SAP system marks the bill paid, we send a digital pickup pass to the port and driver's phone. That turns a multi-day wait into about a minute.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Khi tiền và thuế đã khớp, Temporal lo toàn bộ các bước tiếp theo ở 14 nước. Cuối tuần hệ thống SAP bảo trì từ 4 đến 24 tiếng, Temporal chỉ đứng chờ theo đồng hồ chứ không làm treo server, hệ thống SAP mở lại là chạy tiếp ngay. Còn nếu tiền và hệ thống SAP đều xong mà cổng cảng từ chối, Temporal tự hoàn tác chứng từ trên hệ thống SAP rồi trả tiền lại cho khách.</p>
-            <p class="arch-seamless-para lang-vi">Ranh giới hai hệ thống giữ rất gọn: Hệ thống SAP nắm toàn bộ sổ cái hóa đơn và tiền cọc, còn MongoDB như sổ thu ngân chỉ giữ đúng 2 bảng là đơn thanh toán và giao dịch. Vừa gạch nợ trên hệ thống SAP xong là vé lấy hàng điện tử gửi thẳng tới cảng và điện thoại tài xế, rút từ vài ngày chờ xuống chỉ còn khoảng một phút.</p>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.4rem;">6. Reading the Tax Slips</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">In some countries, customers hold back part of the payment as tax, and they upload a photo or PDF of the tax slip. Accountants used to read every one by hand.</p>
+            <p class="arch-seamless-para lang-en">We clean up the image first, then an AI model reads the tax ID, company and amount, and then we check the maths. If it doesn't add up, a person takes a look. Most go through on their own, and finance still spot-checks some. I like that the AI never makes the final call. The maths check does.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Ở một số nước, khách giữ lại một phần tiền làm thuế, và họ tải lên ảnh hoặc PDF của biên lai thuế. Trước đây kế toán đọc từng tờ bằng tay.</p>
+            <p class="arch-seamless-para lang-vi">Tụi tôi làm sạch ảnh trước, rồi mô hình AI đọc mã số thuế, tên công ty và số tiền, rồi kiểm tra lại phép tính. Nếu số không khớp thì có người xem. Phần lớn qua tự động, và bên tài chính vẫn kiểm tra ngẫu nhiên. Tôi thích ở chỗ AI không phải người quyết định cuối cùng, phép kiểm tra mới là người quyết.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #e11d48;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.4rem;">7. Fixing a Tough Database Slowdown Under Load</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">During a 5,000-user load test before month-end, MongoDB reads slowed from 12 milliseconds to nearly five seconds. Oddly, CPU usage still looked completely normal. When we checked database metrics, 30 backend pods were holding 3,000 connections open at once. They were all queuing behind MongoDB's limit of 128 read and 128 write slots.</p>
-            <p class="arch-seamless-para lang-en">Lowering each pod's connection pool from 100 sockets down to 15 dropped total connections to 450. That cleared the queue right away, and reads went back under 10 milliseconds. Around the same time, finance staff flipping deep through 25 million old logs waited over five seconds. Switching from row skipping to Keyset Cursor paging, bookmarking the last date and ID instead, brought deep lookups under 10 milliseconds without adding servers.</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Lúc thử tải 5,000 người trước đợt chốt sổ cuối tháng, tốc độ đọc MongoDB tự nhiên chậm từ hơn chục mili-giây lên gần 5 giây dù CPU chưa cao. Kiểm tra chỉ số mới thấy 30 pod đang mở tới 3,000 kết nối cùng lúc, chen nhau trước giới hạn chỉ 128 khe đọc và 128 khe ghi của engine bên dưới.</p>
-            <p class="arch-seamless-para lang-vi">Tôi hạ mỗi pod từ 100 xuống 15 kết nối, kéo tổng về 450 thì hết kẹt hàng đợi và tốc độ quay về dưới 10 mili-giây. Cùng lúc đó, kế toán xem lại kho 25 triệu log cũ bị chậm hơn 5 giây do nhảy trang kiểu cũ, nên chúng tôi đổi sang Keyset Cursor dựa vào mốc ngày và ID cuối, giúp tìm trang sâu xuống dưới 10 mili-giây mà không tốn thêm máy chủ.</p>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.4rem;">7. The Database Slowdown</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">This one surprised me, honestly. Before month end we did a load test, and reads that are normally instant suddenly took several seconds. The strange part was that the database CPU looked fine.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">Then we checked connections. We had a lot of app pods, and each one was allowed a hundred connections, so we ended up with a few thousand hitting MongoDB at once. The database can only handle so many requests at the same time, so most of them were just waiting in line.</p>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">I brought each pod down to about fifteen. It sounds backwards, but with fewer connections the line went away and reads were fast again. What I took from it: more connections doesn't mean more speed.</p>
+            <p class="arch-seamless-para lang-en">There was a second, smaller fix. Finance staff paging through millions of old logs waited several seconds, because the database skipped rows one by one. We switched to continuing after the last item they had seen, and those pages came back fast.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Chuyện này làm tôi bất ngờ thật. Trước cuối tháng tụi tôi chạy thử tải, và những lần đọc bình thường rất nhanh bỗng mất vài giây. Lạ ở chỗ CPU của database vẫn ổn.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Rồi tụi tôi xem số kết nối. Có nhiều pod, mỗi pod được mở cả trăm kết nối, nên cuối cùng vài nghìn kết nối cùng đập vào MongoDB. Database chỉ xử lý được một số request cùng lúc, nên phần lớn chỉ đứng xếp hàng chờ.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Tôi hạ mỗi pod xuống khoảng mười lăm. Nghe ngược đời, nhưng ít kết nối hơn thì hàng chờ biến mất và đọc nhanh lại. Bài học của tôi: nhiều kết nối hơn không có nghĩa là nhanh hơn.</p>
+            <p class="arch-seamless-para lang-vi">Còn một cách sửa nhỏ nữa. Bên tài chính lật qua hàng triệu dòng log cũ phải chờ vài giây, vì database bỏ qua từng dòng một. Tụi tôi đổi sang cách đọc tiếp từ mục cuối họ vừa xem, và các trang đó nhanh trở lại.</p>
           </div>
 
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #334155;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.4rem;">8. Keeping Live Operations Smooth Day to Day</div>
-            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">When finance reports and live port payments run together, each pod splits its database connections. Heavy Excel exports go straight to backup read servers so they never slow down live checkouts.</p>
-            <p class="arch-seamless-para lang-en">We also stick to one strict rule: never call a bank API while holding a database lock. We wrap bank calls with Circuit Breakers so failing banks get time to recover. We keep keys in Vault, and ship updates through ArgoCD during work hours without interrupting users."</p>
-            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Khi vừa thu tiền ngoài cảng vừa xuất báo cáo nặng cuối tháng, mỗi pod chia riêng làn kết nối để file Excel chạy sang máy chủ dự phòng chỉ đọc chứ không làm chậm người đang trả tiền.</p>
-            <p class="arch-seamless-para lang-vi">Cả đội cũng giữ chặt nguyên tắc không gọi API ngân hàng trong lúc giữ khóa DB, bọc Circuit Breaker để thăm dò nhẹ khi ngân hàng hồi phục, giữ bí mật trong Vault và cập nhật qua ArgoCD ngay trong giờ làm việc mà không làm gián đoạn khách."</p>
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.4rem;">8. If I Had to Draw It</div>
+            <p class="arch-seamless-para lang-en" style="margin-bottom: 0.6rem;">I would draw four boxes. The front door, which checks who is calling. Then the part that catches the bank's messages. Then the part that runs the steps, like the tax slip, SAP and the port. And last, SAP and the port themselves. SAP stays the official books.</p>
+            <p class="arch-seamless-para lang-en">The one rule I would stress: if something slow breaks at the back, it should never block money coming in at the front.</p>
+            <p class="arch-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Tôi sẽ vẽ bốn ô. Cửa trước, nơi kiểm tra ai đang gọi. Rồi phần đón tin nhắn của ngân hàng. Rồi phần chạy các bước, như biên lai thuế, SAP và cảng. Cuối cùng là SAP và cảng. SAP vẫn là sổ sách chính thức.</p>
+            <p class="arch-seamless-para lang-vi">Một nguyên tắc tôi muốn nhấn mạnh: nếu thứ gì chậm hoặc hỏng ở phía sau thì cũng không bao giờ được chặn tiền đang vào ở phía trước.</p>
           </div>
         </div>
       </div>
@@ -1155,7 +1246,7 @@ Physical Cargo & Container Released in < 60s! (Instant e-D/O QR)"]
           </div>
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
-              "Think of our platform as four clean building blocks that turn a bank click into a opened port gate right away:<br><br>
+              "Think of our platform as four clean building blocks that turn a bank click into an open port gate right away:<br><br>
               <strong>Block 1 is our Front Door</strong>, powered by Apache APISIX. It checks who the customer is right in memory in <strong>0.02 milliseconds</strong> and routes requests cleanly without ever dropping live users.<br><br>
               <strong>Block 2 is our Fast Payment Receiver</strong> built in Go. The second a bank like HSBC or VietQR pings us that cash has landed, Go checks the bank's stamp in <strong>4.2 milliseconds</strong> and snaps a Redis safety lock so no order is ever paid twice.<br><br>
               <strong>Block 3 is our Smart AI &amp; Step Tracker</strong>. Gemini AI reads messy tax photos in <strong>258 milliseconds</strong>, automating 98.4 percent of manual checks, while Temporal safely guides every step across 14 countries.<br><br>
@@ -3510,7 +3601,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Nightly Batch SFTP Daily matching (23:00 GMT+7 • 0.1% Syntax Edge Cases):</strong> At 23:00 every night, servers pull bank MT940 / CAMT.053 statement files via secure SFTP. Automatic matching checks bank reference numbers against MongoDB, resolving any edge-case payments with zero manual human effort.
+                <strong>Nightly Batch SFTP Reconciliation (23:00 GMT+7 • 0.1% Syntax Edge Cases):</strong> At 23:00 every night, servers pull bank MT940 / CAMT.053 statement files via secure SFTP. Automatic matching checks bank reference numbers against MongoDB, resolving any edge-case payments with zero manual human effort.
               </span>
               <span class="lang-vi">
                 <strong>Đối soát sao kê đêm (Nightly Batch MT940 SFTP • 0.1% Giao dịch sai cú pháp):</strong> 23:00 mỗi đêm, server tự động kéo file sao kê ngân hàng MT940 qua SFTP. Khớp số tham chiếu giữa sổ phụ ngân hàng và database, tự động đối soát và phát hiện các giao dịch chuyển tiền thừa thiếu để xử lý dứt điểm.
@@ -3651,7 +3742,7 @@ flowchart TD
               </tr>
               <tr>
                 <td>
-                  <span class="lang-en">Data Drift & Daily matching</span>
+                  <span class="lang-en">Data Drift & Reconciliation</span>
                   <span class="lang-vi">Nguy cơ lệch số liệu</span>
                 </td>
                 <td>
@@ -3890,7 +3981,7 @@ flowchart TD
             </span>
             <div class="flow-step-content">
               <span class="lang-en">
-                <strong>Return 200 OK in 4.2ms & Dispatch to Temporal:</strong> Responds to the bank in 4.2ms to prevent bank retry storms. in the background pushes the payload to the Temporal Task Queue for ERP clearing.
+                <strong>Return 200 OK in 4.2ms & Dispatch to Temporal:</strong> Responds to the bank in 4.2ms to prevent bank retry storms. In the background, it pushes the payload to the Temporal Task Queue for ERP clearing.
               </span>
               <span class="lang-vi">
                 <strong>Trả 200 OK trong 4.2ms & Bắn việc vào Temporal:</strong> Trả ngay phản hồi cho ngân hàng để ngân hàng không retry. Đẩy toàn bộ payload giao dịch vào Temporal Task Queue để xử lý gạch nợ bất đồng bộ.
@@ -3944,7 +4035,7 @@ flowchart TD
             In financial systems, engineers often ask: <em>"Why poll after 60 seconds instead of running a scheduled batch once a day or every few hours?"</em><br>
             The answer lies in the fundamental difference between <strong>Physical Operations (Logistics)</strong> and <strong>Accounting Books (Finance)</strong>:<br>
             • <strong>Why we CANNOT wait for daily/periodic polling:</strong> A 30-ton container truck driver is parked outside the seaport gate (e.g., Cat Lai or Laem Chabang) at 2:00 PM with the diesel engine running. The dynamic QR checkout session expires in 15 minutes. If HSBC deducts $50,000 from the payer but drops the webhook callback due to a transient gateway restart, <em>we cannot tell the truck driver to wait until 11:30 PM for the nightly batch job to release their container!</em> Delaying cargo causes terminal gridlock and demurrage penalties ($150-$300/day).<br>
-            • <strong>The 2-Tier Design Solution:</strong> We deploy <strong>Tier 1: In-Flight Real-Time Rescue Polling</strong> (proactive queries at 60s, 2m, 5m, 10m within the 15-minute checkout window) to unlock cargo immediately, coupled with <strong>Tier 2: End-of-Day (EOD) Batch Daily matching</strong> (nightly at 23:30 via MT940/CAMT.053 bank statements) to balance general ledgers to the exact penny.
+            • <strong>The 2-Tier Design Solution:</strong> We deploy <strong>Tier 1: In-Flight Real-Time Rescue Polling</strong> (proactive queries at 60s, 2m, 5m, 10m within the 15-minute checkout window) to unlock cargo immediately, coupled with <strong>Tier 2: End-of-Day (EOD) Batch Reconciliation</strong> (nightly at 23:30 via MT940/CAMT.053 bank statements) to balance general ledgers to the exact penny.
           </p>
           <p class="lang-vi" style="margin-bottom: 0.75rem; line-height: 1.6; color: var(--text-secondary);">
             Trong thiết kế hệ thống tài chính, các kỹ sư thường đặt câu hỏi: <em>"Tại sao lại phải Polling sau 60 giây mà không đợi chạy batch theo chu kỳ vài tiếng hoặc 1 lần mỗi ngày?"</em><br>
@@ -4013,8 +4104,8 @@ flowchart TD
           <!-- CARD 2: TIER 2 EOD BATCH RECONCILIATION -->
           <div style="border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent-blue); background: var(--bg-surface); padding: 1.25rem; border-radius: 8px;">
             <div style="font-weight: 700; color: var(--accent-blue); font-size: 0.95rem; margin-bottom: 0.5rem;">
-              <span class="lang-en">Tier 2: Daily End-of-Day (EOD) Batch Daily matching (Mission: Financial Audit &amp; Ledger Close)</span>
-              <span class="lang-vi">Tầng 2: Đối soát theo ngày EOD Batch Daily matching (Sứ mệnh: Chốt sổ cái &amp; Kiểm toán tài chính)</span>
+              <span class="lang-en">Tier 2: Daily End-of-Day (EOD) Batch Reconciliation (Mission: Financial Audit &amp; Ledger Close)</span>
+              <span class="lang-vi">Tầng 2: Đối soát theo ngày EOD Batch Reconciliation (Sứ mệnh: Chốt sổ cái &amp; Kiểm toán tài chính)</span>
             </div>
             <p class="lang-en" style="margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary);">
               • <strong>Why Daily at 23:30?</strong> Banks do not issue official accounting statements second-by-second. At the close of each banking business day, HSBC generates certified digital statement files (standard <strong>SWIFT MT940 or ISO 20022 CAMT.053 XML</strong>) and uploads them to an enterprise SFTP vault.<br>
@@ -4029,7 +4120,7 @@ flowchart TD
           <!-- CARD 3: COMPARISON MATRIX TABLE -->
           <div style="border: 1px solid var(--border-subtle); border-left: 4px solid var(--accent-purple); background: var(--bg-surface); padding: 1.25rem; border-radius: 8px;">
             <div style="font-weight: 700; color: var(--accent-purple); font-size: 0.95rem; margin-bottom: 0.75rem;">
-              <span class="lang-en">Side-by-Side Comparison: In-Flight Rescue Polling vs. Daily EOD Batch Daily matching</span>
+              <span class="lang-en">Side-by-Side Comparison: In-Flight Rescue Polling vs. Daily EOD Batch Reconciliation</span>
               <span class="lang-vi">Bảng so sánh trực diện: Polling cứu hộ trong phiên (Tier 1) vs. Đối soát theo ngày (Tier 2)</span>
             </div>
             <div style="overflow-x: auto;">
@@ -4038,7 +4129,7 @@ flowchart TD
                   <tr style="border-bottom: 2px solid var(--border-subtle); text-align: left;">
                     <th style="padding: 0.5rem 0.75rem; color: var(--text-primary);"><span class="lang-en">Dimension</span><span class="lang-vi">Tiêu chí</span></th>
                     <th style="padding: 0.5rem 0.75rem; color: var(--accent-green);"><span class="lang-en">Tier 1: In-Flight Rescue Polling</span><span class="lang-vi">Tầng 1: Polling cứu hộ trong phiên</span></th>
-                    <th style="padding: 0.5rem 0.75rem; color: var(--accent-blue);"><span class="lang-en">Tier 2: Daily EOD Batch Daily matching</span><span class="lang-vi">Tầng 2: Đối soát theo ngày (EOD Batch)</span></th>
+                    <th style="padding: 0.5rem 0.75rem; color: var(--accent-blue);"><span class="lang-en">Tier 2: Daily EOD Batch Reconciliation</span><span class="lang-vi">Tầng 2: Đối soát theo ngày (EOD Batch)</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -4068,7 +4159,7 @@ flowchart TD
                     <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">All 10,000+ transactions of the entire day</span><span class="lang-vi">Toàn bộ 10,000+ giao dịch trong ngày</span></td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
-                    <td style="padding: 0.5rem 0.75rem; font-weight: 600; color: var(--text-primary);"><span class="lang-en">Parallel traffic Protection</span><span class="lang-vi">Bảo vệ tranh chấp</span></td>
+                    <td style="padding: 0.5rem 0.75rem; font-weight: 600; color: var(--text-primary);"><span class="lang-en">Concurrency Protection</span><span class="lang-vi">Bảo vệ tranh chấp</span></td>
                     <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Redis Mutex Lock (<code>MSETNX</code>) vs. late webhook</span><span class="lang-vi">Khóa Redis Mutex (<code>MSETNX</code>) chặn webhook đến muộn</span></td>
                     <td style="padding: 0.5rem 0.75rem;"><span class="lang-en">Duplicate-safe MongoDB ledger matching key</span><span class="lang-vi">Khóa duplicate-safe đối soát sổ cái trên MongoDB</span></td>
                   </tr>
@@ -4103,7 +4194,7 @@ flowchart TD
         <div class="mental-anchor-box" style="margin-bottom: 2rem;">
           <span class="lang-en">
             🧠 <strong>Interview Gold: Why 60s for Cargo, Daily for Accounting:</strong><br>
-            "Remember the operational difference: <strong>In-Flight 60s Polling</strong> saves the physical truck driver waiting at the port gate right now (SLA &lt; 60s). <strong>Daily 23:30 Batch Daily matching</strong> balances the Chief Accountant's general ledger (MT940/CAMT.053). A production fintech system needs BOTH!"
+            "Remember the operational difference: <strong>In-Flight 60s Polling</strong> saves the physical truck driver waiting at the port gate right now (SLA &lt; 60s). <strong>Daily 23:30 Batch Reconciliation</strong> balances the Chief Accountant's general ledger (MT940/CAMT.053). A production fintech system needs BOTH!"
           </span>
           <span class="lang-vi">
             🧠 <strong>Câu nói vàng khi phỏng vấn: Vì sao 60s để cứu hàng, theo ngày để chốt sổ:</strong><br>
@@ -4733,7 +4824,7 @@ flowchart TD
         </div>
 
         <p class="lang-en">
-          On the frontend, we adopted <strong>Webpack Module Federation</strong> to split our corporate portal into isolated micro-frontends (Payment Checkout, AI Tax Uploader, Financial Daily matching). Each domain team deploys independently without re-bundling the monolithic shell.
+          On the frontend, we adopted <strong>Webpack Module Federation</strong> to split our corporate portal into isolated micro-frontends (Payment Checkout, AI Tax Uploader, Financial Reconciliation). Each domain team deploys independently without re-bundling the monolithic shell.
         </p>
         <p class="lang-vi">
           Ở tầng giao diện người dùng, chúng tôi áp dụng <strong>Webpack Module Federation</strong> để chia nhỏ cổng thanh toán thành các Micro-Frontend độc lập (Checkout giỏ hàng, Upload hóa đơn thuế AI, Báo cáo đối soát tài chính). Mỗi đội nghiệp vụ có thể deploy giao diện độc lập mà không cần build lại toàn bộ ứng dụng nguyên khối.
@@ -4764,7 +4855,7 @@ flowchart TD
         <div class="section-header">
           <span class="section-tag">CHAPTER 07</span>
           <h2 class="section-title">
-            <span class="lang-en">Database Parallel traffic: Solving WiredTiger 128-Ticket Wait queues</span>
+            <span class="lang-en">Database Concurrency: Solving WiredTiger 128-Ticket Wait queues</span>
             <span class="lang-vi">Tối ưu CSDL: Giải quyết tắc nghẽn 128 tickets của MongoDB WiredTiger</span>
           </h2>
         </div>
@@ -4807,8 +4898,8 @@ db.payment_transactions.find({
         <div class="spoken-script-container">
           <div class="spoken-script-header">
             <span class="spoken-badge">
-              <span class="lang-en">🎙️ Spoken Script: Answering Database Parallel traffic Questions</span>
-              <span class="lang-vi">🎙️ Spoken Script: Trả lời câu hỏi Database Parallel traffic</span>
+              <span class="lang-en">🎙️ Spoken Script: Answering Database Concurrency Questions</span>
+              <span class="lang-vi">🎙️ Spoken Script: Trả lời câu hỏi Database Concurrency</span>
             </span>
             <button class="copy-btn">Copy Script</button>
           </div>
@@ -5204,8 +5295,8 @@ flowchart TD
           <span class="qa-num-badge">Q03</span>
           <div>
             <div class="qa-trap">
-              <span class="lang-en">⚠️ INTERVIEW TRAP: Parallel traffic & Duplicate safety: MULTI-TAB RACE CONDITION</span>
-              <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: Parallel traffic: TRÁNH TRẢ ĐÚP KHI MỞ NHIỀU TAB</span>
+              <span class="lang-en">⚠️ INTERVIEW TRAP: Concurrency & Duplicate safety: MULTI-TAB RACE CONDITION</span>
+              <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: Concurrency: TRÁNH TRẢ ĐÚP KHI MỞ NHIỀU TAB</span>
             </div>
             <div class="qa-question">
               <span class="lang-en">How do you prevent double payment when multiple freight forwarder clerks click 'Pay' simultaneously on the same invoice before midnight?</span>
@@ -5484,8 +5575,8 @@ flowchart TD
           <span class="qa-num-badge">Q10</span>
           <div>
             <div class="qa-trap">
-              <span class="lang-en">⚠️ INTERVIEW TRAP: DATABASE Parallel traffic: WIREDTIGER THREAD Wait queues</span>
-              <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: Parallel traffic CSDL: TRANH CHẤP LUỒNG WIREDTIGER</span>
+              <span class="lang-en">⚠️ INTERVIEW TRAP: DATABASE Concurrency: WIREDTIGER THREAD Wait queues</span>
+              <span class="lang-vi">⚠️ BẪY PHỎNG VẤN: Concurrency CSDL: TRANH CHẤP LUỒNG WIREDTIGER</span>
             </div>
             <div class="qa-question">
               <span class="lang-en">Why did your MongoDB Atlas CPU spike to 95% at only 420 TPS, and how did reducing connection pool size fix it?</span>
@@ -5502,7 +5593,7 @@ flowchart TD
             "The slowdown was not database query execution, it was <strong>WiredTiger Ticket Wait queues</strong>. MongoDB's WiredTiger engine has only 128 concurrent read tickets. 30 GKE application pods with default <code>maxPoolSize=100</code> opened 3,000 active connections fighting for those 128 tickets, forcing the Linux kernel into heavy context switching. By reducing <code>maxPoolSize=15</code> per pod (450 total sockets) and offloading dashboards to secondary replicas, <strong>available tickets stayed above 70, CPU cooled to 32%, and latency plummeted from 4,200ms to 6ms</strong>."
           </div>
           <div class="qa-anchor">
-            🧠 <strong>Mental Anchor:</strong> When incoming Kafka or Sagas fail, exponential backoff retries without blocking. Dead Letter Queues (DLQ) quarantine poison pills so they never block the queue.
+            🧠 <strong>Mental Anchor:</strong> More connections only make a longer queue. Capping each pod at 15 connections kept the database moving.
           </div>
         </div>
         <div class="lang-vi">
@@ -5899,7 +5990,7 @@ flowchart TD
         <div class="lang-en">
           <p style="margin-bottom: 0.5rem;"><strong>🎙️ Spoken Answer (Read out loud):</strong></p>
           <div style="font-style: italic; color: #1e293b; margin-bottom: 0.75rem; line-height: 1.6;">
-            "We enforce <strong>Zero Blind Trust</strong> through 3 structural controls: First, an automated <strong>5% Random Post-Audit Engine</strong> routes 5% of all AI-cleared transactions to human accountants for side-by-side daily matching. Second, all transaction logs are secured with <strong>Cryptographic HMAC-SHA256 Hash Chaining</strong>, stored in immutable WORM cloud storage with a 7-year retention policy. Third, any document with an AI extraction confidence score below 90% is automatically diverted to human review before SAP clearance, satisfying <strong>100% of Big-4 SOX 404 audit standards</strong>."
+            "We enforce <strong>Zero Blind Trust</strong> through 3 structural controls: First, an automated <strong>5% Random Post-Audit Engine</strong> routes 5% of all AI-cleared transactions to human accountants for side-by-side reconciliation. Second, all transaction logs are secured with <strong>Cryptographic HMAC-SHA256 Hash Chaining</strong>, stored in immutable WORM cloud storage with a 7-year retention policy. Third, any document with an AI extraction confidence score below 90% is automatically diverted to human review before SAP clearance, satisfying <strong>100% of Big-4 SOX 404 audit standards</strong>."
           </div>
           <div class="qa-anchor">
             🧠 <strong>Mental Anchor:</strong> Zero Blind Trust in AI FinOps: AI never writes directly to the SAP system. Random 5% post-audit, cryptographic audit chains, and strict confidence thresholds prevent unreviewed clearing.
