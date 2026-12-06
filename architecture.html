@@ -514,7 +514,7 @@ tr:last-child td { border-bottom: none; }
         </a>
         <a href="#sec-07" class="toc-link">
           <span class="toc-num">07</span>
-          <span class="lang-en">Big Bills and Tax Math, With AI</span>
+          <span class="lang-en">Big Invoices and Tax Math, With AI</span>
           <span class="lang-vi">Hóa đơn lớn, phép tính thuế, AI</span>
         </a>
         <a href="#sec-08" class="toc-link">
@@ -575,7 +575,7 @@ tr:last-child td { border-bottom: none; }
           <span class="lang-vi">Nền tảng thanh toán online ONE</span>
         </h1>
         <p class="hero-subtitle">
-          <span class="lang-en">How customers pay big shipping bills straight from their bank, how the system keeps every payment safe, and how the truck driver gets a pickup code in about a minute.</span>
+          <span class="lang-en">How customers pay big shipping invoices straight from their bank, how the system keeps every payment safe, and how the truck driver gets a pickup code in about a minute.</span>
           <span class="lang-vi">Cách khách trả các hóa đơn vận tải lớn thẳng từ ngân hàng, cách hệ thống giữ mọi khoản thanh toán an toàn, và cách tài xế nhận mã lấy hàng trong khoảng một phút.</span>
         </p>
         <dl class="glance">
@@ -629,7 +629,7 @@ tr:last-child td { border-bottom: none; }
           </div>
           <div>
             <div class="note-term">Redis</div>
-            <p class="lang-en">A very fast store that keeps data in memory. We used it for small, quick jobs, mostly short locks so two people can't pay the same bill at once.</p>
+            <p class="lang-en">A very fast store that keeps data in memory. We used it for small, quick jobs, mostly short locks so two people can't pay the same invoice at once.</p>
             <p class="lang-vi">Kho dữ liệu rất nhanh, giữ dữ liệu trong bộ nhớ. Tụi tôi dùng cho việc nhỏ và gấp, chủ yếu là khóa ngắn để hai người không trả cùng một hóa đơn.</p>
           </div>
           <div>
@@ -654,7 +654,7 @@ tr:last-child td { border-bottom: none; }
           </div>
           <div>
             <div class="note-term">Port system and pickup pass</div>
-            <p class="lang-en">The port runs its yard, cranes and gates on its own software. Once the bill is cleared, we ask it for a digital pickup pass. The driver shows it at the gate and the container comes out. It used to be a paper form.</p>
+            <p class="lang-en">The port runs its yard, cranes and gates on its own software. Once the invoice is cleared, we ask it for a digital pickup pass. The driver shows it at the gate and the container comes out. It used to be a paper form.</p>
             <p class="lang-vi">Cảng chạy bãi, cẩu và cổng bằng phần mềm riêng. Khi hóa đơn đã gạch nợ, mình xin nó một vé lấy hàng điện tử. Tài xế đưa vé ở cổng là container được ra. Trước đây đó là giấy.</p>
           </div>
           <div>
@@ -704,8 +704,8 @@ tr:last-child td { border-bottom: none; }
           <div class="pitch-part">
             <div class="no-speech pitch-label">1. The Big Picture</div>
             <p class="arch-seamless-para lang-en">I'll start with why this system exists, because it explains most of the design. I work on a payment platform for a big shipping company, and it runs in 14 countries.</p>
-            <p class="arch-seamless-para lang-en">Here's the situation. When a ship comes in, the customer has to pay a few bills before a truck is allowed to take the container. Sea freight, port handling, storage, that kind of thing. In the old days it was all paper and email. The customer made a bank transfer by hand, emailed us some documents, and then somebody in finance checked everything and typed it into SAP, which is our accounting system. That could take a couple of days. And the whole time, the container just sat at the port, and every extra day cost the customer money. Meanwhile a truck driver was waiting outside the gate.</p>
-            <p class="arch-seamless-para lang-en">Today it takes about a minute. The customer pays from their own bank app, the system tells SAP the bill is paid, and the driver gets a pickup code on their phone. What I want to walk you through is what happens in that minute, and what we do when something goes wrong. With money and a real container on the line, things going wrong is most of the job.</p>
+            <p class="arch-seamless-para lang-en">Here's the situation. When a ship comes in, the customer has to pay a few invoices before a truck is allowed to take the container. Sea freight, port handling, storage, that kind of thing. In the old days it was all paper and email. The customer made a bank transfer by hand, emailed us some documents, and then somebody in finance checked everything and typed it into SAP, which is our accounting system. That could take a couple of days. And the whole time, the container just sat at the port, and every extra day cost the customer money. Meanwhile a truck driver was waiting outside the gate.</p>
+            <p class="arch-seamless-para lang-en">Today it takes about a minute. The customer pays from their own bank app, the system tells SAP the invoice is paid, and the driver gets a pickup code on their phone. What I want to walk you through is what happens in that minute, and what we do when something goes wrong. With money and a real container on the line, things going wrong is most of the job.</p>
             <p class="arch-seamless-para lang-vi">Tôi sẽ bắt đầu bằng lý do hệ thống này tồn tại, vì nó giải thích phần lớn thiết kế. Tôi làm trong một nền tảng thanh toán cho một hãng tàu lớn, chạy ở 14 nước.</p>
             <p class="arch-seamless-para lang-vi">Tình huống là thế này. Khi tàu cập bến, khách phải trả vài hóa đơn trước khi xe được phép chở container đi. Cước biển, phí xếp dỡ ở cảng, phí lưu bãi, đại loại vậy. Ngày trước mọi thứ là giấy tờ và email. Khách chuyển khoản tay, gửi email vài tài liệu, rồi có người bên tài chính kiểm tra hết và gõ vào SAP, là hệ thống kế toán của mình. Việc đó có thể mất vài ngày. Trong suốt thời gian đó, container cứ nằm ở cảng, và mỗi ngày thêm là khách tốn thêm tiền. Trong khi đó một tài xế đang chờ ngoài cổng.</p>
             <p class="arch-seamless-para lang-vi">Giờ thì chỉ mất khoảng một phút. Khách trả ngay trong app ngân hàng của họ, hệ thống báo SAP là hóa đơn đã trả, và tài xế nhận mã lấy hàng trên điện thoại. Điều tôi muốn kể là chuyện gì xảy ra trong một phút đó, và mình làm gì khi có chuyện không ổn. Khi có tiền và một container thật đang chờ, chuyện không ổn chính là phần lớn công việc.</p>
@@ -713,9 +713,9 @@ tr:last-child td { border-bottom: none; }
 
           <div class="pitch-part">
             <div class="no-speech pitch-label">2. Who Uses It, and One Payment From Start to Finish</div>
-            <p class="arch-seamless-para lang-en">There are a few kinds of users. Shipping agents are our main customers. They handle lots of containers every day, so they type in one shipment number, see every unpaid bill, and pay many of them in one go. Finance people use the system to check the money and run reports. Truck drivers just receive the code. And the port staff let the container out when the pass is valid.</p>
-            <p class="arch-seamless-para lang-en">So let me follow one payment. The agent picks the bills and gets a QR code. That code has the exact amount and an order number inside it. They scan it in their bank app and approve. A moment later the bank sends us a message saying the money is in. We check that message, save it, and answer quickly.</p>
-            <p class="arch-seamless-para lang-en">Then the work after payment starts. If the customer attached a tax paper, an AI reads it and we check the math. We tell SAP the bill is paid, and SAP gives us an official document number back. With that number we ask the port for a pickup pass, and then we send the code to the driver. The driver shows it at the gate and the container is lifted onto the truck.</p>
+            <p class="arch-seamless-para lang-en">There are a few kinds of users. Shipping agents are our main customers. They handle lots of containers every day, so they type in one shipment number, see every unpaid invoice, and pay many of them in one go. Finance people use the system to check the money and run reports. Truck drivers just receive the code. And the port staff let the container out when the pass is valid.</p>
+            <p class="arch-seamless-para lang-en">So let me follow one payment. The agent picks the invoices and gets a QR code. That code has the exact amount and an order number inside it. They scan it in their bank app and approve. A moment later the bank sends us a message saying the money is in. We check that message, save it, and answer quickly.</p>
+            <p class="arch-seamless-para lang-en">Then the work after payment starts. If the customer attached a tax paper, an AI reads it and we check the math. We tell SAP the invoice is paid, and SAP gives us an official document number back. With that number we ask the port for a pickup pass, and then we send the code to the driver. The driver shows it at the gate and the container is lifted onto the truck.</p>
             <p class="arch-seamless-para lang-en">That's the happy path. Everything else I'll tell you is about keeping that path fast, and making sure it never loses or doubles anybody's money.</p>
             <p class="arch-seamless-para lang-vi">Có vài loại người dùng. Đại lý vận tải là khách chính của mình. Họ làm thủ tục cho rất nhiều container mỗi ngày, nên họ gõ một mã lô hàng, thấy mọi hóa đơn chưa trả, và trả nhiều hóa đơn trong một lần. Bên tài chính dùng hệ thống để kiểm tra tiền và chạy báo cáo. Tài xế chỉ nhận mã. Và nhân viên cảng cho container ra khi vé hợp lệ.</p>
             <p class="arch-seamless-para lang-vi">Giờ để tôi đi theo một khoản thanh toán. Đại lý chọn các hóa đơn và nhận một mã QR. Mã đó chứa đúng số tiền và một mã đơn. Họ quét trong app ngân hàng và xác nhận. Một lúc sau ngân hàng gửi cho mình một tin báo tiền đã về. Mình kiểm tra tin đó, lưu lại và trả lời nhanh.</p>
@@ -734,18 +734,18 @@ tr:last-child td { border-bottom: none; }
                 <p class="lang-vi">Khách dùng một website ở mọi nước. Mỗi nước có ngân hàng, tiền và cảng riêng. Tụi tôi giữ các luật đó như thiết lập, nên thêm một nước không có nghĩa là viết lại website.</p>
               </div>
               <div>
-                <div class="note-term">2. Pay many bills at once</div>
-                <p class="lang-en">A shipping agent often has many bills for many containers. They pick the ones they want and pay them in one go. We treat them as one order, so one payment clears all of them.</p>
+                <div class="note-term">2. Pay many invoices at once</div>
+                <p class="lang-en">A shipping agent often has many invoices for many containers. They pick the ones they want and pay them in one go. We treat them as one order, so one payment clears all of them.</p>
                 <p class="lang-vi">Một đại lý thường có nhiều hóa đơn cho nhiều container. Họ chọn các hóa đơn muốn trả và trả một lần. Mình coi đó là một đơn, nên một lần trả sẽ gạch hết.</p>
               </div>
               <div>
                 <div class="note-term">3. Pay with a QR code</div>
-                <p class="lang-en">The customer gets a QR code with the exact amount and an order number. They scan it in their bank app. The order number helps us match the money to the right bills.</p>
+                <p class="lang-en">The customer gets a QR code with the exact amount and an order number. They scan it in their bank app. The order number helps us match the money to the right invoices.</p>
                 <p class="lang-vi">Khách nhận một mã QR có đúng số tiền và một mã đơn. Họ quét trong app ngân hàng. Mã đơn giúp mình ghép tiền với đúng hóa đơn.</p>
               </div>
               <div>
                 <div class="note-term">4. No double payment</div>
-                <p class="lang-en">We lock the bills for a short time, and the database has a rule against the same payment twice. So two clicks, or the same bank message twice, never take the money twice.</p>
+                <p class="lang-en">We lock the invoices for a short time, and the database has a rule against the same payment twice. So two clicks, or the same bank message twice, never take the money twice.</p>
                 <p class="lang-vi">Mình khóa các hóa đơn trong một lúc, và database có luật không cho cùng một khoản hai lần. Nên bấm hai lần hay ngân hàng gửi tin hai lần cũng không lấy tiền hai lần.</p>
               </div>
               <div>
@@ -765,7 +765,7 @@ tr:last-child td { border-bottom: none; }
               </div>
               <div>
                 <div class="note-term">8. SAP stays the boss</div>
-                <p class="lang-en">SAP is the official record of who owes what. We never change a balance ourselves. We only tell SAP the money arrived, and SAP clears the bill. So our database stays small.</p>
+                <p class="lang-en">SAP is the official record of who owes what. We never change a balance ourselves. We only tell SAP the money arrived, and SAP clears the invoice. So our database stays small.</p>
                 <p class="lang-vi">SAP là sổ chính thức về ai nợ bao nhiêu. Mình không bao giờ tự sửa số dư. Mình chỉ báo SAP là tiền đã về, và SAP gạch nợ. Nên database của mình nhỏ.</p>
               </div>
               <div>
@@ -815,7 +815,7 @@ tr:last-child td { border-bottom: none; }
               </div>
               <div>
                 <div class="note-term">18. Sea freight and port fees kept apart</div>
-                <p class="lang-en">One shipment has two kinds of bills. Sea freight pays for the trip across the ocean. Port handling pays the crane teams in the yard. They are separate charges, so we split them and reconcile each one on its own.</p>
+                <p class="lang-en">One shipment has two kinds of invoices. Sea freight pays for the trip across the ocean. Port handling pays the crane teams in the yard. They are separate charges, so we split them and reconcile each one on its own.</p>
                 <p class="lang-vi">Một lô hàng có hai loại hóa đơn. Cước biển trả cho chuyến đi qua đại dương. Phí xếp dỡ cảng trả cho đội cẩu trong bãi. Chúng là hai khoản riêng, nên mình tách ra và đối chiếu riêng từng khoản.</p>
               </div>
               <div>
@@ -830,7 +830,7 @@ tr:last-child td { border-bottom: none; }
               </div>
               <div>
                 <div class="note-term">21. Money in whole cents</div>
-                <p class="lang-en">We keep money as whole numbers of the smallest unit and use one fixed rounding rule, the same as the accounting side. Plain decimal numbers can drift by a cent, and across many bills that shows up in the audit.</p>
+                <p class="lang-en">We keep money as whole numbers of the smallest unit and use one fixed rounding rule, the same as the accounting side. Plain decimal numbers can drift by a cent, and across many invoices that shows up in the audit.</p>
                 <p class="lang-vi">Mình giữ tiền dưới dạng số nguyên của đơn vị nhỏ nhất và dùng một quy tắc làm tròn cố định, giống bên kế toán. Số thập phân thông thường có thể lệch một xu, và qua nhiều hóa đơn điều đó hiện ra trong kiểm toán.</p>
               </div>
             </div>
@@ -838,7 +838,7 @@ tr:last-child td { border-bottom: none; }
 
           <div class="pitch-part">
             <div class="no-speech pitch-label">3. Why We Pay Straight From the Bank</div>
-            <p class="arch-seamless-para lang-en">One decision shaped a lot of this. We don't use credit cards. A card company takes a percentage of every payment, and these bills are big, so the fees add up quickly. Some providers also hold part of the money for a while, and some charge extra when the money has to be converted into another currency. And while the money is held, the container waits.</p>
+            <p class="arch-seamless-para lang-en">One decision shaped a lot of this. We don't use credit cards. A card company takes a percentage of every payment, and these invoices are big, so the fees add up quickly. Some providers also hold part of the money for a while, and some charge extra when the money has to be converted into another currency. And while the money is held, the container waits.</p>
             <p class="arch-seamless-para lang-en">So we connect to the banks directly. HSBC is one of them, and in places like Vietnam and Thailand we use the local QR systems. The customer scans, the money goes from their bank to ours, and it usually lands the same day. I'd rather not quote you an exact saving from memory. Compared with card fees it was a big one, though, and getting the cash faster mattered just as much.</p>
             <p class="arch-seamless-para lang-vi">Có một quyết định định hình rất nhiều thứ ở đây. Mình không dùng thẻ tín dụng. Công ty thẻ lấy một phần trăm của mỗi giao dịch, mà hóa đơn này lớn, nên phí cộng lại rất nhanh. Một số nhà cung cấp còn giữ một phần tiền một thời gian, và một số tính thêm phí khi tiền phải đổi sang tiền tệ khác. Mà trong lúc tiền bị giữ thì container phải chờ.</p>
             <p class="arch-seamless-para lang-vi">Nên mình nối thẳng với ngân hàng. HSBC là một trong số đó, và ở những nơi như Việt Nam, Thái Lan mình dùng hệ QR trong nước. Khách quét mã, tiền đi từ ngân hàng của họ sang ngân hàng của mình, và thường về trong ngày. Tôi không muốn nêu một con số tiết kiệm chính xác theo trí nhớ. So với phí thẻ thì đó là một khoản tiết kiệm lớn, và việc nhận tiền nhanh hơn cũng quan trọng không kém.</p>
@@ -857,7 +857,7 @@ tr:last-child td { border-bottom: none; }
           <div class="pitch-part">
             <div class="no-speech pitch-label">5. Making Sure We Never Take the Money Twice</div>
             <p class="arch-seamless-para lang-en">With money, you have to assume things happen twice. A person clicks Pay in two browser tabs. The bank sends the same message again. Our own check and a late message from the bank land at the same moment. None of those can turn into a double payment.</p>
-            <p class="arch-seamless-para lang-en">So we use two layers that cover for each other. The first is a short lock in Redis. When a payment starts, all the bills in that order are locked together in one step, and the lock expires by itself, so a crash can't leave it stuck. If someone clicks again, they just have to wait. When two things race, whoever gets the lock first wins, and the other one sees the work is done and steps away.</p>
+            <p class="arch-seamless-para lang-en">So we use two layers that cover for each other. The first is a short lock in Redis. When a payment starts, all the invoices in that order are locked together in one step, and the lock expires by itself, so a crash can't leave it stuck. If someone clicks again, they just have to wait. When two things race, whoever gets the lock first wins, and the other one sees the work is done and steps away.</p>
             <p class="arch-seamless-para lang-en">The second layer is a rule in the database that doesn't allow the same payment twice. So even if Redis has a bad day, the database still protects us. Neither layer is clever. They just cover for each other, and honestly, that's what I like about it.</p>
             <p class="arch-seamless-para lang-vi">Với tiền, phải giả định rằng mọi thứ có thể xảy ra hai lần. Một người bấm Pay ở hai tab trình duyệt. Ngân hàng gửi lại cùng một tin. Việc tự kiểm tra của mình và một tin đến muộn của ngân hàng rơi vào cùng một lúc. Không cái nào trong số đó được phép thành trả tiền hai lần.</p>
             <p class="arch-seamless-para lang-vi">Nên mình dùng hai lớp che cho nhau. Lớp đầu là một khóa ngắn trong Redis. Khi một khoản trả bắt đầu, tất cả hóa đơn trong đơn đó được khóa cùng nhau trong một bước, và khóa tự hết hạn, nên sập giữa chừng cũng không làm kẹt. Nếu ai bấm lại, họ chỉ phải chờ. Khi hai việc chạy đua nhau, bên nào lấy được khóa trước thì thắng, và bên kia thấy việc đã xong rồi rút lui.</p>
@@ -878,15 +878,15 @@ tr:last-child td { border-bottom: none; }
 
           <div class="pitch-part">
             <div class="no-speech pitch-label">7. What We Store, and What SAP Owns</div>
-            <p class="arch-seamless-para lang-en">A quick point on data, because people are often surprised by this. Our database is tiny. SAP owns the customers, the bills and the balances, and we never change a balance ourselves. We keep two things. One is the order, which is the bills the customer chose. The other is the payment tries, one record for each attempt, because people cancel QR codes and switch banks.</p>
-            <p class="arch-seamless-para lang-en">I think of it like a handheld card machine at the port gate. It doesn't run the bank. It just knows the bill and whether the payment went through. When the money lands, we tell SAP through its official interface, never by touching its tables, and SAP gives us a document number back. If you want a one-line version, our database is the pocket watch, and SAP is the clock tower that the auditors trust.</p>
+            <p class="arch-seamless-para lang-en">A quick point on data, because people are often surprised by this. Our database is tiny. SAP owns the customers, the invoices and the balances, and we never change a balance ourselves. We keep two things. One is the order, which is the invoices the customer chose. The other is the payment tries, one record for each attempt, because people cancel QR codes and switch banks.</p>
+            <p class="arch-seamless-para lang-en">I think of it like a handheld card machine at the port gate. It doesn't run the bank. It just knows the invoice and whether the payment went through. When the money lands, we tell SAP through its official interface, never by touching its tables, and SAP gives us a document number back. If you want a one-line version, our database is the pocket watch, and SAP is the clock tower that the auditors trust.</p>
             <p class="arch-seamless-para lang-vi">Một điểm nhanh về dữ liệu, vì người ta thường ngạc nhiên về chuyện này. Database của mình rất nhỏ. SAP giữ khách hàng, hóa đơn và số dư, và mình không bao giờ tự sửa số dư. Mình giữ hai thứ. Một là đơn, là các hóa đơn khách đã chọn. Hai là các lần thử trả, mỗi lần cố trả một bản ghi, vì người ta hủy mã QR và đổi ngân hàng.</p>
             <p class="arch-seamless-para lang-vi">Tôi hình dung nó như máy quẹt thẻ cầm tay ở cổng cảng. Nó không điều hành ngân hàng. Nó chỉ biết hóa đơn và thanh toán có qua không. Khi tiền về, mình báo SAP qua giao diện chính thức của nó, không bao giờ đụng vào bảng của nó, và SAP đưa lại một số chứng từ. Nếu muốn một câu ngắn: database của mình là đồng hồ bỏ túi, còn SAP là đồng hồ tháp mà kiểm toán tin.</p>
           </div>
 
           <div class="pitch-part">
             <div class="no-speech pitch-label">8. The Steps After Payment</div>
-            <p class="arch-seamless-para lang-en">After the payment, a chain of steps has to run, across systems we don't own. We check and lock the bills, read the tax paper if there is one, post to SAP, ask the port for the pickup pass, and tell the driver. Any of them can fail. SAP, for example, is sometimes offline for a few hours at the weekend.</p>
+            <p class="arch-seamless-para lang-en">After the payment, a chain of steps has to run, across systems we don't own. We check and lock the invoices, read the tax paper if there is one, post to SAP, ask the port for the pickup pass, and tell the driver. Any of them can fail. SAP, for example, is sometimes offline for a few hours at the weekend.</p>
             <p class="arch-seamless-para lang-en">We run those steps with Temporal. You write them in order, like normal code, and if a server stops, Temporal remembers where it was and carries on. If SAP is offline, the workflow just sleeps and tries again, with longer and longer pauses, so it doesn't waste CPU or hammer SAP when it comes back.</p>
             <p class="arch-seamless-para lang-en">The part I find most interesting is the undo. Say the port says no at the very end, maybe because of a customs hold, and the customer has already paid. The workflow goes backwards. It blocks any edits on the order, refunds the customer with a unique request ID so the bank only refunds once, reverses the SAP entry, cancels the port pass, and then records it and tells the customer. We chose this over one big transaction, because a big transaction holds locks while it waits for SAP and the port, and checkout would freeze whenever SAP is slow.</p>
             <p class="arch-seamless-para lang-en">Two small things. Drivers are on the road, so we try Zalo first, and if that doesn't arrive quickly we fall back to SMS. And if a message keeps failing, we move it to a side queue and alert the engineers, so one bad message never blocks the rest. The cost of all this is a new tool to learn, and the team has to think in steps that can be retried. It's still better than lots of timers and status flags.</p>
@@ -906,7 +906,7 @@ tr:last-child td { border-bottom: none; }
 
           <div class="pitch-part">
             <div class="no-speech pitch-label">10. Reading Tax Papers With AI</div>
-            <p class="arch-seamless-para lang-en">Now the tax papers. In some countries the customer keeps part of the payment back as tax and pays it to the government. Say the bill is 100. They send us 95 by bank, and they upload a photo or PDF of the paper that proves the other 5. The rule is that the bank transfer plus the tax on the paper has to match what SAP says is owed, to the cent. Before, accountants read every one of those papers by hand.</p>
+            <p class="arch-seamless-para lang-en">Now the tax papers. In some countries the customer keeps part of the payment back as tax and pays it to the government. Say the invoice is 100. They send us 95 by bank, and they upload a photo or PDF of the paper that proves the other 5. The rule is that the bank transfer plus the tax on the paper has to match what SAP says is owed, to the cent. Before, accountants read every one of those papers by hand.</p>
             <p class="arch-seamless-para lang-en">Now it's a pipeline. We clean the picture first, straighten it, sharpen it and make it smaller, because sending a huge raw scan to the AI is slow and expensive. Then an AI model reads the tax number, the company and the amount. We keep the long instructions cached on the AI side, so we don't pay to send them every time. Then we match the wording to the right accounting code with a search by meaning, which still works when the text has typos or is in the local language.</p>
             <p class="arch-seamless-para lang-en">After that comes the math check, in plain code, with whole cents and one fixed rounding rule. If the numbers don't add up, or the AI isn't confident, the paper goes to a review queue. An accountant sees the AI's guess highlighted, and approves or fixes it. Finance also checks a few of the ones that passed, at random, so we'd notice if the AI started to drift.</p>
             <p class="arch-seamless-para lang-en">What I like about this design is that the AI only reads. It never makes the final call. The math check and a person do.</p>
@@ -968,7 +968,7 @@ tr:last-child td { border-bottom: none; }
           </h2>
         </div>
         <div class="mental-anchor-box">
-          <span class="lang-en">Customers pay big shipping bills. It used to take days, and the container sat at the port. Now they pay from their bank app, and the driver gets a pickup code in about a minute.</span>
+          <span class="lang-en">Customers pay big shipping invoices. It used to take days, and the container sat at the port. Now they pay from their bank app, and the driver gets a pickup code in about a minute.</span>
           <span class="lang-vi">Khách trả các hóa đơn vận tải lớn. Trước đây mất vài ngày và container nằm chờ ở cảng. Giờ họ trả ngay trong app ngân hàng, và tài xế nhận mã lấy hàng trong khoảng một phút.</span>
         </div>
         <div class="problem-solution-grid">
@@ -998,7 +998,7 @@ tr:last-child td { border-bottom: none; }
             <pre class="mermaid">
 flowchart TD
     CUST["Customer<br/>scans a QR code in the bank app"] --> FD["Front door (APISIX)<br/>checks who is calling"]
-    FD --> API["Checkout service<br/>shows the bills, makes the QR code"]
+    FD --> API["Checkout service<br/>shows the invoices, makes the QR code"]
     BANK["Bank<br/>sends a message: payment done"] --> CATCH["Message catcher (Go)<br/>checks, saves, answers fast"]
     CATCH --> LOCK["Short lock (Redis)<br/>no double payment"]
     CATCH --> STEPS["Step runner (Temporal)<br/>tax paper, SAP, port, driver"]
@@ -1031,7 +1031,7 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Shipping agents (freight forwarders)</span><span class="lang-vi">Đại lý vận tải (forwarder)</span></td>
-                <td data-en="What they do in the system" data-vi="Họ làm gì trong hệ thống"><span class="lang-en">Pick the bills and pay many of them at once. They clear lots of containers every day.</span><span class="lang-vi">Chọn hóa đơn và trả nhiều hóa đơn cùng lúc. Họ làm thủ tục cho rất nhiều container mỗi ngày.</span></td>
+                <td data-en="What they do in the system" data-vi="Họ làm gì trong hệ thống"><span class="lang-en">Pick the invoices and pay many of them at once. They clear lots of containers every day.</span><span class="lang-vi">Chọn hóa đơn và trả nhiều hóa đơn cùng lúc. Họ làm thủ tục cho rất nhiều container mỗi ngày.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Cargo owners (shippers)</span><span class="lang-vi">Chủ hàng (shipper)</span></td>
@@ -1059,8 +1059,8 @@ flowchart TD
               <span class="lang-vi">Bước 1</span>
             </span>
             <div class="flow-step-content">
-              <span class="lang-en"><strong>Choose the bills.</strong> The customer types one shipment number (the Bill of Lading), sees every unpaid bill, and picks the ones to pay. They can pay many bills in one go.</span>
-              <span class="lang-vi"><strong>Chọn hóa đơn.</strong> Khách gõ một mã lô hàng (vận đơn), thấy mọi hóa đơn chưa trả và chọn các hóa đơn cần trả. Họ trả nhiều hóa đơn trong một lần được.</span>
+              <span class="lang-en"><strong>Choose the invoices.</strong> The customer types one shipment number (the Bill of Lading, or B/L), sees every unpaid invoice under it, and picks the ones to pay. They can pay many invoices in one go.</span>
+              <span class="lang-vi"><strong>Chọn hóa đơn.</strong> Khách gõ một mã lô hàng (vận đơn, hay B/L), thấy mọi hóa đơn chưa trả của vận đơn đó và chọn các hóa đơn cần trả. Họ trả nhiều hóa đơn trong một lần được.</span>
             </div>
           </div>
           <div class="flow-step">
@@ -1099,7 +1099,7 @@ flowchart TD
               <span class="lang-vi">Bước 5</span>
             </span>
             <div class="flow-step-content">
-              <span class="lang-en"><strong>Tell SAP.</strong> SAP marks the bill as paid and gives us an official document number. SAP is always the official record.</span>
+              <span class="lang-en"><strong>Tell SAP.</strong> SAP marks the invoice as paid and gives us an official document number. SAP is always the official record.</span>
               <span class="lang-vi"><strong>Báo SAP.</strong> SAP đánh dấu hóa đơn đã trả và đưa mình một số chứng từ chính thức. SAP luôn là sổ sách chính thức.</span>
             </div>
           </div>
@@ -1193,10 +1193,10 @@ flowchart TD
         <div class="problem-solution-grid">
           <div class="ps-card problem">
             <div class="ps-title">
-              <span class="lang-en">Cards don't fit big bills</span>
+              <span class="lang-en">Cards don't fit big invoices</span>
               <span class="lang-vi">Thẻ không hợp với hóa đơn lớn</span>
             </div>
-            <p class="lang-en">Card companies take a percent of every payment. These bills are big, so the fee is big. Some providers also hold the money for days, and the container waits at the port.</p>
+            <p class="lang-en">Card companies take a percent of every payment. These invoices are big, so the fee is big. Some providers also hold the money for days, and the container waits at the port.</p>
             <p class="lang-vi">Công ty thẻ lấy một phần trăm của mỗi giao dịch. Hóa đơn này lớn nên phí cũng lớn. Một số nhà cung cấp còn giữ tiền vài ngày, trong lúc container chờ ở cảng.</p>
           </div>
           <div class="ps-card solution">
@@ -1220,8 +1220,8 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">The fee</span><span class="lang-vi">Phí</span></td>
-                <td data-en="Card gateway" data-vi="Cổng thẻ"><span class="lang-en">A percent of the amount, so big bills pay a lot.</span><span class="lang-vi">Một phần trăm của số tiền, nên hóa đơn lớn trả nhiều.</span></td>
-                <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">Usually a small fee, even for a big bill.</span><span class="lang-vi">Thường là phí nhỏ, kể cả với hóa đơn lớn.</span></td>
+                <td data-en="Card gateway" data-vi="Cổng thẻ"><span class="lang-en">A percent of the amount, so big invoices pay a lot.</span><span class="lang-vi">Một phần trăm của số tiền, nên hóa đơn lớn trả nhiều.</span></td>
+                <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">Usually a small fee, even for a big invoice.</span><span class="lang-vi">Thường là phí nhỏ, kể cả với hóa đơn lớn.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">When the money arrives</span><span class="lang-vi">Khi nào tiền về</span></td>
@@ -1244,7 +1244,7 @@ flowchart TD
                 <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">Fast clearing means the container can leave quickly.</span><span class="lang-vi">Xác nhận nhanh nghĩa là container ra được nhanh.</span></td>
               </tr>
               <tr>
-                <td><span class="lang-en">Fit for big bills</span><span class="lang-vi">Hợp với hóa đơn lớn</span></td>
+                <td><span class="lang-en">Fit for big invoices</span><span class="lang-vi">Hợp với hóa đơn lớn</span></td>
                 <td data-en="Card gateway" data-vi="Cổng thẻ"><span class="lang-en">Not really.</span><span class="lang-vi">Không thật sự.</span></td>
                 <td data-en="Direct from the bank" data-vi="Trả thẳng từ ngân hàng"><span class="lang-en">Yes. That is the normal case here.</span><span class="lang-vi">Có. Đây là trường hợp thường gặp ở đây.</span></td>
               </tr>
@@ -1307,7 +1307,7 @@ flowchart TD
           </div>
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
-              "Card companies take a percent, and on bills this big that adds up fast. Some also hold the money for days while the container waits. So we connected to the banks directly. The customer scans a QR code, the money goes bank to bank, and it shows up the same day."
+              "Card companies take a percent, and on invoices this big that adds up fast. Some also hold the money for days while the container waits. So we connected to the banks directly. The customer scans a QR code, the money goes bank to bank, and it shows up the same day."
             </div>
             <div class="spoken-text lang-vi">
               "Công ty thẻ lấy theo phần trăm, và với hóa đơn lớn thế này thì cộng lại rất nhanh. Một số còn giữ tiền vài ngày trong lúc container chờ. Nên tụi tôi nối thẳng với ngân hàng. Khách quét mã QR, tiền đi từ ngân hàng này sang ngân hàng kia, và về trong ngày."
@@ -1326,7 +1326,7 @@ flowchart TD
           </h2>
         </div>
         <div class="mental-anchor-box">
-          <span class="lang-en">Our system is not the bank, and it is not the accounting system. SAP owns the customer data, the bills and the balances. We only handle the checkout.</span>
+          <span class="lang-en">Our system is not the bank, and it is not the accounting system. SAP owns the customer data, the invoices and the balances. We only handle the checkout.</span>
           <span class="lang-vi">Hệ thống của mình không phải ngân hàng, cũng không phải hệ thống kế toán. SAP giữ dữ liệu khách, hóa đơn và số dư. Mình chỉ lo phần thanh toán.</span>
         </div>
         <div class="problem-solution-grid">
@@ -1343,7 +1343,7 @@ flowchart TD
               <span class="lang-en">Think of a handheld card machine</span>
               <span class="lang-vi">Hãy nghĩ tới máy quẹt thẻ cầm tay</span>
             </div>
-            <p class="lang-en">A handheld card machine at the port gate doesn't manage bank accounts. It only knows two things: how much is the bill, and did the payment go through. That's our database. SAP is the chief accountant who owns the books.</p>
+            <p class="lang-en">A handheld card machine at the port gate doesn't manage bank accounts. It only knows two things: how much is the invoice, and did the payment go through. That's our database. SAP is the chief accountant who owns the books.</p>
             <p class="lang-vi">Máy quẹt thẻ cầm tay ở cổng cảng không quản lý tài khoản ngân hàng. Nó chỉ biết hai thứ: hóa đơn bao nhiêu, và thanh toán có qua không. Đó là database của mình. SAP là kế toán trưởng giữ sổ sách.</p>
           </div>
         </div>
@@ -1358,8 +1358,8 @@ flowchart TD
             </thead>
             <tbody>
               <tr>
-                <td><span class="lang-en">Payment orders (the bill)</span><span class="lang-vi">Đơn thanh toán (hóa đơn)</span></td>
-                <td data-en="What it is" data-vi="Nó là gì"><span class="lang-en">The list of bills the customer chose to pay, with the amounts we got from SAP.</span><span class="lang-vi">Danh sách hóa đơn khách đã chọn trả, kèm số tiền mình lấy từ SAP.</span></td>
+                <td><span class="lang-en">Payment orders (the invoices)</span><span class="lang-vi">Đơn thanh toán (hóa đơn)</span></td>
+                <td data-en="What it is" data-vi="Nó là gì"><span class="lang-en">The list of invoices the customer chose to pay, with the amounts we got from SAP.</span><span class="lang-vi">Danh sách hóa đơn khách đã chọn trả, kèm số tiền mình lấy từ SAP.</span></td>
                 <td data-en="Notes" data-vi="Ghi chú"><span class="lang-en">Can change while the customer is shopping. Locked (read-only) once payment starts.</span><span class="lang-vi">Có thể đổi khi khách đang chọn. Khóa lại (chỉ đọc) khi bắt đầu trả.</span></td>
               </tr>
               <tr>
@@ -1442,7 +1442,7 @@ erDiagram
               <span class="lang-vi">Bước 1</span>
             </span>
             <div class="flow-step-content">
-              <span class="lang-en"><strong>We never change a balance ourselves.</strong> We only tell SAP that the money arrived. SAP clears the bill. We call SAP only through its official interfaces, never by touching its tables.</span>
+              <span class="lang-en"><strong>We never change a balance ourselves.</strong> We only tell SAP that the money arrived. SAP clears the invoice. We call SAP only through its official interfaces, never by touching its tables.</span>
               <span class="lang-vi"><strong>Mình không bao giờ tự sửa số dư.</strong> Mình chỉ báo cho SAP là tiền đã về. SAP gạch nợ. Mình chỉ gọi SAP qua các giao diện chính thức, không bao giờ đụng vào bảng của nó.</span>
             </div>
           </div>
@@ -1452,7 +1452,7 @@ erDiagram
               <span class="lang-vi">Bước 2</span>
             </span>
             <div class="flow-step-content">
-              <span class="lang-en"><strong>We get a document number back.</strong> SAP checks the entry and returns an official accounting document number. That number is the legal proof that the bill was paid.</span>
+              <span class="lang-en"><strong>We get a document number back.</strong> SAP checks the entry and returns an official accounting document number. That number is the legal proof that the invoice was paid.</span>
               <span class="lang-vi"><strong>Mình nhận lại một số chứng từ.</strong> SAP kiểm tra bút toán và trả lại một số chứng từ kế toán chính thức. Số đó là bằng chứng pháp lý rằng hóa đơn đã được trả.</span>
             </div>
           </div>
@@ -1491,8 +1491,8 @@ erDiagram
           </div>
           <div class="spoken-content-block">
             <div class="spoken-text lang-en">
-              "We keep our part small on purpose. SAP owns the customer data, the bills and the balances. We only keep two things: the order, which is the bills the customer chose, and the tries, which are the attempts to pay. When the money arrives, we tell SAP, and SAP clears the bill.<br><br>
-              Think of a handheld card machine. It doesn't run the bank. It just knows the bill and whether the payment went through."
+              "We keep our part small on purpose. SAP owns the customer data, the invoices and the balances. We only keep two things: the order, which is the invoices the customer chose, and the tries, which are the attempts to pay. When the money arrives, we tell SAP, and SAP clears the invoice.<br><br>
+              Think of a handheld card machine. It doesn't run the bank. It just knows the invoice and whether the payment went through."
             </div>
             <div class="spoken-text lang-vi">
               "Tụi tôi cố tình giữ phần của mình nhỏ. SAP giữ dữ liệu khách, hóa đơn và số dư. Mình chỉ giữ hai thứ: đơn, là các hóa đơn khách đã chọn, và các lần thử, là những lần cố trả. Khi tiền về, mình báo SAP, và SAP gạch nợ.<br><br>
@@ -1704,7 +1704,7 @@ sequenceDiagram
     participant Steps as Step runner
     Bank->>Go: Payment done (signed message)
     Go->>Go: Check the message is real
-    Go->>Redis: Put a short lock on the bills
+    Go->>Redis: Put a short lock on the invoices
     Go->>DB: Save the message
     Go-->>Bank: OK, got it
     Go->>Steps: Start the steps after payment
@@ -1740,7 +1740,7 @@ sequenceDiagram
               <span class="lang-vi">LỚP 1</span>
             </span>
             <div class="flow-step-content">
-              <span class="lang-en"><strong>A short lock.</strong> When a payment starts, we lock all the bills in the order in Redis in one step, so it is all or nothing. The lock expires by itself, so a crash can never leave it stuck. If someone clicks again, they have to wait.</span>
+              <span class="lang-en"><strong>A short lock.</strong> When a payment starts, we lock all the invoices in the order in Redis in one step, so it is all or nothing. The lock expires by itself, so a crash can never leave it stuck. If someone clicks again, they have to wait.</span>
               <span class="lang-vi"><strong>Một khóa ngắn.</strong> Khi bắt đầu trả, mình khóa tất cả hóa đơn trong đơn trong Redis chỉ bằng một bước, nên hoặc được hết hoặc không được gì. Khóa tự hết hạn, nên sập giữa chừng cũng không bao giờ làm kẹt. Nếu ai bấm lại thì phải chờ.</span>
             </div>
           </div>
@@ -1905,7 +1905,7 @@ flowchart TD
               </tr>
               <tr>
                 <td><span class="lang-en">How long it runs</span><span class="lang-vi">Chạy bao lâu</span></td>
-                <td data-en="Rescue check (during payment)" data-vi="Kiểm tra cứu (trong lúc thanh toán)"><span class="lang-en">Short. It stops when the payment window ends, and then the bills are unlocked.</span><span class="lang-vi">Ngắn. Nó dừng khi hết thời gian thanh toán, và các hóa đơn được mở khóa.</span></td>
+                <td data-en="Rescue check (during payment)" data-vi="Kiểm tra cứu (trong lúc thanh toán)"><span class="lang-en">Short. It stops when the payment window ends, and then the invoices are unlocked.</span><span class="lang-vi">Ngắn. Nó dừng khi hết thời gian thanh toán, và các hóa đơn được mở khóa.</span></td>
                 <td data-en="Nightly check (end of day)" data-vi="Kiểm tra ban đêm (cuối ngày)"><span class="lang-en">One pass over the whole day.</span><span class="lang-vi">Một lượt cho cả ngày.</span></td>
               </tr>
               <tr>
@@ -2033,10 +2033,10 @@ flowchart TD
             <pre class="mermaid">
 flowchart TD
     subgraph FWD["Normal path"]
-        F1["1. Check the bills and lock them"] --> F2{"Tax paper attached?"}
+        F1["1. Check the invoices and lock them"] --> F2{"Tax paper attached?"}
         F2 -- "Yes" --> F2A["2. Read the tax paper"]
         F2 -- "No" --> F3
-        F2A --> F3["3. Tell SAP the bill is paid"]
+        F2A --> F3["3. Tell SAP the invoice is paid"]
         F3 --> F4["4. Ask the port for a pickup pass"]
         F4 --> F5["5. Send the pickup code to the driver"]
     end
@@ -2059,7 +2059,7 @@ flowchart TD
               <span class="lang-vi">Bước 1</span>
             </span>
             <div class="flow-step-content">
-              <span class="lang-en"><strong>Check and lock.</strong> We confirm the bank reference, check that nobody else is working on these bills, and take a snapshot of the amounts so a midnight price change can't hit this payment.</span>
+              <span class="lang-en"><strong>Check and lock.</strong> We confirm the bank reference, check that nobody else is working on these invoices, and take a snapshot of the amounts so a midnight price change can't hit this payment.</span>
               <span class="lang-vi"><strong>Kiểm tra và khóa.</strong> Mình xác nhận mã tham chiếu ngân hàng, kiểm tra không ai khác đang xử lý các hóa đơn này, và chụp lại số tiền để việc đổi giá lúc nửa đêm không ảnh hưởng khoản này.</span>
             </div>
           </div>
@@ -2131,7 +2131,7 @@ flowchart TD
               <span class="lang-vi">HOÀN TÁC 3</span>
             </span>
             <div class="flow-step-content">
-              <span class="lang-en"><strong>Reverse the SAP entry.</strong> We ask SAP to reverse the posting, so the bill is open again and the books balance.</span>
+              <span class="lang-en"><strong>Reverse the SAP entry.</strong> We ask SAP to reverse the posting, so the invoice is open again and the books balance.</span>
               <span class="lang-vi"><strong>Đảo bút toán SAP.</strong> Mình yêu cầu SAP đảo bút toán, để hóa đơn mở lại và sổ sách cân.</span>
             </div>
           </div>
@@ -2265,12 +2265,12 @@ flowchart TD
         <div class="section-header">
           <span class="section-tag">07</span>
           <h2 class="section-title">
-            <span class="lang-en">Big Bills and Tax Math, With AI</span>
+            <span class="lang-en">Big Invoices and Tax Math, With AI</span>
             <span class="lang-vi">Hóa đơn lớn và phép tính thuế, có AI</span>
           </h2>
         </div>
         <div class="mental-anchor-box">
-          <span class="lang-en">These bills are big. If the numbers are off by one cent, SAP can reject the clearing. So any step that touches money has to be exact, and the AI is only allowed to read, never to decide.</span>
+          <span class="lang-en">These invoices are big. If the numbers are off by one cent, SAP can reject the clearing. So any step that touches money has to be exact, and the AI is only allowed to read, never to decide.</span>
           <span class="lang-vi">Hóa đơn này lớn. Chỉ cần lệch một xu là SAP có thể từ chối gạch nợ. Nên bất kỳ bước nào đụng tới tiền cũng phải chính xác, và AI chỉ được đọc, không bao giờ được quyết định.</span>
         </div>
         <div class="problem-solution-grid">
@@ -2446,7 +2446,7 @@ flowchart LR
           </table>
         </div>
         <div class="highlight-box">
-          <div class="lang-en"><strong>One more thing the system keeps apart:</strong> there are two kinds of bills on one shipment. Sea freight pays for the trip across the ocean. Port handling pays the crane teams who lift the container in the yard. They are separate charges, so the system splits them and reconciles each one on its own.</div>
+          <div class="lang-en"><strong>One more thing the system keeps apart:</strong> there are two kinds of invoices on one shipment. Sea freight pays for the trip across the ocean. Port handling pays the crane teams who lift the container in the yard. They are separate charges, so the system splits them and reconciles each one on its own.</div>
           <div class="lang-vi"><strong>Một điều nữa hệ thống tách riêng:</strong> có hai loại hóa đơn trong một lô hàng. Cước biển trả cho chuyến đi qua đại dương. Phí xếp dỡ cảng trả cho đội cẩu nâng container trong bãi. Chúng là hai khoản riêng, nên hệ thống tách ra và đối chiếu riêng từng khoản.</div>
         </div>
         <div class="spoken-script-container">
@@ -2885,7 +2885,7 @@ flowchart TD
               <tr>
                 <td><span class="lang-en">Money in whole cents</span><span class="lang-vi">Tiền tính bằng xu nguyên</span></td>
                 <td data-en="What we do" data-vi="Mình làm gì"><span class="lang-en">We keep money as whole numbers of the smallest unit and use one fixed rounding rule (round half to even), the same one the accounting side uses.</span><span class="lang-vi">Mình giữ tiền dưới dạng số nguyên của đơn vị nhỏ nhất và dùng một quy tắc làm tròn cố định (làm tròn nửa về số chẵn), giống bên kế toán.</span></td>
-                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Normal decimal numbers can drift by a cent. Across many bills, that becomes an audit problem.</span><span class="lang-vi">Số thập phân thông thường có thể lệch một xu. Qua nhiều hóa đơn, điều đó thành vấn đề kiểm toán.</span></td>
+                <td data-en="Why" data-vi="Vì sao"><span class="lang-en">Normal decimal numbers can drift by a cent. Across many invoices, that becomes an audit problem.</span><span class="lang-vi">Số thập phân thông thường có thể lệch một xu. Qua nhiều hóa đơn, điều đó thành vấn đề kiểm toán.</span></td>
               </tr>
             </tbody>
           </table>
@@ -2909,7 +2909,7 @@ flowchart TD
               </tr>
               <tr>
                 <td><span class="lang-en">3. Short lock</span><span class="lang-vi">3. Khóa ngắn</span></td>
-                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">Nobody else is paying these bills right now, and this message is not a repeat.</span><span class="lang-vi">Hiện không ai khác đang trả các hóa đơn này, và tin này không phải tin lặp.</span></td>
+                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">Nobody else is paying these invoices right now, and this message is not a repeat.</span><span class="lang-vi">Hiện không ai khác đang trả các hóa đơn này, và tin này không phải tin lặp.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">4. AI tax reader</span><span class="lang-vi">4. AI đọc thuế</span></td>
@@ -2917,7 +2917,7 @@ flowchart TD
               </tr>
               <tr>
                 <td><span class="lang-en">5. SAP</span><span class="lang-vi">5. SAP</span></td>
-                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">The bill is still open, so it was not already paid some other way.</span><span class="lang-vi">Hóa đơn vẫn còn mở, nên chưa được trả bằng cách khác.</span></td>
+                <td data-en="What is checked" data-vi="Cái gì được kiểm tra"><span class="lang-en">The invoice is still open, so it was not already paid some other way.</span><span class="lang-vi">Hóa đơn vẫn còn mở, nên chưa được trả bằng cách khác.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">6. The port</span><span class="lang-vi">6. Cảng</span></td>
@@ -3011,7 +3011,7 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Website (React)<br>The customer counter</span><span class="lang-vi">Website (React)<br>Quầy giao dịch</span></td>
-                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Where agents look up a shipment, see the unpaid bills, upload tax papers and scan the QR code.</span><span class="lang-vi">Nơi đại lý tra lô hàng, xem hóa đơn chưa trả, tải giấy thuế và quét mã QR.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Where agents look up a shipment, see the unpaid invoices, upload tax papers and scan the QR code.</span><span class="lang-vi">Nơi đại lý tra lô hàng, xem hóa đơn chưa trả, tải giấy thuế và quét mã QR.</span></td>
                 <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">It is the one place customers see. It also warns them before the midnight price change.</span><span class="lang-vi">Đây là nơi duy nhất khách nhìn thấy. Nó cũng cảnh báo họ trước khi giá đổi lúc nửa đêm.</span></td>
                 <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">Customers would have to call or email to pay.</span><span class="lang-vi">Khách phải gọi điện hoặc gửi email để trả.</span></td>
               </tr>
@@ -3029,8 +3029,8 @@ flowchart TD
               </tr>
               <tr>
                 <td><span class="lang-en">Short lock (Redis)<br>The deadbolt on a door</span><span class="lang-vi">Khóa ngắn (Redis)<br>Chốt cửa</span></td>
-                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Locks all the bills in an order at once, for a short time.</span><span class="lang-vi">Khóa tất cả hóa đơn trong một đơn cùng lúc, trong thời gian ngắn.</span></td>
-                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">It stops two requests from paying the same bills at the same time. It is fast because it lives in memory.</span><span class="lang-vi">Nó ngăn hai yêu cầu cùng trả các hóa đơn đó cùng lúc. Nó nhanh vì nằm trong bộ nhớ.</span></td>
+                <td data-en="What it does" data-vi="Nó làm gì"><span class="lang-en">Locks all the invoices in an order at once, for a short time.</span><span class="lang-vi">Khóa tất cả hóa đơn trong một đơn cùng lúc, trong thời gian ngắn.</span></td>
+                <td data-en="Why we need it" data-vi="Vì sao cần"><span class="lang-en">It stops two requests from paying the same invoices at the same time. It is fast because it lives in memory.</span><span class="lang-vi">Nó ngăn hai yêu cầu cùng trả các hóa đơn đó cùng lúc. Nó nhanh vì nằm trong bộ nhớ.</span></td>
                 <td data-en="Without it" data-vi="Nếu không có"><span class="lang-en">Two threads could post to SAP twice for the same container.</span><span class="lang-vi">Hai luồng có thể ghi SAP hai lần cho cùng một container.</span></td>
               </tr>
               <tr>
@@ -3123,7 +3123,7 @@ flowchart TD
               <tr>
                 <td><span class="lang-en">Bank payments</span><span class="lang-vi">Thanh toán</span></td>
                 <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">Direct bank rails. Small fees, and the money arrives the same day.</span><span class="lang-vi">Nối thẳng ngân hàng. Phí nhỏ, và tiền về trong ngày.</span></td>
-                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">A card gateway. A percent on big bills, plus money held for days.</span><span class="lang-vi">Cổng thẻ. Một phần trăm trên hóa đơn lớn, cộng tiền bị giữ vài ngày.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">A card gateway. A percent on big invoices, plus money held for days.</span><span class="lang-vi">Cổng thẻ. Một phần trăm trên hóa đơn lớn, cộng tiền bị giữ vài ngày.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Bank messages</span><span class="lang-vi">Tin ngân hàng</span></td>
@@ -3168,7 +3168,7 @@ flowchart TD
               <tr>
                 <td><span class="lang-en">Money math</span><span class="lang-vi">Tính tiền</span></td>
                 <td data-en="What we chose, and why" data-vi="Mình chọn gì, và vì sao"><span class="lang-en">Whole cents with one fixed rounding rule, the same as the accounting side.</span><span class="lang-vi">Xu nguyên với một quy tắc làm tròn cố định, giống bên kế toán.</span></td>
-                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">Plain decimal numbers. They can drift by a cent and cause audit problems across many bills.</span><span class="lang-vi">Số thập phân thông thường. Chúng có thể lệch một xu và gây vấn đề kiểm toán qua nhiều hóa đơn.</span></td>
+                <td data-en="What we turned down, and what it would cost" data-vi="Mình từ chối gì, và cái giá nếu chọn"><span class="lang-en">Plain decimal numbers. They can drift by a cent and cause audit problems across many invoices.</span><span class="lang-vi">Số thập phân thông thường. Chúng có thể lệch một xu và gây vấn đề kiểm toán qua nhiều hóa đơn.</span></td>
               </tr>
             </tbody>
           </table>
@@ -3519,7 +3519,7 @@ flowchart TD
       <div class="qa-answer" style="display: none;">
         <div class="lang-en">
           <p class="say-label">Say it like this</p>
-          <div class="say"><p>We use two checks. First, a short lock on the bills in Redis, so a second click has to wait. Second, a rule in the database that does not allow the same payment twice.</p><p>So even if Redis fails, the database still protects us. Neither is clever. They just cover for each other.</p></div>
+          <div class="say"><p>We use two checks. First, a short lock on the invoices in Redis, so a second click has to wait. Second, a rule in the database that does not allow the same payment twice.</p><p>So even if Redis fails, the database still protects us. Neither is clever. They just cover for each other.</p></div>
           <div class="qa-anchor"> <strong>Remember:</strong> A short lock, plus a database rule.</div>
         </div>
         <div class="lang-vi">
@@ -3767,7 +3767,7 @@ flowchart TD
       <div class="qa-answer" style="display: none;">
         <div class="lang-en">
           <p class="say-label">Say it like this</p>
-          <div class="say"><p>Because SAP owns the customer data, the bills and the balances. We are not the bank and not the accounting system.</p><p>We only keep the order, which is the bills the customer chose, and the tries, which are the attempts to pay. Less data means fewer things to keep in sync.</p></div>
+          <div class="say"><p>Because SAP owns the customer data, the invoices and the balances. We are not the bank and not the accounting system.</p><p>We only keep the order, which is the invoices the customer chose, and the tries, which are the attempts to pay. Less data means fewer things to keep in sync.</p></div>
           <div class="qa-anchor"> <strong>Remember:</strong> SAP owns the data. We only keep the checkout.</div>
         </div>
         <div class="lang-vi">
@@ -4077,7 +4077,7 @@ flowchart TD
       <div class="qa-answer" style="display: none;">
         <div class="lang-en">
           <p class="say-label">Say it like this</p>
-          <div class="say"><p>We don't use plain decimal numbers for money. We keep amounts as whole numbers of the smallest unit, like cents, and we use one fixed rounding rule, the same as the accounting side.</p><p>Plain decimals can drift by a cent. On one bill that's nothing, but across many bills it shows up in the audit. Some currencies also have no decimals at all, so the country piece knows the right format.</p></div>
+          <div class="say"><p>We don't use plain decimal numbers for money. We keep amounts as whole numbers of the smallest unit, like cents, and we use one fixed rounding rule, the same as the accounting side.</p><p>Plain decimals can drift by a cent. On one invoice that's nothing, but across many invoices it shows up in the audit. Some currencies also have no decimals at all, so the country piece knows the right format.</p></div>
           <div class="qa-anchor"> <strong>Remember:</strong> Whole units, one rounding rule, never plain floats.</div>
         </div>
         <div class="lang-vi">
@@ -4251,7 +4251,7 @@ flowchart TD
             <tbody>
               <tr>
                 <td><span class="lang-en">Bill of Lading (B/L)</span><span class="lang-vi">Vận đơn</span></td>
-                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">The shipping document for a cargo. We use it to find the bills.</span><span class="lang-vi">Giấy tờ vận chuyển của một lô hàng. Mình dùng nó để tìm các hóa đơn.</span></td>
+                <td data-en="What it means" data-vi="Nghĩa là gì"><span class="lang-en">The shipping document for a cargo. We use it to find the invoices.</span><span class="lang-vi">Giấy tờ vận chuyển của một lô hàng. Mình dùng nó để tìm các hóa đơn.</span></td>
               </tr>
               <tr>
                 <td><span class="lang-en">Demurrage</span><span class="lang-vi">Phí lưu bãi</span></td>
