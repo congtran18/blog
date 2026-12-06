@@ -322,6 +322,35 @@ tr:last-child td { border-bottom: none; }
   .sidebar { top: 0; height: 100vh; }
 }
 
+/* toc collapse */
+.toc-collapse { display: none; }
+@media (min-width: 1025px) {
+  .sidebar-section-title { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .toc-collapse {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 2rem; height: 2rem; padding: 0; margin-right: -0.25rem;
+    color: var(--ink-3); background: transparent; border: 1px solid transparent; border-radius: 4px; cursor: pointer;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+  }
+  .toc-collapse:hover { color: var(--ink); background: var(--sunken); border-color: var(--rule); }
+  .toc-collapse svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+  .sidebar { transition: width 0.2s ease, padding 0.2s ease; }
+  .main-content { transition: max-width 0.2s ease; }
+
+  /* collapsed: a slim rail of chapter numbers, more room for diagrams */
+  .toc-collapsed .sidebar { width: 4rem; padding-left: 0.5rem; padding-right: 0.5rem; overflow-x: hidden; }
+  .toc-collapsed .sidebar-section-title { justify-content: center; margin-left: 0; }
+  .toc-collapsed .sidebar-section-title > span { display: none !important; }
+  .toc-collapsed .toc-collapse { margin-right: 0; }
+  .toc-collapsed .toc-collapse svg { transform: rotate(180deg); }
+  .toc-collapsed .toc-link { grid-template-columns: 1fr; justify-items: center; padding: 0.5rem 0; }
+  .toc-collapsed .toc-link .lang-en, .toc-collapsed .toc-link .lang-vi { display: none !important; }
+  .toc-collapsed .main-content { max-width: 68rem; }
+}
+@media (min-width: 1025px) and (prefers-reduced-motion: reduce) {
+  .sidebar, .main-content, .toc-collapse svg { transition: none; }
+}
+
 /* CHAPTERS BUTTON + DRAWER (tablet and phone) */
 .toc-btn { display: none; }
 .toc-btn {
@@ -415,6 +444,7 @@ tr:last-child td { border-bottom: none; }
   a { text-decoration: none; }
 }
 </style>
+<script>try{if(localStorage.getItem('toc-collapsed')==='1')document.documentElement.classList.add('toc-collapsed')}catch(e){}</script>
 </head>
 <body data-lang="en">
 
@@ -444,6 +474,7 @@ tr:last-child td { border-bottom: none; }
       <div class="sidebar-section-title">
         <span class="lang-en">Navigation Chapters</span>
         <span class="lang-vi">Mục Lục Chương</span>
+        <button type="button" class="toc-collapse" id="toc-collapse" aria-controls="toc-drawer" aria-expanded="true" aria-label="Collapse chapters" title="Collapse chapters ( [ )"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5M13 3.5v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <nav class="toc-nav">
         <a href="#sec-whiteboard" class="toc-link active">
@@ -4998,6 +5029,42 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.closest('.toc-link') || !e.target.closest('.sidebar, .toc-btn')) setToc(false);
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setToc(false); });
+
+  // Chapters sidebar: collapse to a rail on desktop, remembered between visits
+  (function () {
+    const root = document.documentElement;
+    const btn = document.getElementById('toc-collapse');
+    if (!btn) return;
+    const label = link => {
+      const el = link.querySelector('.lang-' + (document.body.getAttribute('data-lang') === 'vi' ? 'vi' : 'en'));
+      return el ? el.textContent.trim() : '';
+    };
+    const tipLinks = on => document.querySelectorAll('.toc-nav .toc-link').forEach(a => {
+      if (on) { const t = label(a); a.setAttribute('title', t); a.setAttribute('aria-label', a.querySelector('.toc-num').textContent.trim() + ' ' + t); }
+      else { a.removeAttribute('title'); a.removeAttribute('aria-label'); }
+    });
+    const apply = (collapsed, save) => {
+      root.classList.toggle('toc-collapsed', collapsed);
+      const vi = document.body.getAttribute('data-lang') === 'vi';
+      const txt = collapsed ? (vi ? 'Mở mục lục' : 'Expand chapters') : (vi ? 'Thu gọn mục lục' : 'Collapse chapters');
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.setAttribute('aria-label', txt);
+      btn.setAttribute('title', txt + ' ( [ )');
+      tipLinks(collapsed);
+      if (save) { try { localStorage.setItem('toc-collapsed', collapsed ? '1' : '0'); } catch (e) {} }
+    };
+    apply(root.classList.contains('toc-collapsed'), false);
+    btn.addEventListener('click', () => apply(!root.classList.contains('toc-collapsed'), true));
+    document.addEventListener('keydown', e => {
+      if (e.key !== '[' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+      if (window.innerWidth < 1025) return;
+      apply(!root.classList.contains('toc-collapsed'), true);
+    });
+    // keep tooltips and button text in the right language after a language switch
+    new MutationObserver(() => apply(root.classList.contains('toc-collapsed'), false))
+      .observe(document.body, { attributes: true, attributeFilter: ['data-lang'] });
+  })();
 
   initClickToSpeak();
 
