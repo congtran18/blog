@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js" defer></script>
   <style>
 /* ONE E-Payment guide. "Harbour" system: cool paper, deep-ocean ink, one oxide accent.
    Serif for reading, sans for interface, mono only for code. */
@@ -67,6 +67,8 @@ body {
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 strong { font-weight: 600; color: var(--ink); }
 a { color: inherit; text-underline-offset: 0.2em; }
+body { overflow-wrap: break-word; }
+img, svg, video { max-width: 100%; }
 
 /* TOP BAR */
 .top-navbar {
@@ -74,6 +76,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   min-height: var(--nav-h);
   padding: 0.4rem 1.5rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: var(--paper);
   background: color-mix(in srgb, var(--paper) 90%, transparent);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
@@ -82,6 +85,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   display: flex; align-items: center; gap: 0.75rem;
   font: 600 0.95rem var(--sans); letter-spacing: 0.005em;
   color: var(--ink); text-decoration: none; white-space: nowrap;
+  min-height: 2.5rem;
 }
 .nav-badge {
   font: 400 0.8125rem var(--sans); color: var(--ink-3);
@@ -275,12 +279,12 @@ tr:last-child td { border-bottom: none; }
   transform: rotate(-45deg); transition: transform 0.15s;
 }
 .disclosure[open] > summary::before { transform: rotate(45deg); }
-.notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.35rem 2.25rem; padding: 0.4rem 1.25rem 1.4rem; }
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.35rem 2.25rem; padding: 0.4rem 1.25rem 1.4rem; }
 .note-term { margin-bottom: 0.2rem; font: 600 0.9375rem var(--sans); color: var(--ink); }
 .notes-grid p { margin: 0; font: 400 0.9375rem/1.6 var(--serif); }
 
 /* THE A-Z PITCH */
-#arch-presentation-view { margin-bottom: 3rem; }
+#arch-presentation-view { margin-bottom: 3rem; scroll-margin-top: 4.5rem; }
 .pitch-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem; padding-bottom: 1.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--rule-strong); }
 .pitch-meta { display: block; margin-bottom: 0.6rem; font: 500 0.8125rem/1.5 var(--sans); color: var(--ink-3); max-width: 36rem; }
 .pitch-title { font: 600 clamp(1.6rem, 3vw, 2.2rem)/1.2 var(--serif); letter-spacing: -0.012em; color: var(--ink); text-wrap: balance; }
@@ -306,10 +310,22 @@ tr:last-child td { border-bottom: none; }
 }
 #audio-status-toast.hidden { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
 
+/* TOUCH + SHORT SCREENS */
+@media (pointer: coarse) {
+  .nav-btn { height: 2.5rem; }
+  .copy-btn { min-height: 2.5rem; padding: 0 0.9rem; }
+  .btn { min-height: 2.75rem; }
+  .toc-link { padding: 0.65rem 0.5rem; }
+}
+@media (max-height: 520px) {
+  .top-navbar { position: static; }
+  .sidebar { top: 0; height: 100vh; }
+}
+
 /* CHAPTERS BUTTON + DRAWER (tablet and phone) */
 .toc-btn { display: none; }
 .toc-btn {
-  position: fixed; right: 1rem; bottom: 1rem; z-index: 60;
+  position: fixed; right: 1rem; bottom: 1rem; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60;
   align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.1rem;
   font: 500 0.875rem var(--sans); color: var(--paper); background: var(--ink);
   border: none; border-radius: 999px; cursor: pointer;
@@ -321,6 +337,8 @@ tr:last-child td { border-bottom: none; }
 @media (max-width: 1024px) {
   .toc-btn { display: inline-flex; }
   body.toc-open .toc-btn { display: none; }
+  .copy-btn { min-height: 2.5rem; padding: 0 0.9rem; }
+  .nav-btn { height: 2.5rem; }
   .sidebar {
     position: fixed; top: 0; left: 0; bottom: 0; z-index: 70;
     width: min(88vw, 22rem); height: 100vh; height: 100dvh;
@@ -384,6 +402,17 @@ tr:last-child td { border-bottom: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+@media print {
+  .top-navbar, .sidebar, .toc-btn, .copy-btn, #audio-status-toast, .pitch-actions, .hero-cta .btn { display: none !important; }
+  body { background: #fff; color: #000; }
+  .main-content { max-width: none; padding: 0; }
+  .qa-answer { display: block !important; }
+  .qa-toggle-icon { display: none; }
+  section, .qa-card, .diagram-container, .flow-step, tr { break-inside: avoid; }
+  .diagram-body { background: #fff; }
+  a { text-decoration: none; }
 }
 </style>
 </head>
@@ -4402,21 +4431,33 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. ScrollSpy Active Links in Sidebar
   const sections = document.querySelectorAll('section, .hero-card');
   const tocLinks = document.querySelectorAll('.toc-nav .toc-link');
-  window.addEventListener('scroll', () => {
+  let spyQueued = false, spyCurrent = null;
+  const runSpy = () => {
+    spyQueued = false;
     let current = '';
     sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      if (pageYOffset >= sectionTop - 120) {
+      if (window.pageYOffset >= section.offsetTop - 120) {
         current = section.getAttribute('id');
       }
     });
+    if (current === spyCurrent) return;
+    spyCurrent = current;
     tocLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === '#' + current) {
-        link.classList.add('active');
+      const on = link.getAttribute('href') === '#' + current;
+      link.classList.toggle('active', on);
+      if (on) {
+        const box = link.closest('.sidebar');
+        if (box && box.scrollHeight > box.clientHeight) {
+          const top = link.offsetTop, bottom = top + link.offsetHeight;
+          if (top < box.scrollTop + 60) box.scrollTop = Math.max(0, top - 60);
+          else if (bottom > box.scrollTop + box.clientHeight - 20) box.scrollTop = bottom - box.clientHeight + 20;
+        }
       }
     });
-  });
+  };
+  window.addEventListener('scroll', () => {
+    if (!spyQueued) { spyQueued = true; requestAnimationFrame(runSpy); }
+  }, { passive: true });
 
   // ==========================================================================
   // CLICK-TO-READ (TEXT-TO-SPEECH) ENGINE
