@@ -210,6 +210,11 @@ div.bg-slate-900 a .animate-ping { background: #B4401F !important; opacity: 1; }
 .from-sky-600[class*="bg-gradient-to-"]{background-image:none !important;background-color:#2F5D7C !important}
 .from-slate-900[class*="bg-gradient-to-"]{background-image:none !important;background-color:#111B27 !important}
 .from-violet-600[class*="bg-gradient-to-"]{background-image:none !important;background-color:#2F5D7C !important}
+/* header title never clipped */
+header h1.truncate{overflow:visible !important;text-overflow:clip !important;white-space:normal !important;line-height:1.25 !important}
+header .min-w-0:has(>.min-w-0>h1){flex-wrap:wrap !important}
+header .min-w-0:has(>.min-w-0>h1)>.min-w-0{flex:1 1 auto !important;min-width:min(100%,max-content) !important}
+@media (min-width:640px){header h1.truncate{white-space:nowrap !important}header>div:has(h1){flex-wrap:wrap !important}header .min-w-0:has(>.min-w-0>h1){flex-shrink:0 !important;flex-wrap:nowrap !important}}
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200">
