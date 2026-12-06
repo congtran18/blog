@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>S4 Campaign Architecture Blueprint | 100k CCU Voice &amp; IVR Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <style>
 
@@ -1088,6 +1089,300 @@ table { max-width: 100%; }
   body.toc-open::after { content: ""; position: fixed; inset: 0; z-index: 9050; background: rgba(8, 14, 22, 0.5); }
   .toc-link { min-height: 2.5rem; display: flex; align-items: center; transition-property: color, background-color, border-color; }
 }
+/* harbour layer */
+:root {
+  --bg-page: #EEF1F3; --bg-card: #FAFBFB; --bg-subtle: #E6EAED; --bg-sidebar: #EEF1F3;
+  --text-primary: #0E1B2C; --text-secondary: #344556; --text-muted: #586879; --text-light: #586879;
+  --border-light: #D3DADF; --border-subtle: #AEB9C2; --border-focus: #B4401F;
+  --accent-blue: #B4401F; --accent-blue-light: rgba(180, 64, 31, 0.09);
+  --accent-indigo: #2F5D7C; --accent-indigo-light: #E3EBF1;
+  --accent-purple: #2F5D7C; --accent-purple-light: #E3EBF1;
+  --accent-emerald: #2F6B4F; --accent-emerald-light: #E2EEE7;
+  --accent-amber: #8A6417; --accent-amber-light: #F3EBD7;
+  --accent-magenta: #A3282D; --accent-magenta-light: #F5E3E2;
+  --accent-hover: #8F3016; --on-accent: #FFFFFF; --diagram: #F7F9FA; --sunken: #E6EAED;
+  --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 6px;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg-page: #0C141D; --bg-card: #121C28; --bg-subtle: #172333; --bg-sidebar: #0C141D;
+  --text-primary: #E8EDF2; --text-secondary: #B9C4CF; --text-muted: #8C9BAA; --text-light: #8C9BAA;
+  --border-light: #243242; --border-subtle: #384A5D; --border-focus: #E8805C;
+  --accent-blue: #E8805C; --accent-blue-light: rgba(232, 128, 92, 0.14);
+  --accent-indigo: #8DB2CE; --accent-indigo-light: rgba(141, 178, 206, 0.14);
+  --accent-purple: #8DB2CE; --accent-purple-light: rgba(141, 178, 206, 0.14);
+  --accent-emerald: #86C09F; --accent-emerald-light: rgba(134, 192, 159, 0.14);
+  --accent-amber: #D6A94F; --accent-amber-light: rgba(214, 169, 79, 0.14);
+  --accent-magenta: #EA8B8B; --accent-magenta-light: rgba(234, 139, 139, 0.14);
+  --accent-hover: #F29A7B; --on-accent: #0C141D; --diagram: #E3E9ED; --sunken: #172333;
+  color-scheme: dark;
+}
+
+html { font-size: 16px; }
+body { font-family: var(--font-sans); background: var(--bg-page); color: var(--text-secondary); line-height: 1.65; }
+::selection { background: var(--accent-blue); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; border-radius: 3px; }
+strong { color: var(--text-primary); font-weight: 600; }
+a { text-underline-offset: 0.2em; }
+
+/* HEADER: two quiet rows, scrolls away so the page keeps its height */
+.top-header {
+  position: static; background: var(--bg-page); backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: none; border-bottom: 1px solid var(--border-light); padding: 0.6rem 1.5rem;
+  gap: 0.35rem 1rem; flex-wrap: wrap;
+}
+.brand-wrapper { min-width: 0; gap: 0.75rem; flex: 1 1 0; }
+.brand-logo { font: 600 0.95rem var(--font-sans); color: var(--text-primary); gap: 0.7rem; min-width: 0; min-height: 2rem; }
+.brand-logo > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brand-badge {
+  background: var(--accent-blue-light) !important; color: var(--accent-hover) !important;
+  font: 600 0.8125rem var(--font-sans); letter-spacing: 0.04em; padding: 0.2rem 0.5rem; border-radius: 3px;
+}
+.header-meta { font: 400 0.8125rem var(--font-sans); color: var(--text-muted); padding-left: 0.75rem; border-left: 1px solid var(--border-subtle); white-space: nowrap; }
+@media (max-width: 1100px) { .header-meta { display: none; } }
+.header-actions { gap: 0.25rem; }
+.header-actions .btn > span:first-child { display: none; }
+.btn {
+  min-height: 2rem; padding: 0.3rem 0.8rem; font: 500 0.8125rem var(--font-sans); border-radius: 4px; gap: 0.4rem;
+  color: var(--text-secondary); border: 1px solid var(--border-subtle); background: transparent;
+  transition-property: color, background-color, border-color; transition-duration: 0.15s;
+}
+.btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+.header-actions .btn { height: 2rem; padding: 0 0.7rem; white-space: nowrap; background: transparent !important; border: 1px solid transparent !important; }
+.header-actions .btn:hover { background: var(--bg-subtle) !important; }
+main .btn[style*="background"] { background: var(--text-primary) !important; color: var(--bg-page) !important; border-color: var(--text-primary) !important; font-weight: 600 !important; }
+main .btn[style*="background"]:hover { background: var(--accent-hover) !important; border-color: var(--accent-hover) !important; color: #fff !important; }
+.header-actions > button.btn, .header-actions > a.btn[href^="#"] { border-color: var(--border-subtle) !important; }
+.header-actions .btn-primary { background: var(--text-primary) !important; color: var(--bg-page) !important; border-color: var(--text-primary) !important; }
+.header-actions .btn-primary:hover { background: var(--accent-hover) !important; border-color: var(--accent-hover) !important; color: #fff !important; }
+.header-actions .btn-purple { color: var(--accent-purple) !important; border-color: var(--accent-purple) !important; }
+.header-actions .btn-purple:hover, .header-actions .btn-purple.active { background: var(--accent-purple) !important; color: var(--bg-page) !important; }
+.header-actions .btn-emerald { color: var(--accent-emerald) !important; border-color: var(--accent-emerald) !important; }
+.header-actions .btn-emerald:hover { background: var(--accent-emerald) !important; color: var(--bg-page) !important; }
+#seamless-pitch-toggle { color: var(--accent-blue) !important; border-color: var(--accent-blue) !important; font-weight: 600 !important; }
+#seamless-pitch-toggle:hover, #seamless-pitch-toggle.active { background: var(--accent-blue) !important; color: var(--on-accent) !important; }
+#theme-toggle svg { width: 15px; height: 15px; }
+@media (min-width: 769px) {
+  .header-actions { display: contents; }
+  .top-header::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .header-actions > a.btn[href$=".html"] { order: 1; }
+  .header-actions > :not(a.btn[href$=".html"]) { order: 3; }
+  .header-actions > a.btn[href$=".html"] { margin-left: 0; }
+  .brand-wrapper { order: 0; }
+  .header-actions > :not(a.btn[href$=".html"]) { margin-right: 0.25rem; }
+  .header-actions > #theme-toggle { margin-left: auto; margin-right: 0; }
+}
+
+/* SIDEBAR */
+.app-container { max-width: 1560px; margin: 0 auto; min-height: 100vh; }
+.sidebar {
+  width: 300px; background: transparent; border-right: 1px solid var(--border-light);
+  top: 0; height: 100vh; padding: 2rem 1rem 2rem 1.5rem; gap: 0.5rem;
+  scrollbar-width: thin; scrollbar-color: var(--border-subtle) transparent;
+}
+.sidebar-search { background: transparent; padding-bottom: 0.5rem; }
+.search-input { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 4px; font: 400 0.875rem var(--font-sans); padding: 0.5rem 0.7rem; }
+.search-input:focus { background: var(--bg-card); border-color: var(--accent-blue); box-shadow: none; outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+.toc-nav { gap: 1px; }
+.toc-group-title { font: 600 0.8125rem var(--font-sans); text-transform: none; letter-spacing: 0; color: var(--text-muted); margin: 1.25rem 0 0.35rem; padding-left: 0.5rem; }
+.toc-group-title:first-child { margin-top: 0.25rem; }
+.toc-link {
+  display: grid; grid-template-columns: 2.4rem 1fr; align-items: baseline; padding: 0.4rem 0.5rem; border-radius: 4px;
+  font: 400 0.875rem/1.4 var(--font-sans); color: var(--text-secondary); transform: none !important;
+  transition-property: color, background-color; transition-duration: 0.15s;
+}
+.toc-link:hover { background: var(--bg-subtle); color: var(--text-primary); }
+.toc-link.active { background: var(--accent-blue-light); color: var(--accent-hover); font-weight: 500; }
+[data-theme="dark"] .toc-link.active { color: var(--accent-blue); }
+.toc-num { font: 400 0.8125rem var(--font-sans); color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 0; }
+.toc-link.active .toc-num { color: inherit; }
+
+/* MAIN COLUMN */
+.main-content { max-width: 58rem; padding: 3.25rem 3rem 6rem; }
+
+/* HERO: flat, ruled, no card */
+.hero-card {
+  background: none; border: 0; border-bottom: 1px solid var(--border-subtle); border-radius: 0; box-shadow: none;
+  padding: 0 0 2.75rem; margin-bottom: 3rem; overflow: visible;
+}
+.hero-card::after { display: none; }
+.hero-tag, .hero-card > div:first-child > span {
+  font: 500 0.8125rem var(--font-sans) !important; letter-spacing: 0.01em !important; text-transform: none !important;
+  color: var(--text-muted) !important; background: none !important; padding: 0 !important;
+}
+.hero-title { font: 600 clamp(2rem, 4.4vw, 3.25rem)/1.1 var(--font-serif); letter-spacing: -0.02em; color: var(--text-primary); text-wrap: balance; }
+.hero-subtitle { font: 400 1.1875rem/1.6 var(--font-serif); color: var(--text-secondary); text-wrap: pretty; }
+.hero-card p, .hero-card .hero-subtitle { max-width: 44rem; }
+
+/* TYPE */
+p { font-size: 1.0625rem; line-height: 1.7; margin-bottom: 1.2rem; }
+li { font-size: 1.0625rem; line-height: 1.65; }
+p, li, .spoken-content, .qa-answer { font-family: var(--font-serif); }
+.callout p, .callout li, td p, td li, .metric-card p { font-family: var(--font-sans); }
+h2 {
+  font: 600 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--font-serif); letter-spacing: -0.015em; color: var(--text-primary);
+  margin-top: 4rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-subtle);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.9rem;
+}
+h3 { font: 600 1.3rem/1.3 var(--font-serif); letter-spacing: -0.01em; color: var(--text-primary); margin-top: 2.5rem; }
+h4 { font: 600 1.0625rem/1.4 var(--font-sans); color: var(--text-primary); margin-top: 1.75rem; }
+code:not(pre code) { font-family: var(--font-mono); font-size: 0.875em; background: var(--bg-subtle); border-radius: 3px; padding: 0.1em 0.35em; color: var(--text-primary); }
+
+/* METRICS */
+.metrics-grid { gap: 0.75rem; }
+.metric-card {
+  background: var(--bg-card); border: 1px solid var(--border-light); border-top: 2px solid var(--accent-blue); border-radius: 4px;
+  box-shadow: none; padding: 1.1rem 1rem; transition: border-color 0.15s;
+}
+.metric-card:hover { transform: none; box-shadow: none; border-color: var(--border-subtle); border-top-color: var(--accent-blue); }
+.metric-card.accent-magenta { border-top-color: var(--accent-magenta); }
+.metric-card.accent-emerald { border-top-color: var(--accent-emerald); }
+.metric-card.accent-indigo, .metric-card.accent-purple { border-top-color: var(--accent-purple); }
+.metric-value { font: 600 1.5rem/1.2 var(--font-sans); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--text-primary) !important; }
+.metric-label { font: 600 0.875rem var(--font-sans); color: var(--text-primary); }
+.metric-sub { font: 400 0.8125rem/1.5 var(--font-sans); color: var(--text-muted); }
+
+/* CALLOUTS */
+.callout { border: 0; border-left: 3px solid; border-radius: 0 4px 4px 0; box-shadow: none; padding: 1rem 1.25rem; background: var(--bg-card); color: var(--text-secondary); }
+.callout-title { font: 600 0.875rem var(--font-sans); }
+.callout-tip { border-color: var(--accent-blue); background: var(--accent-blue-light); color: var(--text-secondary); }
+.callout-tip .callout-title { color: var(--accent-blue); }
+.callout-info { border-color: var(--accent-purple); background: var(--accent-purple-light); color: var(--text-secondary); }
+.callout-info .callout-title { color: var(--accent-purple); }
+.callout-warning { border-color: var(--accent-amber); background: var(--accent-amber-light); color: var(--text-secondary); }
+.callout-warning .callout-title { color: var(--accent-amber); }
+.callout-danger { border-color: var(--accent-magenta); background: var(--accent-magenta-light); color: var(--text-secondary); }
+.callout-danger .callout-title { color: var(--accent-magenta); }
+.callout-success { border-color: var(--accent-emerald); background: var(--accent-emerald-light); color: var(--text-secondary); }
+.callout-success .callout-title { color: var(--accent-emerald); }
+
+/* SPOKEN SCRIPT: the thing you say out loud, so it reads like a pull-quote */
+.spoken-script {
+  background: var(--bg-card); border: 1px solid var(--border-light); border-left: 3px solid var(--accent-blue);
+  border-radius: 0 4px 4px 0; box-shadow: none; padding: 1.25rem 1.5rem; transition: border-color 0.15s;
+}
+.spoken-script:hover { box-shadow: none; border-color: var(--border-subtle); border-left-color: var(--accent-blue); }
+.spoken-header { font: 600 0.8125rem var(--font-sans); text-transform: none; letter-spacing: 0.01em; color: var(--accent-blue); }
+.spoken-content { font: 400 1.0625rem/1.7 var(--font-serif); color: var(--text-primary); }
+.spoken-content strong, .spoken-content em { color: var(--text-primary); }
+body.interview-mode-active .spoken-script { border-width: 1px; border-color: var(--accent-blue); box-shadow: none; transform: none; outline: 2px solid var(--accent-blue-light); outline-offset: 2px; }
+.memory-anchor-pill { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-secondary); box-shadow: none; font: 500 0.8125rem var(--font-sans); border-radius: 999px; }
+.memory-anchor-pill strong { color: var(--text-primary); }
+.memory-anchor-pill em { color: var(--text-muted); border-left-color: var(--border-subtle); }
+body.interview-mode-active .memory-anchor-pill { background: var(--accent-blue-light); border-color: var(--accent-blue); color: var(--text-primary); box-shadow: none; }
+
+/* Q&A */
+.qa-grid { gap: 0.75rem; }
+.qa-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 4px; box-shadow: none; padding: 1.15rem 1.4rem; }
+.qa-card:hover { border-color: var(--border-subtle); box-shadow: none; }
+.qa-num-badge { background: none; color: var(--accent-blue); font: 600 0.875rem var(--font-sans); padding: 0; min-width: 2rem; font-variant-numeric: tabular-nums; }
+.qa-question { font: 600 1.0625rem/1.4 var(--font-sans); color: var(--text-primary); }
+.qa-answer { border-left: 1px solid var(--border-subtle); font-size: 1.0625rem; color: var(--text-secondary); }
+.qa-answer strong { color: var(--text-primary); }
+.qa-trap { font: 600 0.8125rem var(--font-sans); color: var(--accent-amber); text-transform: none; letter-spacing: 0.01em; }
+
+/* DIAGRAMS, CODE, TABLES */
+.diagram-container, .code-container, .table-wrapper { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 4px; box-shadow: none; }
+.diagram-header, .code-header { background: var(--bg-subtle); border-bottom: 1px solid var(--border-light); font: 500 0.8125rem var(--font-sans); color: var(--text-muted); }
+.diagram-body { background: var(--diagram); color: #0E1B2C; font-family: var(--font-mono); }
+.code-body { background: var(--bg-card); color: var(--text-primary); font-family: var(--font-mono); }
+.code-lang-badge { background: var(--bg-card); border: 1px solid var(--border-subtle); font: 500 0.8125rem var(--font-mono); text-transform: none; color: var(--text-secondary); border-radius: 3px; }
+.copy-btn { border-color: var(--border-subtle); color: var(--text-secondary); border-radius: 3px; font: 500 0.8125rem var(--font-sans); transition-property: color, background-color, border-color; }
+.copy-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-subtle); }
+table { font-family: var(--font-sans); }
+th { background: var(--bg-subtle); color: var(--text-muted); font: 600 0.8125rem var(--font-sans); text-transform: none; letter-spacing: 0.01em; border-bottom: 1px solid var(--border-subtle); }
+td { color: var(--text-secondary); border-bottom: 1px solid var(--border-light); }
+tr:nth-child(even) td { background: transparent; }
+tr:hover td { background: var(--bg-subtle); }
+.badge { font: 500 0.8125rem var(--font-mono); border-radius: 3px; }
+.badge-pk { background: var(--accent-magenta-light); color: var(--accent-magenta); }
+.badge-fk { background: var(--accent-purple-light); color: var(--accent-purple); }
+.badge-unique { background: var(--accent-amber-light); color: var(--accent-amber); }
+.badge-index { background: var(--accent-blue-light); color: var(--accent-hover); }
+.badge-success { background: var(--accent-emerald-light); color: var(--accent-emerald); }
+.badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+[data-theme="dark"] .badge-index { color: var(--accent-blue); }
+
+/* INTERVIEW CASES */
+.interview-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 4px; box-shadow: none; padding: 1.5rem; }
+.interview-card:hover { box-shadow: none; border-color: var(--border-subtle); }
+.interview-header { border-bottom: 1px solid var(--border-light); }
+.interview-title { font: 600 1.15rem/1.35 var(--font-serif); color: var(--text-primary); }
+.ba-column { border-radius: 4px; }
+.ba-before { background: var(--accent-magenta-light); border: 1px solid var(--border-light); border-left: 3px solid var(--accent-magenta); }
+.ba-after { background: var(--accent-emerald-light); border: 1px solid var(--border-light); border-left: 3px solid var(--accent-emerald); }
+.ba-title { font: 600 0.8125rem var(--font-sans); text-transform: none; letter-spacing: 0.01em; }
+.ba-before .ba-title { color: var(--accent-magenta); }
+.ba-after .ba-title { color: var(--accent-emerald); }
+
+/* FLOATING CONTROLS */
+.back-to-top { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-secondary); box-shadow: none; transition-property: opacity, color, background-color, border-color; }
+.back-to-top:hover { background: var(--text-primary); color: var(--bg-page); border-color: var(--text-primary); transform: none; }
+.toc-btn { background: var(--text-primary); color: var(--bg-page); border: 0; border-radius: 4px; box-shadow: none; font-family: var(--font-sans); height: 2.5rem; }
+.sidebar .toc-link { color: var(--text-secondary); }
+
+/* DARK-MODE SAFETY NET for markup that carries its own light surfaces */
+[data-theme="dark"] .hero-card, [data-theme="dark"] .main-content { color: var(--text-secondary); }
+.speaking-active { background: var(--accent-blue-light) !important; color: var(--text-primary) !important; outline: 2px solid var(--accent-blue) !important; box-shadow: none !important; border-radius: 3px !important; }
+.clickable-speech:hover { background-color: var(--accent-blue-light) !important; text-decoration-color: var(--accent-blue); }
+#audio-status-toast { background: var(--text-primary); color: var(--bg-page); border: 0; box-shadow: none; font-family: var(--font-sans); }
+
+div > h2:first-child, div > h3:first-child, div > h4:first-child, section > h2:first-child { margin-top: 0 !important; }
+
+/* MARKUP THE ORIGINAL NEVER STYLED, PLUS INLINE STYLES THAT FIGHT THE SYSTEM */
+.section-card { background: none; border: 0; padding: 0; margin: 0; scroll-margin-top: 1.5rem; }
+#page-chapters-wrapper > .section-card + .section-card { margin-top: 4.5rem; }
+#hero-summary { background: none !important; border-left: 0 !important; border-bottom: 1px solid var(--border-subtle); padding-bottom: 2.75rem !important; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; margin-bottom: 1.1rem; }
+.badge-row .badge { background: none !important; padding: 0 !important; border: 0; border-radius: 0; font: 500 0.8125rem var(--font-sans) !important; letter-spacing: 0.03em; color: var(--text-muted) !important; }
+.badge-row .badge:first-child { color: var(--accent-blue) !important; font-weight: 600 !important; }
+.badge-row .badge:not(:last-child)::after { content: "\00B7"; margin-left: 0.6rem; color: var(--text-muted); }
+h1, h2, h3, h4 { font-family: var(--font-serif) !important; font-weight: 600 !important; letter-spacing: -0.01em; color: var(--text-primary) !important; }
+h4 { font-family: var(--font-sans) !important; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.25rem) !important; line-height: 1.1 !important; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2rem) !important; line-height: 1.2 !important; }
+h3 { font-size: 1.3rem !important; line-height: 1.3 !important; }
+h4 { font-size: 1.0625rem !important; }
+.section-card > p, .qa-answer p, .page-seamless-para, .spoken-content { font-size: 1.0625rem !important; line-height: 1.7 !important; }
+#hero-summary > p { font-size: 1.1875rem !important; line-height: 1.6 !important; color: var(--text-secondary) !important; max-width: 44rem !important; }
+.card p, .callout p, td p, .metric-card p, table p, .before-card li, .after-card li { font-size: 0.9375rem !important; line-height: 1.6 !important; font-family: var(--font-sans); }
+.page-vi-cue { font: 600 0.8125rem var(--font-sans) !important; text-transform: none !important; letter-spacing: 0.01em; }
+.metric-val { font: 600 1.5rem/1.2 var(--font-sans); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--text-primary) !important; margin-bottom: 0.25rem; }
+.card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 4px; box-shadow: none; }
+.before-card, .after-card { border-radius: 4px; padding: 1rem 1.25rem; border: 1px solid var(--border-light); font-family: var(--font-sans); }
+.before-card { background: var(--accent-magenta-light); border-left: 3px solid var(--accent-magenta); }
+.after-card { background: var(--accent-emerald-light); border-left: 3px solid var(--accent-emerald); }
+.before-title, .after-title { font: 600 0.8125rem var(--font-sans); margin-bottom: 0.5rem; }
+.before-title { color: var(--accent-magenta); }
+.after-title { color: var(--accent-emerald); }
+.before-list, .after-list { padding-left: 1.1rem; margin: 0; }
+.qa-chevron { color: var(--text-muted); }
+#page-presentation-view { border: 1px solid var(--border-subtle) !important; border-radius: 4px !important; box-shadow: none !important; }
+[style*="border-radius: 0.75rem"], [style*="border-radius: 1rem"], [style*="border-radius: 8px"] { border-radius: 4px !important; }
+[style*="border-left: 4px"], [style*="border-left: 6px"] { border-left-width: 3px !important; }
+[style*="border-top: 4px"] { border-top-width: 2px !important; }
+[style*="box-shadow"] { box-shadow: none !important; }
+
+@media (max-width: 1024px) {
+  .sidebar { background: var(--bg-page); border-right: 1px solid var(--border-subtle); top: 0; height: 100dvh; }
+  .main-content { padding: 2.25rem 1.25rem 5rem; }
+}
+@media (max-width: 600px) { .metrics-grid { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); } }
+@media (max-width: 768px) {
+  .top-header { padding: 0.5rem 1rem; }
+  .header-actions > button.btn, .header-actions > a.btn { border-color: var(--border-subtle) !important; }
+  .main-content { padding: 1.75rem 1rem 4.5rem; }
+  h2 { margin-top: 3rem; }
+  .hero-card { padding-bottom: 2rem; margin-bottom: 2.25rem; }
+}
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .hero-card, .callout, .spoken-script, .qa-card, .interview-card { border-color: #ccc !important; }
+}
 </style>
 </head>
 <body>
@@ -1096,33 +1391,34 @@ table { max-width: 100%; }
   <header class="top-header">
     <div class="brand-wrapper">
       <a href="index.html" class="brand-logo">
-        <span class="brand-badge" style="background: #7c3aed;">S4</span>
+        <span class="brand-badge" style="background: var(--accent-purple);">S4</span>
         <span>S4 Campaign &bull; Automated Voice &amp; IVR Architecture</span>
       </a>
       <span class="header-meta">| High-traffic System Blueprint</span>
     </div>
     <div class="header-actions">
-      <a href="index.html" class="btn" style="border: 1px solid #cbd5e1; font-weight: 600;" title="Quay lại Blog / AI Interview Portal">
+      <a href="index.html" class="btn" style="border: 1px solid var(--border-subtle); font-weight: 600;" title="Quay lại Blog / AI Interview Portal">
         <span>🏠</span> Blog Home
       </a>
-      <a href="architecture.html" class="btn" style="border: 1px solid #cbd5e1; font-weight: 600;" title="Xem Kiến trúc E-Payment (ONE)">
+      <a href="architecture.html" class="btn" style="border: 1px solid var(--border-subtle); font-weight: 600;" title="Xem Kiến trúc E-Payment (ONE)">
         <span>🚢</span> E-Payment Arch
       </a>
-      <a href="app_studio.html" class="btn" style="border: 1px solid #cbd5e1; font-weight: 600;" title="Xem Kiến trúc App Studio">
+      <a href="app_studio.html" class="btn" style="border: 1px solid var(--border-subtle); font-weight: 600;" title="Xem Kiến trúc App Studio">
         <span>📱</span> App Studio Arch
       </a>
-            <button class="btn" id="seamless-pitch-toggle" style="border: 1.5px solid #7c3aed; color: #7c3aed; font-weight: 700;" title="Switch to uninterrupted full-project pitch">
+            <button class="btn" id="seamless-pitch-toggle" style="border: 1.5px solid var(--accent-purple); color: var(--accent-purple); font-weight: 700;" title="Switch to uninterrupted full-project pitch">
         <span>🎤</span> Full A–Z Pitch Mode
       </button>
       <button id="toggle-interview-mode" class="btn btn-purple" title="Highlight all spoken scripts &amp; interview Q&amp;As">
         <span>🎙️</span> Interview Rehearsal Mode
       </button>
-      <a href="#whiteboard-blueprint" class="btn btn-primary" style="background: #7c3aed; border-color: #7c3aed;">
+      <a href="#whiteboard-blueprint" class="btn btn-primary" style="background: var(--accent-purple); border-color: var(--accent-purple);">
         <span>🗺️</span> 4-Block Master Map
       </a>
       <a href="#sec-qa-matrix" class="btn btn-emerald">
         <span>🎯</span> Top 20 Q&amp;A Matrix
       </a>
+      <button type="button" class="btn" id="theme-toggle" aria-label="Toggle light and dark theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.8a5.2 5.2 0 0 1 0 10.4z" fill="currentColor"/></svg><span>Theme</span></button>
       <button class="btn" onclick="window.print()">
         <span>🖨️</span> Print / PDF
       </button>
@@ -1166,16 +1462,16 @@ table { max-width: 100%; }
       <!-- Hero Header Card -->
       
       <!-- SEAMLESS FULL A-Z PRESENTATION VIEW (HIDDEN BY DEFAULT) -->
-      <div id="page-presentation-view" style="display: none; background: #ffffff; border: 2px solid #7c3aed; border-radius: 1rem; padding: 2rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); margin-bottom: 2rem;">
-        <div class="no-speech" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.15rem; margin-bottom: 1.35rem; border-bottom: 1px solid #e2e8f0;">
+      <div id="page-presentation-view" style="display: none; background: var(--bg-card); border: 2px solid var(--accent-purple); border-radius: 1rem; padding: 2rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); margin-bottom: 2rem;">
+        <div class="no-speech" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.15rem; margin-bottom: 1.35rem; border-bottom: 1px solid var(--border-light);">
           <div>
-            <span style="display: inline-block; background: rgba(124, 58, 237, 0.1); color: #7c3aed; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.800rem; font-weight: 800; text-transform: uppercase;">
+            <span style="display: inline-block; background: rgba(124, 58, 237, 0.1); color: var(--accent-purple); padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.800rem; font-weight: 800; text-transform: uppercase;">
               🎤 Seamless Pitch Mode • 4SCAMPAIGN A–Z
             </span>
-            <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 0.45rem;">Complete 4SCAMPAIGN Story (Plain Everyday English)</h2>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-primary); margin-top: 0.45rem;">Complete 4SCAMPAIGN Story (Plain Everyday English)</h2>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-            <button type="button" id="btn-page-seamless-speak" onclick="togglePageSeamlessSpeech()" class="btn" style="background: #059669; color: #ffffff; border-color: #059669;">
+            <button type="button" id="btn-page-seamless-speak" onclick="togglePageSeamlessSpeech()" class="btn" style="background: var(--accent-emerald); color: #ffffff; border-color: var(--accent-emerald);">
               🔊 Listen Full A–Z Pitch
             </button>
             <button type="button" onclick="copyPageSeamless()" class="btn">
@@ -1189,44 +1485,44 @@ table { max-width: 100%; }
             </button>
           </div>
         </div>
-                                <div id="page-seamless-body" style="display: flex; flex-direction: column; gap: 1rem; font-size: 1.02rem; line-height: 1.75; color: #0f172a;">
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #7c3aed;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.35rem;">1. 100k Auto-Calls in Japan &amp; How a Campaign Runs</div>
+                                <div id="page-seamless-body" style="display: flex; flex-direction: column; gap: 1rem; font-size: 1.02rem; line-height: 1.75; color: var(--text-primary);">
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-purple);">
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: var(--accent-purple); text-transform: uppercase; margin-bottom: 0.35rem;">1. 100k Auto-Calls in Japan &amp; How a Campaign Runs</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">"At 4SCAMPAIGN, I helped build an automated calling and phone-menu platform for companies in Japan. Businesses use it for payment reminders, appointment checks, and surveys, making over 100,000 automated calls during work hours.</p>
             <p class="page-seamless-para" style="margin: 0;">When a client starts a campaign, we save it to MongoDB and send jobs onto RabbitMQ. Dialer workers pull 500 numbers at a time, check our Redis speed cap, and place calls via Twilio. When someone picks up, Twilio plays voice menus asking for consent and keypad presses while webhooks update call status. Live updates refresh manager screens over Redis Pub/Sub. Then Python workers total hourly stats, move audio to S3 Glacier, and match phone bills.</p>
           </div>
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. AWS Direct Routing &amp; Keeping Live Screens Smooth</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-blue);">
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 0.35rem;">2. AWS Direct Routing &amp; Keeping Live Screens Smooth</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">On AWS EKS, traffic hits an AWS Load Balancer that routes straight to Kubernetes pod IPs instead of jumping through extra network hops. Behind it, NGINX checks login tokens with our Auth key server, strips outside headers, and passes company context inside.</p>
             <p class="page-seamless-para" style="margin: 0;">Early on, pushing every single call update straight to AngularJS manager screens during 100k-call waves made browsers lag and freeze. Grouping Redis Pub/Sub updates into half-second batches kept live screens smooth.</p>
           </div>
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #e11d48;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.35rem;">3. Surviving 10,000+ Webhooks/Sec &amp; Out-of-Order Callbacks</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-magenta);">
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: var(--accent-magenta); text-transform: uppercase; margin-bottom: 0.35rem;">3. Surviving 10,000+ Webhooks/Sec &amp; Out-of-Order Callbacks</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">In production, Twilio callbacks caused two big problems. During big call bursts, Twilio sent over 10,000 callbacks per second. Writing each one straight into MongoDB pushed response times past five seconds and made Twilio retry constantly. So we kept our Node.js intake API down to three fast steps. It checks Twilio's security signature, drops the event onto RabbitMQ, and sends back HTTP 200 OK under 10 milliseconds.</p>
             <p class="page-seamless-para" style="margin: 0;">The second bug came from carrier network delays sending an old ringing event right after a 'completed' call status had already arrived. To fix that, workers grab a Redis Redlock on each call ID and ignore old status messages going backwards. That stops late alerts from messing up finished calls or billing minutes.</p>
           </div>
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #059669;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.35rem;">4. Self-Hosted RabbitMQ, 100 Calls/Sec Speed Cap &amp; Smart Retries</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-emerald);">
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: var(--accent-emerald); text-transform: uppercase; margin-bottom: 0.35rem;">4. Self-Hosted RabbitMQ, 100 Calls/Sec Speed Cap &amp; Smart Retries</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">In Japan, phone carriers enforce a hard cap of 100 calls per second. If our 50 worker pods cross that limit even briefly, carriers can suspend a client's account. So we ran self-hosted RabbitMQ on EKS for predictable queue costs and added a shared speed limit in Redis with a Lua script. Before dialing, every pod checks Redis for a free slot, and waits if the line is full.</p>
             <p class="page-seamless-para" style="margin: 0;">When a line is busy, retrying right away just burns CPU. Instead, RabbitMQ sends busy calls through three wait lanes. It waits 10 seconds, then waits 60 seconds with small random delays so retries spread out, and sends repeat failures to a manual check queue. An Opossum Circuit Breaker also pauses calls if a carrier goes down.</p>
           </div>
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d97706;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.35rem;">5. Splitting Calling From Reports via gRPC (-30%)</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-amber);">
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: var(--accent-amber); text-transform: uppercase; margin-bottom: 0.35rem;">5. Splitting Calling From Reports via gRPC (-30%)</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">We kept live calling and heavy reporting in separate languages so reports never slow down active calls. Node.js handles live Twilio calls and webhooks, while FastAPI and Python workers calculate hourly totals. Moving internal calls between Node and Python onto binary Protobuf over gRPC instead of REST APIs cut internal delay by about 30 percent.</p>
             <p class="page-seamless-para" style="margin: 0;">In MongoDB Atlas, keeping each pod's connection pool small stopped database sockets from running out at peak load. We used fast writes for live call logs and safe multi-server writes for billing records so money counts stayed accurate.</p>
           </div>
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #0f766e; text-transform: uppercase; margin-bottom: 0.35rem;">6. Scaling Off Queue Size (KEDA) &amp; 30s Graceful Shutdown</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-emerald);">
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: var(--accent-emerald); text-transform: uppercase; margin-bottom: 0.35rem;">6. Scaling Off Queue Size (KEDA) &amp; 30s Graceful Shutdown</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Regular Kubernetes CPU scaling reacts too slowly when 50,000 queued calls drop at nine in the morning. So we hooked KEDA straight to RabbitMQ queue size. Once waiting jobs pass 1,000, worker pods jump from five up to 50 in seconds, then scale back down when the wave clears.</p>
             <p class="page-seamless-para" style="margin: 0;">During deployments, we added a 30-second graceful shutdown hook. When Kubernetes stops a pod, it right away stops picking up new numbers from RabbitMQ. Then it waits up to 30 seconds so live calls finish naturally instead of hanging up on people.</p>
           </div>
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0891b2;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.35rem;">7. Live MySQL to MongoDB Move &amp; Cutting S3 Audio Bills 75%</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-blue);">
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 0.35rem;">7. Live MySQL to MongoDB Move &amp; Cutting S3 Audio Bills 75%</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">As call logs grew, old MySQL tables with millions of rows slowed reports down. So I wrote to both MySQL and MongoDB Atlas at once and copied old rows in the background while live calls kept going. We finished the move with matching row counts and zero downtime.</p>
             <p class="page-seamless-para" style="margin: 0;">Japanese rules also require keeping call audio for three years, pushing monthly S3 bills up across 50,000+ recordings. Because almost every playback happens in the first 14 days, we added an S3 Lifecycle rule moving 30-day audio into S3 Glacier Flexible Retrieval. That cut ongoing storage costs by 75 percent while keeping audit files ready.</p>
           </div>
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #334155;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.35rem;">8. Istio Encryption, Datadog Monitoring &amp; Passwordless CI/CD</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-left: 4px solid var(--text-secondary);">
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.35rem;">8. Istio Encryption, Datadog Monitoring &amp; Passwordless CI/CD</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Inside the cluster, services talk over Istio with encryption turned on, and pods run across three AWS data centers so one outage won't stop calls.</p>
             <p class="page-seamless-para" style="margin: 0;">OpenTelemetry sends company IDs and trace IDs across every gRPC call straight into logs and Datadog monitoring. That helps engineers trace slow calls across NGINX, MongoDB locks, or memory spikes in minutes. Deploys run via GitHub Actions using temporary AWS credentials with zero saved passwords after Trivy, SonarCloud, and Gitleaks scans."</p>
           </div>
@@ -1236,17 +1532,17 @@ table { max-width: 100%; }
       <!-- NORMAL CHAPTERS CONTAINER -->
       <div id="page-chapters-wrapper">
 
-      <section id="hero-summary" class="section-card" style="background: linear-gradient(135deg, #ffffff 0%, #faf5ff 50%, #f3e8ff 100%); border-left: 6px solid #7c3aed;">
+      <section id="hero-summary" class="section-card" style="background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-purple-light) 50%, var(--accent-purple-light) 100%); border-left: 6px solid var(--accent-purple);">
         <div class="badge-row" style="margin-bottom: 0.75rem;">
           <span class="badge badge-purple" style="font-size: 0.8rem; padding: 0.25rem 0.65rem;">Phone calling &amp; REAL-TIME PLATFORM ARCHITECTURE</span>
           <span class="badge badge-blue">High-traffic DISTRIBUTED SYSTEMS</span>
           <span class="badge badge-emerald">JAPAN ENTERPRISE PRODUCTION</span>
         </div>
         
-        <h1 style="font-size: 2.2rem; font-weight: 800; color: #0f172a; line-height: 1.25; margin-bottom: 0.75rem;">
+        <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--text-primary); line-height: 1.25; margin-bottom: 0.75rem;">
           Automated Outbound Voice &amp; Dynamic IVR Campaign Platform
         </h1>
-        <p style="font-size: 1.1rem; color: #475569; max-width: 950px; line-height: 1.6; margin-bottom: 1.5rem;">
+        <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 950px; line-height: 1.6; margin-bottom: 1.5rem;">
           High-traffic outbound phone calling platform built for the Japanese market. Processes over <strong>100,000 automated calls</strong> at peak, ingests carrier webhooks in <strong>under 10 milliseconds</strong>, strictly enforces telco CPS rate limits using Redis Token Bucket, and handles transient carrier failures via a reliable 3-tier RabbitMQ Dead Letter Exchange.
         </p>
 
@@ -1254,41 +1550,41 @@ table { max-width: 100%; }
         <div class="metrics-grid">
           <div class="metric-card">
             <div class="metric-label">Concurrent Call Capacity</div>
-            <div class="metric-val" style="color: #7c3aed;">100,000+</div>
+            <div class="metric-val" style="color: var(--accent-purple);">100,000+</div>
             <div class="metric-sub">Simultaneous active calls without phone calling congestion</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">Webhook Intake Latency</div>
-            <div class="metric-val" style="color: #059669;">&lt; 10ms</div>
+            <div class="metric-val" style="color: var(--accent-emerald);">&lt; 10ms</div>
             <div class="metric-sub">Non-blocking queue push prevents Twilio timeouts</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">Inter-Service Latency Cut</div>
-            <div class="metric-val" style="color: #0284c7;">-30%</div>
+            <div class="metric-val" style="color: var(--accent-blue);">-30%</div>
             <div class="metric-sub">Node.js &amp; Python communicating via gRPC over HTTP/2</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">S3 Audio Storage Cost</div>
-            <div class="metric-val" style="color: #d97706;">-75%</div>
+            <div class="metric-val" style="color: var(--accent-amber);">-75%</div>
             <div class="metric-sub">Automated lifecycle archiving to AWS S3 Glacier</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">Call Data Migration</div>
-            <div class="metric-val" style="color: #4f46e5;">Zero Downtime</div>
+            <div class="metric-val" style="color: var(--accent-purple);">Zero Downtime</div>
             <div class="metric-sub">Millions of historical records migrated into MongoDB</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">Platform Availability</div>
-            <div class="metric-val" style="color: #059669;">99.99%</div>
+            <div class="metric-val" style="color: var(--accent-emerald);">99.99%</div>
             <div class="metric-sub">EKS Pod Anti-Affinity across 3 AWS Availability Zones</div>
           </div>
         </div>
 
-        <div class="no-speech" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
-          <div style="font-size: 0.9rem; color: #475569;">
+        <div class="no-speech" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-light); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+          <div style="font-size: 0.9rem; color: var(--text-secondary);">
             🎤 <strong>Luyện trả lời liền mạch dự án này?</strong> Chuyển sang bản kể chuyện trọn vẹn A–Z dùng tiếng Anh thông dụng dễ nhớ.
           </div>
-          <button type="button" onclick="togglePageSeamlessMode(true)" class="btn" style="background: #7c3aed; color: #ffffff; border-color: #7c3aed; font-weight: 700;">
+          <button type="button" onclick="togglePageSeamlessMode(true)" class="btn" style="background: var(--accent-purple); color: #ffffff; border-color: var(--accent-purple); font-weight: 700;">
             🎤 Enter Seamless A–Z Pitch Mode
           </button>
         </div>
@@ -1302,10 +1598,10 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">45-SECOND ELEVATOR PITCH</span>
         </div>
 
-        <h2 style="font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           The 4-Block Whiteboard Mental Model: Draw &amp; Pitch in 45 Seconds
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           In Senior and Staff System Design interviews, never dive straight into low-level code. Instead, walk up to the whiteboard, draw these <strong>4 distinct functional blocks</strong>, and explain the system with supreme clarity:
         </p>
 
@@ -1394,39 +1690,39 @@ table { max-width: 100%; }
         </div>
 
         <!-- 45-Minute Review Checklist -->
-        <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-top: 1.5rem;">
-          <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-top: 1.5rem;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem;">
             ⏱️ The 45-Minute Review Checklist (Học Nhanh Thuộc Lòng Trước Phỏng Vấn)
           </h3>
-          <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
             Follow this 4-step checklist to master the entire system in exactly 45 minutes without feeling overwhelmed:
           </p>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1rem;">
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
-              <div style="font-weight: 800; color: #7c3aed; font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 1: 05 MINS</div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Master the 4 Blocks</div>
-              <p style="font-size: 0.82rem; color: #64748b; margin-top: 0.25rem;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 8px; padding: 1rem;">
+              <div style="font-weight: 800; color: var(--accent-purple); font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 1: 05 MINS</div>
+              <div style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Master the 4 Blocks</div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
                 Draw the 4 boxes on paper. Read the 45-second spoken pitch out loud twice until it flows naturally.
               </p>
             </div>
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
-              <div style="font-weight: 800; color: #0284c7; font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 2: 15 MINS</div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Review 10 pros and cons</div>
-              <p style="font-size: 0.82rem; color: #64748b; margin-top: 0.25rem;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 8px; padding: 1rem;">
+              <div style="font-weight: 800; color: var(--accent-blue); font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 2: 15 MINS</div>
+              <div style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Review 10 pros and cons</div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
                 Scan the table below. Memorize why we picked RabbitMQ over SQS and Redis Token Bucket over Leaky Bucket.
               </p>
             </div>
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
-              <div style="font-weight: 800; color: #059669; font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 3: 15 MINS</div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Top 20 Flashcards</div>
-              <p style="font-size: 0.82rem; color: #64748b; margin-top: 0.25rem;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 8px; padding: 1rem;">
+              <div style="font-weight: 800; color: var(--accent-emerald); font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 3: 15 MINS</div>
+              <div style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Top 20 Flashcards</div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
                 Turn on Rehearsal Mode. Click each Q&amp;A flashcard, test yourself on the answers, and rehearse the key bullet points.
               </p>
             </div>
-            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
-              <div style="font-weight: 800; color: #d97706; font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 4: 10 MINS</div>
-              <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Final Voice Rehearsal</div>
-              <p style="font-size: 0.82rem; color: #64748b; margin-top: 0.25rem;">
+            <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: 8px; padding: 1rem;">
+              <div style="font-weight: 800; color: var(--accent-amber); font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 4: 10 MINS</div>
+              <div style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Final Voice Rehearsal</div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem;">
                 Deliver the 5-Pillar Closing Architect Pitch out loud to lock in your confident, senior tone.
               </p>
             </div>
@@ -1436,59 +1732,59 @@ table { max-width: 100%; }
         <!-- 5 Native Sentence Starters & Pronunciation Guide -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
           <!-- Sentence Starters -->
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
-            <h4 style="font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem;">
               🗣️ 5 Native Sentence Starters (Mở Đầu Câu Tự Nhiên, Không Bị Khựng)
             </h4>
-            <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.86rem; color: #334155; line-height: 1.7;">
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.7;">
               <li style="margin-bottom: 0.5rem; padding-left: 1.25rem; position: relative;">
-                <span style="position: absolute; left: 0; color: #7c3aed; font-weight: bold;">1.</span>
+                <span style="position: absolute; left: 0; color: var(--accent-purple); font-weight: bold;">1.</span>
                 <em>"When coordinating 100,000 concurrent calls, our primary slowdown was..."</em>
               </li>
               <li style="margin-bottom: 0.5rem; padding-left: 1.25rem; position: relative;">
-                <span style="position: absolute; left: 0; color: #7c3aed; font-weight: bold;">2.</span>
+                <span style="position: absolute; left: 0; color: var(--accent-purple); font-weight: bold;">2.</span>
                 <em>"Instead of writing directly to MongoDB upon webhook intake, we chose to..."</em>
               </li>
               <li style="margin-bottom: 0.5rem; padding-left: 1.25rem; position: relative;">
-                <span style="position: absolute; left: 0; color: #7c3aed; font-weight: bold;">3.</span>
+                <span style="position: absolute; left: 0; color: var(--accent-purple); font-weight: bold;">3.</span>
                 <em>"To strictly obey telco rate quotas across 50 worker pods, we implemented..."</em>
               </li>
               <li style="margin-bottom: 0.5rem; padding-left: 1.25rem; position: relative;">
-                <span style="position: absolute; left: 0; color: #7c3aed; font-weight: bold;">4.</span>
+                <span style="position: absolute; left: 0; color: var(--accent-purple); font-weight: bold;">4.</span>
                 <em>"We offloaded statistical calculations to Python over gRPC because..."</em>
               </li>
               <li style="padding-left: 1.25rem; position: relative;">
-                <span style="position: absolute; left: 0; color: #7c3aed; font-weight: bold;">5.</span>
+                <span style="position: absolute; left: 0; color: var(--accent-purple); font-weight: bold;">5.</span>
                 <em>"To protect our later providers during sudden outages, we wrapped all calls in..."</em>
               </li>
             </ul>
           </div>
 
           <!-- Pronunciation Guide -->
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
-            <h4 style="font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem;">
               🎙️ Pronunciation &amp; Natural Spoken Words (Đọc Chuẩn, Tránh Từ Rườm Rà)
             </h4>
-            <div style="font-size: 0.84rem; line-height: 1.6; color: #334155;">
-              <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
+            <div style="font-size: 0.84rem; line-height: 1.6; color: var(--text-secondary);">
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-light); padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
                 <span><strong>Duplicate safety:</strong> <code>/ˌaɪ.dəmˈpoʊ.tən.si/</code></span>
-                <span style="color: #059669; font-weight: 600;">"Eye-dem-POH-ten-see"</span>
+                <span style="color: var(--accent-emerald); font-weight: 600;">"Eye-dem-POH-ten-see"</span>
               </div>
-              <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-light); padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
                 <span><strong>Phone calling:</strong> <code>/təˈlef.ə.ni/</code></span>
-                <span style="color: #059669; font-weight: 600;">"Tuh-LEF-uh-nee"</span>
+                <span style="color: var(--accent-emerald); font-weight: 600;">"Tuh-LEF-uh-nee"</span>
               </div>
-              <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-light); padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
                 <span><strong>Intake:</strong> <code>/ɪnˈdʒes.tʃən/</code></span>
-                <span style="color: #059669; font-weight: 600;">"In-JES-chun"</span>
+                <span style="color: var(--accent-emerald); font-weight: 600;">"In-JES-chun"</span>
               </div>
-              <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-light); padding-bottom: 0.35rem; margin-bottom: 0.35rem;">
                 <span><strong>Protobuf:</strong> <code>/ˈproʊ.toʊ.bʌf/</code></span>
-                <span style="color: #059669; font-weight: 600;">"PROH-toh-buf"</span>
+                <span style="color: var(--accent-emerald); font-weight: 600;">"PROH-toh-buf"</span>
               </div>
               <div style="display: flex; justify-content: space-between; padding-top: 0.35rem;">
-                <span style="color: #dc2626;">❌ <em>Avoid:</em> "use", "bifurcate", "preclude"</span>
-                <span style="color: #059669; font-weight: 600;">✅ <em>Say:</em> "use", "split", "prevent"</span>
+                <span style="color: var(--accent-magenta);">❌ <em>Avoid:</em> "use", "bifurcate", "preclude"</span>
+                <span style="color: var(--accent-emerald); font-weight: 600;">✅ <em>Say:</em> "use", "split", "prevent"</span>
               </div>
             </div>
           </div>
@@ -1496,93 +1792,93 @@ table { max-width: 100%; }
 
         <!-- 16 High-Impact Memory Anchors -->
         <div style="margin-top: 1.75rem;">
-          <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;">
+          <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem;">
             🧠 16 High-Impact Memory Anchors (Bộ Neo Trí Nhớ Bất Tử Cho Phỏng Vấn)
           </h3>
-          <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
             When the interviewer presses on any part of the system, instantly trigger these 16 mental anchors to deliver technical depth with zero hesitation:
           </p>
           <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 0.75rem;">
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #7c3aed;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">1. Handling 100k Concurrent Calls Smoothly (Xử lý 100k cuộc gọi cùng lúc)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Background queuing with RabbitMQ &amp; BullMQ prevents phone calling slowdowns.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-purple);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">1. Handling 100k Concurrent Calls Smoothly (Xử lý 100k cuộc gọi cùng lúc)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Background queuing with RabbitMQ &amp; BullMQ prevents phone calling slowdowns.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #0284c7;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">2. Sub-10ms Fast Handshake (Tiếp nhận sự kiện siêu tốc &lt; 10ms)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Verifies HMAC and pushes raw payload straight to queue; returns 200 OK immediately.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-blue);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">2. Sub-10ms Fast Handshake (Tiếp nhận sự kiện siêu tốc &lt; 10ms)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Verifies HMAC and pushes raw payload straight to queue; returns 200 OK immediately.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #059669;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">3. Regulating 200 Calls/Sec Speed Limit (Điều tiết tốc độ gọi chống nghẽn nhà mạng)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Atomic Redis script enforces strict 50-200 calls/sec limits across 50 pods.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-emerald);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">3. Regulating 200 Calls/Sec Speed Limit (Điều tiết tốc độ gọi chống nghẽn nhà mạng)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Atomic Redis script enforces strict 50-200 calls/sec limits across 50 pods.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #d97706;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">4. Mutual Lock on Active Calls (Khóa chống đảo lộn trạng thái cuộc gọi)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Prevents out-of-order Twilio callbacks from corrupting call lifecycle state.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-amber);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">4. Mutual Lock on Active Calls (Khóa chống đảo lộn trạng thái cuộc gọi)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Prevents out-of-order Twilio callbacks from corrupting call lifecycle state.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #4f46e5;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">5. Compact Binary Communication (Giao tiếp nội bộ siêu nhẹ cắt giảm 30% độ trễ)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">FastAPI and Node.js exchange Protobuf binaries, cutting latency by 30%.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-purple);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">5. Compact Binary Communication (Giao tiếp nội bộ siêu nhẹ cắt giảm 30% độ trễ)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">FastAPI and Node.js exchange Protobuf binaries, cutting latency by 30%.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #e11d48;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">6. 3-Tier Retries for Failed Calls (3 tầng thử lại và cách ly cuộc gọi lỗi)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Instant retry ➔ 10s delay ➔ 60s delay ➔ Poison Pill DLQ prevents worker crashloops.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-magenta);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">6. 3-Tier Retries for Failed Calls (3 tầng thử lại và cách ly cuộc gọi lỗi)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Instant retry ➔ 10s delay ➔ 60s delay ➔ Poison Pill DLQ prevents worker crashloops.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #059669;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">7. Randomized Retry Timing (Giãn cách thời gian thử lại để không làm sập server)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Randomized retry intervals remove thundering herd spikes against backend APIs.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-emerald);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">7. Randomized Retry Timing (Giãn cách thời gian thử lại để không làm sập server)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Randomized retry intervals remove thundering herd spikes against backend APIs.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #7c3aed;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">8. Automatic Safety Fuse on Partner Errors (Cầu chì tự ngắt khi đối tác lỗi)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Fails fast when error rate exceeds 50% over 10s; 30s half-open cooldown.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-purple);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">8. Automatic Safety Fuse on Partner Errors (Cầu chì tự ngắt khi đối tác lỗi)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Fails fast when error rate exceeds 50% over 10s; 30s half-open cooldown.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #0284c7;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">9. Fast Logs vs. Guaranteed Billing Data (Lưu log siêu tốc vs. Khóa chặt tiền cước)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">{w: 1} for 100k ops/sec raw logs; {w: "majority", j: true} for campaign billing data.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-blue);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">9. Fast Logs vs. Guaranteed Billing Data (Lưu log siêu tốc vs. Khóa chặt tiền cước)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">{w: 1} for 100k ops/sec raw logs; {w: "majority", j: true} for campaign billing data.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #d97706;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">10. Capping Database Sockets (Giới hạn kết nối để chống cháy RAM cơ sở dữ liệu)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">maxPoolSize=25 across 50 pods = ~1,600 sockets; well below Atlas M60 limits.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-amber);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">10. Capping Database Sockets (Giới hạn kết nối để chống cháy RAM cơ sở dữ liệu)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">maxPoolSize=25 across 50 pods = ~1,600 sockets; well below Atlas M60 limits.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #4f46e5;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">11. Auto-Adding Servers When Queues Fill (Tự động bật thêm máy chủ khi hàng đợi đầy)</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Scales pods 5 ➔ 50 within seconds based on RabbitMQ backlog depth (&gt;1,000 msgs).</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-purple);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">11. Auto-Adding Servers When Queues Fill (Tự động bật thêm máy chủ khi hàng đợi đầy)</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Scales pods 5 ➔ 50 within seconds based on RabbitMQ backlog depth (&gt;1,000 msgs).</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #e11d48;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">12. AWS S3 Glacier Lifecycle</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Automated transition after 30 days saves 75% on 50,000+ customer audio recordings.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-magenta);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">12. AWS S3 Glacier Lifecycle</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Automated transition after 30 days saves 75% on 50,000+ customer audio recordings.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #059669;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">13. Monitoring 500ms Debouncing</div>
-              <div style="font-size: 0.8rem; color: #64748b;">AngularJS client buffers WebSocket metric batches to keep DOM rendering fluid.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-emerald);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">13. Monitoring 500ms Debouncing</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">AngularJS client buffers WebSocket metric batches to keep DOM rendering fluid.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #7c3aed;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">14. Pod Anti-Affinity Multi-AZ</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Spreads pods across us-east-1a, 1b, and 1c for 99.99% high availability.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-purple);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">14. Pod Anti-Affinity Multi-AZ</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Spreads pods across us-east-1a, 1b, and 1c for 99.99% high availability.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #0284c7;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">15. Secretless OIDC CI/CD</div>
-              <div style="font-size: 0.8rem; color: #64748b;">GitHub Actions uses AWS IAM Workload Identity; stops static credential keys.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-blue);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">15. Secretless OIDC CI/CD</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">GitHub Actions uses AWS IAM Workload Identity; stops static credential keys.</div>
             </div>
-            <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #d97706;">
-              <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">16. Datadog Flame Graph Triage</div>
-              <div style="font-size: 0.8rem; color: #64748b;">Correlates Trace IDs and logs across services to isolate slow spans in seconds.</div>
+            <div class="card" style="padding: 0.85rem; background: var(--bg-card); border-left: 3px solid var(--accent-amber);">
+              <div style="font-weight: 700; font-size: 0.85rem; color: var(--text-primary);">16. Datadog Flame Graph Triage</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Correlates Trace IDs and logs across services to isolate slow spans in seconds.</div>
             </div>
           </div>
         </div>
 
         <!-- 10 Architectural Trade-Offs Table -->
         <div style="margin-top: 2rem;">
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; margin-bottom: 0.5rem;">
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">
             ⚖️ The 10 Non-Negotiable Engineering pros and cons (Why X and NOT Y)
           </h3>
-          <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
             Senior and Staff engineers are judged on choice rationale. Here is the exact decision matrix defending our choices:
           </p>
 
-          <div style="overflow-x: auto; background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md);">
+          <div style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md);">
             <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 0.84rem;">
               <thead>
-                <tr style="background: #f1f5f9; text-align: left; border-bottom: 2px solid var(--border-light);">
+                <tr style="background: var(--bg-subtle); text-align: left; border-bottom: 2px solid var(--border-light);">
                   <th style="padding: 0.75rem 1rem;">#</th>
                   <th style="padding: 0.75rem 1rem;">Design Area</th>
                   <th style="padding: 0.75rem 1rem;">What We Picked (Option A)</th>
@@ -1593,15 +1889,15 @@ table { max-width: 100%; }
               </thead>
               <tbody>
                 <tr style="border-bottom: 1px solid var(--border-light);">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">01</td>
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">01</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">Message Broker Infrastructure</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Self-Hosted RabbitMQ on EKS</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Amazon MQ / AWS SQS</span></td>
                   <td style="padding: 0.75rem 1rem;">IOPS customization on EBS gp3 NVMe, fine-grained DLX routing, &lt;0.5ms VPC latency, 65% cost reduction.</td>
                   <td style="padding: 0.75rem 1rem;"><em>"Amazon MQ IOPS caps made it 3x more expensive at 100k CCU. Self-hosting via RabbitMQ Operator gave us dedicated NVMe IOPS and sub-millisecond VPC latency."</em></td>
                 </tr>
-                <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">02</td>
+                <tr style="border-bottom: 1px solid var(--border-light); background: var(--bg-card);">
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">02</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">CPS Rate Limiting</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Redis Token Bucket via Lua</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Leaky Bucket / In-Memory Limiters</span></td>
@@ -1609,15 +1905,15 @@ table { max-width: 100%; }
                   <td style="padding: 0.75rem 1rem;"><em>"In-memory limiters fail across distributed pods. Redis Lua scripts run atomically, guaranteeing we never exceed telco rate quotas."</em></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">03</td>
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">03</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">Webhook Intake Strategy</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Non-blocking Push to RabbitMQ (&lt;10ms)</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Direct MongoDB Writes</span></td>
                   <td style="padding: 0.75rem 1rem;">Stops disk I/O wait; returns 200 OK instantly to prevent Twilio timeout retry storms.</td>
                   <td style="padding: 0.75rem 1rem;"><em>"Writing webhooks directly to the DB caused disk wait queues. Pushing raw events straight to RabbitMQ ensures sub-10ms responses and zero dropped webhooks."</em></td>
                 </tr>
-                <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">04</td>
+                <tr style="border-bottom: 1px solid var(--border-light); background: var(--bg-card);">
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">04</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">Primary Document Store</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">MongoDB Atlas Managed (M60)</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">AWS DocumentDB / Self-Hosted EC2</span></td>
@@ -1625,15 +1921,15 @@ table { max-width: 100%; }
                   <td style="padding: 0.75rem 1rem;"><em>"DocumentDB lacks modern aggregation operators and Change Streams. Atlas gave us 100% MongoDB feature compatibility and point-in-time recovery."</em></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">05</td>
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">05</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">Inter-Service Analytics Bridge</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Python FastAPI + gRPC (HTTP/2)</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Pure Node.js REST APIs</span></td>
                   <td style="padding: 0.75rem 1rem;">Offloads CPU-heavy statistics from Node event loop; Protobuf reduces serialization latency by 30%.</td>
                   <td style="padding: 0.75rem 1rem;"><em>"Calculating ASR and conversion rates blocked Node's event loop. Python handles numerical math efficiently, and gRPC cut inter-service communication latency by 30%."</em></td>
                 </tr>
-                <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">06</td>
+                <tr style="border-bottom: 1px solid var(--border-light); background: var(--bg-card);">
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">06</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">DB Connection Pool Sizing</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Bounded Driver Pool (maxPoolSize=25)</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Default Settings (maxPoolSize=100)</span></td>
@@ -1641,15 +1937,15 @@ table { max-width: 100%; }
                   <td style="padding: 0.75rem 1rem;"><em>"Default driver settings would have opened 5,000+ connections during autoscaling, crashing the primary. Capping pool size to 25 kept total connections at ~1,600."</em></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">07</td>
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">07</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">Parallel traffic &amp; Duplicate safety</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Redis Redlock on CallSid</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Database Optimistic Locks</span></td>
                   <td style="padding: 0.75rem 1rem;">Prevents out-of-order Twilio callbacks without inflicting heavy write wait queues on Mongo collections.</td>
                   <td style="padding: 0.75rem 1rem;"><em>"Twilio callbacks often arrive out of sequence. Locking on CallSid in Redis resolved race conditions without database row lock wait queues."</em></td>
                 </tr>
-                <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">08</td>
+                <tr style="border-bottom: 1px solid var(--border-light); background: var(--bg-card);">
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">08</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">Error Handling &amp; Retry</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">RabbitMQ 3-Tier DLX</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Continuous nack(requeue=true)</span></td>
@@ -1657,15 +1953,15 @@ table { max-width: 100%; }
                   <td style="padding: 0.75rem 1rem;"><em>"Re-queueing failed messages immediately causes CPU hot loops. Dead Letter Exchanges with 10-second and 60-second delay queues give external APIs time to recover."</em></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">09</td>
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">09</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">Media Audio Storage Cost</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">S3 Lifecycle Archiving to Glacier</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">S3 Standard Persistent</span></td>
                   <td style="padding: 0.75rem 1rem;">Automated transition after 30 days saves 75% on 50,000+ audio files while meeting compliance rules.</td>
                   <td style="padding: 0.75rem 1rem;"><em>"Recordings are rarely accessed after 30 days. Moving them to S3 Glacier cut our storage bill by 75% while keeping audit compliance intact."</em></td>
                 </tr>
-                <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
-                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">10</td>
+                <tr style="border-bottom: 1px solid var(--border-light); background: var(--bg-card);">
+                  <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">10</td>
                   <td style="padding: 0.75rem 1rem; font-weight: 600;">Autoscaling Mechanism</td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">KEDA Event-Driven on Queue Backlog</span></td>
                   <td style="padding: 0.75rem 1rem;"><span class="badge badge-amber">Standard CPU / RAM HPA</span></td>
@@ -1687,10 +1983,10 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">INGRESS NETWORKING</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           01. Edge Infrastructure, Ingress Routing &amp; Perimeter Protection
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           Handling 100,000 concurrent calls and thousands of incoming Twilio webhook callbacks per second requires a rock-solid edge. Any delay or TLS handshake slowdown at the ingress layer immediately degrades real-time call monitoring.
         </p>
 
@@ -1743,20 +2039,20 @@ table { max-width: 100%; }
           </div>
         </div>
 
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1.25rem; margin-bottom: 0.5rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 1.25rem; margin-bottom: 0.5rem;">
           1.1. AWS Application Load Balancer (ALB), Public Cloud Gateway
         </h3>
-        <ul style="color: #334155; font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
+        <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
           <li><strong>SSL/TLS 1.3 Termination:</strong> Sits directly on the Internet boundary, taking the entire burden of cryptographic handshakes off our internal Node.js call engines, saving valuable CPU cycles for event processing.</li>
           <li><strong>AWS WAF &amp; Shield Integration:</strong> Automatically detects and mitigates Layer 7 DDoS floods and bad bots before requests ever reach the Kubernetes cluster.</li>
           <li><strong>Cross-Zone High Availability:</strong> Balances incoming traffic smoothly across three AWS Availability Zones, ensuring 99.99% availability even during a data center disruption.</li>
           <li><strong>Pod IP Targeting via AWS VPC CNI:</strong> Instead of routing traffic through standard Kubernetes <code>NodePort</code> and <code>kube-proxy</code> iptables, packets route directly from the ALB target group to individual Pod IP addresses, shaving <strong>2 to 5 milliseconds</strong> of latency off every webhook.</li>
         </ul>
 
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1rem; margin-bottom: 0.5rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 1rem; margin-bottom: 0.5rem;">
           1.2. NGINX Ingress Controller, Policy &amp; Security Layer
         </h3>
-        <ul style="color: #334155; font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
+        <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
           <li><strong>Clean Path Separation:</strong> Splits incoming traffic into three dedicated paths: high-frequency webhook intake, persistent WebSockets for live operator monitoring, and standard REST management APIs.</li>
           <li><strong>Header Sanitization &amp; Context Enrichment:</strong> Strips out any untrusted external <code>X-User-*</code> headers sent from public clients. It validates the user JWT and injects an authenticated <code>X-User-Context</code> header carrying user ID, tenant ID, and permissions down to internal pods.</li>
           <li><strong>WebSocket Protocol Upgrades:</strong> Handles HTTP 101 Switching Protocols reliably to power the live AngularJS real-time call monitoring dashboard.</li>
@@ -1783,10 +2079,10 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">POLYGLOT ARCHITECTURE</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           02. Core Microservices Fleet (Polyglot Node.js &amp; Python)
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           S4 Campaign relies on a polyglot microservices fleet designed to separate fast I/O intake from heavy CPU-bound analytics. Each service has a single responsibility and scales independently.
         </p>
 
@@ -1794,30 +2090,30 @@ table { max-width: 100%; }
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
           
           <!-- 1. Webhook Ingestion Service -->
-          <div class="card" style="padding: 1.25rem; border-top: 4px solid #059669; background: #ffffff;">
+          <div class="card" style="padding: 1.25rem; border-top: 4px solid var(--accent-emerald); background: var(--bg-card);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">1. Webhook Intake Service</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0;">1. Webhook Intake Service</h4>
               <span class="badge badge-emerald">Node.js / Express</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 0.75rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">
               Lightweight intake gateway built exclusively to receive external Twilio call callbacks.
             </p>
-            <ul style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-left: 1.1rem; padding: 0;">
+            <ul style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin-left: 1.1rem; padding: 0;">
               <li><strong>HMAC Signature Validation:</strong> Hashes URL and payload with our Auth Token to verify <code>X-Twilio-Signature</code> in under 1ms.</li>
               <li><strong>Sub-10ms Non-Blocking Push:</strong> Pushes raw event payloads directly to RabbitMQ and returns <code>200 OK</code> immediately. Twilio never times out or fires retry storms.</li>
             </ul>
           </div>
 
           <!-- 2. Call Orchestrator Engine -->
-          <div class="card" style="padding: 1.25rem; border-top: 4px solid #7c3aed; background: #ffffff;">
+          <div class="card" style="padding: 1.25rem; border-top: 4px solid var(--accent-purple); background: var(--bg-card);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">2. Call Coordinator Engine</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0;">2. Call Coordinator Engine</h4>
               <span class="badge badge-purple">Node.js / TypeScript</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 0.75rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">
               The brain of the platform. Executes call workflows, rate limits, and lifecycle state changes.
             </p>
-            <ul style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-left: 1.1rem; padding: 0;">
+            <ul style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin-left: 1.1rem; padding: 0;">
               <li><strong>Call State Machine:</strong> Transitions calls smoothly through <code>initiated ➔ ringing ➔ in-progress ➔ completed</code>.</li>
               <li><strong>Redis Token Bucket (CPS):</strong> Uses atomic Lua scripts to cap outbound calls at 50-200 calls/second, strictly honoring telco quotas.</li>
               <li><strong>Redis Redlock:</strong> Obtains distributed locks on <code>CallSid</code> to prevent out-of-order callbacks from corrupting state.</li>
@@ -1825,15 +2121,15 @@ table { max-width: 100%; }
           </div>
 
           <!-- 3. Analytics & Data Engine -->
-          <div class="card" style="padding: 1.25rem; border-top: 4px solid #0284c7; background: #ffffff;">
+          <div class="card" style="padding: 1.25rem; border-top: 4px solid var(--accent-blue); background: var(--bg-card);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">3. Analytics &amp; Data Engine</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0;">3. Analytics &amp; Data Engine</h4>
               <span class="badge badge-blue">Python / FastAPI &amp; gRPC</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 0.75rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">
               Dedicated service for heavy numerical computations and statistical aggregations.
             </p>
-            <ul style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-left: 1.1rem; padding: 0;">
+            <ul style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin-left: 1.1rem; padding: 0;">
               <li><strong>CPU-Bound Metrics:</strong> Calculates Answer-Seizure Ratio (ASR), conversion rates, and call durations without blocking Node's event loop.</li>
               <li><strong>gRPC over HTTP/2:</strong> Exchanges Protobuf binaries with Node.js services, cutting inter-service latency by 30%.</li>
               <li><strong>Pre-Aggregation Pipeline:</strong> Uses atomic <code>$inc</code> updates in MongoDB to keep hourly dashboard stats instant.</li>
@@ -1841,45 +2137,45 @@ table { max-width: 100%; }
           </div>
 
           <!-- 4. Campaign & Scenario Service -->
-          <div class="card" style="padding: 1.25rem; border-top: 4px solid #d97706; background: #ffffff;">
+          <div class="card" style="padding: 1.25rem; border-top: 4px solid var(--accent-amber); background: var(--bg-card);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">4. Campaign &amp; Scenario Service</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0;">4. Campaign &amp; Scenario Service</h4>
               <span class="badge badge-amber">Node.js / Express</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 0.75rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">
               Manages customer campaign configurations and dynamic IVR decision trees.
             </p>
-            <ul style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-left: 1.1rem; padding: 0;">
+            <ul style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin-left: 1.1rem; padding: 0;">
               <li><strong>Target Batching:</strong> Efficiently slices 500,000 uploaded phone numbers into chunks of 500 records for worker queues.</li>
               <li><strong>IVR Decision Tree Builder:</strong> Serializes dynamic branching logic (DTMF keypad inputs) into JSON trees executed by Twilio.</li>
             </ul>
           </div>
 
           <!-- 5. Telemetry Service -->
-          <div class="card" style="padding: 1.25rem; border-top: 4px solid #4f46e5; background: #ffffff;">
+          <div class="card" style="padding: 1.25rem; border-top: 4px solid var(--accent-purple); background: var(--bg-card);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">5. Real-Time Monitoring Service</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0;">5. Real-Time Monitoring Service</h4>
               <span class="badge badge-indigo">Socket.io WebSockets</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 0.75rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">
               Streams live campaign statistics directly to operator browser dashboards.
             </p>
-            <ul style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-left: 1.1rem; padding: 0;">
+            <ul style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin-left: 1.1rem; padding: 0;">
               <li><strong>Redis Pub/Sub Subscriber:</strong> Listens to real-time status events from all worker pods.</li>
               <li><strong>500ms Client Rate limits:</strong> Batches metric updates before rendering on the AngularJS UI, keeping the browser smooth.</li>
             </ul>
           </div>
 
           <!-- 6. Media & Storage Worker -->
-          <div class="card" style="padding: 1.25rem; border-top: 4px solid #e11d48; background: #ffffff;">
+          <div class="card" style="padding: 1.25rem; border-top: 4px solid var(--accent-magenta); background: var(--bg-card);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-              <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin: 0;">6. Media &amp; Storage Worker</h4>
+              <h4 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0;">6. Media &amp; Storage Worker</h4>
               <span class="badge badge-magenta">Python Worker</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6; margin-bottom: 0.75rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem;">
               Handles voice recordings, storage compliance, and cost optimization.
             </p>
-            <ul style="font-size: 0.82rem; color: #334155; line-height: 1.6; margin-left: 1.1rem; padding: 0;">
+            <ul style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6; margin-left: 1.1rem; padding: 0;">
               <li><strong>Async Audio Download:</strong> Pulls completed <code>.mp3</code> recordings from Twilio and streams them to private S3 buckets.</li>
               <li><strong>S3 Glacier Lifecycle:</strong> Auto-archives files after 30 days, cutting audio storage costs by 75%.</li>
             </ul>
@@ -1908,18 +2204,18 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">HIGH Parallel traffic TUNING</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           03. Database Strategy: Managed Atlas vs. Self-Hosted, Sizing &amp; Write Concerns
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           In high-traffic systems, poor database choices cause running out of connections and lock wait queues. Here is our exact data tier strategy:
         </p>
 
         <!-- Managed vs Self-Hosted Table -->
-        <div style="overflow-x: auto; background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+        <div style="overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); margin-bottom: 1.5rem;">
           <table class="data-table" style="width: 100%; border-collapse: collapse; font-size: 0.84rem;">
             <thead>
-              <tr style="background: #f1f5f9; text-align: left; border-bottom: 2px solid var(--border-light);">
+              <tr style="background: var(--bg-subtle); text-align: left; border-bottom: 2px solid var(--border-light);">
                 <th style="padding: 0.75rem 1rem;">Component</th>
                 <th style="padding: 0.75rem 1rem;">Chosen Solution</th>
                 <th style="padding: 0.75rem 1rem;">Managed vs. Self-Hosted</th>
@@ -1928,19 +2224,19 @@ table { max-width: 100%; }
             </thead>
             <tbody>
               <tr style="border-bottom: 1px solid var(--border-light);">
-                <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">MongoDB</td>
+                <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">MongoDB</td>
                 <td style="padding: 0.75rem 1rem; font-weight: 600;">MongoDB Atlas (M60 Replica Set)</td>
                 <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Managed (SaaS)</span></td>
                 <td style="padding: 0.75rem 1rem;">Supports full aggregation pipelines and Change Streams; provides automated point-in-time recovery without stateful Kubernetes storage maintenance.</td>
               </tr>
-              <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
-                <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">Redis</td>
+              <tr style="border-bottom: 1px solid var(--border-light); background: var(--bg-card);">
+                <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">Redis</td>
                 <td style="padding: 0.75rem 1rem; font-weight: 600;">AWS ElastiCache for Redis</td>
                 <td style="padding: 0.75rem 1rem;"><span class="badge badge-emerald">Managed (AWS)</span></td>
                 <td style="padding: 0.75rem 1rem;">Cluster mode enabled across multi-AZ; delivers sub-millisecond latency for atomic Token Bucket Lua scripts and distributed Redlock.</td>
               </tr>
               <tr style="border-bottom: 1px solid var(--border-light);">
-                <td style="padding: 0.75rem 1rem; font-weight: 700; color: #7c3aed;">RabbitMQ</td>
+                <td style="padding: 0.75rem 1rem; font-weight: 700; color: var(--accent-purple);">RabbitMQ</td>
                 <td style="padding: 0.75rem 1rem; font-weight: 600;">RabbitMQ Operator on AWS EKS</td>
                 <td style="padding: 0.75rem 1rem;"><span class="badge badge-purple">Self-Hosted on EKS</span></td>
                 <td style="padding: 0.75rem 1rem;">AWS Amazon MQ caps IOPS and is cost-prohibitive at 100k CCU. Self-hosting with EBS gp3 NVMe volumes cut costs by 65% and keeps VPC latency under 0.5ms.</td>
@@ -1949,46 +2245,46 @@ table { max-width: 100%; }
           </table>
         </div>
 
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1.25rem; margin-bottom: 0.5rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 1.25rem; margin-bottom: 0.5rem;">
           3.1. MongoDB Write Concerns &amp; Read Preferences
         </h3>
-        <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
           We segregated write concerns based on data criticality to balance extreme write throughput with zero data loss:
         </p>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
-          <div style="background: #f8fafc; border-left: 4px solid #059669; padding: 1rem; border-radius: 6px;">
-            <div style="font-weight: 700; font-size: 0.9rem; color: #0f172a;">Raw Call Logs (High Throughput)</div>
-            <div style="font-family: var(--font-mono); font-size: 0.82rem; color: #059669; margin-top: 0.25rem;">{ w: 1, j: false }</div>
-            <p style="font-size: 0.82rem; color: #64748b; margin-top: 0.35rem;">
+          <div style="background: var(--bg-subtle); border-left: 4px solid var(--accent-emerald); padding: 1rem; border-radius: 6px;">
+            <div style="font-weight: 700; font-size: 0.9rem; color: var(--text-primary);">Raw Call Logs (High Throughput)</div>
+            <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-emerald); margin-top: 0.25rem;">{ w: 1, j: false }</div>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.35rem;">
               Writes to primary node memory and acknowledges instantly. Achieves <strong>100,000+ ops/sec</strong> write throughput for status callbacks without waiting for disk flush.
             </p>
           </div>
-          <div style="background: #f8fafc; border-left: 4px solid #7c3aed; padding: 1rem; border-radius: 6px;">
-            <div style="font-weight: 700; font-size: 0.9rem; color: #0f172a;">Campaigns &amp; Billing (High Durability)</div>
-            <div style="font-family: var(--font-mono); font-size: 0.82rem; color: #7c3aed; margin-top: 0.25rem;">{ w: "majority", j: true }</div>
-            <p style="font-size: 0.82rem; color: #64748b; margin-top: 0.35rem;">
+          <div style="background: var(--bg-subtle); border-left: 4px solid var(--accent-purple); padding: 1rem; border-radius: 6px;">
+            <div style="font-weight: 700; font-size: 0.9rem; color: var(--text-primary);">Campaigns &amp; Billing (High Durability)</div>
+            <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-purple); margin-top: 0.25rem;">{ w: "majority", j: true }</div>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.35rem;">
               Waits for replication to majority nodes and journal disk flush. Guarantees zero rollbacks on financial and campaign configuration data during primary failover.
             </p>
           </div>
-          <div style="background: #f8fafc; border-left: 4px solid #0284c7; padding: 1rem; border-radius: 6px;">
-            <div style="font-weight: 700; font-size: 0.9rem; color: #0f172a;">Analytics &amp; Dashboard Queries</div>
-            <div style="font-family: var(--font-mono); font-size: 0.82rem; color: #0284c7; margin-top: 0.25rem;">readPreference: "secondaryPreferred"</div>
-            <p style="font-size: 0.82rem; color: #64748b; margin-top: 0.35rem;">
+          <div style="background: var(--bg-subtle); border-left: 4px solid var(--accent-blue); padding: 1rem; border-radius: 6px;">
+            <div style="font-weight: 700; font-size: 0.9rem; color: var(--text-primary);">Analytics &amp; Dashboard Queries</div>
+            <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-blue); margin-top: 0.25rem;">readPreference: "secondaryPreferred"</div>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.35rem;">
               Routes heavy analytics queries to read replicas, leaving 100% of the primary node's capacity available for real-time call logging.
             </p>
           </div>
         </div>
 
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1.25rem; margin-bottom: 0.5rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 1.25rem; margin-bottom: 0.5rem;">
           3.2. Connection Pool Sizing Formula (Preventing Socket running out)
         </h3>
-        <p style="font-size: 0.9rem; color: #475569; margin-bottom: 0.75rem;">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
           During auto-scaling events, unbounded driver pools will overwhelm database socket limits. We sized pools strictly with this mathematical formula:
         </p>
-        <div style="background: #f1f5f9; padding: 0.75rem 1rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.85rem; color: #0f172a; margin-bottom: 1rem;">
+        <div style="background: var(--bg-subtle); padding: 0.75rem 1rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); margin-bottom: 1rem;">
           Total DB Connections = &sum; (Max Pods of Service_i &times; maxPoolSize_i)
         </div>
-        <ul style="color: #334155; font-size: 0.88rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
+        <ul style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
           <li><strong>Call Coordinator (Max 50 Pods):</strong> <code>maxPoolSize = 25</code> &rarr; $50 	imes 25 = 1,250$ connections max.</li>
           <li><strong>Python Analytics (Max 20 Pods):</strong> <code>maxPoolSize = 15</code> &rarr; $20 	imes 15 = 300$ connections max.</li>
           <li><strong>Intake Service (Max 10 Pods):</strong> <code>maxPoolSize = 5</code> &rarr; $10 	imes 5 = 50$ connections max.</li>
@@ -2016,82 +2312,82 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">7-STEP EXECUTION</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           04. End-to-End Campaign Execution Flow (From Launch to Daily matching)
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           Every voice campaign progresses through 7 synchronized steps from operator launch to final financial settlement:
         </p>
 
         <!-- 7 Steps Workflow -->
         <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem;">
           
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #7c3aed; border-radius: 6px; padding: 1rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-purple); border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 1: Campaign Launch (T = 0s)</span>
+              <span style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Step 1: Campaign Launch (T = 0s)</span>
               <span class="badge badge-purple">Admin UI ➔ RabbitMQ</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem;">
               The operator configures the campaign and clicks "Start". The Campaign Service marks the campaign active in MongoDB and publishes a <code>campaign.launched</code> event to RabbitMQ.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #0284c7; border-radius: 6px; padding: 1rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-blue); border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 2: Batching &amp; Token Bucket CPS Control</span>
+              <span style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Step 2: Batching &amp; Token Bucket CPS Control</span>
               <span class="badge badge-blue">Redis Lua ➔ Twilio REST</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem;">
               Call Coordinators pull 500 phone numbers per batch. Before dialing, worker pods request tokens from Redis via Lua script. Only when tokens are granted does the worker invoke Twilio's Outbound Call REST API.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #059669; border-radius: 6px; padding: 1rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-emerald); border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 3: Dynamic IVR Execution &amp; Consent</span>
+              <span style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Step 3: Dynamic IVR Execution &amp; Consent</span>
               <span class="badge badge-emerald">Twilio Voice ➔ DTMF Keypad</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem;">
               The customer answers. Twilio plays the configured IVR audio script asking for recording consent. Customer DTMF keypad inputs navigate the branching JSON decision tree.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #d97706; border-radius: 6px; padding: 1rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-amber); border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 4: Fast Intake &amp; Duplicate-safe State Transitions</span>
+              <span style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Step 4: Fast Intake &amp; Duplicate-safe State Transitions</span>
               <span class="badge badge-amber">&lt;10ms Ingest ➔ Redis Redlock</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem;">
               Twilio sends status callbacks (<code>ringing</code>, <code>in-progress</code>, <code>completed</code>). Intake returns 200 OK in &lt;10ms. The Coordinator acquires a Redis lock on <code>CallSid</code> and advances the call state machine.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #4f46e5; border-radius: 6px; padding: 1rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-purple); border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 5: Live Monitoring with Client Debouncing</span>
+              <span style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Step 5: Live Monitoring with Client Debouncing</span>
               <span class="badge badge-indigo">WebSockets ➔ 500ms Buffer</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem;">
               State events publish to Redis Pub/Sub. The Monitoring Service forwards metrics over WebSockets to the AngularJS dashboard. Client-side 500ms debouncing prevents browser DOM freezing during peak call spikes.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #e11d48; border-radius: 6px; padding: 1rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-magenta); border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 6: Pre-Aggregation &amp; Media Archiving</span>
+              <span style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Step 6: Pre-Aggregation &amp; Media Archiving</span>
               <span class="badge badge-magenta">Python Worker ➔ S3 Glacier</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem;">
               Python analytics workers aggregate hourly metrics using atomic MongoDB <code>$inc</code> operations. Meanwhile, background workers stream recording audio to private AWS S3 buckets for Glacier archiving.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-left: 4px solid #059669; border-radius: 6px; padding: 1rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-left: 4px solid var(--accent-emerald); border-radius: 6px; padding: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Step 7: Billing Daily matching &amp; Campaign Report</span>
+              <span style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">Step 7: Billing Daily matching &amp; Campaign Report</span>
               <span class="badge badge-emerald">Telco Audit ➔ ROI Export</span>
             </div>
-            <p style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.35rem;">
               At campaign conclusion, the system reconciles billable call minutes with telco rate tables, detects discrepancies, and generates complete ROI reports for business stakeholders.
             </p>
           </div>
@@ -2107,14 +2403,14 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">CONTEXT Forwarding</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           05. Security Architecture, Context Forwarding &amp; Service Mesh
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           Multi-tenant phone calling platforms require strict security isolation. Here is how we enforced zero-trust security and seamless context forwarding across services:
         </p>
 
-        <ul style="color: #334155; font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
+        <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; margin-left: 1.25rem; margin-bottom: 1.25rem;">
           <li><strong>Header Enrichment at Ingress:</strong> Once NGINX Ingress validates the JWT signature via our Auth Service JWKS endpoint, it drops all external <code>X-User-*</code> headers and injects a single <code>X-User-Context</code> header carrying verified metadata (tenant ID, user ID, roles).</li>
           <li><strong>Async Context Storage:</strong> Internal Node.js services store this context in <code>AsyncLocalStorage</code>, while Python uses <code>contextvars</code>. This keeps request and tenant context available throughout async workflows without passing parameters manually.</li>
           <li><strong>Automatic Interceptors:</strong> Outbound HTTP clients (Axios) and gRPC client interceptors automatically read from async storage and attach context headers and OpenTelemetry <code>traceparent</code> IDs to outgoing calls.</li>
@@ -2130,37 +2426,37 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">DEVSECOPS PIPELINE</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           06. KEDA Event-Driven Autoscaling &amp; Zero-Downtime Releases
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           Standard CPU/RAM horizontal pod autoscalers react too slowly to massive campaign dial surges. We replaced CPU metrics with event-driven queue metrics:
         </p>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
               ⚡ KEDA Queue Depth Autoscaling
             </h4>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
               KEDA monitors RabbitMQ queue depth directly. When the backlog exceeds <strong>1,000 pending calls</strong>, KEDA scales worker pods from <strong>5 to 50 pods within seconds</strong>. When queues clear, it scales down smoothly to conserve cluster resources.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
               🛡️ Secretless CI/CD &amp; DevSecOps
             </h4>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
               GitHub Actions deploys via <strong>AWS IAM OIDC Workload Identity</strong>, removing permanent static AWS keys. Automated scanning with <strong>Trivy</strong> (containers), <strong>SonarCloud</strong> (SAST), and <strong>Gitleaks</strong> blocks vulnerable pull requests.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
               🛑 30s Graceful Shutdown (SIGTERM)
             </h4>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
               During rolling updates, worker pods trap <code>SIGTERM</code>, immediately stop taking new jobs from RabbitMQ, and wait up to <strong>30 seconds</strong> to complete in-flight calls before shutting down cleanly. Zero calls are dropped.
             </p>
           </div>
@@ -2176,10 +2472,10 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">FAULT TOLERANCE</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           07. Advanced Reliability Patterns: 3-Tier RabbitMQ DLX, Jitter &amp; Circuit Breakers
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           Phone calling systems deal with unreliable public networks and telco carrier timeouts. We implemented layered reliability patterns to prevent cascading failures:
         </p>
 
@@ -2227,29 +2523,29 @@ table { max-width: 100%; }
           </div>
         </div>
 
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1.25rem; margin-bottom: 0.5rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 1.25rem; margin-bottom: 0.5rem;">
           7.1. Why 3-Tier DLX Instead of Immediate Re-queueing?
         </h3>
-        <p style="font-size: 0.9rem; color: #334155; line-height: 1.7; margin-bottom: 1.25rem;">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem;">
           Continuous <code>nack(requeue=true)</code> is a deadly antipattern. If an external telco API goes down, re-queued messages immediately hit the worker again, causing <strong>100% CPU burn loops</strong> and log explosion. Our 3-tier DLX queues let messages sit dormant during their TTL, giving later dependencies time to heal.
         </p>
 
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1rem; margin-bottom: 0.5rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 1rem; margin-bottom: 0.5rem;">
           7.2. Exponential Backoff with Full Jitter
         </h3>
-        <p style="font-size: 0.9rem; color: #334155; line-height: 1.7; margin-bottom: 0.5rem;">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 0.5rem;">
           When retrying external HTTP calls, standard exponential backoff causes synchronized bursts known as the <strong>Thundering Herd problem</strong>. We apply Full Jitter to scatter retry requests across time:
         </p>
-        <div style="background: #f1f5f9; padding: 0.75rem 1rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.85rem; color: #0f172a; margin-bottom: 1.25rem;">
+        <div style="background: var(--bg-subtle); padding: 0.75rem 1rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); margin-bottom: 1.25rem;">
           Sleep Time = random(0, min(Max_Backoff, Base_Backoff &times; 2^attempt))
           <br>
-          <span style="font-size: 0.800rem; color: #64748b;">(Base Backoff: 200ms | Max Backoff: 5,000ms | Max Retries: 3)</span>
+          <span style="font-size: 0.800rem; color: var(--text-muted);">(Base Backoff: 200ms | Max Backoff: 5,000ms | Max Retries: 3)</span>
         </div>
 
-        <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1rem; margin-bottom: 0.5rem;">
+        <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin-top: 1rem; margin-bottom: 0.5rem;">
           7.3. Opossum Circuit Breaker Guard
         </h3>
-        <p style="font-size: 0.9rem; color: #334155; line-height: 1.7; margin-bottom: 1.25rem;">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.25rem;">
           We wrap all outbound requests to Twilio with the Opossum Circuit Breaker. If failure rates exceed <strong>50% over a 10-second rolling window</strong>, the circuit trips to <code>OPEN</code> state. Outbound calls fail fast without flooding external servers. After a 30-second cooldown, it enters <code>HALF-OPEN</code> state, allowing 5% test traffic through to verify recovery.
         </p>
 
@@ -2274,37 +2570,37 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">INCIDENT TRIAGE</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           08. Full Monitoring &amp; Incident Triage Playbook
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           When an incident hits in production, Senior and Staff Engineers follow a structured, top-down investigation playbook:
         </p>
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
               1. Datadog APM Flame Graphs
             </h4>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
               When p99 latency spikes, we look up the Trace ID in Datadog. The <strong>Flame Graph</strong> visually shows whether the delay is in the NGINX Ingress, Node.js event loop, Python gRPC processing, or MongoDB WiredTiger write lock wait queues.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
               2. Trace-Log Injection
             </h4>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
               Every backend log automatically includes <code>dd.trace_id</code> and <code>dd.span_id</code> via OpenTelemetry context. Clicking an error trace in Datadog instantly reveals the exact log message and database query without manual log searching.
             </p>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
-            <h4 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
+            <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">
               3. Kubernetes Diagnostic Triage
             </h4>
-            <p style="font-size: 0.85rem; color: #475569; line-height: 1.6;">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
               If a pod restarts without application logs, we inspect AWS CloudWatch Container Insights for Kubernetes exit codes: <code>OOMKilled (Exit Code 137)</code> indicates memory limit breaches, while <code>CrashLoopBackOff</code> flags configuration or IAM permission errors.
             </p>
           </div>
@@ -2319,22 +2615,22 @@ table { max-width: 100%; }
           <span class="badge badge-emerald">STAR CASE STUDIES</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           09. Staff Engineering Benchmarks &amp; Real-World STAR Case Studies
         </h2>
-        <p style="color: #475569; margin-bottom: 1.5rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
           Interviewers evaluate whether candidates have faced real production fires and delivered measurable business results. Here are 4 battle-tested STAR stories from S4 Campaign:
         </p>
 
         <!-- STAR Story 1 -->
-        <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0;">
               🔥 STAR Case 1: The Twilio Webhook Flood &amp; Retry Storm Crisis
             </h3>
             <span class="badge badge-magenta">Incident Response</span>
           </div>
-          <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
+          <div style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7;">
             <p><strong>Situation:</strong> During a nationwide financial notification campaign, Twilio delivered over 10,000 status callbacks per second. Our initial gateway attempted to update call records directly in MongoDB, causing disk write queues to spike and webhook response latency to climb past 5 seconds. Twilio interpreted this as a server failure and triggered aggressive retries, threatening a complete gateway collapse.</p>
             <p><strong>Task:</strong> I was tasked with separating webhook intake from database persistence to bring response times under 50ms and remove retry storms.</p>
             <p><strong>Action:</strong> I re-architected the intake layer into a lightweight Node.js gateway that only verifies the HMAC signature, serializes the raw event to a RabbitMQ queue, and returns <code>200 OK</code> immediately. I pushed all database persistence later to separated worker pods.</p>
@@ -2343,14 +2639,14 @@ table { max-width: 100%; }
         </div>
 
         <!-- STAR Story 2 -->
-        <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0;">
               ⚖️ STAR Case 2: Stopping Telco Rate Violations via Distributed Token Bucket
             </h3>
             <span class="badge badge-emerald">High Parallel traffic</span>
           </div>
-          <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
+          <div style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7;">
             <p><strong>Situation:</strong> Japanese telecom regulations impose strict limits on outbound Calls Per Second (CPS). Exceeding 100 CPS triggers automatic account suspension. With 50 worker pods dialing concurrently, in-memory rate limiters allowed bursts to exceed the quota, risking a critical enterprise account ban.</p>
             <p><strong>Task:</strong> Build a globally synchronized rate limiter that guarantees strict CPS limits across 50 distributed pods with sub-millisecond overhead.</p>
             <p><strong>Action:</strong> I designed a distributed Token Bucket rate limiter in Redis using an atomic Lua script. Before dialing, worker pods execute the script to verify and consume tokens atomically. If tokens are unavailable, workers gracefully hold the task in queue rather than flooding the carrier.</p>
@@ -2359,14 +2655,14 @@ table { max-width: 100%; }
         </div>
 
         <!-- STAR Story 3 -->
-        <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0;">
               🔄 STAR Case 3: Fixing Out-of-Order Webhook Race Conditions
             </h3>
             <span class="badge badge-blue">Distributed Systems</span>
           </div>
-          <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
+          <div style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7;">
             <p><strong>Situation:</strong> Over public cellular networks, Twilio status callbacks occasionally arrive out of chronological order (for example, <code>completed</code> arriving milliseconds before <code>in-progress</code> due to network routing). Worker pods processing these simultaneously caused race conditions, overwriting final call states with intermediate states.</p>
             <p><strong>Task:</strong> Prevent out-of-order state corruption without degrading worker parallel traffic.</p>
             <p><strong>Action:</strong> I implemented a dual safeguard: (1) Workers grab a <strong>Redis Redlock</strong> on the unique <code>CallSid</code> before updating state, and (2) The call state machine enforces monotonic transitions, rejecting backward transitions if the call is already marked completed.</p>
@@ -2375,14 +2671,14 @@ table { max-width: 100%; }
         </div>
 
         <!-- STAR Story 4 -->
-        <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
+        <div style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0;">
               💰 STAR Case 4: Cloud FinOps, Cutting S3 Media Storage Costs by 75%
             </h3>
             <span class="badge badge-amber">FinOps Optimization</span>
           </div>
-          <div style="font-size: 0.88rem; color: #334155; line-height: 1.7;">
+          <div style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7;">
             <p><strong>Situation:</strong> Japanese telecom regulations require recording audio to be stored for 3 years for compliance audits. Storing 50,000+ uncompressed audio files persistently in AWS S3 Standard caused monthly cloud storage expenses to surge by 40% every quarter.</p>
             <p><strong>Task:</strong> Reduce AWS S3 storage expenditure while maintaining immediate compliance access for regulatory audits.</p>
             <p><strong>Action:</strong> I analyzed access patterns and discovered that 99.2% of audio files are accessed within the first 14 days. I configured an automated AWS S3 Lifecycle Rule that moves audio files from S3 Standard to <strong>S3 Glacier Flexible Retrieval after 30 days</strong>, with automated Glacier expedited retrieval workflows for audits.</p>
@@ -2401,10 +2697,10 @@ table { max-width: 100%; }
 
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem; margin-bottom: 1rem;">
           <div>
-            <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0;">
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin: 0;">
               Top 20 Rapid-Fire Senior &amp; Staff Architect Interview Q&amp;A
             </h2>
-            <p style="color: #475569; font-size: 0.95rem; margin-top: 0.35rem;">
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.35rem;">
               Master these 20 high-frequency architecture questions. Use <strong>Rehearsal Mode</strong> to test your recall or reveal all answers.
             </p>
           </div>
@@ -2417,18 +2713,18 @@ table { max-width: 100%; }
         <div id="qa-container" style="display: flex; flex-direction: column; gap: 1.25rem;">
 
           <!-- Q1 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q01</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     Why choose Self-Hosted RabbitMQ on EKS over AWS Amazon MQ or AWS SQS?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Assuming managed AWS services are always superior for high-throughput messaging.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2452,18 +2748,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q2 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q02</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How do you enforce strict CPS (Calls Per Second) limits across 50 distributed pods?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Proposing in-memory rate limiters like express-rate-limit.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2478,18 +2774,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q3 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q03</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How do you handle 10,000 Twilio callback webhooks per second without timing out?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Doing database updates or business logic inside the webhook handler.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2508,18 +2804,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q4 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q04</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     Why use Python FastAPI alongside Node.js, and why gRPC over REST?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Using one single language for everything, or using slow JSON REST for internal microservices.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2534,18 +2830,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q5 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q05</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How do you prevent out-of-order webhook callbacks from corrupting call state?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Relying on webhook delivery timestamps or assuming network packets always arrive in order.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2562,18 +2858,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q6 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q06</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     Why MongoDB Atlas over AWS DocumentDB or self-hosting on EC2?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Saying DocumentDB is 100% compatible with MongoDB.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2588,18 +2884,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q7 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q07</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How did you tune MongoDB connection pooling to prevent socket running out?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Leaving maxPoolSize at default (100) across 50 pods.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2616,18 +2912,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q8 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q08</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     Explain your MongoDB Write Concern strategy: why {w: 1} vs {w: "majority"}?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Using {w: "majority"} everywhere or {w: 1} everywhere.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2643,18 +2939,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q9 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q09</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     Why KEDA event-driven autoscaling instead of Kubernetes CPU/Memory HPA?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Believing CPU usage spikes quickly enough for sudden batch traffic.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2669,18 +2965,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q10 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q10</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How does the 3-Tier RabbitMQ Dead Letter Exchange (DLX) retry architecture work?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Not explaining message TTL and DLX re-routing mechanics.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2698,18 +2994,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q11 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q11</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     What is Exponential Backoff with Full Jitter, and why is it superior?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Forgetting to mention why plain exponential backoff causes the Thundering Herd problem.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2724,18 +3020,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q12 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q12</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How does the Circuit Breaker protect the system during external carrier outages?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Not knowing the three states (Closed, Open, Half-Open).</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2753,18 +3049,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q13 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q13</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How did you reduce AWS S3 storage costs by 75% for 50,000+ audio recordings?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Deleting audit files or not explaining retrieval access patterns.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2779,18 +3075,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q14 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q14</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How do you pass security and tracing context between Node.js, Python, and async workers?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Passing context manually through every function argument.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2808,18 +3104,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q15 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q15</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How do you ensure zero-downtime releases without dropping ongoing calls?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Relying only on standard Kubernetes rolling updates without handling SIGTERM in code.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2839,18 +3135,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q16 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q16</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How did you achieve zero-downtime migration of millions of historical call records into MongoDB?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Running a big-bang script during production hours.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2868,18 +3164,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q17 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q17</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How does the AngularJS operator dashboard stay responsive without freezing the browser DOM?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Binding WebSockets directly to $scope.$apply() on every raw packet.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2896,18 +3192,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q18 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q18</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     How do you investigate a production incident where phone calls drop or latency spikes?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Saying 'I SSH into the server and grep log files'.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2925,18 +3221,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q19 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q19</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     Why choose Pod IP Targeting over NodePort or kube-proxy routing in AWS EKS?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Not understanding how AWS VPC CNI interacts with the Application Load Balancer.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2951,18 +3247,18 @@ table { max-width: 100%; }
           </div>
 
           <!-- Q20 -->
-          <div class="qa-card" style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
+          <div class="qa-card" style="background: var(--bg-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; cursor: pointer;" class="qa-toggle-btn">
               <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
                 <span class="qa-num-badge">Q20</span>
                 <div>
-                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: #0f172a; margin: 0;">
+                  <h4 class="qa-question" style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;">
                     If you were redesigning S4 Campaign today from scratch, what would you improve?
                   </h4>
                   <div class="qa-trap">⚠️ TRAP: Saying 'nothing, the architecture is perfect', which shows a lack of seniority.</div>
                 </div>
               </div>
-              <span class="qa-chevron" style="font-size: 0.9rem; color: #64748b;">▼</span>
+              <span class="qa-chevron" style="font-size: 0.9rem; color: var(--text-muted);">▼</span>
             </div>
             <div class="qa-body" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border-light);">
               <div class="qa-answer">
@@ -2981,17 +3277,17 @@ table { max-width: 100%; }
       </section>
 
       <!-- SECTION 11: 5-PILLAR CLOSING ARCHITECT PITCH -->
-      <section id="sec-closing-pitch" class="section-card" style="background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%); border-left: 6px solid #7c3aed;">
+      <section id="sec-closing-pitch" class="section-card" style="background: linear-gradient(135deg, var(--bg-card) 0%, var(--accent-purple-light) 100%); border-left: 6px solid var(--accent-purple);">
         <div class="badge-row">
           <span class="badge badge-purple">CLOSING PITCH</span>
           <span class="badge badge-blue">STAFF ARCHITECT SUMMARY</span>
           <span class="badge badge-emerald">EXECUTIVE WRAP-UP</span>
         </div>
 
-        <h2 style="font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem; margin-bottom: 0.75rem;">
           The 5-Pillar Closing Architect Pitch (Bản Tuyên Ngôn Khép Lại Phỏng Vấn)
         </h2>
-        <p style="color: #475569; margin-bottom: 1.25rem;">
+        <p style="color: var(--text-secondary); margin-bottom: 1.25rem;">
           When the interview ends and they ask: <em>"Do you have anything else to summarize your design approach?"</em>, deliver this 5-pillar wrap-up:
         </p>
 
@@ -3745,5 +4041,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   </script>
 <script>(function(){var b=document.getElementById('toc-toggle');if(!b)return;var set=function(o){document.body.classList.toggle('toc-open',o);b.setAttribute('aria-expanded',String(o))};b.addEventListener('click',function(){set(true)});document.addEventListener('click',function(e){if(!document.body.classList.contains('toc-open'))return;if(e.target.closest('.toc-link')||!e.target.closest('.sidebar,.toc-btn'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>
+<script>(function(){var b=document.getElementById('theme-toggle');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement.getAttribute('data-theme')==='dark';if(d)document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('theme',d?'light':'dark')}catch(e){}})})();</script>
 </body>
 </html>

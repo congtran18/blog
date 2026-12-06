@@ -6,7 +6,7 @@
   <title>App Studio Multi-Tenant Platform Architecture | Plain-Language Interview Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <style>
 :root {
@@ -841,6 +841,197 @@ pre { max-width: 100%; overflow-x: auto; }
   body.toc-open::after { content: ""; position: fixed; inset: 0; z-index: 9050; background: rgba(8, 14, 22, 0.5); }
   .toc-link { min-height: 2.5rem; display: flex; align-items: center; transition-property: color, background-color, border-color; }
 }
+/* harbour layer */
+:root {
+  --bg-primary: #EEF1F3; --bg-surface: #FAFBFB; --bg-surface-elevated: #E6EAED;
+  --border-subtle: #D3DADF; --border-strong: #AEB9C2;
+  --text-primary: #0E1B2C; --text-secondary: #344556; --text-tertiary: #586879;
+  --accent-cyan: #2F5D7C; --accent-blue: #2F5D7C; --accent-green: #2F6B4F; --accent-amber: #8A6417;
+  --accent-purple: #B4401F; --accent-red: #A3282D;
+  --accent-hover: #8F3016; --accent-wash: rgba(180, 64, 31, 0.09); --on-accent: #FFFFFF; --diagram: #F7F9FA;
+  --blue-w: #E3EBF1; --green-w: #E2EEE7; --amber-w: #F3EBD7; --red-w: #F5E3E2;
+  --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg-primary: #0C141D; --bg-surface: #121C28; --bg-surface-elevated: #172333;
+  --border-subtle: #243242; --border-strong: #384A5D;
+  --text-primary: #E8EDF2; --text-secondary: #B9C4CF; --text-tertiary: #8C9BAA;
+  --accent-cyan: #8DB2CE; --accent-blue: #8DB2CE; --accent-green: #86C09F; --accent-amber: #D6A94F;
+  --accent-purple: #E8805C; --accent-red: #EA8B8B;
+  --accent-hover: #F29A7B; --accent-wash: rgba(232, 128, 92, 0.14); --on-accent: #0C141D; --diagram: #E3E9ED;
+  --blue-w: rgba(141, 178, 206, 0.14); --green-w: rgba(134, 192, 159, 0.14); --amber-w: rgba(214, 169, 79, 0.14); --red-w: rgba(234, 139, 139, 0.14);
+  color-scheme: dark;
+}
+
+html { font-size: 16px; }
+body { font-family: var(--sans); background: var(--bg-primary); color: var(--text-secondary); line-height: 1.65; }
+::selection { background: var(--accent-purple); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent-purple); outline-offset: 2px; border-radius: 3px; }
+strong { color: var(--text-primary); font-weight: 600; }
+.nav-btn, .copy-btn, button { font-variant-emoji: text; }
+
+/* HEADER: two quiet rows that scroll away */
+.top-navbar { position: static; background: var(--bg-primary); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid var(--border-subtle); padding: 0.6rem 1.5rem; gap: 0.35rem 1rem; }
+.nav-brand { font: 600 0.95rem var(--sans); letter-spacing: 0.005em; min-height: 2rem; min-width: 0; }
+.nav-badge { background: var(--accent-wash) !important; color: var(--accent-hover) !important; font: 600 0.8125rem var(--sans); border-radius: 3px; padding: 0.2rem 0.55rem; }
+[data-theme="dark"] .nav-badge { color: var(--accent-purple) !important; }
+.nav-actions { gap: 0.25rem; }
+.nav-btn {
+  height: 2rem; padding: 0 0.7rem; font: 500 0.8125rem var(--sans); border-radius: 4px; gap: 0.4rem;
+  background: transparent; color: var(--text-secondary); border: 1px solid transparent;
+  white-space: nowrap; transition-property: color, background-color, border-color; transition-duration: 0.15s;
+}
+.nav-btn:hover { background: var(--bg-surface-elevated); color: var(--text-primary); border-color: transparent; }
+.nav-btn.primary-toggle, #theme-toggle, #toggle-all-qa { border-color: var(--border-strong); }
+.nav-btn.primary-toggle { background: transparent; color: var(--text-primary); }
+.nav-btn.primary-toggle:hover { background: var(--bg-surface-elevated); color: var(--text-primary); }
+#seamless-pitch-toggle { color: var(--accent-purple) !important; border-color: var(--accent-purple) !important; font-weight: 600 !important; }
+#seamless-pitch-toggle:hover { background: var(--accent-purple) !important; color: var(--on-accent) !important; }
+
+/* SIDEBAR */
+.app-container { max-width: 1560px; min-height: 100vh; }
+.sidebar { width: 300px; background: transparent; top: 0; height: 100vh; padding: 2rem 1rem 2rem 1.5rem; border-right: 1px solid var(--border-subtle); scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.sidebar-section-title { font: 600 0.8125rem var(--sans); text-transform: none; letter-spacing: 0; color: var(--text-tertiary); margin: 0 0 0.75rem 0.5rem; }
+.toc-nav { gap: 1px; }
+.toc-link { padding: 0.4rem 0.5rem; font: 400 0.875rem/1.4 var(--sans); border-radius: 4px; color: var(--text-secondary); align-items: baseline; transition-property: color, background-color; transition-duration: 0.15s; }
+.toc-link:hover { color: var(--text-primary); background: var(--bg-surface-elevated); }
+.toc-link.active { color: var(--accent-hover); background: var(--accent-wash); font-weight: 500; }
+[data-theme="dark"] .toc-link.active { color: var(--accent-purple); }
+[data-theme="dark"] .toc-link:hover { background: var(--bg-surface-elevated); }
+.toc-num { font: 400 0.8125rem var(--sans); width: 2.1rem; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.toc-link.active .toc-num { color: inherit; }
+
+/* MAIN */
+.main-content { max-width: 60rem; padding: 3.25rem 3rem 6rem; }
+section { margin-bottom: 4.5rem; }
+
+/* HERO: flat, ruled */
+.hero-card { background: none; border: 0; border-bottom: 1px solid var(--border-strong); border-radius: 0; box-shadow: none; padding: 0 0 2.75rem; margin-bottom: 3.5rem; }
+.hero-badge-row { gap: 0.2rem 0.6rem; margin-bottom: 1.25rem; }
+.hero-badge { background: none !important; border: 0; padding: 0; border-radius: 0; font: 500 0.8125rem var(--sans); color: var(--text-tertiary); }
+.hero-badge:first-child { color: var(--accent-hover); font-weight: 600; }
+[data-theme="dark"] .hero-badge:first-child { color: var(--accent-purple); }
+.hero-badge:not(:last-child)::after { content: "\00B7"; margin-left: 0.6rem; color: var(--text-tertiary); }
+.hero-title { font: 600 clamp(2rem, 4.4vw, 3.25rem)/1.1 var(--serif); letter-spacing: -0.02em; color: var(--text-primary); text-wrap: balance; }
+.hero-subtitle { font: 400 1.1875rem/1.6 var(--serif); color: var(--text-secondary); max-width: 44rem; text-wrap: pretty; }
+.hero-stats-grid { border-top: 1px solid var(--border-subtle); gap: 1.25rem; padding-top: 1.5rem; }
+.hero-stat-val { font: 600 1.5rem/1.25 var(--sans) !important; letter-spacing: -0.01em; color: var(--text-primary) !important; font-variant-numeric: tabular-nums; }
+.hero-stat-lbl { font: 400 0.875rem/1.5 var(--sans); color: var(--text-tertiary); }
+
+/* TYPE */
+p { color: var(--text-secondary); font-family: var(--serif); font-size: 1.0625rem; line-height: 1.7; }
+ul, ol, li { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.65; }
+.ps-card p, .ps-card li, .flow-step-content p, td p, td li, .arch-box p, .qa-anchor, .mental-anchor-box { font-family: var(--sans); }
+.section-header { border-bottom: 1px solid var(--border-strong); padding-bottom: 0.85rem; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.section-tag { font: 600 0.8125rem var(--sans); letter-spacing: 0.04em; color: var(--accent-hover); }
+[data-theme="dark"] .section-tag { color: var(--accent-purple); }
+.section-title { font: 600 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--serif); letter-spacing: -0.015em; color: var(--text-primary); }
+.subsection-title { font: 600 1.3rem/1.3 var(--serif); letter-spacing: -0.01em; color: var(--text-primary); margin-top: 2.5rem; }
+code { font-family: var(--mono); font-size: 0.875em; background: var(--bg-surface-elevated); color: var(--text-primary); border-radius: 3px; padding: 0.1em 0.35em; }
+[data-theme="dark"] code { background: var(--bg-surface-elevated); color: var(--text-primary); }
+
+/* CARDS: flat, hairline, a thin coloured rule instead of a thick bar */
+.ps-card, .flow-breakdown-card, .spoken-script-container, .qa-card, .diagram-container, .table-responsive, .arch-box, .arch-tier {
+  border-radius: 4px !important; box-shadow: none !important; background: var(--bg-surface);
+}
+.ps-card { padding: 1.15rem 1.35rem; border: 1px solid var(--border-subtle); }
+.ps-card.problem { border-left: 3px solid var(--accent-red); }
+.ps-card.solution { border-left: 3px solid var(--accent-green); }
+.ps-card.analogy { border-left: 3px solid var(--accent-blue); }
+.ps-card.rule { border-left: 3px solid var(--accent-amber); }
+.ps-title { font: 600 0.8125rem var(--sans); text-transform: none; letter-spacing: 0.01em; }
+.ps-card.analogy .ps-title { color: var(--accent-blue); }
+
+.spoken-script-container { border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent-purple); }
+.spoken-script-header { background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle); }
+[data-theme="dark"] .spoken-script-header { background: var(--bg-surface-elevated); border-bottom-color: var(--border-subtle); }
+.spoken-badge { font: 600 0.8125rem var(--sans); text-transform: none; letter-spacing: 0.01em; color: var(--accent-hover); }
+[data-theme="dark"] .spoken-badge { color: var(--accent-purple); }
+.spoken-text { font: 400 1.0625rem/1.7 var(--serif); color: var(--text-primary); }
+[data-theme="dark"] .spoken-text { color: var(--text-primary); }
+.mental-anchor-box { background: var(--blue-w); border-left: 3px solid var(--accent-blue); border-radius: 0 4px 4px 0; color: var(--text-secondary); font-size: 0.9375rem; }
+[data-theme="dark"] .mental-anchor-box { background: var(--blue-w); color: var(--text-secondary); }
+.flow-step { border-bottom: 1px solid var(--border-subtle); }
+.flow-step-badge { background: none; color: var(--accent-hover); font: 600 0.875rem var(--sans); padding: 0; min-width: 2rem; border-radius: 0; font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .flow-step-badge { color: var(--accent-purple); }
+
+.diagram-container { border: 1px solid var(--border-subtle); }
+.diagram-header { background: var(--bg-surface-elevated); font: 500 0.8125rem var(--sans); color: var(--text-tertiary); border-bottom: 1px solid var(--border-subtle); }
+.diagram-body { background: var(--diagram); color: #0E1B2C; }
+.diagram-body:has(.arch-blueprint) { background: var(--bg-surface); color: var(--text-secondary); }
+
+.arch-tier { border: 1px solid var(--border-subtle) !important; background: var(--bg-surface) !important; }
+.arch-tier.tier-edge, .arch-tier.tier-core, .arch-tier.tier-ops { background: transparent !important; }
+.arch-tier.tier-ext { background: var(--amber-w) !important; }
+.arch-tier-label { font: 600 0.8125rem var(--sans); text-transform: none; letter-spacing: 0.01em; color: var(--text-tertiary); }
+.arch-arrow-down { color: var(--text-tertiary); font-weight: 600; }
+.arch-box { border: 1px solid var(--border-subtle); padding: 0.85rem 1rem; }
+.arch-box.box-blue { border-top: 2px solid var(--accent-blue); }
+.arch-box.box-green { border-top: 2px solid var(--accent-green); }
+.arch-box.box-purple { border-top: 2px solid var(--accent-purple); }
+.arch-box.box-amber { border-top: 2px solid var(--accent-amber); }
+.arch-box-title { font: 600 0.9375rem var(--sans); }
+.arch-box-sub { font: 400 0.875rem/1.5 var(--sans); }
+.arch-route-pill { font: 500 0.8125rem var(--mono); background: var(--bg-surface-elevated); border-radius: 3px; }
+.arch-inner-flow { background: var(--bg-surface-elevated); border-radius: 3px; font-size: 0.8125rem; }
+
+/* TABLES, Q&A, PILLS */
+.table-responsive { border: 1px solid var(--border-subtle); }
+table { font-family: var(--sans); }
+th { background: var(--bg-surface-elevated); color: var(--text-tertiary); font: 600 0.8125rem var(--sans); border-bottom: 1px solid var(--border-strong); }
+td { border-bottom: 1px solid var(--border-subtle); }
+tr:hover td, [data-theme="dark"] tr:hover td { background: var(--bg-surface-elevated); }
+.qa-card { border: 1px solid var(--border-subtle); margin-bottom: 0.75rem; }
+.qa-card:hover { border-color: var(--border-strong); }
+.qa-header { background: var(--bg-surface); }
+.qa-num-badge { background: none; color: var(--accent-hover); font: 600 0.875rem var(--sans); padding: 0; min-width: 2rem; font-variant-numeric: tabular-nums; }
+[data-theme="dark"] .qa-num-badge { color: var(--accent-purple); }
+.qa-question { font: 600 1.0625rem/1.4 var(--sans); }
+.qa-trap { font: 600 0.8125rem var(--sans); text-transform: none; letter-spacing: 0.01em; }
+.qa-answer { background: var(--bg-primary); font-family: var(--serif); font-size: 1.0625rem; color: var(--text-secondary); }
+.qa-anchor { background: var(--accent-wash); border-left: 3px solid var(--accent-purple); color: var(--text-secondary); border-radius: 0 4px 4px 0; }
+[data-theme="dark"] .qa-anchor { background: var(--accent-wash); color: var(--text-secondary); }
+.status-pill { font: 500 0.8125rem var(--sans); border-radius: 3px; }
+.pill-green { background: var(--green-w); color: var(--accent-green); }
+.pill-amber { background: var(--amber-w); color: var(--accent-amber); }
+.pill-blue { background: var(--blue-w); color: var(--accent-blue); }
+[data-theme="dark"] .pill-green { background: var(--green-w); color: var(--accent-green); }
+[data-theme="dark"] .pill-amber { background: var(--amber-w); color: var(--accent-amber); }
+[data-theme="dark"] .pill-blue { background: var(--blue-w); color: var(--accent-blue); }
+.copy-btn { border-color: var(--border-strong); border-radius: 3px; color: var(--text-secondary); font: 500 0.8125rem var(--sans); }
+.copy-btn:hover { background: var(--bg-surface-elevated); color: var(--text-primary); }
+
+.page-seamless-para { font-family: var(--serif); font-size: 1.0625rem; line-height: 1.7; }
+.clickable-speech:hover { background-color: var(--accent-wash) !important; text-decoration-color: var(--accent-purple); }
+.speaking-active { background: var(--accent-wash) !important; color: var(--text-primary) !important; outline: 2px solid var(--accent-purple) !important; box-shadow: none !important; border-radius: 3px !important; }
+[data-theme="dark"] .speaking-active { background: var(--accent-wash) !important; color: var(--text-primary) !important; }
+#audio-status-toast { background: var(--text-primary); color: var(--bg-primary); border: 0; box-shadow: none; font-family: var(--sans); }
+
+/* inline styles that fight the system */
+[style*="linear-gradient"] { background-image: none !important; background-color: var(--text-primary) !important; color: var(--bg-primary) !important; }
+[style*="box-shadow"] { box-shadow: none !important; }
+[style*="border-left: 4px"], [style*="border-left: 6px"] { border-left-width: 3px !important; }
+[style*="border-radius: 0.75rem"], [style*="border-radius: 1rem"], [style*="border-radius: 12px"] { border-radius: 4px !important; }
+h1, h2, h3, h4 { font-weight: 600; }
+
+.toc-btn { background: var(--text-primary); color: var(--bg-primary); border: 0; border-radius: 4px; box-shadow: none; font-family: var(--sans); height: 2.5rem; }
+@media (max-width: 1024px) {
+  .sidebar { background: var(--bg-primary); border-right: 1px solid var(--border-strong); }
+  .main-content { padding: 2.25rem 1.25rem 5rem; }
+}
+@media (max-width: 720px) {
+  .top-navbar { padding: 0.5rem 1rem; }
+  .nav-btn { border-color: var(--border-strong); }
+  .main-content { padding: 1.75rem 1rem 4.5rem; }
+  .hero-card { padding-bottom: 2rem; margin-bottom: 2.5rem; }
+}
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+}
 </style>
 </head>
 <body data-lang="vi">
@@ -857,7 +1048,7 @@ pre { max-width: 100%; overflow-x: auto; }
         <span id="lang-text">English</span>
       </button>
       <button class="nav-btn" id="theme-toggle">🌓 Theme</button>
-            <button class="nav-btn" id="seamless-pitch-toggle" style="border-color: #4f46e5; color: #4f46e5; font-weight: 700;" title="Switch to uninterrupted A-Z interview pitch">🎤 <span class="lang-en">Full A-Z Pitch</span><span class="lang-vi">Thuyết Trình Liền Mạch</span></button>
+            <button class="nav-btn" id="seamless-pitch-toggle" style="border-color: var(--accent-purple); color: var(--accent-purple); font-weight: 700;" title="Switch to uninterrupted A-Z interview pitch">🎤 <span class="lang-en">Full A-Z Pitch</span><span class="lang-vi">Thuyết Trình Liền Mạch</span></button>
       <button class="nav-btn" id="toggle-all-qa">📖 <span class="lang-en">Expand All Q&A</span><span class="lang-vi">Mở toàn bộ Q&A</span></button>
       <a href="architecture.html" class="nav-btn">🚢 E-Payment</a>
       <a href="s4campaign.html" class="nav-btn">📞 S4 Voice</a>
@@ -991,7 +1182,7 @@ pre { max-width: 100%; overflow-x: auto; }
             <span class="lang-en">🎤 <strong>Preparing for an interview?</strong> Switch to uninterrupted A–Z storytelling mode (plain everyday English, zero tough jargon).</span>
             <span class="lang-vi">🎤 <strong>Đang luyện trả lời phỏng vấn?</strong> Bấm để chuyển sang bài thuyết trình liền mạch từ A–Z toàn bộ kiến trúc 10+ app (tiếng Anh bình dân dễ nhớ).</span>
           </div>
-          <button type="button" onclick="togglePageSeamlessMode(true)" style="cursor: pointer; background: linear-gradient(135deg, #4f46e5, #0284c7); color: #ffffff; border: none; padding: 0.65rem 1.15rem; border-radius: 0.6rem; font-weight: 700; font-size: 0.875rem; box-shadow: var(--shadow-sm);">
+          <button type="button" onclick="togglePageSeamlessMode(true)" style="cursor: pointer; background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); color: #ffffff; border: none; padding: 0.65rem 1.15rem; border-radius: 0.6rem; font-weight: 700; font-size: 0.875rem; box-shadow: var(--shadow-sm);">
             🎤 <span class="lang-en">Enter Seamless A–Z Pitch Mode</span><span class="lang-vi">Mở Chế Độ Thuyết Trình Liền Mạch A–Z</span>
           </button>
         </div>
@@ -999,10 +1190,10 @@ pre { max-width: 100%; overflow-x: auto; }
 
 
       <!-- SEAMLESS FULL A-Z PRESENTATION VIEW (APP STUDIO) -->
-      <div id="page-presentation-view" style="display: none; background: var(--bg-surface); border: 2px solid #4f46e5; border-radius: 1rem; padding: 2rem; box-shadow: var(--shadow-md); margin-bottom: 2.5rem;">
+      <div id="page-presentation-view" style="display: none; background: var(--bg-surface); border: 2px solid var(--accent-purple); border-radius: 1rem; padding: 2rem; box-shadow: var(--shadow-md); margin-bottom: 2.5rem;">
         <div class="no-speech" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle);">
           <div>
-            <span style="display: inline-block; background: rgba(79, 70, 229, 0.12); color: #4f46e5; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;">
+            <span style="display: inline-block; background: rgba(79, 70, 229, 0.12); color: var(--accent-purple); padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;">
               <span class="lang-en">Seamless Interview Pitch • App Studio A–Z</span>
               <span class="lang-vi">Thuyết Trình Liền Mạch • App Studio A–Z</span>
             </span>
@@ -1012,7 +1203,7 @@ pre { max-width: 100%; overflow-x: auto; }
             </h2>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-            <button type="button" id="btn-page-seamless-speak" onclick="togglePageSeamlessSpeech()" style="cursor: pointer; background: #059669; color: #ffffff; border: none; padding: 0.6rem 1rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem;">
+            <button type="button" id="btn-page-seamless-speak" onclick="togglePageSeamlessSpeech()" style="cursor: pointer; background: var(--accent-emerald); color: #ffffff; border: none; padding: 0.6rem 1rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem;">
               🔊 <span class="lang-en">Listen Full A–Z Pitch</span><span class="lang-vi">Nghe đọc trọn bài A–Z</span>
             </button>
             <button type="button" onclick="copyPageSeamless()" style="cursor: pointer; background: var(--bg-surface-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); padding: 0.6rem 0.9rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem;">
@@ -1024,48 +1215,48 @@ pre { max-width: 100%; overflow-x: auto; }
           </div>
         </div>
                                 <div id="page-seamless-body" style="display: flex; flex-direction: column; gap: 1.15rem; font-size: 1.02rem; line-height: 1.75; color: var(--text-primary);">
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #4f46e5;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.4rem;">1. Moving From Copy-Pasted v1 to One Shared Platform v2 (10+ Apps)</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid var(--accent-purple);">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: var(--accent-purple); text-transform: uppercase; margin-bottom: 0.4rem;">1. Moving From Copy-Pasted v1 to One Shared Platform v2 (10+ Apps)</div>
             <p class="page-seamless-para lang-en" style="margin-bottom: 0.6rem;">"At Var-Meta, our small Go team built and ran more than ten mobile apps, like AI Tarot, AR Drawing, English speaking tutors, DrawCat, PrankSound, and Wallpaper apps. Under our old v1 setup, every new app meant copying login code, coin wallets, push alerts, and a new CMS Postgres database. That took weeks each time, and busy app traffic easily overloaded the admin database.</p>
             <p class="page-seamless-para lang-en">We still keep a few older v1 APIs running on Dev, like AR Drawing and Theme Widget, to support old app versions. For everything new, we built one shared v2 platform called Varmeta Fuel. Now adding a new app usually takes about a day: we add config entries for our Identity, CMS, and Gateway services, plus an AI settings file.</p>
             <p class="page-seamless-para lang-vi" style="margin-bottom: 0.6rem;">"Tại Var-Meta, đội Go nhỏ của chúng tôi xây và vận hành hơn 10 app mobile như AI Tarot, AR Drawing, luyện nói tiếng Anh, DrawCat, PrankSound và Hình nền. Ở bản v1 cũ, cứ mở app mới là phải copy lại code đăng nhập, ví xu, push thông báo rồi dựng DB CMS riêng mất nhiều tuần, mà app đông người dùng đọc thẳng vào DB là admin đơ luôn.</p>
             <p class="page-seamless-para lang-vi">Trên Dev chúng tôi vẫn giữ vài dịch vụ v1 cũ cho các bản cài trước, còn toàn bộ hệ mới gom về nền tảng v2 Varmeta Fuel. Giờ ra app mới chỉ cần khai báo cấu hình ở Identity, Gateway và CMS kèm file cấu hình AI là chạy được trong ngày.</p>
           </div>
 
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0284c7;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">2. Separate Domains, Phone-Locked Keys &amp; Offline Token Checks</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid var(--accent-blue);">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 0.4rem;">2. Separate Domains, Phone-Locked Keys &amp; Offline Token Checks</div>
             <p class="page-seamless-para lang-en" style="margin-bottom: 0.6rem;">Traffic enters AWS k3s through Nginx on Dev or Traefik on Prod with country tagging. That gateway returns 404 on internal admin paths, sends mobile apps to gw-fuel, and keeps staff admin tools on fuel behind Keycloak SSO. One strict rule here is never changing the mobile URL path at the proxy. Each phone signs that exact URL with a security key locked inside the phone, so stolen tokens won't work on another phone.</p>
             <p class="page-seamless-para lang-en">Our API access rules stay easy to follow too. Content Gateways just check an API Key. Chat, Coins, and Cloud Save need a user login token plus that phone signature. Our Identity service checks Google Play Integrity and Apple app safety in Prod while leaving Dev open for simulators. It also creates customer support codes and hands out short passes. Backend Go services check those passes right in RAM using public security keys stored on Cloudflare R2.</p>
             <p class="page-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Lưu lượng đi vào cụm AWS k3s qua Nginx ở Dev hoặc Traefik gắn mã quốc gia ở Prod. Cửa vào này chặn 404 các đường nội bộ, đưa app mobile vào gw-fuel và giữ trang admin trên fuel qua Keycloak SSO. Có một nguyên tắc không bao giờ đổi: không sửa đường dẫn URL mobile ở proxy, vì điện thoại ký đúng URL đó bằng khóa bảo mật gắn cứng trong máy, lộ token sang máy khác cũng không dùng được.</p>
             <p class="page-seamless-para lang-vi">Luật gọi API cũng rất rõ: Content Gateway đọc bài tĩnh chỉ cần API Key, còn Chat, Ví với Cloud Save phải có thẻ đăng nhập kèm chữ ký của máy. Identity kiểm tra Play Integrity và Apple app safety trên Prod (Dev mở cho máy ảo test), cấp mã chăm sóc khách hàng và phát vé ngắn hạn để các service Go phía sau tự kiểm tra trong RAM qua bộ khóa công khai trên Cloudflare R2.</p>
           </div>
 
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #059669;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.4rem;">3. Separating Content Editing From Millions of App Reads</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid var(--accent-emerald);">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: var(--accent-emerald); text-transform: uppercase; margin-bottom: 0.4rem;">3. Separating Content Editing From Millions of App Reads</div>
             <p class="page-seamless-para lang-en" style="margin-bottom: 0.6rem;">With content like tarot cards, drawing templates, wallpapers, and English lessons, we kept editing separate from app reads. That way, heavy mobile traffic never slows down our editors. Editors and bulk AI tools save items in CMS v2 through six review steps, then publish JSON files and images onto Cloudflare R2.</p>
             <p class="page-seamless-para lang-en">To serve apps, we run eleven small Go Content Gateways, with six live on Prod and eleven on Dev. Each gateway loads those JSON files into RAM at startup and refreshes when versions update. Mobile apps read straight from memory in milliseconds without hitting the CMS database.</p>
             <p class="page-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Với nội dung tĩnh như bài Tarot, mẫu vẽ, hình nền hay bài học tiếng Anh, chúng tôi tách hẳn việc soạn bài khỏi việc app đọc để tránh kẹt DB. Đội nội dung và luồng AI import làm việc trong CMS v2 qua 6 bước duyệt rồi đóng gói thành file JSON tĩnh kèm ảnh đẩy lên Cloudflare R2.</p>
             <p class="page-seamless-para lang-vi">Phía đọc cho mobile có 11 Go Content Gateway nhẹ (6 bản chạy Prod, 11 bản trên Dev) nạp trọn file vào RAM lúc khởi động rồi tự làm mới khi tăng phiên bản, giúp app đọc tức thì từ bộ nhớ mà không đụng Postgres của CMS.</p>
           </div>
 
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #7c3aed;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.4rem;">4. Safe AI Chat, Two-Step Coin Holds &amp; Per-App Store Proxies</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid var(--accent-purple);">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: var(--accent-purple); text-transform: uppercase; margin-bottom: 0.4rem;">4. Safe AI Chat, Two-Step Coin Holds &amp; Per-App Store Proxies</div>
             <p class="page-seamless-para lang-en" style="margin-bottom: 0.6rem;">When users chat with AI or spend coins, fairness and app-store rules come first. Before calling any AI model, our Go Chat API checks a short Redis cooldown and double-tap lock so shaky Wi-Fi never charges twice. It screens prompts to meet Apple safety rules, then reads each app's YAML file to stream words live or return plain JSON.</p>
             <p class="page-seamless-para lang-en">When a feature costs coins, the Chat API calls our Credit wallet service in two clear steps. First, Credit holds the user's coins before calling AI, and finishes the charge only after saving the reply in Postgres. If AI fails or times out, Credit refunds the coins right away. Credit also handles background AR Sketch jobs and catches AppsFlyer ad hooks. It checks Apple and Google receipts through separate proxies per app so store limits on one app won't block others.</p>
             <p class="page-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Với Chat AI và ví xu, công bằng cho người dùng và luật của Apple hay Google luôn ưu tiên trước. Khi khách gửi tin vào Go Chat API, Redis giữ cooldown và khóa bấm đúp để mạng yếu không bị trừ xu hai lần, lọc nội dung an toàn theo luật Apple rồi chạy theo cấu hình từng app (trả chữ trực tiếp hoặc JSON).</p>
             <p class="page-seamless-para lang-vi">Nếu tính năng tốn xu, Chat gọi Credit làm 2 bước: giữ tạm xu trước khi gọi AI, chỉ chốt trừ sau khi lưu xong câu trả lời vào Postgres và hoàn xu ngay nếu AI lỗi. Credit cũng chạy tác vụ AR Sketch, nhận báo cáo quảng cáo AppsFlyer và kiểm hóa đơn Apple/Google qua proxy riêng từng app để tránh bị khóa giới hạn chéo.</p>
           </div>
 
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0891b2;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.4rem;">5. Local Timezone Alerts &amp; Safe Cloud Save</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid var(--accent-blue);">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 0.4rem;">5. Local Timezone Alerts &amp; Safe Cloud Save</div>
             <p class="page-seamless-para lang-en" style="margin-bottom: 0.6rem;">We also built two shared services for notifications and cloud saves. Our Go Notification service sends scheduled pushes matched to each user's local clock. It skips Redis night quiet hours and caps daily alerts so people don't turn notifications off.</p>
             <p class="page-seamless-para lang-en">Our User Data service saves drawings, favorites, and scores with a version number on every record. If someone plays offline on both a tablet and phone, version numbers stop older data from overwriting newer progress. For photos and audio, phones upload straight to private Cloudflare R2 folders using short upload links instead of passing through Go RAM.</p>
             <p class="page-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Chúng tôi còn dựng 2 dịch vụ dùng chung cho thông báo và lưu dữ liệu. Go Notification gửi thông báo đúng múi giờ địa phương, né khung giờ nghỉ ban đêm trên Redis và giới hạn số tin mỗi ngày để khách không tắt thông báo.</p>
             <p class="page-seamless-para lang-vi">Trong khi đó User Data lưu bản vẽ, mục thích và điểm số kèm số phiên bản để chơi trên 2 máy không bị ghi đè mất tiến trình mới. Ảnh và file âm thanh của khách tải thẳng lên Cloudflare R2 qua link tạm thời chứ không đi qua RAM máy chủ Go.</p>
           </div>
 
-          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid #0f766e;">
-            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: #0f766e; text-transform: uppercase; margin-bottom: 0.4rem;">6. Switching Phones, Deleting Accounts &amp; Dev vs Prod</div>
+          <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: var(--bg-surface-elevated); border-left: 4px solid var(--accent-emerald);">
+            <div class="no-speech" style="font-size: 0.75rem; font-weight: 800; color: var(--accent-emerald); text-transform: uppercase; margin-bottom: 0.4rem;">6. Switching Phones, Deleting Accounts &amp; Dev vs Prod</div>
             <p class="page-seamless-para lang-en" style="margin-bottom: 0.6rem;">You can see how those services work together when someone buys a new phone. When a guest signs in with Apple or Google there, our Identity service checks our Credit wallet service first so paid coins stay safe. Then it tells our Credit, Chat, and User Data services to merge everything into one account. The same flow deletes database rows and R2 files together when someone deletes their account.</p>
             <p class="page-seamless-para lang-en">Dev and Prod work differently too. Dev runs all services with open checks so mobile developers can test fast on simulators. Prod locks down country checks, real Apple and Google app safety, and public R2 keys. Identity, Credit, staff consoles, and six Content Gateways are already live on Prod, while Chat, Notification, and User Data roll out next."</p>
             <p class="page-seamless-para lang-vi" style="margin-bottom: 0.6rem;">Lúc khách đổi sang điện thoại mới thấy các dịch vụ phối hợp rất gọn: khi tài khoản khách đăng nhập Apple hay Google trên máy mới, Identity hỏi Credit trước để chắc chắn không mất xu rồi bảo Credit, Chat và User Data gộp chung về một hồ sơ, hoặc xóa sạch DB lẫn file R2 khi khách yêu cầu xóa tài khoản.</p>
@@ -2744,5 +2935,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
   </script>
 <script>(function(){var b=document.getElementById('toc-toggle');if(!b)return;var set=function(o){document.body.classList.toggle('toc-open',o);b.setAttribute('aria-expanded',String(o))};b.addEventListener('click',function(){set(true)});document.addEventListener('click',function(e){if(!document.body.classList.contains('toc-open'))return;if(e.target.closest('.toc-link')||!e.target.closest('.sidebar,.toc-btn'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>
+<script>(function(){try{if(!localStorage.getItem('theme')&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.body.setAttribute('data-theme','dark')}catch(e){}})();</script>
 </body>
 </html>
