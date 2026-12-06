@@ -105,7 +105,7 @@ body {
   color: #ffffff;
   padding: 0.2rem 0.55rem;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.800rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -225,7 +225,7 @@ body {
 }
 
 .toc-group-title {
-  font-size: 0.72rem;
+  font-size: 0.800rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -261,7 +261,7 @@ body {
 }
 
 .toc-num {
-  font-size: 0.75rem;
+  font-size: 0.800rem;
   font-family: var(--font-mono);
   font-weight: 600;
   color: var(--text-muted);
@@ -305,7 +305,7 @@ body {
   gap: 0.4rem;
   background: var(--accent-magenta-light);
   color: var(--accent-magenta);
-  font-size: 0.75rem;
+  font-size: 0.800rem;
   font-weight: 700;
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
@@ -334,7 +334,7 @@ body {
 /* KPI Metric Cards Grid */
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
@@ -378,7 +378,7 @@ body {
 }
 
 .metric-sub {
-  font-size: 0.72rem;
+  font-size: 0.800rem;
   color: var(--text-muted);
 }
 
@@ -604,7 +604,7 @@ body.interview-mode-active .memory-anchor-pill {
 .qa-num-badge {
   background: var(--accent-blue-light);
   color: var(--accent-blue);
-  font-size: 0.78rem;
+  font-size: 0.800rem;
   font-weight: 800;
   font-family: var(--font-mono);
   padding: 0.2rem 0.5rem;
@@ -634,7 +634,7 @@ body.interview-mode-active .memory-anchor-pill {
 }
 
 .qa-trap {
-  font-size: 0.78rem;
+  font-size: 0.800rem;
   color: var(--accent-amber);
   font-weight: 700;
   text-transform: uppercase;
@@ -661,7 +661,7 @@ body.interview-mode-active .memory-anchor-pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: 0.800rem;
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -698,14 +698,14 @@ body.interview-mode-active .memory-anchor-pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: 0.800rem;
   font-weight: 600;
   color: var(--text-muted);
 }
 
 .code-lang-badge {
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 0.800rem;
   font-family: var(--font-mono);
   background: #e2e8f0;
   padding: 0.15rem 0.45rem;
@@ -734,7 +734,7 @@ body.interview-mode-active .memory-anchor-pill {
   border: 1px solid var(--border-light);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
-  font-size: 0.72rem;
+  font-size: 0.800rem;
   color: var(--text-muted);
   cursor: pointer;
   transition: all 0.1s ease;
@@ -799,7 +799,7 @@ tr:hover td {
   display: inline-block;
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.800rem;
   font-weight: 600;
   font-family: var(--font-mono);
 }
@@ -963,7 +963,7 @@ tr:hover td {
   }
   .header-actions .btn {
     white-space: nowrap;
-    font-size: 0.75rem;
+    font-size: 0.800rem;
     padding: 0.35rem 0.6rem;
   }
 }
@@ -1044,7 +1044,51 @@ tr:hover td {
     pointer-events: none;
   }
 
-  </style>
+  /* robustness layer */
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video, canvas { max-width: 100%; }
+body { overflow-wrap: break-word; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.app-container { max-width: 100%; }
+.main-content { min-width: 0; flex: 1 1 0; }
+pre { max-width: 100%; overflow-x: auto; }
+table { max-width: 100%; }
+@media (max-width: 1024px) { .btn, .qa-toggle-btn, .copy-btn { min-height: 2.5rem; } }
+@media (max-width: 768px) {
+  .top-header { position: static; }
+  .header-actions { display: flex; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 0.4rem; padding-bottom: 0.35rem; scrollbar-width: none; }
+  .header-actions::-webkit-scrollbar { display: none; }
+  .header-actions > * { flex: none; }
+  .header-meta { display: none; }
+  .main-content { padding-left: 1rem; padding-right: 1rem; }
+}
+
+.toc-btn { display: none; }
+.toc-btn {
+  position: fixed; right: 1rem; bottom: 1rem; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 9000;
+  align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.1rem;
+  font: 600 0.875rem/1 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; background: #0f172a;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.toc-btn svg { width: 16px; height: 16px; }
+@media (max-width: 1024px) {
+  .toc-btn { display: inline-flex; }
+  body.toc-open .toc-btn { display: none; }
+  .sidebar {
+    display: flex; flex-direction: column;
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 9100;
+    width: min(88vw, 22rem); height: 100vh; height: 100dvh; overflow-y: auto;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  body.toc-open .sidebar { transform: none; visibility: visible; }
+  body.toc-open::after { content: ""; position: fixed; inset: 0; z-index: 9050; background: rgba(8, 14, 22, 0.5); }
+  .toc-link { min-height: 2.5rem; display: flex; align-items: center; transition-property: color, background-color, border-color; }
+}
+</style>
 </head>
 <body>
 
@@ -1084,10 +1128,11 @@ tr:hover td {
       </button>
     </div>
   </header>
+  <button type="button" class="toc-btn" id="toc-toggle" aria-controls="toc-drawer" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Chapters</button>
 
   <div class="app-container">
     <!-- Left Sticky Sidebar Table of Contents -->
-    <aside class="sidebar">
+    <aside id="toc-drawer" class="sidebar">
       <div class="sidebar-search">
         <input type="text" id="toc-filter" class="search-input" placeholder="🔍 Search architecture topics...">
       </div>
@@ -1124,7 +1169,7 @@ tr:hover td {
       <div id="page-presentation-view" style="display: none; background: #ffffff; border: 2px solid #7c3aed; border-radius: 1rem; padding: 2rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); margin-bottom: 2rem;">
         <div class="no-speech" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.15rem; margin-bottom: 1.35rem; border-bottom: 1px solid #e2e8f0;">
           <div>
-            <span style="display: inline-block; background: rgba(124, 58, 237, 0.1); color: #7c3aed; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">
+            <span style="display: inline-block; background: rgba(124, 58, 237, 0.1); color: #7c3aed; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.800rem; font-weight: 800; text-transform: uppercase;">
               🎤 Seamless Pitch Mode • 4SCAMPAIGN A–Z
             </span>
             <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 0.45rem;">Complete 4SCAMPAIGN Story (Plain Everyday English)</h2>
@@ -1146,42 +1191,42 @@ tr:hover td {
         </div>
                                 <div id="page-seamless-body" style="display: flex; flex-direction: column; gap: 1rem; font-size: 1.02rem; line-height: 1.75; color: #0f172a;">
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #7c3aed;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.35rem;">1. 100k Auto-Calls in Japan &amp; How a Campaign Runs</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.35rem;">1. 100k Auto-Calls in Japan &amp; How a Campaign Runs</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">"At 4SCAMPAIGN, I helped build an automated calling and phone-menu platform for companies in Japan. Businesses use it for payment reminders, appointment checks, and surveys, making over 100,000 automated calls during work hours.</p>
             <p class="page-seamless-para" style="margin: 0;">When a client starts a campaign, we save it to MongoDB and send jobs onto RabbitMQ. Dialer workers pull 500 numbers at a time, check our Redis speed cap, and place calls via Twilio. When someone picks up, Twilio plays voice menus asking for consent and keypad presses while webhooks update call status. Live updates refresh manager screens over Redis Pub/Sub. Then Python workers total hourly stats, move audio to S3 Glacier, and match phone bills.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. AWS Direct Routing &amp; Keeping Live Screens Smooth</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. AWS Direct Routing &amp; Keeping Live Screens Smooth</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">On AWS EKS, traffic hits an AWS Load Balancer that routes straight to Kubernetes pod IPs instead of jumping through extra network hops. Behind it, NGINX checks login tokens with our Auth key server, strips outside headers, and passes company context inside.</p>
             <p class="page-seamless-para" style="margin: 0;">Early on, pushing every single call update straight to AngularJS manager screens during 100k-call waves made browsers lag and freeze. Grouping Redis Pub/Sub updates into half-second batches kept live screens smooth.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #e11d48;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.35rem;">3. Surviving 10,000+ Webhooks/Sec &amp; Out-of-Order Callbacks</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #e11d48; text-transform: uppercase; margin-bottom: 0.35rem;">3. Surviving 10,000+ Webhooks/Sec &amp; Out-of-Order Callbacks</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">In production, Twilio callbacks caused two big problems. During big call bursts, Twilio sent over 10,000 callbacks per second. Writing each one straight into MongoDB pushed response times past five seconds and made Twilio retry constantly. So we kept our Node.js intake API down to three fast steps. It checks Twilio's security signature, drops the event onto RabbitMQ, and sends back HTTP 200 OK under 10 milliseconds.</p>
             <p class="page-seamless-para" style="margin: 0;">The second bug came from carrier network delays sending an old ringing event right after a 'completed' call status had already arrived. To fix that, workers grab a Redis Redlock on each call ID and ignore old status messages going backwards. That stops late alerts from messing up finished calls or billing minutes.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #059669;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.35rem;">4. Self-Hosted RabbitMQ, 100 Calls/Sec Speed Cap &amp; Smart Retries</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.35rem;">4. Self-Hosted RabbitMQ, 100 Calls/Sec Speed Cap &amp; Smart Retries</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">In Japan, phone carriers enforce a hard cap of 100 calls per second. If our 50 worker pods cross that limit even briefly, carriers can suspend a client's account. So we ran self-hosted RabbitMQ on EKS for predictable queue costs and added a shared speed limit in Redis with a Lua script. Before dialing, every pod checks Redis for a free slot, and waits if the line is full.</p>
             <p class="page-seamless-para" style="margin: 0;">When a line is busy, retrying right away just burns CPU. Instead, RabbitMQ sends busy calls through three wait lanes. It waits 10 seconds, then waits 60 seconds with small random delays so retries spread out, and sends repeat failures to a manual check queue. An Opossum Circuit Breaker also pauses calls if a carrier goes down.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d97706;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.35rem;">5. Splitting Calling From Reports via gRPC (-30%)</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.35rem;">5. Splitting Calling From Reports via gRPC (-30%)</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">We kept live calling and heavy reporting in separate languages so reports never slow down active calls. Node.js handles live Twilio calls and webhooks, while FastAPI and Python workers calculate hourly totals. Moving internal calls between Node and Python onto binary Protobuf over gRPC instead of REST APIs cut internal delay by about 30 percent.</p>
             <p class="page-seamless-para" style="margin: 0;">In MongoDB Atlas, keeping each pod's connection pool small stopped database sockets from running out at peak load. We used fast writes for live call logs and safe multi-server writes for billing records so money counts stayed accurate.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0f766e; text-transform: uppercase; margin-bottom: 0.35rem;">6. Scaling Off Queue Size (KEDA) &amp; 30s Graceful Shutdown</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #0f766e; text-transform: uppercase; margin-bottom: 0.35rem;">6. Scaling Off Queue Size (KEDA) &amp; 30s Graceful Shutdown</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Regular Kubernetes CPU scaling reacts too slowly when 50,000 queued calls drop at nine in the morning. So we hooked KEDA straight to RabbitMQ queue size. Once waiting jobs pass 1,000, worker pods jump from five up to 50 in seconds, then scale back down when the wave clears.</p>
             <p class="page-seamless-para" style="margin: 0;">During deployments, we added a 30-second graceful shutdown hook. When Kubernetes stops a pod, it right away stops picking up new numbers from RabbitMQ. Then it waits up to 30 seconds so live calls finish naturally instead of hanging up on people.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0891b2;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.35rem;">7. Live MySQL to MongoDB Move &amp; Cutting S3 Audio Bills 75%</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.35rem;">7. Live MySQL to MongoDB Move &amp; Cutting S3 Audio Bills 75%</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">As call logs grew, old MySQL tables with millions of rows slowed reports down. So I wrote to both MySQL and MongoDB Atlas at once and copied old rows in the background while live calls kept going. We finished the move with matching row counts and zero downtime.</p>
             <p class="page-seamless-para" style="margin: 0;">Japanese rules also require keeping call audio for three years, pushing monthly S3 bills up across 50,000+ recordings. Because almost every playback happens in the first 14 days, we added an S3 Lifecycle rule moving 30-day audio into S3 Glacier Flexible Retrieval. That cut ongoing storage costs by 75 percent while keeping audit files ready.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #334155;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.35rem;">8. Istio Encryption, Datadog Monitoring &amp; Passwordless CI/CD</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #334155; text-transform: uppercase; margin-bottom: 0.35rem;">8. Istio Encryption, Datadog Monitoring &amp; Passwordless CI/CD</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Inside the cluster, services talk over Istio with encryption turned on, and pods run across three AWS data centers so one outage won't stop calls.</p>
             <p class="page-seamless-para" style="margin: 0;">OpenTelemetry sends company IDs and trace IDs across every gRPC call straight into logs and Datadog monitoring. That helps engineers trace slow calls across NGINX, MongoDB locks, or memory spikes in minutes. Deploys run via GitHub Actions using temporary AWS credentials with zero saved passwords after Trivy, SonarCloud, and Gitleaks scans."</p>
           </div>
@@ -1356,7 +1401,7 @@ tr:hover td {
           <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
             Follow this 4-step checklist to master the entire system in exactly 45 minutes without feeling overwhelmed:
           </p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1rem;">
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
               <div style="font-weight: 800; color: #7c3aed; font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 1: 05 MINS</div>
               <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Master the 4 Blocks</div>
@@ -1389,7 +1434,7 @@ tr:hover td {
         </div>
 
         <!-- 5 Native Sentence Starters & Pronunciation Guide -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
           <!-- Sentence Starters -->
           <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.25rem;">
             <h4 style="font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem;">
@@ -1457,7 +1502,7 @@ tr:hover td {
           <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
             When the interviewer presses on any part of the system, instantly trigger these 16 mental anchors to deliver technical depth with zero hesitation:
           </p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 0.75rem;">
             <div class="card" style="padding: 0.85rem; background: #ffffff; border-left: 3px solid #7c3aed;">
               <div style="font-weight: 700; font-size: 0.85rem; color: #0f172a;">1. Handling 100k Concurrent Calls Smoothly (Xử lý 100k cuộc gọi cùng lúc)</div>
               <div style="font-size: 0.8rem; color: #64748b;">Background queuing with RabbitMQ &amp; BullMQ prevents phone calling slowdowns.</div>
@@ -1746,7 +1791,7 @@ tr:hover td {
         </p>
 
         <!-- Service Fleet Cards Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
           
           <!-- 1. Webhook Ingestion Service -->
           <div class="card" style="padding: 1.25rem; border-top: 4px solid #059669; background: #ffffff;">
@@ -1910,7 +1955,7 @@ tr:hover td {
         <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
           We segregated write concerns based on data criticality to balance extreme write throughput with zero data loss:
         </p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
           <div style="background: #f8fafc; border-left: 4px solid #059669; padding: 1rem; border-radius: 6px;">
             <div style="font-weight: 700; font-size: 0.9rem; color: #0f172a;">Raw Call Logs (High Throughput)</div>
             <div style="font-family: var(--font-mono); font-size: 0.82rem; color: #059669; margin-top: 0.25rem;">{ w: 1, j: false }</div>
@@ -2092,7 +2137,7 @@ tr:hover td {
           Standard CPU/RAM horizontal pod autoscalers react too slowly to massive campaign dial surges. We replaced CPU metrics with event-driven queue metrics:
         </p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
           <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
             <h4 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">
               ⚡ KEDA Queue Depth Autoscaling
@@ -2198,7 +2243,7 @@ tr:hover td {
         <div style="background: #f1f5f9; padding: 0.75rem 1rem; border-radius: 6px; font-family: var(--font-mono); font-size: 0.85rem; color: #0f172a; margin-bottom: 1.25rem;">
           Sleep Time = random(0, min(Max_Backoff, Base_Backoff &times; 2^attempt))
           <br>
-          <span style="font-size: 0.78rem; color: #64748b;">(Base Backoff: 200ms | Max Backoff: 5,000ms | Max Retries: 3)</span>
+          <span style="font-size: 0.800rem; color: #64748b;">(Base Backoff: 200ms | Max Backoff: 5,000ms | Max Retries: 3)</span>
         </div>
 
         <h3 style="font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 1rem; margin-bottom: 0.5rem;">
@@ -2236,7 +2281,7 @@ tr:hover td {
           When an incident hits in production, Senior and Staff Engineers follow a structured, top-down investigation playbook:
         </p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
           <div style="background: #ffffff; border: 1px solid var(--border-light); border-radius: 8px; padding: 1.25rem;">
             <h4 style="font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">
               1. Datadog APM Flame Graphs
@@ -3699,5 +3744,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
   </script>
+<script>(function(){var b=document.getElementById('toc-toggle');if(!b)return;var set=function(o){document.body.classList.toggle('toc-open',o);b.setAttribute('aria-expanded',String(o))};b.addEventListener('click',function(){set(true)});document.addEventListener('click',function(e){if(!document.body.classList.contains('toc-open'))return;if(e.target.closest('.toc-link')||!e.target.closest('.sidebar,.toc-btn'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>
 </body>
 </html>

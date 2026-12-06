@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi" class="light">
 <head>
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cẩm Nang Phỏng Vấn Tiếng Anh - Trần Văn Thanh Công (Senior Software Engineer)</title>
@@ -134,7 +131,24 @@
     @media (max-width: 639px) {
       header { position: static !important; top: auto !important; }
     }
-  </style>
+  /* robustness layer */
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video, canvas { max-width: 100%; }
+body { overflow-wrap: break-word; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+select, input, textarea { min-width: 0; max-width: 100%; }
+.text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: 12px !important; }
+nav.fixed .text-\[8px\], nav.fixed .text-\[9px\] { font-size: 11px !important; }
+@media (max-width: 1024px) {
+  button, select, summary { min-height: 2.25rem; }
+  button.p-1\.5 { min-width: 2.25rem; }
+  input[type="checkbox"], input[type="radio"] { width: 1.15rem; height: 1.15rem; }
+}
+.tab-pane a.shrink-0 { flex-shrink: 1 !important; min-width: 0; max-width: 100%; }
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen transition-colors duration-200">
 
@@ -177,7 +191,7 @@
 
   <header class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sm:sticky sm:top-0 z-50 shadow-xs transition-colors">
     
-    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:flex-wrap xl:flex-nowrap">
       <!-- Title row -->
       <div class="flex items-center justify-between gap-2 min-w-0">
         <div class="flex items-center gap-1.5 min-w-0">
@@ -193,9 +207,9 @@
       </div>
 
       <!-- Controls row (Search + Voice + Desktop Tools) -->
-      <div class="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto">
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto flex-wrap">
         <!-- Quick Search Box: compact on mobile -->
-        <div class="relative flex-1 sm:flex-initial" id="quick-search-wrapper">
+        <div class="relative flex-1 sm:flex-initial min-w-[12rem]" id="quick-search-wrapper">
           <div class="flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:bg-white dark:focus-within:bg-slate-900 transition">
             <span class="text-xs mr-1">🔍</span>
             <input
@@ -215,7 +229,7 @@
         </div>
 
         <!-- Voice & Speed Selector -->
-        <div class="flex items-center gap-1 bg-emerald-50/80 dark:bg-emerald-950/40 px-2 py-1 rounded-xl border border-emerald-200 dark:border-emerald-800/70 shrink-0">
+        <div class="flex items-center gap-1 bg-emerald-50/80 dark:bg-emerald-950/40 px-2 py-1 rounded-xl border border-emerald-200 dark:border-emerald-800/70 min-w-0">
           <span class="text-xs shrink-0">🗣️</span>
           <select id="voice-select" onchange="handleVoiceChange(this.value)" class="bg-transparent text-[11px] sm:text-xs font-bold text-emerald-800 dark:text-emerald-300 focus:outline-none w-24 sm:w-36 truncate cursor-pointer">
             <option value="auto">Auto</option>
@@ -361,9 +375,9 @@
   <!-- Interactive Sentence Pronunciation Hint Banner -->
   <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 pb-1">
     <div class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-50/90 via-purple-50/75 to-blue-50/90 dark:from-indigo-950/40 dark:via-purple-950/30 dark:to-blue-950/40 border border-indigo-200/80 dark:border-indigo-800/60 flex items-center justify-between gap-3 shadow-2xs text-xs">
-      <div class="flex items-center gap-2 text-indigo-900 dark:text-indigo-200 font-medium truncate">
+      <div class="flex items-center gap-2 text-indigo-900 dark:text-indigo-200 font-medium sm:truncate">
         <span class="text-base shrink-0">🔊</span>
-        <span class="truncate"><strong>Tính năng mới:</strong> Chạm/Click trực tiếp vào <em>bất kỳ câu tiếng Anh nào</em> để nghe AI phát âm riêng câu đó! <em>(Trên iPhone: nhớ gạt nút Bật chuông để nghe tiếng)</em></span>
+        <span class="sm:truncate"><strong>Tính năng mới:</strong> Chạm/Click trực tiếp vào <em>bất kỳ câu tiếng Anh nào</em> để nghe AI phát âm riêng câu đó! <em>(Trên iPhone: nhớ gạt nút Bật chuông để nghe tiếng)</em></span>
       </div>
       <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 dark:bg-indigo-900/80 text-indigo-700 dark:text-indigo-300 shrink-0">
         <span>Click to Speak 🎙️</span>
@@ -391,7 +405,7 @@
           </div>
 
           <!-- Switcher: Quick vs Full -->
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('intro', 'quick')" id="intro-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">
                 ⚡ Bản Rút Gọn (45s)
@@ -599,7 +613,7 @@
         </div>
 
           <!-- Switcher: Quick vs Full -->
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('proudest', 'quick')" id="proudest-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">
                 ⚡ Bản Tóm Tắt (90s)
@@ -698,7 +712,7 @@
           </div>
 
           <!-- Switcher: Quick vs Full -->
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('proudest2', 'quick')" id="proudest2-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">
                 ⚡ Bản Tóm Tắt (60s)
@@ -718,7 +732,7 @@
 
         <!-- Architectural Deep-Dive Banner for 4SCAMPAIGN -->
         <div class="p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-indigo-500/10 border border-purple-200 dark:border-purple-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <span class="text-2xl p-2 rounded-lg bg-purple-500/20 text-purple-600 dark:text-purple-300 shrink-0">📞</span>
             <div>
               <div class="text-xs font-bold text-purple-900 dark:text-purple-200">Bản Thiết Kế Kiến Trúc Master (S4 Campaign - 100k CCU Voice &amp; IVR)</div>
@@ -886,7 +900,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('challenge', 'quick')" id="challenge-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -982,7 +996,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('challenge2', 'quick')" id="challenge2-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -1063,7 +1077,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('challenge3', 'quick')" id="challenge3-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -1144,7 +1158,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('challenge4', 'quick')" id="challenge4-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -1261,7 +1275,7 @@
           </div>
 
           <!-- Switcher: Quick vs Full -->
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('ai', 'quick')" id="ai-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition">
                 ⚡ Bản Rút Gọn (45s)
@@ -1655,7 +1669,7 @@
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6 transition-colors">
 
         <!-- Header -->
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 shrink-0">Phần 7 &bull; Time Management &amp; Prioritization</span>
         </div>
         <h2 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">&ldquo;How do you manage your time between your full-time job and part-time work? How do you stay productive and avoid burnout?&rdquo;</h2>
@@ -1718,7 +1732,7 @@
 
       <!-- Q1: Payment System High Concurrency -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900 text-rose-700 dark:text-rose-300">Q1 &bull; Payment System</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Design a payment processing system that handles high parallel traffic and guarantees no duplicate transactions."</h2>
@@ -1767,7 +1781,7 @@
 
       <!-- Q2: Rate Limiter -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300">Q2 &bull; Rate Limiting</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How would you design a distributed rate limiter that works across multiple API servers?"</h2>
@@ -1816,7 +1830,7 @@
 
       <!-- Q3: Caching Strategy -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300">Q3 &bull; Caching</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"When should you use cache, and how do you avoid cache inconsistency in a system with high write traffic?"</h2>
@@ -1866,7 +1880,7 @@
 
       <!-- Q4: Database Scaling -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300">Q4 &bull; Database Scaling</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Your PostgreSQL database is becoming a slowdown. Walk me through how you'd scale it."</h2>
@@ -1910,7 +1924,7 @@
 
       <!-- Q5: Horizontal Scalability -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-300">Q5 &bull; Scalability</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you design a backend system that can scale horizontally from day one, without rewriting it later?"</h2>
@@ -1955,7 +1969,7 @@
 
       <!-- Q6: Fault Tolerance -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300">Q6 &bull; Fault Tolerance</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you build a system that stays up when things go wrong, a dependency is down, a service crashes, traffic spikes unexpectedly?"</h2>
@@ -2010,7 +2024,7 @@
 
       <!-- Q7: Cloud Cost Optimization -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-teal-100 dark:bg-teal-900 text-teal-700 dark:text-teal-300">Q7 &bull; Cloud Cost Optimization</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Your AWS bill is 3x higher than expected. How do you find the waste and cut costs without hurting performance or reliability?"</h2>
@@ -2060,7 +2074,7 @@
 
       <!-- Q8: Real-Time Notification System -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-pink-100 dark:bg-pink-900 text-pink-700 dark:text-pink-300">Q8 &bull; Real-Time System</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Design a notification system that delivers real-time alerts to millions of users across push, email, and in-app channels, reliably, at scale."</h2>
@@ -2117,7 +2131,7 @@
 
       <!-- Q1: Disagree with team decision -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300">CF1 &bull; Conflict &amp; Collaboration</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Tell me about a time you disagreed with your team's technical decision. How did you handle it?"</h2>
@@ -2158,7 +2172,7 @@
 
       <!-- Q2: Feedback -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300">CF2 &bull; Feedback Culture</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you handle feedback, both receiving critical feedback and giving difficult feedback to a teammate?"</h2>
@@ -2196,7 +2210,7 @@
 
       <!-- Q3: Ownership -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300">CF3 &bull; Ownership &amp; Initiative</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Tell me about a time you took ownership of something that wasn't strictly your responsibility. Why did you do it?"</h2>
@@ -2236,7 +2250,7 @@
 
       <!-- Q4: Growth Mindset -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-100 dark:bg-sky-900 text-sky-700 dark:text-sky-300">CF4 &bull; Learning &amp; Growth</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"How do you keep growing as an engineer when you're already senior? What does continuous learning look like for you day-to-day?"</h2>
@@ -2277,7 +2291,7 @@
 
       <!-- Q5: Culture Fit Closing -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900 text-rose-700 dark:text-rose-300">CF5 &bull; Values &amp; Work Style</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Describe the team environment where you do your absolute best work. What does great culture look like to you?"</h2>
@@ -2324,7 +2338,7 @@
 
       <!-- CF6: Biggest Strengths & Weaknesses -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300">CF6 &bull; Điểm Mạnh &amp; Điểm Yếu Lớn Nhất (Strengths &amp; Weaknesses)</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"What are your biggest strengths and weaknesses as a Senior Engineer?"</h2>
@@ -2381,7 +2395,7 @@
 
       <!-- FU1: Dropped Bank Webhook & SAP Downtime -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 dark:bg-rose-900 text-rose-700 dark:text-rose-300">FU1 &bull; ONE E-Payment: Rớt Webhook &amp; SAP Bảo Trì</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"In your ONE E-Payment project, what happens if the bank webhook is dropped over the network, or if SAP S/4HANA goes down for 12 hours after the customer has already paid?"</h2>
@@ -2424,7 +2438,7 @@
 
       <!-- FU2: Why Temporal instead of Kafka / RabbitMQ -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300">FU2 &bull; ONE E-Payment: Tại sao chọn Temporal.io?</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Why did you choose Temporal.io for payment coordination instead of just using standard message queues like RabbitMQ or Kafka?"</h2>
@@ -2457,7 +2471,7 @@
 
       <!-- FU3: 4SCAMPAIGN Out-of-order Webhooks & Real-time IVR -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300">FU3 &bull; 4SCAMPAIGN: Xử lý 100,000 cuộc gọi &amp; Loạn thứ tự Webhook</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"In 4SCAMPAIGN, when running 100,000 concurrent calls, what happens if Twilio sends status webhooks out of order, for example, the 'Call Completed' event arrives before the 'Keypad Pressed' event?"</h2>
@@ -2498,7 +2512,7 @@
 
       <!-- RV1: Asking Tech Lead / Engineering Manager -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300">RV1 &bull; Hỏi Tech Lead / Engineering Manager</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">When the Tech Lead or Engineering Manager asks: "Do you have any questions for us?"</h2>
@@ -2548,7 +2562,7 @@
 
       <!-- RV2: Asking PO / CTO / Hiring Manager -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300">RV2 &bull; Hỏi Product Owner / CTO / Final Round</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">When the CTO, Product Director, or Hiring Manager asks: "Do you have any questions for me?"</h2>
@@ -2598,7 +2612,7 @@
 
       <!-- SL1: Salary Expectation -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300">SL1 &bull; Đàm phán lương khôn khéo</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"What are your salary expectations for this role?"</h2>
@@ -2627,7 +2641,7 @@
 
       <!-- SL2: 3-5 Year Career Goal & Notice Period -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 transition-colors">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-violet-100 dark:bg-violet-900 text-violet-700 dark:text-violet-300">SL2 &bull; Định hướng 3-5 năm &amp; Bàn giao chuyên nghiệp</span>
         </div>
         <h2 class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">"Where do you see yourself in 3 to 5 years, and how soon can you start?"</h2>
@@ -3296,7 +3310,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('sec1', 'quick')" id="sec1-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -3387,7 +3401,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('sec2', 'quick')" id="sec2-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -3460,7 +3474,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('sec3', 'quick')" id="sec3-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -3539,7 +3553,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('tech1', 'quick')" id="tech1-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -3606,7 +3620,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('tech2', 'quick')" id="tech2-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -3676,7 +3690,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('tech3', 'quick')" id="tech3-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (45s)
@@ -3766,7 +3780,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra1', 'quick')" id="extra1-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -3831,7 +3845,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra2', 'quick')" id="extra2-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -3899,7 +3913,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra3', 'quick')" id="extra3-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -3970,7 +3984,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra4', 'quick')" id="extra4-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4038,7 +4052,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra5', 'quick')" id="extra5-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4109,7 +4123,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra6', 'quick')" id="extra6-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4183,7 +4197,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra7', 'quick')" id="extra7-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4245,7 +4259,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra8', 'quick')" id="extra8-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4310,7 +4324,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra9', 'quick')" id="extra9-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4375,7 +4389,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra10', 'quick')" id="extra10-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4437,7 +4451,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra11', 'quick')" id="extra11-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4496,7 +4510,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra12', 'quick')" id="extra12-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4576,7 +4590,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra13', 'quick')" id="extra13-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4647,7 +4661,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra14', 'quick')" id="extra14-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4718,7 +4732,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra15', 'quick')" id="extra15-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4783,7 +4797,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra16', 'quick')" id="extra16-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4860,7 +4874,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra17', 'quick')" id="extra17-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4928,7 +4942,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra18', 'quick')" id="extra18-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -4993,7 +5007,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra19', 'quick')" id="extra19-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -5064,7 +5078,7 @@
             </h2>
           </div>
 
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center gap-1 border border-slate-200 dark:border-slate-700">
               <button onclick="toggleSectionVersion('extra20', 'quick')" id="extra20-btn-quick" class="version-pill px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
                 ⚡ Bản Rút Gọn (35s)
@@ -5130,7 +5144,7 @@
 
       <!-- Overview Banner for Tab 19 -->
       <div class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 border-l-4 border-l-sky-600 space-y-3 relative overflow-hidden">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="text-3xl">🚢</span>
           <div>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
@@ -5425,7 +5439,7 @@
       <!-- DOMAIN PRIMER: CẨM NANG NGHIỆP VỤ HÀNG HẢI (DÀNH CHO ĐỌC THÊM CHI TIẾT NGHIỆP VỤ) -->
       <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 border border-indigo-700/60 shadow-lg space-y-6">
         <div class="flex items-center justify-between border-b border-indigo-800/80 pb-4">
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-3">
             <span class="text-2xl sm:text-3xl">🧭</span>
             <div>
               <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-indigo-500/30 text-indigo-300 border border-indigo-400/30">
@@ -6276,7 +6290,7 @@
 
       <!-- Overview Banner for Tab 20 -->
       <div class="bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 border-l-4 border-l-indigo-600 space-y-3 relative overflow-hidden">
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <span class="text-3xl">📱</span>
           <div>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">

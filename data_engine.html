@@ -105,7 +105,7 @@ body {
   color: #ffffff;
   padding: 0.2rem 0.55rem;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.800rem;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -225,7 +225,7 @@ body {
 }
 
 .toc-group-title {
-  font-size: 0.72rem;
+  font-size: 0.800rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -261,7 +261,7 @@ body {
 }
 
 .toc-num {
-  font-size: 0.75rem;
+  font-size: 0.800rem;
   font-family: var(--font-mono);
   font-weight: 600;
   color: var(--text-muted);
@@ -305,7 +305,7 @@ body {
   gap: 0.4rem;
   background: var(--accent-magenta-light);
   color: var(--accent-magenta);
-  font-size: 0.75rem;
+  font-size: 0.800rem;
   font-weight: 700;
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
@@ -334,7 +334,7 @@ body {
 /* KPI Metric Cards Grid */
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
@@ -378,7 +378,7 @@ body {
 }
 
 .metric-sub {
-  font-size: 0.72rem;
+  font-size: 0.800rem;
   color: var(--text-muted);
 }
 
@@ -604,7 +604,7 @@ body.interview-mode-active .memory-anchor-pill {
 .qa-num-badge {
   background: var(--accent-blue-light);
   color: var(--accent-blue);
-  font-size: 0.78rem;
+  font-size: 0.800rem;
   font-weight: 800;
   font-family: var(--font-mono);
   padding: 0.2rem 0.5rem;
@@ -634,7 +634,7 @@ body.interview-mode-active .memory-anchor-pill {
 }
 
 .qa-trap {
-  font-size: 0.78rem;
+  font-size: 0.800rem;
   color: var(--accent-amber);
   font-weight: 700;
   text-transform: uppercase;
@@ -661,7 +661,7 @@ body.interview-mode-active .memory-anchor-pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: 0.800rem;
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -698,14 +698,14 @@ body.interview-mode-active .memory-anchor-pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.78rem;
+  font-size: 0.800rem;
   font-weight: 600;
   color: var(--text-muted);
 }
 
 .code-lang-badge {
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 0.800rem;
   font-family: var(--font-mono);
   background: #e2e8f0;
   padding: 0.15rem 0.45rem;
@@ -734,7 +734,7 @@ body.interview-mode-active .memory-anchor-pill {
   border: 1px solid var(--border-light);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
-  font-size: 0.72rem;
+  font-size: 0.800rem;
   color: var(--text-muted);
   cursor: pointer;
   transition: all 0.1s ease;
@@ -799,7 +799,7 @@ tr:hover td {
   display: inline-block;
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.800rem;
   font-weight: 600;
   font-family: var(--font-mono);
 }
@@ -963,7 +963,7 @@ tr:hover td {
   }
   .header-actions .btn {
     white-space: nowrap;
-    font-size: 0.75rem;
+    font-size: 0.800rem;
     padding: 0.35rem 0.6rem;
   }
 }
@@ -1044,7 +1044,51 @@ tr:hover td {
     pointer-events: none;
   }
 
-  </style>
+  /* robustness layer */
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video, canvas { max-width: 100%; }
+body { overflow-wrap: break-word; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.app-container { max-width: 100%; }
+.main-content { min-width: 0; flex: 1 1 0; }
+pre { max-width: 100%; overflow-x: auto; }
+table { max-width: 100%; }
+@media (max-width: 1024px) { .btn, .qa-toggle-btn, .copy-btn { min-height: 2.5rem; } }
+@media (max-width: 768px) {
+  .top-header { position: static; }
+  .header-actions { display: flex; flex-wrap: nowrap; overflow-x: auto; width: 100%; gap: 0.4rem; padding-bottom: 0.35rem; scrollbar-width: none; }
+  .header-actions::-webkit-scrollbar { display: none; }
+  .header-actions > * { flex: none; }
+  .header-meta { display: none; }
+  .main-content { padding-left: 1rem; padding-right: 1rem; }
+}
+
+.toc-btn { display: none; }
+.toc-btn {
+  position: fixed; right: 1rem; bottom: 1rem; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 9000;
+  align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.1rem;
+  font: 600 0.875rem/1 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; background: #0f172a;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.toc-btn svg { width: 16px; height: 16px; }
+@media (max-width: 1024px) {
+  .toc-btn { display: inline-flex; }
+  body.toc-open .toc-btn { display: none; }
+  .sidebar {
+    display: flex; flex-direction: column;
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 9100;
+    width: min(88vw, 22rem); height: 100vh; height: 100dvh; overflow-y: auto;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  body.toc-open .sidebar { transform: none; visibility: visible; }
+  body.toc-open::after { content: ""; position: fixed; inset: 0; z-index: 9050; background: rgba(8, 14, 22, 0.5); }
+  .toc-link { min-height: 2.5rem; display: flex; align-items: center; transition-property: color, background-color, border-color; }
+}
+</style>
 </head>
 <body>
 
@@ -1087,10 +1131,11 @@ tr:hover td {
       </button>
     </div>
   </header>
+  <button type="button" class="toc-btn" id="toc-toggle" aria-controls="toc-drawer" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Chapters</button>
 
   <div class="app-container">
     <!-- Left Sticky Sidebar Table of Contents -->
-    <aside class="sidebar">
+    <aside id="toc-drawer" class="sidebar">
       <div class="sidebar-search">
         <input type="text" id="toc-filter" class="search-input" placeholder="🔍 Search data architecture...">
       </div>
@@ -1127,7 +1172,7 @@ tr:hover td {
       <div id="page-presentation-view" style="display: none; background: #ffffff; border: 2px solid #059669; border-radius: 1rem; padding: 2rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); margin-bottom: 2rem;">
         <div class="no-speech" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.15rem; margin-bottom: 1.35rem; border-bottom: 1px solid #e2e8f0;">
           <div>
-            <span style="display: inline-block; background: rgba(124, 58, 237, 0.1); color: #059669; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">
+            <span style="display: inline-block; background: rgba(124, 58, 237, 0.1); color: #059669; padding: 0.25rem 0.7rem; border-radius: 9999px; font-size: 0.800rem; font-weight: 800; text-transform: uppercase;">
               🎤 Seamless Pitch Mode • Data Engine A–Z
             </span>
             <h2 style="font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-top: 0.45rem;">Complete Data Engine Story (Plain Everyday English)</h2>
@@ -1149,42 +1194,42 @@ tr:hover td {
         </div>
                                 <div id="page-seamless-body" style="display: flex; flex-direction: column; gap: 1rem; font-size: 1.02rem; line-height: 1.75; color: #0f172a;">
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #7c3aed;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.35rem;">1. Fixing TimescaleDB Slowdowns Across 50 Apps With Go &amp; ClickHouse</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #7c3aed; text-transform: uppercase; margin-bottom: 0.35rem;">1. Fixing TimescaleDB Slowdowns Across 50 Apps With Go &amp; ClickHouse</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">"Our Data Engine started because analytics for fifty mobile apps sending over four million daily Firebase events got way too slow. Back then, raw GA4 events sat in TimescaleDB as huge JSON blobs. Nearly 90 percent of disk space went to repeating the same field names over and over.</p>
             <p class="page-seamless-para" style="margin: 0;">Each row grew over three kilobytes, so counting daily users took seconds. Eighteen out of 53 Metabase charts timed out past 20 seconds. Running Spark, Kafka, and Airflow was too heavy for our small team. Instead, we built a simple three-layer Go and ClickHouse setup: raw BigQuery tables, clean ClickHouse event tables, and fast daily summary tables.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0284c7;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. Clean BigQuery Reading &amp; Stopping Duplicate Events Early</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.35rem;">2. Clean BigQuery Reading &amp; Stopping Duplicate Events Early</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">First, our Go extractor pulls finished daily tables and today's live streaming tables from BigQuery. Each app uses its own Google service account and reads only the columns we need.</p>
             <p class="page-seamless-para" style="margin: 0;">Live Firebase tables often send duplicate events when phones retry on bad Wi-Fi, and unpacking nested lists in BigQuery gets costly. So we put a SQL QUALIFY filter into our BigQuery read query across five fields: timestamp, event name, user ID, session ID, and session number. That clears duplicates inside BigQuery in one pass without running a second query.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #059669;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.35rem;">3. Reusing 50k Go Memory Buffers &amp; Stopping ClickHouse Timeouts</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 0.35rem;">3. Reusing 50k Go Memory Buffers &amp; Stopping ClickHouse Timeouts</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Inside our Go sync worker, keeping memory flat kept daily jobs stable. While limiting how many apps sync at once, workers read 50,000 rows at a time into one reusable memory buffer instead of creating new objects millions of times. That keeps memory steady and stops Go garbage-collection pauses during busy syncs.</p>
             <p class="page-seamless-para" style="margin: 0;">Early on, busy days often hit ClickHouse connection timeouts. Workers were opening a ClickHouse write stream too early while still downloading slow pages from BigQuery. So we separated reading from writing: download all 50,000 rows into Go RAM first, then flush locally to ClickHouse in milliseconds. Those timeouts stopped completely.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #d97706;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.35rem;">4. Unpacking JSON Into ClickHouse Columns (40x Smaller Storage)</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #d97706; text-transform: uppercase; margin-bottom: 0.35rem;">4. Unpacking JSON Into ClickHouse Columns (40x Smaller Storage)</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Next, we redesigned how ClickHouse stores every row instead of keeping giant JSON blobs. We unpacked core fields into flat columns plus four typed Map columns for extra text, ints, floats, and decimals. Repeating strings like country and OS shrink down with short lookup codes.</p>
             <p class="page-seamless-para" style="margin: 0;">We also skipped empty null flags by defaulting numbers to zero and dates to 1970-01-01. Common screen fields calculate on insert, and tables sort by app, date, event name, and user ID. Keeping each user's events together on disk shrank rows nearly 40 times down to around 76 bytes. Dashboard load times dropped from 20-second timeouts down to around 50 to 70 milliseconds.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0891b2;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.35rem;">5. Pre-Swap Checks &amp; 15ms Table Swaps Without Locks</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #0891b2; text-transform: uppercase; margin-bottom: 0.35rem;">5. Pre-Swap Checks &amp; 15ms Table Swaps Without Locks</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">When loading daily data, we never want live Metabase charts freezing or reading half-written runs. Every sync loads into a temporary staging table named after its job ID so parallel syncs stay separate. Before touching live tables, our checks match row counts and columns against BigQuery, and mark empty days cleanly so workers don't loop on them.</p>
             <p class="page-seamless-para" style="margin: 0;">Once those checks pass, ClickHouse swaps the finished day into live tables in about 15 milliseconds with zero locks. Only after the full swap finishes can optional cleanup rules delete old BigQuery tables.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #4f46e5;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.35rem;">6. Postgres Sync State &amp; The 'Swap First, Mark Later' Rule</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #4f46e5; text-transform: uppercase; margin-bottom: 0.35rem;">6. Postgres Sync State &amp; The 'Swap First, Mark Later' Rule</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">ClickHouse is built for fast charts, not tracking job locks row by row, so sync progress lives in Postgres. It tracks each app and day through running, hot, success, and failed states so one bad day never blocks newer dates.</p>
             <p class="page-seamless-para" style="margin: 0;">We follow one simple rule called 'Swap First, Mark Later'. ClickHouse swaps the day first, and only after that does Postgres mark the sync job as completed. If a pod restarts halfway through, the next run simply overwrites the day safely without breaking live charts.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #dc2626;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #dc2626; text-transform: uppercase; margin-bottom: 0.35rem;">7. Catching Late Google Updates &amp; Fast Summary Tables</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #dc2626; text-transform: uppercase; margin-bottom: 0.35rem;">7. Catching Late Google Updates &amp; Fast Summary Tables</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Google Analytics also had two quirks we had to handle. Google often adjusts offline mobile counts up to three days late. So our worker checks BigQuery table update timestamps over the past three days for free and only re-syncs days that changed.</p>
             <p class="page-seamless-para" style="margin: 0;">We also avoided auto-updating summary views because they trigger on inserts and double-count whenever an older day gets replaced. Instead, post-swap jobs rebuild our daily user summary table and swap the day cleanly. That cuts scans over 100 times, keeping 90-day retention charts under 40 milliseconds.</p>
           </div>
           <div style="padding: 1.15rem 1.35rem; border-radius: 0.75rem; background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e;">
-            <div class="no-speech page-vi-cue" style="font-size: 0.75rem; font-weight: 800; color: #0f766e; text-transform: uppercase; margin-bottom: 0.35rem;">8. Midnight Sessions, Honest Funnel Times &amp; A/B Test Revenue</div>
+            <div class="no-speech page-vi-cue" style="font-size: 0.800rem; font-weight: 800; color: #0f766e; text-transform: uppercase; margin-bottom: 0.35rem;">8. Midnight Sessions, Honest Funnel Times &amp; A/B Test Revenue</div>
             <p class="page-seamless-para" style="margin: 0 0 0.6rem 0;">Reporting math had two tricky edge cases too. When someone opens an app at 23:55 and buys past midnight at 00:15, today's data arrival automatically refreshes yesterday's sessions so midnight visits stay connected. In conversion funnels, subtracting two averages can give negative times. So we measure each user's time between steps first, then take the exact median in ClickHouse.</p>
             <p class="page-seamless-para" style="margin: 0;">We also built an A/B testing engine that matches ad spend with real store revenue after fees, taxes, and refunds. It runs statistical significance checks and makes sure test groups stay evenly split across all fifty apps."</p>
           </div>
@@ -1372,7 +1417,7 @@ tr:hover td {
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">3. Network Clock Separating</td>
                   <td style="padding: 0.65rem 0.85rem; color: #64748b;">Holding ClickHouse insert open while streaming over WAN. Latency blips trigger <strong>Code 209 (receive_timeout)</strong>.</td>
                   <td style="padding: 0.65rem 0.85rem; font-weight: 600; color: #0f172a;"><strong>Separated Clocks</strong>: Accumulates full 50,000 rows in RAM first, then flushes locally in milliseconds.</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Separate Download &amp; Write</div><div style="font-size:0.75rem; color:#475569;">"Download network data and write to disk in separate steps so network blips never cause timeouts."</div><div style="margin-top:3px;">Zero connection timeouts, completely isolated from cloud WAN jitter.</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Separate Download &amp; Write</div><div style="font-size:0.800rem; color:#475569;">"Download network data and write to disk in separate steps so network blips never cause timeouts."</div><div style="margin-top:3px;">Zero connection timeouts, completely isolated from cloud WAN jitter.</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">4. Source-Side Deduplication</td>
@@ -1443,7 +1488,7 @@ tr:hover td {
           <p style="font-size: 0.9rem; color: #475569; margin-bottom: 1rem;">
             Follow this 4-step checklist to master the entire data engine architecture in 45 minutes:
           </p>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1rem;">
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
               <div style="font-weight: 800; color: #059669; font-size: 0.85rem; margin-bottom: 0.35rem;">PHASE 1: 05 MINS</div>
               <div style="font-weight: 700; color: #0f172a; font-size: 0.95rem;">Draw the 4 Blocks</div>
@@ -1605,42 +1650,42 @@ tr:hover td {
                   <td style="padding: 0.65rem 0.85rem;">Massive storage bloat from raw JSON</td>
                   <td style="padding: 0.65rem 0.85rem;">Column shredding into typed columns + 4 typed Maps</td>
                   <td style="padding: 0.65rem 0.85rem; color: #059669; font-weight: 700;">-39.6x (76 B/row)</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">Column Splitting</div><div style="font-size:0.75rem; color:#475569;">"Split tables into columns like Excel so queries only read needed columns, cutting storage 40x."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">Column Splitting</div><div style="font-size:0.800rem; color:#475569;">"Split tables into columns like Excel so queries only read needed columns, cutting storage 40x."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">2</td>
                   <td style="padding: 0.65rem 0.85rem;">18/53 Metabase dashboard cards timed out</td>
                   <td style="padding: 0.65rem 0.85rem;">Columnar vectorised execution + LZ4 compression</td>
                   <td style="padding: 0.65rem 0.85rem; color: #0284c7; font-weight: 700;">45ms &ndash; 71ms P95</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#0284c7; margin-bottom:2px;">Parallel Column Math</div><div style="font-size:0.75rem; color:#475569;">"Compute entire columns in parallel so reports load in 45ms instead of waiting 5 minutes."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#0284c7; margin-bottom:2px;">Parallel Column Math</div><div style="font-size:0.800rem; color:#475569;">"Compute entire columns in parallel so reports load in 45ms instead of waiting 5 minutes."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">3</td>
                   <td style="padding: 0.65rem 0.85rem;">ClickHouse Error 209 (receive_timeout)</td>
                   <td style="padding: 0.65rem 0.85rem;">Separated WAN read from local send in Go RAM</td>
                   <td style="padding: 0.65rem 0.85rem; color: #7c3aed; font-weight: 700;">0 timeouts</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Separate Download &amp; Write</div><div style="font-size:0.75rem; color:#475569;">"Download network data and write to disk in separate steps so network blips never cause timeouts."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Separate Download &amp; Write</div><div style="font-size:0.800rem; color:#475569;">"Download network data and write to disk in separate steps so network blips never cause timeouts."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">4</td>
                   <td style="padding: 0.65rem 0.85rem;">Go GC pauses under 50k batch buffering</td>
                   <td style="padding: 0.65rem 0.85rem;">Zero-allocation slice reset (<code>buf = buf[:0]</code>)</td>
                   <td style="padding: 0.65rem 0.85rem; color: #059669; font-weight: 700;">0 Heap reallocations</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">Reusing Memory Buffers</div><div style="font-size:0.75rem; color:#475569;">"Reuse fixed memory slices instead of allocating new memory every second, preventing freeze pauses."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">Reusing Memory Buffers</div><div style="font-size:0.800rem; color:#475569;">"Reuse fixed memory slices instead of allocating new memory every second, preventing freeze pauses."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">5</td>
                   <td style="padding: 0.65rem 0.85rem;">Streaming exports duplicate rows (0.64%)</td>
                   <td style="padding: 0.65rem 0.85rem;">BigQuery scalar QUALIFY ROW_NUMBER() window</td>
                   <td style="padding: 0.65rem 0.85rem; color: #4f46e5; font-weight: 700;">0.64% Dedup at source</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Early Deduplication</div><div style="font-size:0.75rem; color:#475569;">"Filter out duplicate events at the data source before they ever reach our warehouse."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Early Deduplication</div><div style="font-size:0.800rem; color:#475569;">"Filter out duplicate events at the data source before they ever reach our warehouse."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">6</td>
                   <td style="padding: 0.65rem 0.85rem;">4-hour transactions locking relational tables</td>
                   <td style="padding: 0.65rem 0.85rem;">Isolated staging table + Atomic REPLACE PARTITION</td>
                   <td style="padding: 0.65rem 0.85rem; color: #059669; font-weight: 700;">15ms O(1) swap</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">15ms Blink-of-an-Eye Swap</div><div style="font-size:0.75rem; color:#475569;">"Prepare new data in a side room, then swap it in 15ms with zero downtime for dashboard users."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">15ms Blink-of-an-Eye Swap</div><div style="font-size:0.800rem; color:#475569;">"Prepare new data in a side room, then swap it in 15ms with zero downtime for dashboard users."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">7</td>
@@ -1661,56 +1706,56 @@ tr:hover td {
                   <td style="padding: 0.65rem 0.85rem;">Materialized Views duplicate backfilled data</td>
                   <td style="padding: 0.65rem 0.85rem;">Coordinated derived rollups swapped atomically</td>
                   <td style="padding: 0.65rem 0.85rem; color: #d97706; font-weight: 700;">125x smaller rollup</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#d97706; margin-bottom:2px;">Double-Count Protection</div><div style="font-size:0.75rem; color:#475569;">"Pre-compute daily totals independently so importing historical data never double-counts revenue."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#d97706; margin-bottom:2px;">Double-Count Protection</div><div style="font-size:0.800rem; color:#475569;">"Pre-compute daily totals independently so importing historical data never double-counts revenue."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">10</td>
                   <td style="padding: 0.65rem 0.85rem;">Google backfills historical days silently</td>
                   <td style="padding: 0.65rem 0.85rem;">Automated polling on free BQ lastModifiedTime</td>
                   <td style="padding: 0.65rem 0.85rem; color: #059669; font-weight: 700;">0 manual interventions</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">Auto-Detecting Updates</div><div style="font-size:0.75rem; color:#475569;">"Automatically detect when Google updates past data and re-sync without human intervention."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">Auto-Detecting Updates</div><div style="font-size:0.800rem; color:#475569;">"Automatically detect when Google updates past data and re-sync without human intervention."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">11</td>
                   <td style="padding: 0.65rem 0.85rem;">Midnight-crossing sessions desync</td>
                   <td style="padding: 0.65rem 0.85rem;">Postgres prevDayFlowDue queue for session stitch</td>
                   <td style="padding: 0.65rem 0.85rem; color: #0284c7; font-weight: 700;">100% session capture</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#0284c7; margin-bottom:2px;">Midnight Session Stitching</div><div style="font-size:0.75rem; color:#475569;">"Stitch user sessions crossing midnight so daily playtime metrics stay 100% continuous and accurate."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#0284c7; margin-bottom:2px;">Midnight Session Stitching</div><div style="font-size:0.800rem; color:#475569;">"Stitch user sessions crossing midnight so daily playtime metrics stay 100% continuous and accurate."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">12</td>
                   <td style="padding: 0.65rem 0.85rem;">Funnel step time skewed by outliers</td>
                   <td style="padding: 0.65rem 0.85rem;">Median step-times via quantileExact(0.5)</td>
                   <td style="padding: 0.65rem 0.85rem; color: #7c3aed; font-weight: 700;">True UX distribution</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">True Middle Duration</div><div style="font-size:0.75rem; color:#475569;">"Measure the true middle duration of user journeys without being distorted by extreme laggy outliers."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">True Middle Duration</div><div style="font-size:0.800rem; color:#475569;">"Measure the true middle duration of user journeys without being distorted by extreme laggy outliers."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">13</td>
                   <td style="padding: 0.65rem 0.85rem;">Crashed sync leaves ghost state</td>
                   <td style="padding: 0.65rem 0.85rem;">Swap First, Mark Later in Postgres transaction</td>
                   <td style="padding: 0.65rem 0.85rem; color: #059669; font-weight: 700;">Zero ghost state</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">Finish First, Mark Later</div><div style="font-size:0.75rem; color:#475569;">"Finish all data writes completely before marking done, ensuring zero ghost state if a server crashes."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#059669; margin-bottom:2px;">Finish First, Mark Later</div><div style="font-size:0.800rem; color:#475569;">"Finish all data writes completely before marking done, ensuring zero ghost state if a server crashes."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light); background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">14</td>
                   <td style="padding: 0.65rem 0.85rem;">Client abort cancels critical swap mid-flight</td>
                   <td style="padding: 0.65rem 0.85rem;">context.WithoutCancel shields swap and state mark</td>
                   <td style="padding: 0.65rem 0.85rem; color: #0284c7; font-weight: 700;">100% swap completion</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#0284c7; margin-bottom:2px;">Shielding Critical Writes</div><div style="font-size:0.75rem; color:#475569;">"Shield critical database updates so closing a user browser mid-flight cannot corrupt running writes."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#0284c7; margin-bottom:2px;">Shielding Critical Writes</div><div style="font-size:0.800rem; color:#475569;">"Shield critical database updates so closing a user browser mid-flight cannot corrupt running writes."</div></td>
                 </tr>
                 <tr style="border-bottom: 1px solid var(--border-light);">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">15</td>
                   <td style="padding: 0.65rem 0.85rem;">Multi-tenant sync uses up sockets/CPU</td>
                   <td style="padding: 0.65rem 0.85rem;">Channel semaphore (chan struct{}) bounded parallel traffic</td>
                   <td style="padding: 0.65rem 0.85rem; color: #7c3aed; font-weight: 700;">Bounded pool (4 max)</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Taking a Number in Line</div><div style="font-size:0.75rem; color:#475569;">"Cap heavy tasks at 4 concurrent jobs to protect server CPU from catching fire under heavy load."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#7c3aed; margin-bottom:2px;">Taking a Number in Line</div><div style="font-size:0.800rem; color:#475569;">"Cap heavy tasks at 4 concurrent jobs to protect server CPU from catching fire under heavy load."</div></td>
                 </tr>
                 <tr style="background: #fbfcfe;">
                   <td style="padding: 0.65rem 0.85rem; font-weight: 700;">16</td>
                   <td style="padding: 0.65rem 0.85rem;">Concurrent cache miss crushes ClickHouse</td>
                   <td style="padding: 0.65rem 0.85rem;">Singleflight request deduplication on API layer</td>
                   <td style="padding: 0.65rem 0.85rem; color: #d97706; font-weight: 700;">1 query for N users</td>
-                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#d97706; margin-bottom:2px;">Shared Single Query</div><div style="font-size:0.75rem; color:#475569;">"If 100 users click the same chart at once, run 1 single query and share results to protect the database."</div></td>
+                  <td style="padding: 0.65rem 0.85rem;"><div style="font-weight:600; color:#d97706; margin-bottom:2px;">Shared Single Query</div><div style="font-size:0.800rem; color:#475569;">"If 100 users click the same chart at once, run 1 single query and share results to protect the database."</div></td>
                 </tr>
               </tbody>
             </table>
@@ -2005,7 +2050,7 @@ for row := range bigqueryRows {
         </div>
 
         <!-- Concurrency & Cancellation Shielding -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
           <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1rem;">
             <div style="font-weight: 700; color: #7c3aed; font-size: 0.95rem; margin-bottom: 0.25rem;">
               🚦 Bounded Parallel traffic Semaphore
@@ -2384,7 +2429,7 @@ SETTINGS index_granularity = 8192;
           Production data engines are distinguished by how they handle ugly, messy real-world edge cases:
         </p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 1.25rem; margin-bottom: 1.5rem;">
           
           <div class="card" style="padding: 1.25rem; background: #ffffff; border-top: 4px solid #059669;">
             <h4 style="font-size: 1.05rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem;">
@@ -3893,5 +3938,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
   </script>
+<script>(function(){var b=document.getElementById('toc-toggle');if(!b)return;var set=function(o){document.body.classList.toggle('toc-open',o);b.setAttribute('aria-expanded',String(o))};b.addEventListener('click',function(){set(true)});document.addEventListener('click',function(e){if(!document.body.classList.contains('toc-open'))return;if(e.target.closest('.toc-link')||!e.target.closest('.sidebar,.toc-btn'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>
 </body>
 </html>

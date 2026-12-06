@@ -264,7 +264,7 @@ body {
 }
 .hero-stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
   gap: 1rem;
   border-top: 1px solid var(--border-subtle);
   padding-top: 1.35rem;
@@ -571,7 +571,7 @@ pre.mermaid {
 .arch-route-pill {
   display: inline-block;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 0.750rem;
   font-weight: 700;
   padding: 0.12rem 0.45rem;
   border-radius: 0.3rem;
@@ -799,7 +799,49 @@ tr:hover td { background: #f8fafc; }
   opacity: 0;
   transform: translate(-50%, 15px);
 }
-  </style>
+  /* robustness layer */
+html { -webkit-text-size-adjust: 100%; }
+img, svg, video, canvas { max-width: 100%; }
+body { overflow-wrap: break-word; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.app-container { max-width: 100%; }
+.main-content { min-width: 0; flex: 1 1 0; }
+pre { max-width: 100%; overflow-x: auto; }
+@media (max-width: 1024px) { .nav-btn, .copy-btn { min-height: 2.5rem; } }
+@media (max-width: 720px) {
+  .top-navbar { position: static; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .nav-actions { flex-wrap: nowrap; overflow-x: auto; gap: 0.35rem; padding-bottom: 0.35rem; scrollbar-width: none; justify-content: flex-start; }
+  .nav-actions::-webkit-scrollbar { display: none; }
+  .nav-actions > * { flex: none; }
+  .main-content { padding-left: 1rem; padding-right: 1rem; }
+}
+
+.toc-btn { display: none; }
+.toc-btn {
+  position: fixed; right: 1rem; bottom: 1rem; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 9000;
+  align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.1rem;
+  font: 600 0.875rem/1 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; background: #0f172a;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.toc-btn svg { width: 16px; height: 16px; }
+@media (max-width: 1024px) {
+  .toc-btn { display: inline-flex; }
+  body.toc-open .toc-btn { display: none; }
+  .sidebar {
+    display: flex; flex-direction: column;
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 9100;
+    width: min(88vw, 22rem); height: 100vh; height: 100dvh; overflow-y: auto;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  body.toc-open .sidebar { transform: none; visibility: visible; }
+  body.toc-open::after { content: ""; position: fixed; inset: 0; z-index: 9050; background: rgba(8, 14, 22, 0.5); }
+  .toc-link { min-height: 2.5rem; display: flex; align-items: center; transition-property: color, background-color, border-color; }
+}
+</style>
 </head>
 <body data-lang="vi">
 
@@ -823,10 +865,11 @@ tr:hover td { background: #f8fafc; }
       <a href="index.html" class="nav-btn">🏠 <span class="lang-en">Portal</span><span class="lang-vi">Trang chủ</span></a>
     </div>
   </header>
+  <button type="button" class="toc-btn" id="toc-toggle" aria-controls="toc-drawer" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="lang-en">Chapters</span><span class="lang-vi">Mục lục</span></button>
 
   <div class="app-container">
     <!-- Sidebar Navigation -->
-    <aside class="sidebar">
+    <aside id="toc-drawer" class="sidebar">
       <div class="sidebar-section-title">
         <span class="lang-en">Easy Study Chapters</span>
         <span class="lang-vi">Mục Lục Dễ Nhớ</span>
@@ -2700,5 +2743,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
   </script>
+<script>(function(){var b=document.getElementById('toc-toggle');if(!b)return;var set=function(o){document.body.classList.toggle('toc-open',o);b.setAttribute('aria-expanded',String(o))};b.addEventListener('click',function(){set(true)});document.addEventListener('click',function(e){if(!document.body.classList.contains('toc-open'))return;if(e.target.closest('.toc-link')||!e.target.closest('.sidebar,.toc-btn'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})})();</script>
 </body>
 </html>
